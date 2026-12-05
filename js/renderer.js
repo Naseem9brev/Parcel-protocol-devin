@@ -190,6 +190,7 @@ export class GameRenderer {
   render(ctx, viewW, viewH, level, otter, bug, simTime, debugMode = false) {
     const { scale, worldW, worldH, camX, camY, isPortrait } = this.computeCamera(viewW, viewH, otter, level);
     this._lastIsPortrait = isPortrait;
+    this._lastCamX = camX;
 
     const sx = this.shake > 0 ? (Math.random() - 0.5) * this.shake : 0;
     const sy = this.shake > 0 ? (Math.random() - 0.5) * this.shake : 0;
@@ -258,35 +259,33 @@ export class GameRenderer {
     ctx.fillStyle = grad;
     ctx.fillRect(0, topY, worldW, botY - topY);
 
-    // Distant Golden Gate & Marin skyline (4096px wide strip: 1 bridge + 3 hills-only tiles at 0.18 parallax)
+    // Distant Golden Gate & Marin skyline (4096x320 strip matching Luke's preview scale at 0.18 parallax)
     if (this.skylineFarImg) {
-      const tileW = this.skylineFarImg.width;
-      const tileH = this.skylineFarImg.height;
-      const offset = -((camX * 0.18) % tileW);
-      const y = 720 - tileH - 135;
+      const tileW = 4096;
+      const tileH = 320;
+      const offset = -(((camX + 400) * 0.18) % tileW);
+      const y = 120;
       for (let x = offset - tileW; x < worldW + tileW; x += tileW) {
-        ctx.drawImage(this.skylineFarImg, x, y);
+        ctx.drawImage(this.skylineFarImg, x, y, tileW, tileH);
       }
-      // Soft haze band melting the bottom edge of the far strip into the mid-city fog
-      const fadeGrad = ctx.createLinearGradient(0, y + tileH - 65, 0, y + tileH + 10);
-      fadeGrad.addColorStop(0, 'rgba(185, 223, 216, 0)');
-      fadeGrad.addColorStop(1, 'rgba(185, 223, 216, 0.85)');
-      ctx.fillStyle = fadeGrad;
-      ctx.fillRect(0, y + tileH - 65, worldW, 75);
     }
 
-    // Mid-ground San Francisco buildings parallax (extend soft fog haze below roofline for portrait)
+    // Mid-ground San Francisco buildings parallax (two offset copies per Luke's bindings so zero sky slivers reach roofs)
     if (this.skylineMidImg) {
-      const tileW = this.skylineMidImg.width;
-      const tileH = this.skylineMidImg.height;
-      const offset = -((camX * 0.28) % tileW);
-      const y = 720 - tileH + 10;
-      for (let x = offset - tileW; x < worldW + tileW; x += tileW) {
-        ctx.drawImage(this.skylineMidImg, x, y);
+      const tileW = 1024;
+      const tileH = 360;
+      const offsetA = -(((camX + 400) * 0.38) % tileW);
+      const offsetB = -(((camX - 112) * 0.38) % tileW);
+      const y = 300;
+      for (let x = offsetB - tileW; x < worldW + tileW; x += tileW) {
+        ctx.drawImage(this.skylineMidImg, x, y, tileW, tileH);
       }
-      if (botY > 720) {
-        ctx.fillStyle = '#a7cfc7';
-        ctx.fillRect(0, 720, worldW, botY - 720);
+      for (let x = offsetA - tileW; x < worldW + tileW; x += tileW) {
+        ctx.drawImage(this.skylineMidImg, x, y, tileW, tileH);
+      }
+      if (botY > 660) {
+        ctx.fillStyle = '#A8D8CE';
+        ctx.fillRect(0, 660, worldW, botY - 660);
       }
     }
 
@@ -747,8 +746,10 @@ export class GameRenderer {
       const fps = animDef.fps || 14;
       const frameIdx = Math.floor(simTime * fps) % animDef.frames;
       const scale = this._lastIsPortrait ? 0.68 : 0.50;
+      // On portrait phones, keep at least the Bug's head and claws on screen at all times
+      const drawX = this._lastIsPortrait ? Math.max(bug.x, (this._lastCamX || 0) + 64) : bug.x;
       ctx.save();
-      ctx.translate(bug.x, bug.y + 46);
+      ctx.translate(drawX, bug.y + 46);
       ctx.drawImage(img, frameIdx * cw, 0, cw, ch, -ax * scale, -ay * scale, cw * scale, ch * scale);
       ctx.restore();
       return;
