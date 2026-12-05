@@ -1,8 +1,8 @@
 export class InputController {
-  constructor(canvas, touchActionBtn, touchDropBtn) {
+  constructor(canvas, touchActionBtn) {
     this.canvas = canvas;
     this.touchActionBtn = touchActionBtn;
-    this.touchDropBtn = touchDropBtn;
+    this.touchDropBtn = null;
 
     this.actionHeld = false;
     this.dropHeld = false;

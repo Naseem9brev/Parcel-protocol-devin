@@ -57,11 +57,12 @@ const els = {
   btnBackCard: document.getElementById('btn-back-card'),
   touchControls: document.getElementById('touch-controls'),
   touchAction: document.getElementById('touch-action'),
-  touchDrop: document.getElementById('touch-drop')
+  rotateHint: document.getElementById('rotate-hint'),
+  resultBugBadge: document.getElementById('result-bug-badge')
 };
 
 const ctx = els.canvas.getContext('2d');
-const input = new InputController(els.canvas, els.touchAction, els.touchDrop);
+const input = new InputController(els.canvas, els.touchAction);
 const cinematic = new OpeningCinematic();
 const otter = new OtterPlayer();
 const bug = new BugChaser();
@@ -87,7 +88,23 @@ let viewH = window.innerHeight;
 sound.setMuted(!save.soundOn);
 
 function updateMuteButton() {
-  els.btnMute.textContent = save.soundOn ? 'SFX' : 'MUTE';
+  if (els.btnMute) {
+    els.btnMute.textContent = save.soundOn ? 'Sound: ON' : 'Sound: OFF';
+  }
+}
+
+let rotateHintShown = false;
+let rotateHintTimer = null;
+function maybeShowPortraitRotateHint() {
+  if (rotateHintShown || !els.rotateHint) return;
+  if (window.innerHeight > window.innerWidth) {
+    rotateHintShown = true;
+    els.rotateHint.classList.remove('hidden');
+    clearTimeout(rotateHintTimer);
+    rotateHintTimer = setTimeout(() => {
+      els.rotateHint?.classList.add('hidden');
+    }, 4500);
+  }
 }
 
 function formatTime(sec) {
@@ -130,6 +147,9 @@ function setMode(next) {
 
   if (next !== 'playing') {
     els.dangerVignette.classList.remove('critical');
+  }
+  if (next === 'playing') {
+    maybeShowPortraitRotateHint();
   }
   if (next === 'delivery_card') {
     refreshCardStats();
@@ -187,6 +207,9 @@ function finishRun(delivered, reasonText) {
 
   els.resultBadge.textContent = delivered ? 'MERGE COMPLETE • PR DELIVERED' : 'CAUGHT BY THE BUG';
   els.resultBadge.className = delivered ? 'pr-chip success-chip' : 'pr-chip danger-chip';
+  if (els.resultBugBadge) {
+    els.resultBugBadge.classList.toggle('hidden', delivered);
+  }
   els.resultTitle.textContent = delivered ? 'PR DELIVERED!' : 'PR DROPPED';
   els.resultSubtitle.textContent = reasonText;
   els.resultNewBest.classList.toggle('hidden', !isNewBest);

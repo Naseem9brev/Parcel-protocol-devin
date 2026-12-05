@@ -20,7 +20,7 @@
     <!-- Top HUD -->
     <header id="hud" class="hud hidden" aria-live="polite">
       <div class="hud-left">
-        <div class="hud-pill">
+        <div class="hud-pill hud-stage-pill">
           <span class="hud-label">SAN FRANCISCO</span>
           <span id="hud-segment" class="hud-value">A &bull; Warm-Up</span>
         </div>
@@ -48,10 +48,14 @@
           <span class="hud-label">SCORE</span>
           <span id="hud-score" class="hud-value">0</span>
         </div>
-        <button id="btn-mute" class="icon-btn" type="button" aria-label="Toggle sound" title="Mute / Unmute (M)">SFX</button>
         <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause game" title="Pause (P)">II</button>
       </div>
     </header>
+
+    <!-- One-time portrait orientation tip -->
+    <div id="rotate-hint" class="rotate-hint hidden" role="status">
+      Turn your phone sideways for a bigger view
+    </div>
 
     <!-- 7-Panel Opening Cinematic Overlay (Skip bottom-right from frame 1) -->
     <div id="cinematic-ui" class="overlay cinematic-overlay">
@@ -92,14 +96,10 @@
           </div>
         </div>
 
-        <div class="controls-grid">
+        <div class="controls-grid single-input">
           <div class="control-item">
-            <kbd>Space</kbd> / <kbd>&uarr;</kbd> / <span class="touch-badge">Tap</span>
-            <span>Jump, Vault, Ledge &amp; Swing</span>
-          </div>
-          <div class="control-item">
-            <kbd>&darr;</kbd> / <kbd>S</kbd> / <span class="touch-badge">Swipe &darr;</span>
-            <span>Fast-Drop</span>
+            <kbd>Space</kbd> / <span class="touch-badge">Tap</span>
+            <span>One button: Jump, Vault, Ledge, Swing &amp; Fast-Drop</span>
           </div>
         </div>
 
@@ -128,6 +128,7 @@
         <p class="mission-subtext">Deliver Priya's PR before standup</p>
         <div class="card-actions">
           <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+          <button id="btn-mute" class="btn btn-secondary" type="button" aria-label="Toggle sound">Sound: ON</button>
           <button id="btn-restart-pause" class="btn btn-secondary" type="button">Restart Level</button>
           <button id="btn-card-pause" class="btn btn-ghost" type="button">Title Card</button>
         </div>
@@ -137,6 +138,7 @@
     <!-- Result / Fail Overlay -->
     <section id="result-ui" class="overlay card-overlay hidden" aria-modal="true" role="dialog">
       <div class="delivery-card compact-card">
+        <img id="result-bug-badge" class="result-bug-badge hidden" src="assets/ui/bug_badge.png" alt="Purple Bug" />
         <span id="result-badge" class="pr-chip danger-chip">CAUGHT BY THE BUG</span>
         <h2 id="result-title" class="modal-title">PR DROPPED</h2>
         <p id="result-new-best" class="new-best-banner hidden">NEW BEST!</p>
@@ -167,12 +169,8 @@
       </div>
     </section>
 
-    <!-- Phone / Touch Zones (Large Right Jump/Context, Small Lower-Left Fast-Drop) -->
+    <!-- Phone / Touch Single Action Zone (One-Input Parkour) -->
     <div id="touch-controls" class="touch-controls hidden" aria-label="Touch controls">
-      <button id="touch-drop" class="touch-btn touch-drop" type="button" aria-label="Fast drop">
-        <span class="touch-arrow">&darr;</span>
-        <span class="touch-text">DROP</span>
-      </button>
       <button id="touch-action" class="touch-btn touch-action" type="button" aria-label="Jump and parkour action">
         <span class="touch-arrow">&uarr;</span>
         <span class="touch-text">JUMP / PARKOUR</span>

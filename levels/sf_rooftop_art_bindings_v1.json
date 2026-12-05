@@ -19,6 +19,22 @@
     "roof_decor": 0.8,
     "foreground": 1.15
   },
+  "sky": {
+    "type": "vertical_gradient",
+    "parallax_layer": "sky",
+    "parallax": 0.05,
+    "stops": [
+      {
+        "y": 0,
+        "color": "#58B6A5"
+      },
+      {
+        "y": 720,
+        "color": "#A8D8CE"
+      }
+    ],
+    "note": "Yoda skyline ruling: teal sky gradient painted behind EVERY layer, matching the approved redo3 mockup (top #58B6A5 -> horizon soft haze teal #A8D8CE per Yoda's final ruling, so gaps under roofs read as fog). Engine-drawn fill, replaces any flat sky colour, so no pale band can show between layers at any scroll position."
+  },
   "bindings": [
     {
       "entity": "A0_left_cap",
@@ -4191,7 +4207,7 @@
     },
     {
       "entity": "parallax_strip_far",
-      "sprite": "skyline_far",
+      "sprite": "skyline_far_wide",
       "alt_sprites": [],
       "anchor": {
         "x": -400,
@@ -4202,7 +4218,7 @@
       "flip": false,
       "layer": "far_skyline",
       "parallax": 0.18,
-      "note": "tile x across the whole run; 320px tall so its base sits at world y=440 (hills + bridge = the Golden Gate layer), overlapping the mid skyline building tops so no flat band shows between the layers; anchors Transamerica/Sutro/Coit greybox silhouettes which have NO sprite in this atlas -- keep engine-drawn"
+      "note": "Yoda skyline ruling: skyline_far_wide.png is a DERIVED 4096 art px wide strip (see make_skyline_far_wide.py) -- original hills+bridge tile followed by 3 hills-only tiles, so the Golden Gate appears once per 4096 level px and can never repeat twice on one screen (far layer parallax 0.18 ~= the ruled 0.2). Base at world y=440 overlaps mid skyline tops. Obi-Wan: drop skyline_far_wide.png into the atlas 2x/ folder; tile x across the whole run. Anchors Transamerica/Sutro/Coit greybox silhouettes which have NO sprite -- keep engine-drawn"
     },
     {
       "entity": "parallax_strip_mid_b",

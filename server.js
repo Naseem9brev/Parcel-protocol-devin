@@ -17,6 +17,7 @@ const MIME = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.ttf': 'font/ttf',
   '.ico': 'image/x-icon'
 };
 

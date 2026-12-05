@@ -162,8 +162,12 @@ export class OtterPlayer {
     }
     this.ridingPlatform = null;
 
-    // 3. FAST-DROP input
-    if (!this.onGround && (dropPressed || input.dropHeld)) {
+    // 3. FAST-DROP input (one-button context press inside a fast-drop zone, plus legacy Down/S)
+    const inDropZone = level.fastDropZones.some((z) => {
+      const cx = this.x + this.w * 0.5;
+      return cx >= z.x - 45 && cx <= z.x + z.w + 45 && this.y + this.h <= z.y + z.h + 150;
+    });
+    if (!this.onGround && ((actionPressed && inDropZone) || dropPressed || input.dropHeld)) {
       this.vy = Math.max(this.vy, PHYSICS.fastFallVelocity);
       this.state = 'fast_drop';
       this.squashX = 0.8;

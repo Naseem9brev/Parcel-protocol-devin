@@ -64,7 +64,8 @@ export class GameRenderer {
         } catch {}
       })(),
       (async () => {
-        this.skylineFarImg = await this._loadImage('assets/props/skyline_far.png');
+        this.skylineFarImg = (await this._loadImage('assets/props/skyline_far_wide.png')) ||
+          (await this._loadImage('assets/props/skyline_far.png'));
       })(),
       (async () => {
         this.skylineMidImg = await this._loadImage('assets/props/skyline_mid.png');
@@ -167,8 +168,9 @@ export class GameRenderer {
   computeCamera(viewW, viewH, otter, level) {
     const camSpec = level.camera || {};
     const logicalH = camSpec.logical_height || 720;
-    const minViewW = camSpec.min_view_width_px || 1000;
-    const playerFrac = camSpec.player_screen_fraction_x || 0.32;
+    const isPortrait = viewH > viewW;
+    const minViewW = isPortrait ? 800 : (camSpec.min_view_width_px || 1000);
+    const playerFrac = isPortrait ? 0.20 : (camSpec.player_screen_fraction_x || 0.32);
 
     let scale = viewH / logicalH;
     let worldW = viewW / scale;
@@ -181,12 +183,14 @@ export class GameRenderer {
     }
 
     const camX = Math.max(-220, otter.x - worldW * playerFrac);
-    const camY = Math.min(0, logicalH - worldH) * 0.45;
-    return { scale, worldW, worldH, camX, camY };
+    // On portrait phones, center the playfield vertically so sky and building wall stay balanced.
+    const camY = isPortrait ? (logicalH - worldH) * 0.50 : Math.min(0, logicalH - worldH) * 0.45;
+    return { scale, worldW, worldH, camX, camY, isPortrait };
   }
 
   render(ctx, viewW, viewH, level, otter, bug, simTime, debugMode = false) {
-    const { scale, worldW, worldH, camX, camY } = this.computeCamera(viewW, viewH, otter, level);
+    const { scale, worldW, worldH, camX, camY, isPortrait } = this.computeCamera(viewW, viewH, otter, level);
+    this._lastIsPortrait = isPortrait;
 
     const sx = this.shake > 0 ? (Math.random() - 0.5) * this.shake : 0;
     const sy = this.shake > 0 ? (Math.random() - 0.5) * this.shake : 0;
@@ -246,38 +250,43 @@ export class GameRenderer {
   }
 
   _drawSkyAndParallax(ctx, camX, camY, worldW, worldH, simTime, level) {
-    const topY = Math.min(-240, camY - 80);
-    const botY = Math.max(960, camY + worldH + 120);
+    const topY = Math.min(-360, camY - 120);
+    const botY = Math.max(1080, camY + worldH + 160);
     const grad = ctx.createLinearGradient(0, topY, 0, botY);
-    grad.addColorStop(0, '#4bb9ae');
-    grad.addColorStop(0.45, '#7ad1c7');
-    grad.addColorStop(0.75, '#b6e3dc');
-    grad.addColorStop(1, '#1e293b');
+    grad.addColorStop(0, '#58B6A5');
+    grad.addColorStop(0.55, '#8FD4C8');
+    grad.addColorStop(1, '#A8D8CE');
     ctx.fillStyle = grad;
     ctx.fillRect(0, topY, worldW, botY - topY);
 
-    // Distant Golden Gate & Marin skyline from Artist Dooku's props
+    // Distant Golden Gate & Marin skyline (4096px wide strip: 1 bridge + 3 hills-only tiles at 0.18 parallax)
     if (this.skylineFarImg) {
       const tileW = this.skylineFarImg.width;
       const tileH = this.skylineFarImg.height;
-      const offset = -((camX * 0.1) % tileW);
-      const y = 720 - tileH - 130;
+      const offset = -((camX * 0.18) % tileW);
+      const y = 720 - tileH - 135;
       for (let x = offset - tileW; x < worldW + tileW; x += tileW) {
         ctx.drawImage(this.skylineFarImg, x, y);
       }
+      // Soft haze band melting the bottom edge of the far strip into the mid-city fog
+      const fadeGrad = ctx.createLinearGradient(0, y + tileH - 65, 0, y + tileH + 10);
+      fadeGrad.addColorStop(0, 'rgba(185, 223, 216, 0)');
+      fadeGrad.addColorStop(1, 'rgba(185, 223, 216, 0.85)');
+      ctx.fillStyle = fadeGrad;
+      ctx.fillRect(0, y + tileH - 65, worldW, 75);
     }
 
-    // Mid-ground San Francisco buildings parallax (extend down to cover portrait bottom)
+    // Mid-ground San Francisco buildings parallax (extend soft fog haze below roofline for portrait)
     if (this.skylineMidImg) {
       const tileW = this.skylineMidImg.width;
       const tileH = this.skylineMidImg.height;
-      const offset = -((camX * 0.24) % tileW);
+      const offset = -((camX * 0.28) % tileW);
       const y = 720 - tileH + 10;
       for (let x = offset - tileW; x < worldW + tileW; x += tileW) {
         ctx.drawImage(this.skylineMidImg, x, y);
       }
-      if (botY > 730) {
-        ctx.fillStyle = '#334155';
+      if (botY > 720) {
+        ctx.fillStyle = '#a7cfc7';
         ctx.fillRect(0, 720, worldW, botY - 720);
       }
     }
@@ -319,16 +328,7 @@ export class GameRenderer {
         ctx.lineWidth = 5;
         ctx.strokeRect(d.x, d.y, Math.max(16, d.w), d.h);
       } else if (d.kind === 'banner') {
-        ctx.fillStyle = 'rgba(45, 212, 191, 0.85)';
-        ctx.strokeStyle = SF_PALETTE.ink;
-        ctx.lineWidth = 3;
-        ctx.fillRect(d.x, d.y, Math.max(32, d.w), Math.max(40, d.h));
-        ctx.strokeRect(d.x, d.y, Math.max(32, d.w), Math.max(40, d.h));
-        if (d.label) {
-          ctx.fillStyle = '#042f2e';
-          ctx.font = 'bold 11px monospace';
-          ctx.fillText(d.label.slice(0, 12), d.x + 6, d.y + 22);
-        }
+        // Dropped per Yoda ruling so no start banner clips at the left edge.
       } else if (d.kind === 'water_tower') {
         ctx.fillStyle = 'rgba(120, 92, 74, 0.55)';
         ctx.fillRect(d.x, d.y, d.w, d.h);
@@ -634,7 +634,8 @@ export class GameRenderer {
       const fps = animDef.fps || 12;
       const rawIdx = Math.floor(simTime * fps);
       const frameIdx = animDef.loop ? rawIdx % animDef.frames : Math.min(animDef.frames - 1, rawIdx % animDef.frames);
-      const scale = 0.34; // ~87px tall matching 1:1 beside Priya
+      // >= 100px tall at 1280x720 (174*0.62 = 108px) and >= 70px tall at 390x844 (174*0.88*0.4875 = 75px)
+      const scale = this._lastIsPortrait ? 0.88 : 0.62;
       ctx.save();
       ctx.translate(cx, feetY);
       ctx.scale(otter.squashX, otter.squashY);
@@ -746,7 +747,7 @@ export class GameRenderer {
       const [ax, ay] = this.spritesAtlas.bug.anchor || [256, 300];
       const fps = animDef.fps || 14;
       const frameIdx = Math.floor(simTime * fps) % animDef.frames;
-      const scale = 0.34;
+      const scale = this._lastIsPortrait ? 0.68 : 0.50;
       ctx.save();
       ctx.translate(bug.x, bug.y + 46);
       ctx.drawImage(img, frameIdx * cw, 0, cw, ch, -ax * scale, -ay * scale, cw * scale, ch * scale);
