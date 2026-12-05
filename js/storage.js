@@ -64,7 +64,7 @@ export function recordDeliveryResult({ mapId, score, timeSec, delivered }) {
   let nextBestTime = prevBestTime;
   const nextCompleted = { ...prev.completedMaps };
 
-  if (score > prevBestScore) {
+  if (Math.floor(score) > prevBestScore) {
     nextBestScore = Math.floor(score);
     isNewBest = true;
   }
@@ -73,7 +73,6 @@ export function recordDeliveryResult({ mapId, score, timeSec, delivered }) {
     nextCompleted[mapId] = true;
     if (prevBestTime === null || timeSec < prevBestTime) {
       nextBestTime = Number(timeSec.toFixed(2));
-      isNewBest = true;
     }
   }
 

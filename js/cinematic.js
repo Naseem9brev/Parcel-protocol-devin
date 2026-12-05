@@ -49,6 +49,7 @@ export class OpeningCinematic {
     }
 
     this._streamStarted = false;
+    this._streamAllowed = false;
     this._loadPanel = (p) => {
       if (!p || this.images.has(p.id)) return Promise.resolve();
       return new Promise((resolve) => {
@@ -80,8 +81,15 @@ export class OpeningCinematic {
     this.loaded = true;
   }
 
+  allowStreamRemaining() {
+    this._streamAllowed = true;
+    if (this.panel1Ready && !this.finished) {
+      this.streamRemainingPanels();
+    }
+  }
+
   streamRemainingPanels() {
-    if (this._streamStarted || this.panels.length <= 1) return;
+    if (!this._streamAllowed || this._streamStarted || this.panels.length <= 1) return;
     this._streamStarted = true;
     for (let i = 1; i < this.panels.length; i += 1) {
       this._loadPanel(this.panels[i]);

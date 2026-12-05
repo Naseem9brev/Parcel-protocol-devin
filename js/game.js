@@ -76,6 +76,7 @@ let debugMode = INITIAL_DEBUG;
 let simTime = 0;
 let runTime = 0;
 let countdownTimer = 0;
+let tackleBeatTimer = 0;
 let bannerTimer = 0;
 let lastSegmentId = 'A';
 let pickupScore = 0;
@@ -141,7 +142,7 @@ function setMode(next) {
   els.pauseUi.classList.toggle('hidden', next !== 'paused');
   els.resultUi.classList.toggle('hidden', next !== 'result');
 
-  const inRun = next === 'playing' || next === 'paused' || next === 'countdown';
+  const inRun = next === 'playing' || next === 'paused' || next === 'countdown' || next === 'caught_tackle';
   els.hud.classList.toggle('hidden', !inRun);
   els.touchControls.classList.toggle('hidden', next !== 'playing');
 
@@ -296,6 +297,16 @@ function stepSimulation(dt) {
     return;
   }
 
+  if (mode === 'caught_tackle') {
+    simTime += dt;
+    tackleBeatTimer -= dt;
+    renderer.updateEffects(dt);
+    if (tackleBeatTimer <= 0) {
+      finishRun(false, 'The software bug tackled the Devin otter! Instant retry ready.', 'bug');
+    }
+    return;
+  }
+
   if (mode !== 'playing' || !level) return;
 
   simTime += dt;
@@ -366,8 +377,12 @@ function stepSimulation(dt) {
   const caught = bug.update(dt, otter, segConf.bugCreepMult);
   if (caught) {
     otter.state = 'caught';
+    bug.snapTimer = 0.65;
+    tackleBeatTimer = 0.52;
+    sound.gameover();
+    renderer.addShake(14);
     renderer.spawnSpark(otter.x + 20, otter.y, '#f43f5e', 24);
-    finishRun(false, 'The software bug tackled the Devin otter! Instant retry ready.', 'bug');
+    setMode('caught_tackle');
     return;
   }
 
@@ -410,6 +425,7 @@ input.setCallbacks({
       cinematic.skip();
       save = markCinematicSeen();
       setMode('delivery_card');
+      startAssetsNow?.();
     }
   },
   onStartOrRetry: () => {
@@ -438,6 +454,7 @@ els.btnSkipCinematic.addEventListener('click', () => {
   cinematic.skip();
   save = markCinematicSeen();
   setMode('delivery_card');
+  startAssetsNow?.();
 });
 
 els.btnStartRun.addEventListener('click', () => startRunWithCountdown(false));
@@ -445,6 +462,11 @@ els.btnReplayIntro.addEventListener('click', () => {
   sound.unlock();
   cinematic.reset();
   setMode('cinematic');
+  if (!cinematic.loaded) {
+    cinematic.load().then(() => cinematic.allowStreamRemaining());
+  } else {
+    cinematic.allowStreamRemaining();
+  }
 });
 
 els.btnPause.addEventListener('click', () => {
@@ -494,14 +516,20 @@ window.__PARCEL_PROTOCOL__ = {
   }
 };
 
+let startAssetsNow = null;
+
 async function init() {
+  window.__GAME_BOOTED__ = true;
   resizeCanvas();
   updateMuteButton();
   refreshCardStats();
 
   // Start rendering loop immediately so the loading state & Skip are live from frame 1,
-  // and panel 1 shows as soon as it decodes without waiting on rooftop sprite atlases.
-  if (FORCE_SKIP_CINEMATIC) {
+  // and honor any early Skip click/keypress that arrived before module JS booted.
+  const skippedEarly = FORCE_SKIP_CINEMATIC || window.__EARLY_SKIP_REQUESTED__;
+  if (skippedEarly) {
+    cinematic.skip();
+    save = markCinematicSeen();
     setMode('delivery_card');
   } else {
     cinematic.reset();
@@ -509,15 +537,26 @@ async function init() {
   }
   window.requestAnimationFrame(frame);
 
-  // Load panel 1 independently first, while level + gameplay assets load in parallel.
-  const cinematicPromise = cinematic.load();
+  // Load panel 1 first (unless skipped), then prioritize rooftops ahead of panels 2–7
+  // so cinematic playback time is spent fetching the game and shrinking wait after Start.
+  const panel1OrSkip = new Promise((resolve) => {
+    startAssetsNow = resolve;
+    if (skippedEarly) {
+      resolve();
+    } else {
+      cinematic.load().then(resolve, resolve);
+    }
+  });
+
   assetsReadyPromise = (async () => {
+    await panel1OrSkip;
     level = await loadSanFranciscoLevel();
     await renderer.loadAssets();
     resetRunEntities();
+    cinematic.allowStreamRemaining();
   })();
 
-  await Promise.all([cinematicPromise, assetsReadyPromise]);
+  await assetsReadyPromise;
 }
 
 init().catch((err) => {

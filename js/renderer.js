@@ -51,12 +51,12 @@ export class GameRenderer {
               })
             );
           }
-          // Load only bug:run up front; defer bug:tackle & bug:idle until play starts
-          const bugRun = this.spritesAtlas?.bug?.animations?.run;
-          if (bugRun) {
+          // Load all Bug animations (run, tackle, idle) up front with rooftops so tackle is always ready
+          const bugAnims = this.spritesAtlas?.bug?.animations || {};
+          for (const [k, def] of Object.entries(bugAnims)) {
             jobs.push(
-              this._loadImage(`assets/sprites/${bugRun.file}`).then((img) => {
-                if (img) this.spriteImgs.set('bug:run', img);
+              this._loadImage(`assets/sprites/${def.file}`).then((img) => {
+                if (img) this.spriteImgs.set(`bug:${k}`, img);
               })
             );
           }
@@ -84,15 +84,6 @@ export class GameRenderer {
         }
       } catch {}
     })();
-    const bugAnims = this.spritesAtlas?.bug?.animations || {};
-    for (const k of ['tackle', 'idle']) {
-      const def = bugAnims[k];
-      if (def && !this.spriteImgs.has(`bug:${k}`)) {
-        this._loadImage(`assets/sprites/${def.file}`).then((img) => {
-          if (img) this.spriteImgs.set(`bug:${k}`, img);
-        });
-      }
-    }
   }
 
   _drawProp(ctx, name, dx, dy, dw, dh) {
@@ -759,7 +750,7 @@ export class GameRenderer {
   }
 
   _drawBug(ctx, bug, otter, simTime) {
-    const animName = bug.snapTimer > 0 ? 'tackle' : 'run';
+    const animName = bug.snapTimer > 0 || otter.state === 'caught' ? 'tackle' : 'run';
     const animDef = this.spritesAtlas?.bug?.animations?.[animName];
     const img = this.spriteImgs.get(`bug:${animName}`);
     if (img && animDef) {
