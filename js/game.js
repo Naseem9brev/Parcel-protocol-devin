@@ -157,6 +157,22 @@ function setMode(next) {
   }
 }
 
+function syncHud() {
+  if (!level) return;
+  const seg = level.getSegmentAtX(otter.x);
+  const pct = Math.round(level.getProgress(otter.x) * 100);
+  const danger = bug.getDangerRatio();
+  const prox = bug.getProximityState();
+
+  els.hudSegment.textContent = `${seg.id} • ${seg.name}`;
+  els.hudProgress.textContent = `${pct}%`;
+  els.hudTime.textContent = formatTime(runTime);
+  els.hudScore.textContent = String(computeCurrentScore(false));
+  els.hudBugBar.style.width = `${Math.round(danger * 100)}%`;
+  els.hudBugState.textContent = prox === 'critical' ? 'DANGER!' : prox === 'snapping' ? 'CLOSE' : 'BUG';
+  els.dangerVignette.classList.toggle('critical', prox === 'critical');
+}
+
 function resetRunEntities() {
   if (!level) return;
   level.resetDynamicState();
@@ -171,6 +187,7 @@ function resetRunEntities() {
   els.stageBanner.classList.add('hidden');
   bannerTimer = 0;
   input.resetTransient();
+  syncHud();
 }
 
 function startRunWithCountdown(instant = false) {
@@ -196,7 +213,7 @@ function computeCurrentScore(delivered = false) {
   return total;
 }
 
-function finishRun(delivered, reasonText) {
+function finishRun(delivered, reasonText, failKind = 'bug') {
   const finalScore = computeCurrentScore(delivered);
   const { save: updated, isNewBest } = recordDeliveryResult({
     mapId: level.meta.name || 'sf-rooftop-sprint-v1',
@@ -206,10 +223,15 @@ function finishRun(delivered, reasonText) {
   });
   save = updated;
 
-  els.resultBadge.textContent = delivered ? 'MERGE COMPLETE • PR DELIVERED' : 'CAUGHT BY THE BUG';
+  const isBugCatch = !delivered && failKind === 'bug';
+  els.resultBadge.textContent = delivered
+    ? 'MERGE COMPLETE • PR DELIVERED'
+    : isBugCatch
+      ? 'CAUGHT BY THE BUG'
+      : 'OFF THE ROOFTOP';
   els.resultBadge.className = delivered ? 'pr-chip success-chip' : 'pr-chip danger-chip';
   if (els.resultBugBadge) {
-    els.resultBugBadge.classList.toggle('hidden', delivered);
+    els.resultBugBadge.classList.toggle('hidden', !isBugCatch);
   }
   els.resultTitle.textContent = delivered ? 'PR DELIVERED!' : 'PR DROPPED';
   els.resultSubtitle.textContent = reasonText;
@@ -292,7 +314,7 @@ function stepSimulation(dt) {
       renderer.spawnPopup(`${label} +${bonus}`, x, y - 28, '#5eead4');
     },
     onPitFall: () => {
-      finishRun(false, 'Devin tumbled off the rooftop! Retry and clear the gap.');
+      finishRun(false, 'Devin tumbled off the rooftop! Retry and clear the gap.', 'fall');
     }
   });
 
@@ -333,7 +355,7 @@ function stepSimulation(dt) {
   if (caught) {
     otter.state = 'caught';
     renderer.spawnSpark(otter.x + 20, otter.y, '#f43f5e', 24);
-    finishRun(false, 'The software bug tackled the Devin otter! Instant retry ready.');
+    finishRun(false, 'The software bug tackled the Devin otter! Instant retry ready.', 'bug');
     return;
   }
 
@@ -345,17 +367,7 @@ function stepSimulation(dt) {
   }
 
   // Update HUD
-  const pct = Math.round(level.getProgress(otter.x) * 100);
-  const danger = bug.getDangerRatio();
-  const prox = bug.getProximityState();
-
-  els.hudSegment.textContent = `${seg.id} • ${seg.name}`;
-  els.hudProgress.textContent = `${pct}%`;
-  els.hudTime.textContent = formatTime(runTime);
-  els.hudScore.textContent = String(computeCurrentScore(false));
-  els.hudBugBar.style.width = `${Math.round(danger * 100)}%`;
-  els.hudBugState.textContent = prox === 'critical' ? 'DANGER!' : prox === 'snapping' ? 'CLOSE' : 'BUG';
-  els.dangerVignette.classList.toggle('critical', prox === 'critical');
+  syncHud();
 }
 
 function frame(ts) {

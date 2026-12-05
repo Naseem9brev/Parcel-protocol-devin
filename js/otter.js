@@ -280,11 +280,12 @@ export class OtterPlayer {
     for (const p of level.platforms) {
       const horizOverlap = this.x + this.w > p.x + 2 && this.x < p.x + p.w - 2;
 
-      // Top landing
+      // Top landing (generous step-up tolerance on roof joins so running onto a slightly raised roof never drops through)
+      const topSnapTol = p.type === 'roof' ? 44 : 22;
       const landedTop =
         horizOverlap &&
         this.vy >= 0 &&
-        prevBottom <= p.y + 22 &&
+        prevBottom <= p.y + topSnapTol &&
         this.y + this.h >= p.y;
 
       if (landedTop) {
