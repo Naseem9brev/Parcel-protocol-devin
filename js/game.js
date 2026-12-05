@@ -34,6 +34,8 @@ const els = {
   cardBestScore: document.getElementById('card-best-score'),
   cardBestTime: document.getElementById('card-best-time'),
   btnStartRun: document.getElementById('btn-start-run'),
+  rooftopLoadWrap: document.getElementById('rooftop-load-wrap'),
+  rooftopLoadBar: document.getElementById('rooftop-load-bar'),
   btnReplayIntro: document.getElementById('btn-replay-intro'),
   countdownUi: document.getElementById('countdown-ui'),
   countdownText: document.getElementById('countdown-text'),
@@ -193,6 +195,15 @@ function resetRunEntities() {
 
 let assetsReadyPromise = null;
 let startPending = false;
+let rooftopLoadProgress = 0;
+
+function setRooftopLoadProgress(ratio) {
+  rooftopLoadProgress = Math.max(rooftopLoadProgress, Math.min(1, ratio));
+  if (els.rooftopLoadBar) {
+    const pct = Math.max(6, Math.round(rooftopLoadProgress * 100));
+    els.rooftopLoadBar.style.width = `${pct}%`;
+  }
+}
 
 async function startRunWithCountdown(instant = false) {
   sound.unlock();
@@ -200,8 +211,11 @@ async function startRunWithCountdown(instant = false) {
     if (startPending) return;
     startPending = true;
     els.btnStartRun.textContent = 'Loading rooftops...';
+    els.rooftopLoadWrap?.classList.remove('hidden');
+    setRooftopLoadProgress(rooftopLoadProgress);
     await assetsReadyPromise;
-    els.btnStartRun.textContent = 'Start Delivery (Space / Tap)';
+    els.rooftopLoadWrap?.classList.add('hidden');
+    els.btnStartRun.textContent = 'Press Space / Tap to Start';
     startPending = false;
   }
   if (!level) return;
@@ -550,8 +564,10 @@ async function init() {
 
   assetsReadyPromise = (async () => {
     await panel1OrSkip;
+    setRooftopLoadProgress(0.08);
     level = await loadSanFranciscoLevel();
-    await renderer.loadAssets();
+    setRooftopLoadProgress(0.14);
+    await renderer.loadAssets((r) => setRooftopLoadProgress(0.14 + r * 0.86));
     resetRunEntities();
     cinematic.allowStreamRemaining();
   })();

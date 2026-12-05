@@ -18,9 +18,13 @@
     var cin = document.getElementById('cinematic-ui');
     var card = document.getElementById('delivery-card-ui');
     var startBtn = document.getElementById('btn-start-run');
+    var loadWrap = document.getElementById('rooftop-load-wrap');
+    var loadBar = document.getElementById('rooftop-load-bar');
     if (cin) cin.classList.add('hidden');
     if (card) card.classList.remove('hidden');
     if (startBtn) startBtn.textContent = 'Loading rooftops...';
+    if (loadWrap) loadWrap.classList.remove('hidden');
+    if (loadBar) loadBar.style.width = '6%';
   }
 
   var btn = document.getElementById('btn-skip-cinematic');

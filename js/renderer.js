@@ -26,37 +26,54 @@ export class GameRenderer {
     });
   }
 
-  async loadAssets() {
+  async loadAssets(onProgress) {
     this._deferredStarted = false;
+    let total = 4; // propsAtlas + propsImg + skylineFar + skylineMid (sprite jobs added once sprites/atlas.json loads)
+    let done = 0;
+    const tick = () => {
+      done += 1;
+      onProgress?.(Math.min(1, done / Math.max(1, total)));
+    };
     await Promise.all([
       (async () => {
         try {
           const res = await fetch('assets/props/atlas.json');
-          if (!res.ok) return;
+          tick();
+          if (!res.ok) {
+            tick();
+            return;
+          }
           this.propsAtlas = await res.json();
           this.propsImg = await this._loadImage(`assets/props/${this.propsAtlas.image || 'atlas.webp'}`);
-        } catch {}
+          tick();
+        } catch {
+          tick();
+        }
       })(),
       (async () => {
         try {
           const res = await fetch('assets/sprites/atlas.json');
           if (!res.ok) return;
           this.spritesAtlas = await res.json();
+          const otterEntries = Object.entries(this.spritesAtlas?.otter?.animations || {});
+          const bugEntries = Object.entries(this.spritesAtlas?.bug?.animations || {});
+          total += otterEntries.length + bugEntries.length;
+          onProgress?.(Math.min(1, done / Math.max(1, total)));
           const jobs = [];
-          const otterAnims = this.spritesAtlas?.otter?.animations || {};
-          for (const [k, def] of Object.entries(otterAnims)) {
+          for (const [k, def] of otterEntries) {
             jobs.push(
               this._loadImage(`assets/sprites/${def.file}`).then((img) => {
                 if (img) this.spriteImgs.set(`otter:${k}`, img);
+                tick();
               })
             );
           }
           // Load all Bug animations (run, tackle, idle) up front with rooftops so tackle is always ready
-          const bugAnims = this.spritesAtlas?.bug?.animations || {};
-          for (const [k, def] of Object.entries(bugAnims)) {
+          for (const [k, def] of bugEntries) {
             jobs.push(
               this._loadImage(`assets/sprites/${def.file}`).then((img) => {
                 if (img) this.spriteImgs.set(`bug:${k}`, img);
+                tick();
               })
             );
           }
@@ -65,11 +82,14 @@ export class GameRenderer {
       })(),
       (async () => {
         this.skylineFarImg = await this._loadImage('assets/props/skyline_far_wide.webp');
+        tick();
       })(),
       (async () => {
         this.skylineMidImg = await this._loadImage('assets/props/skyline_mid.webp');
+        tick();
       })()
     ]);
+    onProgress?.(1);
   }
 
   loadDeferredAssets() {

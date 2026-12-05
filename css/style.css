@@ -526,6 +526,28 @@ kbd,
   background: #5eead4;
 }
 
+.rooftop-load-wrap {
+  width: 100%;
+  padding: 2px 2px 4px;
+}
+
+.rooftop-load-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(252, 246, 234, 0.14);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  overflow: hidden;
+}
+
+.rooftop-load-fill {
+  width: 6%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #14b8a6, #5eead4);
+  transition: width 140ms ease-out;
+}
+
 .btn-secondary {
   background: #272233;
   color: var(--text);
