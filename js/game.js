@@ -556,6 +556,10 @@ async function init() {
     cinematic.allowStreamRemaining();
   })();
 
+  if (window.__EARLY_START_REQUESTED__) {
+    startRunWithCountdown(false);
+  }
+
   await assetsReadyPromise;
 }
 
