@@ -43,22 +43,33 @@ export class OpeningCinematic {
       this.totalDuration = this.panels[this.panels.length - 1].end;
     }
 
-    // Preload all WebP panel images in parallel
-    await Promise.all(
-      this.panels.map(
-        (p) =>
-          new Promise((resolve) => {
-            const img = new Image();
-            img.onload = () => {
-              this.images.set(p.id, img);
-              resolve();
-            };
-            img.onerror = () => resolve();
-            img.src = p.src;
-          })
-      )
-    );
+    this._streamStarted = false;
+    this._loadPanel = (p) => {
+      if (!p || this.images.has(p.id)) return Promise.resolve();
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          this.images.set(p.id, img);
+          resolve();
+        };
+        img.onerror = () => resolve();
+        img.src = p.src;
+      });
+    };
+
+    // Load only panel 1 up front so first paint is fast and the game never waits on panels 2–7.
+    if (this.panels.length > 0) {
+      await this._loadPanel(this.panels[0]);
+    }
     this.loaded = true;
+  }
+
+  streamRemainingPanels() {
+    if (this._streamStarted || this.panels.length <= 1) return;
+    this._streamStarted = true;
+    for (let i = 1; i < this.panels.length; i += 1) {
+      this._loadPanel(this.panels[i]);
+    }
   }
 
   reset() {
@@ -74,6 +85,7 @@ export class OpeningCinematic {
 
   update(dt) {
     if (this.finished) return;
+    this.streamRemainingPanels();
     this.time += dt;
 
     const active = this.getActivePanel();

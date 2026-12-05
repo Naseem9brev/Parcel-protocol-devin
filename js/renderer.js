@@ -27,21 +27,14 @@ export class GameRenderer {
   }
 
   async loadAssets() {
+    this._deferredStarted = false;
     await Promise.all([
-      (async () => {
-        try {
-          const res = await fetch('assets/engineer/engineer_atlas.json');
-          if (!res.ok) return;
-          this.engineerAtlas = await res.json();
-          this.engineerImg = await this._loadImage(`assets/engineer/${this.engineerAtlas.image || 'engineer_atlas.png'}`);
-        } catch {}
-      })(),
       (async () => {
         try {
           const res = await fetch('assets/props/atlas.json');
           if (!res.ok) return;
           this.propsAtlas = await res.json();
-          this.propsImg = await this._loadImage(`assets/props/${this.propsAtlas.image || 'atlas.png'}`);
+          this.propsImg = await this._loadImage(`assets/props/${this.propsAtlas.image || 'atlas.webp'}`);
         } catch {}
       })(),
       (async () => {
@@ -50,15 +43,22 @@ export class GameRenderer {
           if (!res.ok) return;
           this.spritesAtlas = await res.json();
           const jobs = [];
-          for (const actor of ['otter', 'bug']) {
-            const anims = this.spritesAtlas?.[actor]?.animations || {};
-            for (const [k, def] of Object.entries(anims)) {
-              jobs.push(
-                this._loadImage(`assets/sprites/${def.file}`).then((img) => {
-                  if (img) this.spriteImgs.set(`${actor}:${k}`, img);
-                })
-              );
-            }
+          const otterAnims = this.spritesAtlas?.otter?.animations || {};
+          for (const [k, def] of Object.entries(otterAnims)) {
+            jobs.push(
+              this._loadImage(`assets/sprites/${def.file}`).then((img) => {
+                if (img) this.spriteImgs.set(`otter:${k}`, img);
+              })
+            );
+          }
+          // Load only bug:run up front; defer bug:tackle & bug:idle until play starts
+          const bugRun = this.spritesAtlas?.bug?.animations?.run;
+          if (bugRun) {
+            jobs.push(
+              this._loadImage(`assets/sprites/${bugRun.file}`).then((img) => {
+                if (img) this.spriteImgs.set('bug:run', img);
+              })
+            );
           }
           await Promise.all(jobs);
         } catch {}
@@ -70,6 +70,29 @@ export class GameRenderer {
         this.skylineMidImg = await this._loadImage('assets/props/skyline_mid.webp');
       })()
     ]);
+  }
+
+  loadDeferredAssets() {
+    if (this._deferredStarted) return;
+    this._deferredStarted = true;
+    (async () => {
+      try {
+        const res = await fetch('assets/engineer/engineer_atlas.json');
+        if (res.ok) {
+          this.engineerAtlas = await res.json();
+          this.engineerImg = await this._loadImage(`assets/engineer/${this.engineerAtlas.image || 'engineer_atlas.webp'}`);
+        }
+      } catch {}
+    })();
+    const bugAnims = this.spritesAtlas?.bug?.animations || {};
+    for (const k of ['tackle', 'idle']) {
+      const def = bugAnims[k];
+      if (def && !this.spriteImgs.has(`bug:${k}`)) {
+        this._loadImage(`assets/sprites/${def.file}`).then((img) => {
+          if (img) this.spriteImgs.set(`bug:${k}`, img);
+        });
+      }
+    }
   }
 
   _drawProp(ctx, name, dx, dy, dw, dh) {

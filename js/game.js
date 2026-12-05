@@ -149,6 +149,7 @@ function setMode(next) {
     els.dangerVignette.classList.remove('critical');
   }
   if (next === 'playing') {
+    renderer.loadDeferredAssets();
     maybeShowPortraitRotateHint();
   }
   if (next === 'delivery_card') {
