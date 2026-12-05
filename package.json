@@ -1,0 +1,11 @@
+{
+  "name": "parcel-protocol-game",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Parcel Protocol — 2D side-scrolling parkour runner starring Devin the otter delivering PRs across Cognition offices",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/smoke.mjs"
+  }
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#16141a">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self';">
+  <title>Parcel Protocol — Devin Rooftop Parkour</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b1412'/><circle cx='16' cy='16' r='10' fill='%232dd4bf'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <canvas id="game-canvas" aria-label="Parcel Protocol game canvas"></canvas>
+
+    <!-- Critical Bug Proximity Vignette -->
+    <div id="danger-vignette" class="danger-vignette" aria-hidden="true"></div>
+
+    <!-- Top HUD -->
+    <header id="hud" class="hud hidden" aria-live="polite">
+      <div class="hud-left">
+        <div class="hud-pill">
+          <span class="hud-label">SAN FRANCISCO</span>
+          <span id="hud-segment" class="hud-value">A &bull; Warm-Up</span>
+        </div>
+        <div class="hud-pill hud-progress-pill">
+          <span class="hud-label">DELIVERY</span>
+          <span id="hud-progress" class="hud-value">0%</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="bug-meter-wrap" title="Bug Proximity">
+          <span id="hud-bug-state" class="bug-meter-label">BUG</span>
+          <div class="bug-meter-track">
+            <div id="hud-bug-bar" class="bug-meter-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-pill">
+          <span class="hud-label">TIME</span>
+          <span id="hud-time" class="hud-value">0.0s</span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">SCORE</span>
+          <span id="hud-score" class="hud-value">0</span>
+        </div>
+        <button id="btn-mute" class="icon-btn" type="button" aria-label="Toggle sound" title="Mute / Unmute (M)">SFX</button>
+        <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause game" title="Pause (P)">II</button>
+      </div>
+    </header>
+
+    <!-- 7-Panel Opening Cinematic Overlay (Skip bottom-right from frame 1) -->
+    <div id="cinematic-ui" class="overlay cinematic-overlay">
+      <div class="cinematic-top">
+        <span id="cinematic-panel-badge" class="cinematic-badge">1. LAB TUBE (1 / 7)</span>
+      </div>
+      <div class="cinematic-footer">
+        <div class="cinematic-bottom">
+          <p id="cinematic-caption" class="cinematic-caption"></p>
+          <div class="cinematic-progress-track">
+            <div id="cinematic-progress-bar" class="cinematic-progress-fill"></div>
+          </div>
+          <p class="cinematic-hint">Press Space or Esc to skip</p>
+        </div>
+        <button id="btn-skip-cinematic" class="btn btn-skip" type="button">Skip &raquo;</button>
+      </div>
+    </div>
+
+    <!-- Delivery / Mission Card Overlay (shown before first Space / Tap) -->
+    <section id="delivery-card-ui" class="overlay card-overlay hidden" aria-modal="true" role="dialog">
+      <div class="delivery-card">
+        <div class="card-header-row">
+          <span class="pr-chip">PR #402 &bull; SAN FRANCISCO HQ</span>
+          <span class="office-chip">~75s ROOFTOP SPRINT</span>
+        </div>
+        <h1 class="game-title">PARCEL PROTOCOL</h1>
+        <p id="delivery-mission-text" class="mission-headline">Deliver Priya's PR before standup</p>
+        <p class="mission-subtext">A Cognition engineer is waiting for their PR. Deliver the parcel before the bug catches the Devin otter.</p>
+
+        <div class="card-stats-row">
+          <div class="stat-box">
+            <span class="stat-label">BEST SCORE</span>
+            <span id="card-best-score" class="stat-value">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">BEST TIME</span>
+            <span id="card-best-time" class="stat-value">--</span>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-item">
+            <kbd>Space</kbd> / <kbd>&uarr;</kbd> / <span class="touch-badge">Tap</span>
+            <span>Jump, Vault, Ledge &amp; Swing</span>
+          </div>
+          <div class="control-item">
+            <kbd>&darr;</kbd> / <kbd>S</kbd> / <span class="touch-badge">Swipe &darr;</span>
+            <span>Fast-Drop</span>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button id="btn-start-run" class="btn btn-primary pulse" type="button">Press Space / Tap to Start</button>
+          <button id="btn-replay-intro" class="btn btn-ghost" type="button">Replay Origin Comic</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Countdown Overlay (3-2-1-GO) -->
+    <div id="countdown-ui" class="countdown-banner hidden" aria-live="assertive">
+      <span id="countdown-text">3</span>
+    </div>
+
+    <!-- Segment / Delivery Toast Banner -->
+    <div id="stage-banner" class="stage-banner hidden" aria-live="polite">
+      <div id="stage-banner-title" class="stage-banner-title">SEGMENT B</div>
+      <div id="stage-banner-sub" class="stage-banner-sub">Clutter Chain</div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <section id="pause-ui" class="overlay card-overlay hidden" aria-modal="true" role="dialog">
+      <div class="delivery-card compact-card">
+        <h2 class="modal-title">PAUSED</h2>
+        <p class="mission-subtext">Deliver Priya's PR before standup</p>
+        <div class="card-actions">
+          <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+          <button id="btn-restart-pause" class="btn btn-secondary" type="button">Restart Level</button>
+          <button id="btn-card-pause" class="btn btn-ghost" type="button">Title Card</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result / Fail Overlay -->
+    <section id="result-ui" class="overlay card-overlay hidden" aria-modal="true" role="dialog">
+      <div class="delivery-card compact-card">
+        <span id="result-badge" class="pr-chip danger-chip">CAUGHT BY THE BUG</span>
+        <h2 id="result-title" class="modal-title">PR DROPPED</h2>
+        <p id="result-new-best" class="new-best-banner hidden">NEW BEST!</p>
+        <p id="result-subtitle" class="mission-subtext">The bug caught the Devin otter. Try again!</p>
+
+        <div class="card-stats-row three-col">
+          <div class="stat-box">
+            <span class="stat-label">TIME</span>
+            <span id="res-time" class="stat-value">0.0s</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">SCORE</span>
+            <span id="res-score" class="stat-value">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">BEST</span>
+            <span id="res-best" class="stat-value">0</span>
+          </div>
+        </div>
+
+        <p id="res-breakdown" class="breakdown-line"></p>
+
+        <div class="card-actions">
+          <button id="btn-retry" class="btn btn-primary" type="button">Retry Now (Space / Tap)</button>
+          <button id="btn-london-soon" class="btn btn-secondary" type="button" disabled title="Next office map">London (Coming Soon)</button>
+          <button id="btn-back-card" class="btn btn-ghost" type="button">Mission Card</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phone / Touch Zones (Large Right Jump/Context, Small Lower-Left Fast-Drop) -->
+    <div id="touch-controls" class="touch-controls hidden" aria-label="Touch controls">
+      <button id="touch-drop" class="touch-btn touch-drop" type="button" aria-label="Fast drop">
+        <span class="touch-arrow">&darr;</span>
+        <span class="touch-text">DROP</span>
+      </button>
+      <button id="touch-action" class="touch-btn touch-action" type="button" aria-label="Jump and parkour action">
+        <span class="touch-arrow">&uarr;</span>
+        <span class="touch-text">JUMP / PARKOUR</span>
+      </button>
+    </div>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>

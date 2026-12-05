@@ -1,0 +1,4488 @@
+{
+  "meta": {
+    "name": "sf_rooftop_art_bindings_v1",
+    "source_level": "sf_rooftop_greybox_v1.json",
+    "source_atlas": "Artist Dooku parcel-props.zip (out/manifest.json, out/2x/*.png)",
+    "art_scale_gameplay": 0.7,
+    "render_hint": "draw 2x sprites at 1.4x for crisp pixels at 1x logical size; parallax strips at 1.0x",
+    "authority": "level JSON geometry and collision win everywhere; art collision hints are visual guidance only, deltas listed in reconciliation_notes",
+    "counts": {
+      "bindings": 273,
+      "reconciliation_notes": 29
+    }
+  },
+  "camera_parallax_layers": {
+    "sky": 0.05,
+    "far_skyline": 0.18,
+    "mid_skyline": 0.38,
+    "fog": 0.5,
+    "roof_decor": 0.8,
+    "foreground": 1.15
+  },
+  "bindings": [
+    {
+      "entity": "A0_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": -400,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 627"
+    },
+    {
+      "entity": "A0_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": -333,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": -199,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": -65,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 69,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 203,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 337,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_mid_7",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 471,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_mid_8",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 605,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_mid_9",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 739,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 873,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1210,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 627"
+    },
+    {
+      "entity": "A1_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1277,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1411,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1545,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1679,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1813,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_mid_6",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1947,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2081,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2470,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "A2_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 2537,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 2671,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 2805,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_mid_4",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 2939,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_mid_5",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 3073,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 3207,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_mid_7",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 3341,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3475,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A3_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3810,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "A3_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 3877,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A3_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 4011,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A3_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 4145,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A3_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 4279,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A3_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 4413,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A3_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 4547,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A3_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4681,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A4_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5040,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "A4_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5107,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A4_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5241,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A4_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5375,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A4_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5509,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A4_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5643,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A4_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5777,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A5_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 6140,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "A5_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6207,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A5_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6341,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A5_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6475,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A5_mid_4",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6609,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A5_mid_5",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6743,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A5_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 6877,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7000,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 627"
+    },
+    {
+      "entity": "B0_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7067,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7201,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7335,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7469,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7603,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7737,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mid_7",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7871,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8005,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B1_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8330,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "B1_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 8397,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B1_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 8531,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B1_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 8665,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B1_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 8799,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B1_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 8933,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B1_mid_6",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 9067,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B1_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9201,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B2_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9570,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "B2_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 9637,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B2_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 9771,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B2_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 9905,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B2_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 10039,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 10420,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "B3_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 10487,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 10621,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 10755,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 10889,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 11023,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 11157,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 11291,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B4_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 11570,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 635"
+    },
+    {
+      "entity": "B4_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 11637,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B4_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 11771,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B4_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 11905,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B4_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 12039,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B4_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 12173,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B4_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12307,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B5_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12630,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "B5_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 12697,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B5_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 12831,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B5_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 12965,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B5_mid_4",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 13099,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B5_mid_5",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 13233,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B5_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 13367,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B6_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 13700,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "B6_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 13767,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B6_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 13901,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B6_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 14035,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B6_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 14169,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B6_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 14303,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B6_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 14437,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B6_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14571,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B7_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14860,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 627"
+    },
+    {
+      "entity": "B7_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 14927,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B7_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15061,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B7_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15195,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B7_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15329,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B7_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15463,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B7_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 15597,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C0_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 15700,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 627"
+    },
+    {
+      "entity": "C0_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15767,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C0_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15901,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C0_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 16035,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C0_mid_4",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 16169,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C0_mid_5",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 16303,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C0_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 16437,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C0_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16571,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C1_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17000,
+        "y": 596.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 615"
+    },
+    {
+      "entity": "C1_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 17067,
+        "y": 596.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C1_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 17201,
+        "y": 596.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C1_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 17335,
+        "y": 596.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C1_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 17469,
+        "y": 596.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C1_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 17603,
+        "y": 596.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C1_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 17737,
+        "y": 596.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C1_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17871,
+        "y": 596.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C2_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18200,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 670"
+    },
+    {
+      "entity": "C2_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 18267,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C2_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 18401,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C2_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 18535,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C2_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 18669,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C2_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 18803,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C2_mid_6",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 18937,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C2_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19071,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C3_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19700,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 635"
+    },
+    {
+      "entity": "C3_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 19767,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C3_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 19901,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C3_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 20035,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C3_mid_4",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 20169,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C3_mid_5",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 20303,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C3_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20437,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20900,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "C4_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 20967,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21101,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21235,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21369,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21503,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 21637,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C5_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 21980,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 627"
+    },
+    {
+      "entity": "C5_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22047,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C5_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22181,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C5_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22315,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C5_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22449,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C5_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22583,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C5_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 22717,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D0_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 22800,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 627"
+    },
+    {
+      "entity": "D0_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22867,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D0_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 23001,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D0_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 23135,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D0_mid_4",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 23269,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D0_mid_5",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 23403,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D0_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23537,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D1_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23820,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 645"
+    },
+    {
+      "entity": "D1_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 23887,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D1_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 24021,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D1_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 24155,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D1_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 24289,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D1_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 24423,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D1_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24557,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D2_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24920,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 670"
+    },
+    {
+      "entity": "D2_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 24987,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D2_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 25121,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D2_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 25255,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D2_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 25389,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D2_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25523,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D3_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25940,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "D3_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 26007,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D3_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 26141,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D3_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 26275,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D3_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26409,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D4_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26830,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 670"
+    },
+    {
+      "entity": "D4_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 26897,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D4_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 27031,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D4_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 27165,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D4_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 27299,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D4_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 27433,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D4_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 27567,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D4_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27701,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1524.0,
+        "y": 627,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ],
+      "note": "level box [1500,585,48,42] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +4px taller; bottoms flush so vault height stays readable."
+    },
+    {
+      "entity": "A1_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1865.0,
+        "y": 627,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.8,
+        9.8,
+        89.6,
+        33.6
+      ],
+      "note": "level box [1830,601,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Art +8px taller; bottoms flush so vault height stays readable."
+    },
+    {
+      "entity": "A2_crate_2",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2924.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ],
+      "note": "level box [2900,615,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +6px taller; bottoms flush so vault height stays readable."
+    },
+    {
+      "entity": "A2_duct_2",
+      "sprite": "duct_low",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3235.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.8,
+        9.8,
+        89.6,
+        33.6
+      ],
+      "note": "level box [3200,629,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Art +8px taller; bottoms flush so vault height stays readable."
+    },
+    {
+      "entity": "A4_crate_3",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5524.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ],
+      "note": "level box [5500,613,48,42] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +4px taller; bottoms flush so vault height stays readable."
+    },
+    {
+      "entity": "B0_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7325.0,
+        "y": 627,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ],
+      "note": "level box [7300,583,50,44] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +2px taller; bottoms flush so vault height stays readable."
+    },
+    {
+      "entity": "B0_crate_2a",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7625.0,
+        "y": 627,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ],
+      "note": "level box [7600,583,50,44] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +2px taller; bottoms flush so vault height stays readable."
+    },
+    {
+      "entity": "B0_crate_2b",
+      "sprite": "crate_small",
+      "alt_sprites": [
+        "crate_stack"
+      ],
+      "anchor": {
+        "x": 7625.0,
+        "y": 583,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ],
+      "note": "half of a stacked pair (B0_crate_2a/2b); crate_stack sprite exists as a single-piece alternative, two crate_small sprites is the cleaner bind"
+    },
+    {
+      "entity": "B0_ac_1",
+      "sprite": "ac_unit",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7930.0,
+        "y": 627,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.8,
+        7.0,
+        70.0,
+        49.0
+      ],
+      "note": "level box [7900,577,60,50] vs art collision [2.8, 7.0, 70.0, 49.0] (scaled). Near match."
+    },
+    {
+      "entity": "B3_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 10835.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.8,
+        9.8,
+        89.6,
+        33.6
+      ],
+      "note": "level box [10800,629,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Art +8px taller; bottoms flush so vault height stays readable."
+    },
+    {
+      "entity": "B3_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 11074.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ],
+      "note": "level box [11050,615,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +6px taller; bottoms flush so vault height stays readable."
+    },
+    {
+      "entity": "B4_ac_1",
+      "sprite": "ac_unit",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 11830.0,
+        "y": 635,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.8,
+        7.0,
+        70.0,
+        49.0
+      ],
+      "note": "level box [11800,585,60,50] vs art collision [2.8, 7.0, 70.0, 49.0] (scaled). Near match."
+    },
+    {
+      "entity": "B4_ac_2",
+      "sprite": "ac_unit",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12080.0,
+        "y": 635,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.8,
+        7.0,
+        70.0,
+        49.0
+      ],
+      "note": "level box [12050,585,60,50] vs art collision [2.8, 7.0, 70.0, 49.0] (scaled). Near match."
+    },
+    {
+      "entity": "B6_crate_4",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14024.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ],
+      "note": "level box [14000,615,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +6px taller; bottoms flush so vault height stays readable."
+    },
+    {
+      "entity": "B6_crate_5",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14274.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ],
+      "note": "level box [14250,615,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +6px taller; bottoms flush so vault height stays readable."
+    },
+    {
+      "entity": "C4_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 21324.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ],
+      "note": "level box [21300,615,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +6px taller; bottoms flush so vault height stays readable."
+    },
+    {
+      "entity": "C4_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 21535.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.8,
+        9.8,
+        89.6,
+        33.6
+      ],
+      "note": "level box [21500,629,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Art +8px taller; bottoms flush so vault height stays readable."
+    },
+    {
+      "entity": "D0_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23124.0,
+        "y": 627,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ],
+      "note": "level box [23100,587,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +6px taller; bottoms flush so vault height stays readable."
+    },
+    {
+      "entity": "D0_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23385.0,
+        "y": 627,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.8,
+        9.8,
+        89.6,
+        33.6
+      ],
+      "note": "level box [23350,601,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Art +8px taller; bottoms flush so vault height stays readable."
+    },
+    {
+      "entity": "D4_engineer_desk",
+      "sprite": "delivery_desk",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27240.0,
+        "y": 670,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "delivery desk: art sprite 140x92 at 0.7 vs level box 120x70; sprite is taller (engineer stands behind it), bottoms flush on roof top 670. Engineer NPC sprite is NOT in this atlas (Pass A deliverable)."
+    },
+    {
+      "entity": "B1_water_tower",
+      "sprite": "water_tower",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8825.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        25.2,
+        54.6,
+        100.8,
+        91.0
+      ],
+      "note": "sprite 344*0.7=240.8 tall matches the 240px level box exactly; tank top (art y=78) lands at level y 468.8 and is NOT walkable per Dooku's hint -- greybox solid box stays the authority, art shows legs and tank bands."
+    },
+    {
+      "entity": "A1_awning_1",
+      "sprite": "awning_bounce",
+      "alt_sprites": [
+        "awning_bounce_squash"
+      ],
+      "anchor": {
+        "x": 2066.3,
+        "y": 627,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        5.6,
+        15.4,
+        123.2,
+        23.8
+      ],
+      "note": "standard pad: art collision 123x24 hangs below the roof line over the gap; the JSON pad rect (2100..2140 at y 617) stays the bounce trigger. Squash frame on bounce."
+    },
+    {
+      "entity": "A3_awning_2",
+      "sprite": "awning_bounce",
+      "alt_sprites": [
+        "awning_bounce_squash"
+      ],
+      "anchor": {
+        "x": 4626.3,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        5.6,
+        15.4,
+        123.2,
+        23.8
+      ],
+      "note": "mega pad: art collision 123x24 hangs below the roof line over the gap; the JSON pad rect (4660..4700 at y 645) stays the bounce trigger. Squash frame on bounce."
+    },
+    {
+      "entity": "B1_tower_approach_pad",
+      "sprite": "awning_bounce",
+      "alt_sprites": [
+        "awning_bounce_squash"
+      ],
+      "anchor": {
+        "x": 8606.3,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        5.6,
+        15.4,
+        123.2,
+        23.8
+      ],
+      "note": "standard pad: art collision 123x24 hangs below the roof line over the gap; the JSON pad rect (8610..8680 at y 645) stays the bounce trigger. Squash frame on bounce."
+    },
+    {
+      "entity": "B5_awning_3",
+      "sprite": "awning_bounce",
+      "alt_sprites": [
+        "awning_bounce_squash"
+      ],
+      "anchor": {
+        "x": 13326.3,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        5.6,
+        15.4,
+        123.2,
+        23.8
+      ],
+      "note": "mega pad: art collision 123x24 hangs below the roof line over the gap; the JSON pad rect (13350..13400 at y 645) stays the bounce trigger. Squash frame on bounce."
+    },
+    {
+      "entity": "D1_awning_4",
+      "sprite": "awning_bounce",
+      "alt_sprites": [
+        "awning_bounce_squash"
+      ],
+      "anchor": {
+        "x": 24526.3,
+        "y": 645,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        5.6,
+        15.4,
+        123.2,
+        23.8
+      ],
+      "note": "standard pad: art collision 123x24 hangs below the roof line over the gap; the JSON pad rect (24550..24600 at y 635) stays the bounce trigger. Squash frame on bounce."
+    },
+    {
+      "entity": "D3_mega_bounce",
+      "sprite": "awning_bounce",
+      "alt_sprites": [
+        "awning_bounce_squash"
+      ],
+      "anchor": {
+        "x": 26426.3,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        5.6,
+        15.4,
+        123.2,
+        23.8
+      ],
+      "note": "mega pad: art collision 123x24 hangs below the roof line over the gap; the JSON pad rect (26440..26500 at y 645) stays the bounce trigger. Squash frame on bounce."
+    },
+    {
+      "entity": "B1_ledge_low",
+      "sprite": "ledge_hang",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8640,
+        "y": 560,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ],
+      "note": "art grab window [4.2, 5.6, 98.0, 12.6] is wider than the 60px level ledge; visual overhang only, JSON rect stays the trigger"
+    },
+    {
+      "entity": "B1_ledge_high",
+      "sprite": "ledge_hang",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8640,
+        "y": 475,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ],
+      "note": "art grab window [4.2, 5.6, 98.0, 12.6] is wider than the 60px level ledge; visual overhang only, JSON rect stays the trigger"
+    },
+    {
+      "entity": "B2_hanging_ledge",
+      "sprite": "ledge_hang",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 10370,
+        "y": 605,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ],
+      "note": "art grab window [4.2, 5.6, 98.0, 12.6] is wider than the 50px level ledge; visual overhang only, JSON rect stays the trigger"
+    },
+    {
+      "entity": "D2_hanging_ledge",
+      "sprite": "ledge_hang",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25890,
+        "y": 610,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ],
+      "note": "art grab window [4.2, 5.6, 98.0, 12.6] is wider than the 50px level ledge; visual overhang only, JSON rect stays the trigger"
+    },
+    {
+      "entity": "C1_swing_hook_cable_1",
+      "sprite": "crane_cable",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16800,
+        "y": 327.0,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical cable tile"
+    },
+    {
+      "entity": "C1_swing_hook_cable_2",
+      "sprite": "crane_cable",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16800,
+        "y": 371.8,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical cable tile"
+    },
+    {
+      "entity": "C1_swing_hook_cable_3",
+      "sprite": "crane_cable",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16800,
+        "y": 416.6,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical cable tile"
+    },
+    {
+      "entity": "C1_swing_hook_cable_4",
+      "sprite": "crane_cable",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16800,
+        "y": 461.4,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "tiles vertically; last tile may overhang the hook by a few px"
+    },
+    {
+      "entity": "C1_swing_hook_hook",
+      "sprite": "crane_hook",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16800,
+        "y": 402.4,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "grab bowl lands on JSON attach_point (16800,492); release hint x=17080; trigger radius 85 stays JSON"
+    },
+    {
+      "entity": "C2_swing_hook_cable_1",
+      "sprite": "crane_cable",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20680,
+        "y": 355.0,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical cable tile"
+    },
+    {
+      "entity": "C2_swing_hook_cable_2",
+      "sprite": "crane_cable",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20680,
+        "y": 399.8,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical cable tile"
+    },
+    {
+      "entity": "C2_swing_hook_cable_3",
+      "sprite": "crane_cable",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20680,
+        "y": 444.6,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical cable tile"
+    },
+    {
+      "entity": "C2_swing_hook_cable_4",
+      "sprite": "crane_cable",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20680,
+        "y": 489.4,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "tiles vertically; last tile may overhang the hook by a few px"
+    },
+    {
+      "entity": "C2_swing_hook_hook",
+      "sprite": "crane_hook",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20680,
+        "y": 425.4,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "grab bowl lands on JSON attach_point (20680,515); release hint x=20980; trigger radius 85 stays JSON"
+    },
+    {
+      "entity": "C2_scaffold",
+      "sprite": "scaffold_platform",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19164.5,
+        "y": 646.6,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite walk line sits on platform top y=655; sprite 151px wide vs platform 200px -- accept narrower visual or stretch; motion span 19140..19620 and period 3.2s stay JSON"
+    },
+    {
+      "entity": "C2_scaffold_frame_1",
+      "sprite": "scaffold_frame",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19140,
+        "y": 671,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical frame leg under the deck, 140px tall, tiles with platform"
+    },
+    {
+      "entity": "C2_scaffold_frame_2",
+      "sprite": "scaffold_frame",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19235,
+        "y": 671,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical frame leg under the deck, 140px tall, tiles with platform"
+    },
+    {
+      "entity": "C1_fast_drop_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17860,
+        "y": 541.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "gap lip; red hazard zone and target landing stay engine-drawn from JSON"
+    },
+    {
+      "entity": "C1_fast_drop_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17900,
+        "y": 606.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C1_fast_drop_marker",
+      "sprite": "duct_elbow",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17880.0,
+        "y": 560,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "grating marker only; trigger is the JSON zone rect"
+    },
+    {
+      "entity": "P01",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1095,
+        "y": 477,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan's gameplay constant, commit line"
+    },
+    {
+      "entity": "P02",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2305,
+        "y": 340,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan's gameplay constant, commit line"
+    },
+    {
+      "entity": "P03",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3685,
+        "y": 505,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan's gameplay constant, commit line"
+    },
+    {
+      "entity": "P04",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4870,
+        "y": 330,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan's gameplay constant, commit line"
+    },
+    {
+      "entity": "R01",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8825,
+        "y": 380,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan's gameplay constant, risky line"
+    },
+    {
+      "entity": "P05",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8195,
+        "y": 487,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan's gameplay constant, commit line"
+    },
+    {
+      "entity": "P06",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9435,
+        "y": 515,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan's gameplay constant, commit line"
+    },
+    {
+      "entity": "P07",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 10260,
+        "y": 540,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan's gameplay constant, commit line"
+    },
+    {
+      "entity": "P08",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12515,
+        "y": 495,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan's gameplay constant, commit line"
+    },
+    {
+      "entity": "P09",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 13590,
+        "y": 330,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan's gameplay constant, commit line"
+    },
+    {
+      "entity": "P10",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14740,
+        "y": 487,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan's gameplay constant, commit line"
+    },
+    {
+      "entity": "R02",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16800,
+        "y": 420,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan's gameplay constant, risky line"
+    },
+    {
+      "entity": "P11",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18050,
+        "y": 560,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan's gameplay constant, commit line"
+    },
+    {
+      "entity": "P12",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19380,
+        "y": 625,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan's gameplay constant, commit line"
+    },
+    {
+      "entity": "P13",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 21840,
+        "y": 487,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan's gameplay constant, commit line"
+    },
+    {
+      "entity": "R03",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20680,
+        "y": 435,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan's gameplay constant, risky line"
+    },
+    {
+      "entity": "P14",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23710,
+        "y": 477,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan's gameplay constant, commit line"
+    },
+    {
+      "entity": "P15",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24800,
+        "y": 330,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan's gameplay constant, commit line"
+    },
+    {
+      "entity": "P16",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25770,
+        "y": 520,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan's gameplay constant, commit line"
+    },
+    {
+      "entity": "P17",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26665,
+        "y": 330,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan's gameplay constant, commit line"
+    },
+    {
+      "entity": "delivery_parcel",
+      "sprite": "parcel_box",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27240,
+        "y": 600,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        1.4,
+        7.7,
+        43.4,
+        35.0
+      ],
+      "note": "PR parcel at handover on the desk top (D4_engineer_desk top y=600); art collision 43x35 scaled, decorative only. The delivery_desk sprite already paints a parcel stack -- Obi-Wan may skip this marker or pulse it as the handover beat"
+    },
+    {
+      "entity": "delivery_ci_gate",
+      "sprite": "ci_gate",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27060,
+        "y": 670,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "optional green gate visual at zone entrance; Obi-Wan may skip"
+    },
+    {
+      "entity": "parallax_strip_far",
+      "sprite": "skyline_far",
+      "alt_sprites": [],
+      "anchor": {
+        "x": -400,
+        "y": 0,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "far_skyline",
+      "parallax": 0.18,
+      "note": "tile x across the whole run; 320px tall so its base sits at world y=320 (hills + bridge = the Golden Gate layer); anchors Transamerica/Sutro/Coit greybox silhouettes which have NO sprite in this atlas -- keep engine-drawn"
+    },
+    {
+      "entity": "parallax_strip_mid",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": -400,
+        "y": 300,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "parallax": 0.38,
+      "note": "tile x across the run; top y=300 puts the 360px strip base at world y=660, at the roof line (615-670); sprite alpha is 94% opaque in its bottom half, so city blocks fill the band behind the roofs with no flat gap; covers the 21 mid_block greybox boxes"
+    },
+    {
+      "entity": "parallax_strip_fog_a",
+      "sprite": "fog_layer_a",
+      "alt_sprites": [],
+      "anchor": {
+        "x": -400,
+        "y": 672,
+        "align": "bottom_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "fog",
+      "parallax": 0.5,
+      "note": "Karl fog band bottom-aligned at world y=672 (roof line); tile x; manifest says draw between the skyline layers; fills the haze above the roofs"
+    },
+    {
+      "entity": "parallax_strip_fog_b",
+      "sprite": "fog_layer_b",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 112,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "fog",
+      "parallax": 0.5,
+      "note": "second fog strip, half-tile x offset and 32px higher for drift parallax; tile x; same fog layer as fog_layer_a"
+    },
+    {
+      "entity": "crane_arm_1",
+      "sprite": "crane_arm",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18200,
+        "y": 180,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "parallax": 0.38,
+      "note": "crane yard backdrop arm tile, segment C"
+    },
+    {
+      "entity": "crane_arm_2",
+      "sprite": "crane_arm",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18392,
+        "y": 180,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "parallax": 0.38,
+      "note": "crane yard backdrop arm tile, segment C"
+    },
+    {
+      "entity": "crane_arm_3",
+      "sprite": "crane_arm",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18584,
+        "y": 180,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "parallax": 0.38,
+      "note": "crane yard backdrop arm tile, segment C"
+    },
+    {
+      "entity": "crane_trolley",
+      "sprite": "crane_trolley",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18450.0,
+        "y": 252,
+        "align": "top_center"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "parallax": 0.38,
+      "note": "trolley hangs below the arm tiles"
+    },
+    {
+      "entity": "wt_A2",
+      "sprite": "water_tower",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3495.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.451,
+      "flip": false,
+      "layer": "roof_decor",
+      "parallax": 0.8,
+      "note": "decor-scale water tower (0.451x) to fit 155px box on roof 655"
+    },
+    {
+      "entity": "wt_B5",
+      "sprite": "water_tower",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 13145.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.451,
+      "flip": false,
+      "layer": "roof_decor",
+      "parallax": 0.8,
+      "note": "decor-scale water tower (0.451x) to fit 155px box on roof 655"
+    },
+    {
+      "entity": "wt_D2",
+      "sprite": "water_tower",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25345.0,
+        "y": 670,
+        "align": "bottom_center"
+      },
+      "scale": 0.334,
+      "flip": false,
+      "layer": "roof_decor",
+      "parallax": 0.8,
+      "note": "decor-scale water tower (0.334x) to fit 115px box on roof 670"
+    },
+    {
+      "entity": "bb_shipit",
+      "sprite": "billboard_ship_it_bakery",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5625.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "parallax": 0.8,
+      "note": "sprite 137px tall vs decor box 115px; bottom anchored on roof top 655"
+    },
+    {
+      "entity": "bb_cache",
+      "sprite": "billboard_cache_money_coffee",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12525.0,
+        "y": 635,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "parallax": 0.8,
+      "note": "sprite 137px tall vs decor box 130px; bottom anchored on roof top 635"
+    },
+    {
+      "entity": "bb_null",
+      "sprite": "billboard_null_pointer_plumbing",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23380.0,
+        "y": 627,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "parallax": 0.8,
+      "note": "sprite 137px tall vs decor box 115px; bottom anchored on roof top 627"
+    },
+    {
+      "entity": "ant_A5",
+      "sprite": "antenna_mast",
+      "alt_sprites": [
+        "antenna_tv",
+        "antenna_dish"
+      ],
+      "anchor": {
+        "x": 6608.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "parallax": 0.8,
+      "note": "mast default; tv/dish variants for variety"
+    },
+    {
+      "entity": "ant_B7",
+      "sprite": "antenna_mast",
+      "alt_sprites": [
+        "antenna_tv",
+        "antenna_dish"
+      ],
+      "anchor": {
+        "x": 15208.0,
+        "y": 627,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "parallax": 0.8,
+      "note": "mast default; tv/dish variants for variety"
+    },
+    {
+      "entity": "ant_D4",
+      "sprite": "antenna_mast",
+      "alt_sprites": [
+        "antenna_tv",
+        "antenna_dish"
+      ],
+      "anchor": {
+        "x": 27488.0,
+        "y": 670,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "parallax": 0.8,
+      "note": "mast default; tv/dish variants for variety"
+    }
+  ],
+  "reconciliation_notes": [
+    "A0: art tiling width 1340px vs level width 1380px (delta -40px, -2.9%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "A1: art tiling width 938px vs level width 930px (delta +8px, +0.9%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "A2: art tiling width 1072px vs level width 1090px (delta -18px, -1.7%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "A3: art tiling width 938px vs level width 890px (delta +48px, +5.4%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "A4: art tiling width 804px vs level width 860px (delta -56px, -6.5%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "A5: art tiling width 804px vs level width 860px (delta -56px, -6.5%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "B0: art tiling width 1072px vs level width 1060px (delta +12px, +1.1%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "B1: art tiling width 938px vs level width 970px (delta -32px, -3.3%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "B2: art tiling width 536px vs level width 530px (delta +6px, +1.1%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "B3: art tiling width 938px vs level width 880px (delta +58px, +6.6%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "B4: art tiling width 804px vs level width 830px (delta -26px, -3.1%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "B5: art tiling width 804px vs level width 770px (delta +34px, +4.4%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "B6: art tiling width 938px vs level width 900px (delta +38px, +4.2%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "B7: art tiling width 804px vs level width 840px (delta -36px, -4.3%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "C0: art tiling width 938px vs level width 900px (delta +38px, +4.2%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "C1: art tiling width 938px vs level width 900px (delta +38px, +4.2%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "C2: art tiling width 938px vs level width 900px (delta +38px, +4.2%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "C3: art tiling width 804px vs level width 800px (delta +4px, +0.5%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "C4: art tiling width 804px vs level width 800px (delta +4px, +0.5%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "C5: art tiling width 804px vs level width 820px (delta -16px, -2.0%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "D0: art tiling width 804px vs level width 800px (delta +4px, +0.5%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "D1: art tiling width 804px vs level width 780px (delta +24px, +3.1%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "D2: art tiling width 670px vs level width 680px (delta -10px, -1.5%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "D3: art tiling width 536px vs level width 560px (delta -24px, -4.3%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "D4: art tiling width 938px vs level width 970px (delta -32px, -3.3%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "D4_engineer engineer NPC: NO sprite in atlas (Pass A/B deliverable) -- greybox silhouette stays",
+    "D4_laptop laptop: no sprite -- rides on the engineer silhouette",
+    "D4_ci_glow CI glow: engine-drawn green glow at delivery (readability rule), no sprite needed",
+    "start_banner START banner: no sprite in atlas -- keep greybox banner or Dooku adds one later"
+  ]
+}

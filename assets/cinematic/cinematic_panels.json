@@ -1,0 +1,91 @@
+{
+  "game": "Parcel Protocol",
+  "sequence": "opening cinematic",
+  "format": "seven animated comic panels, no video file",
+  "total_s": 24.5,
+  "panel_size": [
+    1920,
+    1080
+  ],
+  "plays": "first load, before the start input; replay from title screen",
+  "skip": "persistent SKIP button bottom right from the first frame; jumps to mission_card; store cinematic-seen in localStorage",
+  "transition": "0.4 s crossfade or panel slide; caption fades in 0.3 s after each cut",
+  "panels": [
+    {
+      "id": "panel1_lab_tube",
+      "title": "1. LAB TUBE",
+      "image": "webp/panel1_lab_tube.webp",
+      "start_s": 0,
+      "duration_s": 3.5,
+      "caption": "Night at the Cognition lab. A new teammate is growing.",
+      "motion": "Slow push in. Bubbles rise, tube glow pulses, monitor line ticks.",
+      "sfx": "Low hum, bubbles, heartbeat beep."
+    },
+    {
+      "id": "alt_birth",
+      "title": "2. BIRTH",
+      "image": "webp/alt_birth.webp",
+      "start_s": 3.5,
+      "duration_s": 3.5,
+      "caption": "Hello, world. The engineers hand newborn Devin its laptop.",
+      "motion": "Flash to white, door swings, steam drifts.",
+      "sfx": "Hiss, chime."
+    },
+    {
+      "id": "panel2_first_fix",
+      "title": "3. FIRST FIX",
+      "image": "webp/panel2_first_fix.webp",
+      "start_s": 7.0,
+      "duration_s": 3.5,
+      "caption": "Newborn Devin gets a spanner. Lesson one: fix the leak.",
+      "motion": "Spanner turns twice, drips stop, gauge check flashes green.",
+      "sfx": "Drip, ratchet, ding."
+    },
+    {
+      "id": "panel3_cheer",
+      "title": "4. CHEERING SCIENTISTS",
+      "image": "webp/panel3_cheer.webp",
+      "start_s": 10.5,
+      "duration_s": 3.5,
+      "caption": "PR merged. The lab goes wild.",
+      "motion": "Engineers bounce, confetti falls, otter blinks proudly.",
+      "sfx": "Cheers, party pop."
+    },
+    {
+      "id": "panel4_first_jobs",
+      "title": "5. FIRST JOBS",
+      "image": "webp/panel4_first_jobs.webp",
+      "start_s": 14.0,
+      "duration_s": 3.5,
+      "caption": "Devin grows up fast. Tickets in, PR parcels out.",
+      "motion": "Tickets and bug icons orbit the otter; stamp comes down on each parcel.",
+      "sfx": "Stamp thunks in rhythm, keyboard clicks."
+    },
+    {
+      "id": "panel5_bug_escapes",
+      "title": "6. THE BUG ESCAPES",
+      "image": "webp/panel5_bug_escapes.webp",
+      "start_s": 17.5,
+      "duration_s": 3.5,
+      "caption": "Then something hatches in quarantine.",
+      "motion": "Pod shakes and cracks, bug bursts out and bites the cable, alarm lights sweep, small screen shake.",
+      "sfx": "Crack, chitter, alarm sting."
+    },
+    {
+      "id": "panel6_run",
+      "title": "7. RUN",
+      "image": "webp/panel6_run.webp",
+      "start_s": 21.0,
+      "duration_s": 3.5,
+      "caption": "Devin grabs the PR and jumps for the rooftops. The Bug follows.",
+      "motion": "Whip pan right with the leap, glass shards fly, freeze on the otter mid-air, cut to title.",
+      "sfx": "Glass smash, whoosh, music kicks in."
+    }
+  ],
+  "spare_panels": [],
+  "mission_card": {
+    "text": "A Cognition engineer is waiting for their PR. Deliver the parcel before the bug catches the Devin otter.",
+    "prompt": "Press Space / tap to start",
+    "note": "Text from design doc section 4. Card art not drawn here."
+  }
+}

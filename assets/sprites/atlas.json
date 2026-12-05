@@ -1,0 +1,136 @@
+{
+ "otter": {
+  "cell": [
+   256,
+   256
+  ],
+  "anchor": [
+   128,
+   236
+  ],
+  "facing": "right",
+  "animations": {
+   "idle": {
+    "file": "otter_idle.webp",
+    "frames": 4,
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "file": "otter_run.webp",
+    "frames": 8,
+    "fps": 14,
+    "loop": true
+   },
+   "jump": {
+    "file": "otter_jump.webp",
+    "frames": 6,
+    "fps": 12,
+    "loop": false
+   },
+   "vault": {
+    "file": "otter_vault.webp",
+    "frames": 6,
+    "fps": 14,
+    "loop": false
+   },
+   "slide": {
+    "file": "otter_slide.webp",
+    "frames": 6,
+    "fps": 12,
+    "loop": false
+   },
+   "climb": {
+    "file": "otter_climb.webp",
+    "frames": 6,
+    "fps": 10,
+    "loop": true
+   },
+   "fall": {
+    "file": "otter_fall.webp",
+    "frames": 4,
+    "fps": 10,
+    "loop": true
+   },
+   "hang": {
+    "file": "otter_hang.webp",
+    "frames": 2,
+    "fps": 4,
+    "loop": true
+   },
+   "pullup": {
+    "file": "otter_pullup.webp",
+    "frames": 4,
+    "fps": 12,
+    "loop": false
+   },
+   "bounce": {
+    "file": "otter_bounce.webp",
+    "frames": 4,
+    "fps": 12,
+    "loop": false
+   },
+   "swing": {
+    "file": "otter_swing.webp",
+    "frames": 5,
+    "fps": 10,
+    "loop": false
+   },
+   "fastdrop": {
+    "file": "otter_fastdrop.webp",
+    "frames": 2,
+    "fps": 12,
+    "loop": true
+   },
+   "stumble": {
+    "file": "otter_stumble.webp",
+    "frames": 5,
+    "fps": 12,
+    "loop": false
+   },
+   "celebrate": {
+    "file": "otter_celebrate.webp",
+    "frames": 6,
+    "fps": 10,
+    "loop": true
+   },
+   "caught": {
+    "file": "otter_caught.webp",
+    "frames": 4,
+    "fps": 10,
+    "loop": false
+   }
+  }
+ },
+ "bug": {
+  "cell": [
+   512,
+   320
+  ],
+  "anchor": [
+   256,
+   300
+  ],
+  "facing": "right",
+  "animations": {
+   "run": {
+    "file": "bug_run.webp",
+    "frames": 8,
+    "fps": 14,
+    "loop": true
+   },
+   "tackle": {
+    "file": "bug_tackle.webp",
+    "frames": 6,
+    "fps": 12,
+    "loop": false
+   },
+   "idle": {
+    "file": "bug_idle.webp",
+    "frames": 4,
+    "fps": 8,
+    "loop": true
+   }
+  }
+ }
+}

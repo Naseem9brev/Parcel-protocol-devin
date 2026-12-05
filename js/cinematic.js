@@ -1,0 +1,196 @@
+import { WORLD_HEIGHT } from './config.js';
+import { sound } from './audio.js';
+
+export class OpeningCinematic {
+  constructor() {
+    this.panels = [];
+    this.totalDuration = 24.5;
+    this.images = new Map();
+    this.loaded = false;
+    this.reset();
+  }
+
+  async load() {
+    if (this.loaded) return;
+    const res = await fetch('assets/cinematic/cinematic_panels.json');
+    if (!res.ok) {
+      throw new Error(`Failed to load cinematic_panels.json: ${res.status}`);
+    }
+    const data = await res.json();
+    this.totalDuration = Number(data.total_s) || 24.5;
+
+    let cursor = 0;
+    this.panels = (data.panels || []).map((p, idx) => {
+      const dur = Number(p.duration_s) || 3.5;
+      const start = Number.isFinite(p.start_s) ? p.start_s : cursor;
+      cursor = start + dur;
+      const filename = String(p.image || '').replace(/^webp\//, '');
+      return {
+        index: idx,
+        id: p.id,
+        title: p.title || `Panel ${idx + 1}`,
+        caption: p.caption || '',
+        motion: p.motion || '',
+        sfx: p.sfx || '',
+        src: `assets/cinematic/${filename}`,
+        start,
+        duration: dur,
+        end: start + dur
+      };
+    });
+
+    if (this.panels.length > 0) {
+      this.totalDuration = this.panels[this.panels.length - 1].end;
+    }
+
+    // Preload all WebP panel images in parallel
+    await Promise.all(
+      this.panels.map(
+        (p) =>
+          new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => {
+              this.images.set(p.id, img);
+              resolve();
+            };
+            img.onerror = () => resolve();
+            img.src = p.src;
+          })
+      )
+    );
+    this.loaded = true;
+  }
+
+  reset() {
+    this.time = 0;
+    this.finished = false;
+    this._lastPanelIdx = -1;
+  }
+
+  skip() {
+    this.finished = true;
+    this.time = this.totalDuration;
+  }
+
+  update(dt) {
+    if (this.finished) return;
+    this.time += dt;
+
+    const active = this.getActivePanel();
+    if (active && active.index !== this._lastPanelIdx) {
+      this._lastPanelIdx = active.index;
+      this._playPanelSfx(active.id);
+    }
+
+    if (this.time >= this.totalDuration) {
+      this.finished = true;
+    }
+  }
+
+  _playPanelSfx(id) {
+    if (id === 'alt_birth') sound.collect();
+    else if (id === 'panel2_first_fix') sound.wrench();
+    else if (id === 'panel3_cheer') sound.deliver();
+    else if (id === 'panel5_bug_escapes') sound.alarm();
+    else if (id === 'panel6_run') sound.jump();
+  }
+
+  getActivePanel() {
+    if (this.panels.length === 0) return null;
+    return this.panels.find((p) => this.time >= p.start && this.time < p.end) || this.panels[this.panels.length - 1];
+  }
+
+  getCaption() {
+    const p = this.getActivePanel();
+    return p ? p.caption : '';
+  }
+
+  getBadge() {
+    const p = this.getActivePanel();
+    if (!p) return 'ORIGIN';
+    return `${p.title} (${p.index + 1} / ${this.panels.length})`;
+  }
+
+  getProgress() {
+    return Math.min(1, Math.max(0, this.time / Math.max(0.1, this.totalDuration)));
+  }
+
+  render(ctx, viewW, viewH) {
+    const scale = viewH / WORLD_HEIGHT;
+    const worldW = viewW / scale;
+
+    ctx.save();
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = '#18141d';
+    ctx.fillRect(0, 0, worldW, WORLD_HEIGHT);
+
+    const active = this.getActivePanel();
+    if (!active) {
+      ctx.restore();
+      return;
+    }
+
+    const localT = Math.min(1, Math.max(0, (this.time - active.start) / Math.max(0.1, active.duration)));
+
+    // 16:9 comic frame centered in viewport
+    const maxW = worldW - 48;
+    const maxH = 365;
+    let frameW = maxW;
+    let frameH = frameW * (9 / 16);
+    if (frameH > maxH) {
+      frameH = maxH;
+      frameW = frameH * (16 / 9);
+    }
+    const frameX = (worldW - frameW) * 0.5;
+    const frameY = 58;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(frameX, frameY, frameW, frameH);
+    ctx.clip();
+
+    // Subtle per-panel motion (slow push-in, whip pan, or bug shake)
+    let zoom = 1.0 + localT * 0.045;
+    let panX = 0;
+    let panY = 0;
+    if (active.id === 'panel5_bug_escapes') {
+      const shake = Math.sin(this.time * 42) * (1 - localT) * 5;
+      panX = shake;
+      panY = shake * 0.6;
+    } else if (active.id === 'panel6_run') {
+      zoom = 1.04;
+      panX = -14 + localT * 28;
+    }
+
+    const img = this.images.get(active.id);
+    if (img) {
+      const drawW = frameW * zoom;
+      const drawH = frameH * zoom;
+      const drawX = frameX - (drawW - frameW) * 0.5 + panX;
+      const drawY = frameY - (drawH - frameH) * 0.5 + panY;
+      ctx.drawImage(img, drawX, drawY, drawW, drawH);
+    }
+
+    // 0.35s crossfade / birth flash transition at panel start
+    if (localT < 0.12) {
+      const alpha = 1 - localT / 0.12;
+      ctx.fillStyle = active.id === 'alt_birth'
+        ? `rgba(255, 255, 255, ${alpha * 0.85})`
+        : `rgba(24, 20, 29, ${alpha * 0.7})`;
+      ctx.fillRect(frameX, frameY, frameW, frameH);
+    }
+
+    ctx.restore();
+
+    // Inked comic border
+    ctx.strokeStyle = '#fcf6ea';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(frameX - 2, frameY - 2, frameW + 4, frameH + 4);
+    ctx.strokeStyle = '#1b1412';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(frameX, frameY, frameW, frameH);
+
+    ctx.restore();
+  }
+}

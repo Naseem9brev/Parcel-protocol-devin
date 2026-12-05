@@ -1,0 +1,845 @@
+import { SF_PALETTE } from './config.js';
+
+export class GameRenderer {
+  constructor() {
+    this.particles = [];
+    this.popups = [];
+    this.shake = 0;
+    this.engineerAtlas = null;
+    this.engineerImg = null;
+    this.engineerAnim = 'idle';
+    this.engineerAnimTime = 0;
+    this.propsAtlas = null;
+    this.propsImg = null;
+    this.skylineFarImg = null;
+    this.skylineMidImg = null;
+    this.spritesAtlas = null;
+    this.spriteImgs = new Map();
+  }
+
+  _loadImage(src) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  async loadAssets() {
+    await Promise.all([
+      (async () => {
+        try {
+          const res = await fetch('assets/engineer/engineer_atlas.json');
+          if (!res.ok) return;
+          this.engineerAtlas = await res.json();
+          this.engineerImg = await this._loadImage(`assets/engineer/${this.engineerAtlas.image || 'engineer_atlas.png'}`);
+        } catch {}
+      })(),
+      (async () => {
+        try {
+          const res = await fetch('assets/props/atlas.json');
+          if (!res.ok) return;
+          this.propsAtlas = await res.json();
+          this.propsImg = await this._loadImage(`assets/props/${this.propsAtlas.image || 'atlas.png'}`);
+        } catch {}
+      })(),
+      (async () => {
+        try {
+          const res = await fetch('assets/sprites/atlas.json');
+          if (!res.ok) return;
+          this.spritesAtlas = await res.json();
+          const jobs = [];
+          for (const actor of ['otter', 'bug']) {
+            const anims = this.spritesAtlas?.[actor]?.animations || {};
+            for (const [k, def] of Object.entries(anims)) {
+              jobs.push(
+                this._loadImage(`assets/sprites/${def.file}`).then((img) => {
+                  if (img) this.spriteImgs.set(`${actor}:${k}`, img);
+                })
+              );
+            }
+          }
+          await Promise.all(jobs);
+        } catch {}
+      })(),
+      (async () => {
+        this.skylineFarImg = await this._loadImage('assets/props/skyline_far.png');
+      })(),
+      (async () => {
+        this.skylineMidImg = await this._loadImage('assets/props/skyline_mid.png');
+      })()
+    ]);
+  }
+
+  _drawProp(ctx, name, dx, dy, dw, dh) {
+    const f = this.propsAtlas?.frames?.[name];
+    if (!this.propsImg || !f) return false;
+    ctx.drawImage(this.propsImg, f.x, f.y, f.w, f.h, dx, dy, dw, dh);
+    return true;
+  }
+
+  triggerEngineerCheer() {
+    this.engineerAnim = 'cheer';
+    this.engineerAnimTime = 0;
+  }
+
+  reset() {
+    this.particles = [];
+    this.popups = [];
+    this.shake = 0;
+    this.engineerAnim = 'idle';
+    this.engineerAnimTime = 0;
+  }
+
+  addShake(amount) {
+    this.shake = Math.max(this.shake, amount);
+  }
+
+  spawnDust(x, y, color = '#e2cbb5', count = 6) {
+    for (let i = 0; i < count; i += 1) {
+      this.particles.push({
+        x,
+        y,
+        vx: -40 - Math.random() * 90,
+        vy: -25 - Math.random() * 85,
+        r: 3 + Math.random() * 4,
+        life: 0.25 + Math.random() * 0.2,
+        maxLife: 0.45,
+        color
+      });
+    }
+  }
+
+  spawnSpark(x, y, color = '#2dd4bf', count = 10) {
+    for (let i = 0; i < count; i += 1) {
+      const a = Math.random() * Math.PI * 2;
+      const spd = 70 + Math.random() * 170;
+      this.particles.push({
+        x,
+        y,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd - 50,
+        r: 2.5 + Math.random() * 3.5,
+        life: 0.32 + Math.random() * 0.25,
+        maxLife: 0.55,
+        color
+      });
+    }
+  }
+
+  spawnPopup(text, x, y, color = '#5eead4') {
+    this.popups.push({ text, x, y, life: 0.85, maxLife: 0.85, color });
+  }
+
+  updateEffects(dt) {
+    this.shake = Math.max(0, this.shake - dt * 28);
+    this.engineerAnimTime += dt;
+    if (this.engineerAnim === 'cheer' && this.engineerAtlas?.animations?.cheer) {
+      const cheer = this.engineerAtlas.animations.cheer;
+      const total = cheer.frames.length / (cheer.fps || 12);
+      if (this.engineerAnimTime >= total) {
+        this.engineerAnim = cheer.next || 'idle';
+        this.engineerAnimTime = 0;
+      }
+    }
+    for (const p of this.particles) {
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += 420 * dt;
+      p.life -= dt;
+    }
+    this.particles = this.particles.filter((p) => p.life > 0);
+
+    for (const pop of this.popups) {
+      pop.y -= 48 * dt;
+      pop.life -= dt;
+    }
+    this.popups = this.popups.filter((pop) => pop.life > 0);
+  }
+
+  /**
+   * Computes camera view following Builder Luke's exact camera spec:
+   * - logical_height = 720
+   * - min_view_width_px = 1000 (portrait phones zoom out uniformly so 1.5s lookahead survives!)
+   * - player_screen_fraction_x = 0.32
+   */
+  computeCamera(viewW, viewH, otter, level) {
+    const camSpec = level.camera || {};
+    const logicalH = camSpec.logical_height || 720;
+    const minViewW = camSpec.min_view_width_px || 1000;
+    const playerFrac = camSpec.player_screen_fraction_x || 0.32;
+
+    let scale = viewH / logicalH;
+    let worldW = viewW / scale;
+    let worldH = logicalH;
+
+    if (worldW < minViewW) {
+      scale = viewW / minViewW;
+      worldW = minViewW;
+      worldH = viewH / scale;
+    }
+
+    const camX = Math.max(-220, otter.x - worldW * playerFrac);
+    const camY = Math.min(0, logicalH - worldH) * 0.45;
+    return { scale, worldW, worldH, camX, camY };
+  }
+
+  render(ctx, viewW, viewH, level, otter, bug, simTime, debugMode = false) {
+    const { scale, worldW, worldH, camX, camY } = this.computeCamera(viewW, viewH, otter, level);
+
+    const sx = this.shake > 0 ? (Math.random() - 0.5) * this.shake : 0;
+    const sy = this.shake > 0 ? (Math.random() - 0.5) * this.shake : 0;
+
+    ctx.save();
+    ctx.scale(scale, scale);
+    ctx.translate(sx, sy - camY);
+
+    // 1. Sky & San Francisco Parallax Backdrop (low contrast painterly clutter)
+    this._drawSkyAndParallax(ctx, camX, worldW, worldH, simTime, level);
+
+    // 2. World space
+    ctx.save();
+    ctx.translate(-camX, 0);
+
+    // Non-colliding roof decor behind platforms
+    this._drawDecor(ctx, level.decor, camX, worldW, 'back');
+
+    // Platforms & vault obstacles
+    this._drawPlatforms(ctx, level.platforms, camX, worldW);
+
+    // Moving scaffolds
+    this._drawMovingPlatforms(ctx, level.movingPlatforms, camX, worldW);
+
+    // Bounce pads (mint/cyan interactable rim)
+    this._drawBouncePads(ctx, level.bouncePads, camX, worldW, simTime);
+
+    // Grabbable ledges
+    this._drawLedges(ctx, level.ledges, camX, worldW);
+
+    // Crane swing hooks & cables
+    this._drawSwingHooks(ctx, level.swingHooks, camX, worldW, otter);
+
+    // Fast-drop grates
+    this._drawFastDropZones(ctx, level.fastDropZones, camX, worldW);
+
+    // Delivery Zone & waiting Cognition engineer
+    this._drawDeliveryZone(ctx, level.deliveryZone, level.decor, simTime);
+
+    // Pickups (Commits +100, Fixups +250)
+    this._drawPickups(ctx, level.pickups, camX, worldW, simTime);
+
+    // Actors
+    this._drawBug(ctx, bug, simTime);
+    this._drawOtter(ctx, otter, simTime);
+
+    // Particles & floating score popups
+    this._drawParticles(ctx);
+    this._drawPopups(ctx);
+
+    if (debugMode) {
+      this._drawDebugOverlay(ctx, level, otter, bug);
+    }
+
+    ctx.restore();
+    ctx.restore();
+  }
+
+  _drawSkyAndParallax(ctx, camX, worldW, worldH, simTime, level) {
+    const grad = ctx.createLinearGradient(0, -120, 0, Math.max(760, worldH));
+    grad.addColorStop(0, '#5ec7bd');
+    grad.addColorStop(0.55, '#8ad9cf');
+    grad.addColorStop(1, '#c3e9e1');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, -240, worldW, Math.max(1050, worldH + 400));
+
+    // Distant Golden Gate & Marin skyline from Artist Dooku's props
+    if (this.skylineFarImg) {
+      const tileW = this.skylineFarImg.width;
+      const tileH = this.skylineFarImg.height;
+      const offset = -((camX * 0.1) % tileW);
+      const y = 720 - tileH - 130;
+      for (let x = offset - tileW; x < worldW + tileW; x += tileW) {
+        ctx.drawImage(this.skylineFarImg, x, y);
+      }
+    }
+
+    // Mid-ground San Francisco buildings parallax
+    if (this.skylineMidImg) {
+      const tileW = this.skylineMidImg.width;
+      const tileH = this.skylineMidImg.height;
+      const offset = -((camX * 0.24) % tileW);
+      const y = 720 - tileH + 10;
+      for (let x = offset - tileW; x < worldW + tileW; x += tileW) {
+        ctx.drawImage(this.skylineMidImg, x, y);
+      }
+    }
+
+    // Painterly San Francisco fog ribbons
+    const fogShift = -(camX * 0.42 + simTime * 14) % 520;
+    ctx.fillStyle = 'rgba(225, 248, 245, 0.24)';
+    for (let x = fogShift - 520; x < worldW + 520; x += 520) {
+      ctx.beginPath();
+      ctx.ellipse(x + 260, 625, 310, 46, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  _drawDecor(ctx, decor, camX, worldW) {
+    for (const d of decor) {
+      if (d.x + (d.w || 80) < camX - 240 || d.x > camX + worldW + 240) continue;
+      if (d.kind === 'engineer_npc' || d.kind === 'laptop_prop' || d.kind === 'ci_glow') continue;
+
+      ctx.save();
+      if (d.kind === 'transamerica_pyramid') {
+        ctx.fillStyle = 'rgba(130, 148, 168, 0.45)';
+        ctx.beginPath();
+        ctx.moveTo(d.x + d.w * 0.5, d.y);
+        ctx.lineTo(d.x + d.w, d.y + d.h);
+        ctx.lineTo(d.x, d.y + d.h);
+        ctx.closePath();
+        ctx.fill();
+      } else if (d.kind === 'sutro_tower') {
+        ctx.strokeStyle = 'rgba(180, 108, 96, 0.48)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(d.x + d.w * 0.2, d.y + d.h);
+        ctx.lineTo(d.x + d.w * 0.5, d.y);
+        ctx.lineTo(d.x + d.w * 0.8, d.y + d.h);
+        ctx.stroke();
+      } else if (d.kind === 'tower_crane') {
+        ctx.strokeStyle = 'rgba(217, 119, 6, 0.5)';
+        ctx.lineWidth = 5;
+        ctx.strokeRect(d.x, d.y, Math.max(16, d.w), d.h);
+      } else if (d.kind === 'banner') {
+        ctx.fillStyle = 'rgba(45, 212, 191, 0.85)';
+        ctx.strokeStyle = SF_PALETTE.ink;
+        ctx.lineWidth = 3;
+        ctx.fillRect(d.x, d.y, Math.max(32, d.w), Math.max(40, d.h));
+        ctx.strokeRect(d.x, d.y, Math.max(32, d.w), Math.max(40, d.h));
+        if (d.label) {
+          ctx.fillStyle = '#042f2e';
+          ctx.font = 'bold 11px monospace';
+          ctx.fillText(d.label.slice(0, 12), d.x + 6, d.y + 22);
+        }
+      } else if (d.kind === 'water_tower') {
+        ctx.fillStyle = 'rgba(120, 92, 74, 0.55)';
+        ctx.fillRect(d.x, d.y, d.w, d.h);
+      } else {
+        ctx.fillStyle = 'rgba(72, 86, 104, 0.35)';
+        ctx.fillRect(d.x, d.y, Math.max(10, d.w), Math.max(10, d.h));
+      }
+      ctx.restore();
+    }
+  }
+
+  _drawPlatforms(ctx, platforms, camX, worldW) {
+    for (let i = 0; i < platforms.length; i++) {
+      const p = platforms[i];
+      if (p.x + p.w < camX - 100 || p.x > camX + worldW + 100) continue;
+
+      if (p.type === 'roof') {
+        if (this.propsImg && this.propsAtlas?.frames?.roof_mid) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(p.x, p.y, p.w, p.h + 140);
+          ctx.clip();
+          const tileW = 144;
+          const tileH = 216;
+          const variants = ['roof_mid', 'roof_mid_window', 'roof_mid_poster'];
+          for (let tx = p.x; tx < p.x + p.w; tx += tileW) {
+            const tileIdx = Math.floor((tx - p.x) / tileW);
+            const key =
+              tx === p.x
+                ? 'roof_cap_left'
+                : tx + tileW >= p.x + p.w
+                  ? 'roof_cap_right'
+                  : variants[(i + tileIdx) % variants.length];
+            this._drawProp(ctx, key, tx, p.y, tileW, tileH);
+          }
+          ctx.restore();
+        } else {
+          ctx.fillStyle = SF_PALETTE.roofBody;
+          ctx.fillRect(p.x, p.y, p.w, p.h + 140);
+          ctx.fillStyle = SF_PALETTE.roofTop;
+          ctx.fillRect(p.x, p.y, p.w, 18);
+          ctx.fillStyle = SF_PALETTE.roofTrim;
+          ctx.fillRect(p.x, p.y, p.w, 4);
+        }
+        ctx.strokeStyle = SF_PALETTE.ink;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(p.x, p.y, p.w, p.h + 140);
+      } else {
+        ctx.save();
+        if (p.tripped) ctx.globalAlpha = 0.45;
+        const spriteKey =
+          p.type === 'water_tower'
+            ? 'water_tower'
+            : p.type === 'ac_unit'
+              ? 'ac_unit'
+              : p.type === 'crate'
+                ? p.h > 80
+                  ? 'crate_large'
+                  : 'crate_small'
+                : 'duct_low';
+        if (!this._drawProp(ctx, spriteKey, p.x - 4, p.y - 4, p.w + 8, p.h + 6)) {
+          ctx.fillStyle = p.type === 'water_tower' ? '#8c6244' : p.type === 'ac_unit' ? '#64748b' : '#b45309';
+          ctx.fillRect(p.x, p.y, p.w, p.h);
+          ctx.strokeStyle = SF_PALETTE.ink;
+          ctx.lineWidth = 3;
+          ctx.strokeRect(p.x, p.y, p.w, p.h);
+        }
+        ctx.restore();
+      }
+    }
+  }
+
+  _drawMovingPlatforms(ctx, movingPlatforms, camX, worldW) {
+    for (const m of movingPlatforms) {
+      if (m.x + m.w < camX - 120 || m.x > camX + worldW + 120) continue;
+
+      // Suspension cables
+      ctx.strokeStyle = 'rgba(203, 213, 225, 0.5)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(m.x + 12, m.y);
+      ctx.lineTo(m.x + 12, 0);
+      ctx.moveTo(m.x + m.w - 12, m.y);
+      ctx.lineTo(m.x + m.w - 12, 0);
+      ctx.stroke();
+
+      ctx.fillStyle = '#0f766e';
+      ctx.fillRect(m.x, m.y, m.w, m.h);
+      ctx.fillStyle = SF_PALETTE.interactableGlow;
+      ctx.fillRect(m.x, m.y, m.w, 5);
+      ctx.strokeStyle = SF_PALETTE.ink;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(m.x, m.y, m.w, m.h);
+    }
+  }
+
+  _drawBouncePads(ctx, pads, camX, worldW, simTime) {
+    for (const b of pads) {
+      if (b.x + b.w < camX - 100 || b.x > camX + worldW + 100) continue;
+      const key = b.squash > 0.2 ? 'awning_bounce_squash' : 'awning_bounce';
+      if (!this._drawProp(ctx, key, b.x - 10, b.y - 6, b.w + 20, b.h + 36)) {
+        const pulse = 0.65 + 0.35 * Math.sin(simTime * 8);
+        const isMega = b.power_px_s <= -1340;
+        ctx.fillStyle = isMega ? '#06b6d4' : '#14b8a6';
+        ctx.beginPath();
+        ctx.roundRect(b.x - 4, b.y - 4, b.w + 8, b.h + 6, 6);
+        ctx.fill();
+        ctx.strokeStyle = SF_PALETTE.ink;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.strokeStyle = `rgba(94, 234, 212, ${pulse})`;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(b.x - 2, b.y - 5);
+        ctx.lineTo(b.x + b.w + 2, b.y - 5);
+        ctx.stroke();
+      }
+    }
+  }
+
+  _drawLedges(ctx, ledges, camX, worldW) {
+    for (const l of ledges) {
+      if (l.x + l.w < camX - 100 || l.x > camX + worldW + 100) continue;
+      ctx.fillStyle = '#0d9488';
+      ctx.fillRect(l.x, l.y, l.w, 14);
+      ctx.fillStyle = '#5eead4';
+      ctx.fillRect(l.x, l.y, l.w, 4);
+      ctx.strokeStyle = SF_PALETTE.ink;
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(l.x, l.y, l.w, 14);
+    }
+  }
+
+  _drawSwingHooks(ctx, hooks, camX, worldW, otter) {
+    for (const s of hooks) {
+      if (s.anchor.x < camX - 240 || s.anchor.x > camX + worldW + 240) continue;
+
+      const isActive = otter.state === 'swing' && otter.activeSwing === s;
+      const endX = isActive ? otter.x + otter.w * 0.5 : s.attach_point.x;
+      const endY = isActive ? otter.y + otter.h * 0.5 : s.attach_point.y;
+
+      // Crane cable
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(s.anchor.x, 0);
+      ctx.lineTo(s.anchor.x, s.anchor.y);
+      ctx.lineTo(endX, endY);
+      ctx.stroke();
+
+      // Grab ring with mint glow
+      ctx.fillStyle = '#2dd4bf';
+      ctx.strokeStyle = SF_PALETTE.ink;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(endX, endY, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Faint grab radius indicator
+      ctx.strokeStyle = 'rgba(45, 212, 191, 0.26)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.arc(s.attach_point.x, s.attach_point.y, s.trigger_radius_px || 85, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  }
+
+  _drawFastDropZones(ctx, zones, camX, worldW) {
+    for (const z of zones) {
+      if (z.x + z.w < camX - 150 || z.x > camX + worldW + 150) continue;
+      ctx.fillStyle = 'rgba(249, 115, 22, 0.25)';
+      ctx.fillRect(z.x, z.y, z.w, z.h);
+      ctx.strokeStyle = '#fb923c';
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(z.x, z.y, z.w, z.h);
+      ctx.fillStyle = '#fed7aa';
+      ctx.font = 'bold 12px monospace';
+      ctx.fillText('DROP v', z.x - 4, z.y - 8);
+    }
+  }
+
+  _drawDeliveryZone(ctx, dz, decor, simTime) {
+    if (!dz) return;
+    const pulse = 0.55 + 0.45 * Math.sin(simTime * 6);
+
+    // Green CI check glow
+    ctx.fillStyle = `rgba(45, 212, 191, ${0.14 + pulse * 0.14})`;
+    ctx.fillRect(dz.x, dz.y - 40, dz.w, dz.h + 40);
+
+    // Archway banner
+    ctx.fillStyle = '#0d9488';
+    ctx.strokeStyle = SF_PALETTE.ink;
+    ctx.lineWidth = 3;
+    ctx.fillRect(dz.x + 12, dz.y - 68, 220, 34);
+    ctx.strokeRect(dz.x + 12, dz.y - 68, 220, 34);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 14px monospace';
+    ctx.fillText('PR DELIVERY • PRIYA', dz.x + 28, dz.y - 46);
+
+    // Waiting Cognition engineer (Artist Dooku's animated sprite atlas, with fallback)
+    const engX = dz.x + 215;
+    const feetY = dz.y + dz.h;
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(engX - 72, feetY - 34, 52, 34);
+    ctx.strokeRect(engX - 72, feetY - 34, 52, 34);
+
+    // Laptop on desk
+    ctx.fillStyle = '#2dd4bf';
+    ctx.fillRect(engX - 64, feetY - 48, 28, 14);
+    ctx.strokeRect(engX - 64, feetY - 48, 28, 14);
+
+    if (this.engineerImg && this.engineerAtlas?.animations) {
+      const anim = this.engineerAtlas.animations[this.engineerAnim] || this.engineerAtlas.animations.idle;
+      const fps = anim.fps || 8;
+      const frameIdx = anim.loop
+        ? Math.floor(this.engineerAnimTime * fps) % anim.frames.length
+        : Math.min(anim.frames.length - 1, Math.floor(this.engineerAnimTime * fps));
+      const f = anim.frames[frameIdx];
+      const drawScale = 0.25; // 288x432 -> 72x108 px on rooftop
+      const anchorX = (this.engineerAtlas.anchor?.x || 144) * drawScale;
+      const anchorY = (this.engineerAtlas.anchor?.y || 412) * drawScale;
+      ctx.drawImage(
+        this.engineerImg,
+        f.x,
+        f.y,
+        f.w,
+        f.h,
+        engX - anchorX,
+        feetY - anchorY,
+        f.w * drawScale,
+        f.h * drawScale
+      );
+    } else {
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.roundRect(engX - 13, feetY - 56, 26, 36, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#d99a6c';
+      ctx.beginPath();
+      ctx.arc(engX, feetY - 68, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
+
+  _drawPickups(ctx, pickups, camX, worldW, simTime) {
+    for (const c of pickups) {
+      if (c.collected) continue;
+      if (c.x < camX - 60 || c.x > camX + worldW + 60) continue;
+
+      const bob = Math.sin(simTime * 6 + c.x * 0.02) * 5;
+      const isRisky = c.type === 'risky';
+      const drawSize = isRisky ? 40 : 32;
+      if (!this._drawProp(ctx, 'commit_pickup', c.x - drawSize * 0.5, c.y + bob - drawSize * 0.5, drawSize, drawSize)) {
+        const size = isRisky ? 14 : 11;
+        ctx.save();
+        ctx.translate(c.x, c.y + bob);
+        ctx.rotate(Math.PI * 0.25);
+        ctx.fillStyle = isRisky ? '#fbbf24' : '#2dd4bf';
+        ctx.strokeStyle = SF_PALETTE.ink;
+        ctx.lineWidth = 2.5;
+        ctx.fillRect(-size * 0.7, -size * 0.7, size * 1.4, size * 1.4);
+        ctx.strokeRect(-size * 0.7, -size * 0.7, size * 1.4, size * 1.4);
+        ctx.restore();
+      }
+    }
+  }
+
+  _drawOtter(ctx, otter, simTime) {
+    const cx = otter.x + otter.w * 0.5;
+    const feetY = otter.y + otter.h;
+
+    // Map gameplay state -> Artist Dooku's 15 otter animations
+    const stateMap = {
+      run: 'run',
+      jump: 'jump',
+      fall: 'fall',
+      vault: 'vault',
+      bounce: 'bounce',
+      ledge_hang: 'hang',
+      ledge_pull: 'pullup',
+      swing: 'swing',
+      fast_drop: 'fastdrop',
+      stumble: 'stumble',
+      delivered: 'celebrate',
+      caught: 'caught'
+    };
+    const animName = stateMap[otter.state] || 'run';
+    const animDef = this.spritesAtlas?.otter?.animations?.[animName];
+    const img = this.spriteImgs.get(`otter:${animName}`);
+    if (img && animDef) {
+      const [cw, ch] = this.spritesAtlas.otter.cell || [256, 256];
+      const [ax, ay] = this.spritesAtlas.otter.anchor || [128, 236];
+      const fps = animDef.fps || 12;
+      const rawIdx = Math.floor(simTime * fps);
+      const frameIdx = animDef.loop ? rawIdx % animDef.frames : Math.min(animDef.frames - 1, rawIdx % animDef.frames);
+      const scale = 0.34; // ~87px tall matching 1:1 beside Priya
+      ctx.save();
+      ctx.translate(cx, feetY);
+      ctx.scale(otter.squashX, otter.squashY);
+      ctx.drawImage(img, frameIdx * cw, 0, cw, ch, -ax * scale, -ay * scale, cw * scale, ch * scale);
+      ctx.restore();
+      return;
+    }
+
+    ctx.save();
+    ctx.translate(cx, feetY);
+    ctx.scale(otter.squashX, otter.squashY);
+
+    if (otter.state === 'stumble') {
+      ctx.rotate(-0.18 + Math.sin(simTime * 40) * 0.12);
+    } else if (otter.state === 'jump' || otter.state === 'bounce') {
+      ctx.rotate(-0.1);
+    } else if (otter.state === 'fast_drop') {
+      ctx.rotate(0.22);
+    }
+
+    ctx.strokeStyle = SF_PALETTE.ink;
+    ctx.lineWidth = 2.6;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+
+    // Tail
+    const tailWag = Math.sin(otter.runCycle * 1.8) * 0.2;
+    ctx.fillStyle = '#c85a17';
+    ctx.beginPath();
+    ctx.ellipse(-20, -16, 14, 5.5, -0.25 + tailWag, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Legs
+    const stride = otter.onGround ? Math.sin(otter.runCycle * 2.2) * 11 : 7;
+    ctx.strokeStyle = '#9a4312';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(-5, -14);
+    ctx.lineTo(-5 + stride, -2);
+    ctx.moveTo(6, -14);
+    ctx.lineTo(6 - stride, -2);
+    ctx.stroke();
+
+    // Official orange Devin otter body
+    ctx.strokeStyle = SF_PALETTE.ink;
+    ctx.lineWidth = 2.6;
+    ctx.fillStyle = '#ea6e1f';
+    ctx.beginPath();
+    ctx.roundRect(-14, -40, 28, 30, 11);
+    ctx.fill();
+    ctx.stroke();
+
+    // White belly patch
+    ctx.fillStyle = '#fff5e6';
+    ctx.beginPath();
+    ctx.ellipse(3, -24, 7.5, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Glowing PR Parcel tucked under arm!
+    ctx.fillStyle = '#2dd4bf';
+    ctx.fillRect(3, -32, 18, 13);
+    ctx.strokeRect(3, -32, 18, 13);
+    ctx.fillStyle = '#042f2e';
+    ctx.font = 'bold 8px monospace';
+    ctx.fillText('PR', 6, -23);
+
+    // Head
+    ctx.fillStyle = '#ea6e1f';
+    ctx.beginPath();
+    ctx.arc(2, -49, 14, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Ears
+    ctx.beginPath();
+    ctx.arc(-9, -58, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(11, -58, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // White muzzle
+    ctx.fillStyle = '#fff8ee';
+    ctx.beginPath();
+    ctx.ellipse(7, -46, 8.5, 5.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Nose & Eye
+    ctx.fillStyle = SF_PALETTE.ink;
+    ctx.beginPath();
+    ctx.ellipse(11, -48, 3, 2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(6, -52, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  _drawBug(ctx, bug, simTime) {
+    const animName = bug.snapTimer > 0 ? 'tackle' : 'run';
+    const animDef = this.spritesAtlas?.bug?.animations?.[animName];
+    const img = this.spriteImgs.get(`bug:${animName}`);
+    if (img && animDef) {
+      const [cw, ch] = this.spritesAtlas.bug.cell || [512, 320];
+      const [ax, ay] = this.spritesAtlas.bug.anchor || [256, 300];
+      const fps = animDef.fps || 14;
+      const frameIdx = Math.floor(simTime * fps) % animDef.frames;
+      const scale = 0.34;
+      ctx.save();
+      ctx.translate(bug.x, bug.y + 46);
+      ctx.drawImage(img, frameIdx * cw, 0, cw, ch, -ax * scale, -ay * scale, cw * scale, ch * scale);
+      ctx.restore();
+      return;
+    }
+
+    ctx.save();
+    ctx.translate(bug.x, bug.y + 22);
+    ctx.strokeStyle = SF_PALETTE.ink;
+    ctx.lineWidth = 2.6;
+
+    // Orange warning glow
+    const glow = 0.22 + 0.14 * Math.sin(simTime * 18);
+    ctx.fillStyle = `rgba(249, 115, 22, ${glow})`;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 52, 36, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Tiny keyboard-key legs!
+    for (let i = -2; i <= 2; i += 1) {
+      const step = Math.sin(simTime * 28 + i * 1.4) * 7;
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(i * 13 - 4 + step * 0.4, 18, 9, 9);
+      ctx.strokeRect(i * 13 - 4 + step * 0.4, 18, 9, 9);
+    }
+
+    // Shiny dark shell
+    ctx.fillStyle = '#1e1b2e';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 38, 25, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Orange warning ridges
+    ctx.strokeStyle = '#f97316';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(-8, -2, 20, -0.8, 0.8);
+    ctx.stroke();
+
+    // Error-dialog eyes
+    ctx.fillStyle = '#f43f5e';
+    ctx.strokeStyle = SF_PALETTE.ink;
+    ctx.lineWidth = 2;
+    ctx.fillRect(12, -13, 14, 11);
+    ctx.strokeRect(12, -13, 14, 11);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 9px monospace';
+    ctx.fillText('!', 17, -4);
+
+    // Snapping mandibles
+    const snap = Math.abs(Math.sin(simTime * (bug.snapTimer > 0 ? 34 : 18))) * 8;
+    ctx.strokeStyle = '#fb923c';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(33, 3);
+    ctx.lineTo(48, -3 - snap);
+    ctx.moveTo(33, 10);
+    ctx.lineTo(48, 15 + snap);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  _drawParticles(ctx) {
+    for (const p of this.particles) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  _drawPopups(ctx) {
+    ctx.font = 'bold 14px monospace';
+    ctx.textAlign = 'center';
+    for (const pop of this.popups) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, pop.life / pop.maxLife);
+      ctx.fillStyle = SF_PALETTE.ink;
+      ctx.fillText(pop.text, pop.x + 2, pop.y + 2);
+      ctx.fillStyle = pop.color;
+      ctx.fillText(pop.text, pop.x, pop.y);
+      ctx.restore();
+    }
+    ctx.textAlign = 'left';
+  }
+
+  _drawDebugOverlay(ctx, level, otter, bug) {
+    ctx.save();
+    ctx.strokeStyle = '#22c55e';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(otter.x, otter.y, otter.w, otter.h);
+    ctx.strokeStyle = '#ef4444';
+    ctx.strokeRect(bug.x - 36, bug.y, 72, 46);
+    if (level.deliveryZone) {
+      const d = level.deliveryZone;
+      ctx.strokeStyle = '#38bdf8';
+      ctx.strokeRect(d.x, d.y, d.w, d.h);
+    }
+    ctx.restore();
+  }
+}

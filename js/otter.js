@@ -1,0 +1,385 @@
+import { PHYSICS } from './config.js';
+import { sound } from './audio.js';
+
+export class OtterPlayer {
+  constructor() {
+    this.w = 40;
+    this.h = 30;
+    this.reset({ x: 80, feet_y: 627 }, 350);
+  }
+
+  reset(spawn, startSpeed = 350) {
+    this.w = 40;
+    this.h = 30;
+    this.x = spawn.x;
+    this.y = spawn.feet_y - this.h;
+    this.vx = startSpeed;
+    this.vy = 0;
+
+    this.state = 'run'; // run | jump | fall | vault | bounce | ledge_hang | ledge_pull | swing | fast_drop | stumble | delivered | caught
+    this.onGround = true;
+    this.coyoteTimer = 0;
+    this.jumpBufferTimer = 0;
+    this.jumpHoldTimer = 0;
+    this.stumbleTimer = 0;
+    this.speedBoostTimer = 0;
+    this.vaultTimer = 0;
+    this.ledgeHangTimer = 0;
+    this.ledgePullTimer = 0;
+    this.activeLedge = null;
+    this.ledgeTargetX = 0;
+    this.ledgeTargetY = 0;
+
+    this.activeSwing = null;
+    this.swingAngle = 0;
+    this.swingTimer = 0;
+
+    this.hitsTaken = 0;
+    this.chainCount = 0;
+    this.runCycle = 0;
+    this.squashX = 1;
+    this.squashY = 1;
+    this.ridingPlatform = null;
+  }
+
+  triggerStumble() {
+    if (this.stumbleTimer > 0.15) return false;
+    this.stumbleTimer = PHYSICS.stumbleDuration;
+    this.speedBoostTimer = 0;
+    this.hitsTaken += 1;
+    this.chainCount = 0;
+    this.state = 'stumble';
+    this.squashX = 1.25;
+    this.squashY = 0.78;
+    sound.stumble();
+    return true;
+  }
+
+  update(dt, simTime, input, level, callbacks) {
+    if (this.state === 'delivered' || this.state === 'caught') return;
+
+    const meta = level.meta;
+    const gravity = meta.gravity_px_s2 || 2400;
+    const jumpVel = meta.jump?.velocity_px_s || -980;
+    const holdMult = meta.jump?.hold_multiplier || 1.08;
+    const coyoteMax = meta.jump?.coyote_s || 0.1;
+    const bufferMax = meta.jump?.buffer_s || 0.12;
+
+    const actionPressed = input.consumeActionPress();
+    const dropPressed = input.consumeDropPress();
+
+    if (actionPressed) {
+      this.jumpBufferTimer = bufferMax;
+    } else {
+      this.jumpBufferTimer = Math.max(0, this.jumpBufferTimer - dt);
+    }
+
+    if (this.onGround) {
+      this.coyoteTimer = coyoteMax;
+    } else {
+      this.coyoteTimer = Math.max(0, this.coyoteTimer - dt);
+    }
+
+    this.stumbleTimer = Math.max(0, this.stumbleTimer - dt);
+    this.speedBoostTimer = Math.max(0, this.speedBoostTimer - dt);
+    this.vaultTimer = Math.max(0, this.vaultTimer - dt);
+
+    // Relax squash/stretch back to 1
+    this.squashX += (1 - this.squashX) * Math.min(1, dt * 14);
+    this.squashY += (1 - this.squashY) * Math.min(1, dt * 14);
+
+    let targetSpeed = level.getTargetSpeedAtX(this.x);
+    if (this.stumbleTimer > 0) {
+      targetSpeed *= PHYSICS.stumbleSpeedFactor;
+    } else if (this.speedBoostTimer > 0) {
+      targetSpeed += PHYSICS.bounceSpeedBoost;
+    }
+
+    // 1. SWING STATE
+    if (this.state === 'swing' && this.activeSwing) {
+      const hook = this.activeSwing;
+      this.swingTimer += dt;
+      this.swingAngle += PHYSICS.swingAngularSpeed * dt;
+
+      const L = hook.cable_length_px || 160;
+      const cx = hook.anchor.x + Math.sin(this.swingAngle) * L;
+      const cy = hook.anchor.y + Math.cos(this.swingAngle) * L;
+      this.x = cx - this.w * 0.5;
+      this.y = cy - this.h * 0.5;
+
+      const nearRelease =
+        this.x >= (hook.release_hint_x - 70) ||
+        this.swingAngle >= 0.72 ||
+        (actionPressed && this.swingTimer > 0.12);
+
+      if (nearRelease) {
+        this.activeSwing = null;
+        this.state = 'jump';
+        this.vx = Math.max(targetSpeed + PHYSICS.swingReleaseVxBoost, 480);
+        this.vy = PHYSICS.swingReleaseVy;
+        this.speedBoostTimer = 0.65;
+        this.squashX = 0.85;
+        this.squashY = 1.22;
+        this.chainCount += 1;
+        sound.jump();
+        callbacks.onCleanMove?.('SWING!', 'swing', this.x, this.y);
+      }
+      return;
+    }
+
+    // 2. LEDGE HANG STATE
+    if (this.state === 'ledge_hang' && this.activeLedge) {
+      this.ledgeHangTimer += dt;
+      this.vx = 0;
+      this.vy = 0;
+
+      // Jump/tap (or buffered/held) pulls otter cleanly up and forward!
+      if (actionPressed || this.jumpBufferTimer > 0 || this.ledgeHangTimer > 0.18) {
+        const l = this.activeLedge;
+        this.activeLedge = null;
+        this.jumpBufferTimer = 0;
+        this.state = 'jump';
+        this.x = l.x + 8;
+        this.y = l.y - this.h - 4;
+        this.vx = targetSpeed * 1.06;
+        this.vy = jumpVel * 0.88;
+        this.onGround = false;
+        this.squashX = 0.84;
+        this.squashY = 1.24;
+        this.chainCount += 1;
+        sound.mantle();
+        callbacks.onCleanMove?.('LEDGE VAULT!', 'ledge', this.x, this.y);
+      }
+      return;
+    }
+
+    // Smooth horizontal velocity
+    this.vx += (targetSpeed - this.vx) * Math.min(1, dt * 8.5);
+
+    // Carry horizontal delta if standing on moving scaffold
+    if (this.onGround && this.ridingPlatform) {
+      this.x += this.ridingPlatform.x - this.ridingPlatform.prevX;
+    }
+    this.ridingPlatform = null;
+
+    // 3. FAST-DROP input
+    if (!this.onGround && (dropPressed || input.dropHeld)) {
+      this.vy = Math.max(this.vy, PHYSICS.fastFallVelocity);
+      this.state = 'fast_drop';
+      this.squashX = 0.8;
+      this.squashY = 1.25;
+    }
+
+    // 4. CHECK SWING HOOK GRAB (context action on Space/tap or auto-grab near apex)
+    if (!this.onGround) {
+      for (const hook of level.swingHooks) {
+        if (simTime - hook.usedAt < 1.2) continue;
+        const px = this.x + this.w * 0.5;
+        const py = this.y + this.h * 0.5;
+        const dx = px - hook.attach_point.x;
+        const dy = py - hook.attach_point.y;
+        const radius = (hook.trigger_radius_px || 85) + 18;
+        if (dx * dx + dy * dy <= radius * radius && (actionPressed || input.actionHeld || this.jumpBufferTimer > 0)) {
+          hook.usedAt = simTime;
+          this.activeSwing = hook;
+          this.state = 'swing';
+          this.swingTimer = 0;
+          this.swingAngle = Math.atan2(px - hook.anchor.x, Math.max(20, py - hook.anchor.y));
+          this.swingAngle = Math.max(-0.85, Math.min(0.15, this.swingAngle));
+          this.jumpBufferTimer = 0;
+          sound.climb();
+          callbacks.onSpark?.(hook.attach_point.x, hook.attach_point.y, '#2dd4bf');
+          return;
+        }
+      }
+    }
+
+    // 5. JUMP EXECUTION (coyote + buffer)
+    if (this.jumpBufferTimer > 0 && this.coyoteTimer > 0) {
+      this.vy = jumpVel;
+      this.onGround = false;
+      this.coyoteTimer = 0;
+      this.jumpBufferTimer = 0;
+      this.jumpHoldTimer = 0.16;
+      this.state = 'jump';
+      this.squashX = 0.82;
+      this.squashY = 1.24;
+      sound.jump();
+      callbacks.onDust?.(this.x + this.w * 0.5, this.y + this.h);
+    }
+
+    // Hold-jump boost (up to hold_multiplier 1.08) or early release cut
+    if (this.jumpHoldTimer > 0) {
+      this.jumpHoldTimer -= dt;
+      if (input.actionHeld && this.vy < 0) {
+        // Slightly sustain upward lift so hold jump matches Luke's 1.08x envelope
+        this.vy -= gravity * (holdMult - 1) * 1.45 * dt;
+      } else if (!input.actionHeld && this.vy < -280) {
+        this.vy *= Math.pow(PHYSICS.jumpCutMultiplier, dt * 16);
+        this.jumpHoldTimer = 0;
+      }
+    }
+
+    const prevX = this.x;
+    const prevBottom = this.y + this.h;
+
+    this.x += this.vx * dt;
+    this.vy += gravity * dt;
+    this.y += this.vy * dt;
+
+    this.onGround = false;
+
+    // 6. BOUNCE PADS (checked before static platforms so awnings always launch crisply!)
+    for (const pad of level.bouncePads) {
+      if (simTime - pad.lastTriggeredAt < 0.25) continue;
+      const overlapX = this.x + this.w > pad.x - 10 && this.x < pad.x + pad.w + 10;
+      const overlapY = this.y + this.h >= pad.y - 8 && this.y <= pad.y + pad.h + 14;
+      if (overlapX && overlapY && this.vy >= -120) {
+        pad.lastTriggeredAt = simTime;
+        this.y = pad.y - this.h - 2;
+        this.vy = pad.power_px_s || -1300;
+        this.onGround = false;
+        this.speedBoostTimer = 0.45;
+        this.state = 'bounce';
+        this.squashX = 0.76;
+        this.squashY = 1.32;
+        this.chainCount += 1;
+        sound.boost();
+        callbacks.onCleanMove?.('BOUNCE!', 'bounce', pad.x + pad.w * 0.5, pad.y);
+        callbacks.onSpark?.(pad.x + pad.w * 0.5, pad.y, '#5eead4');
+        break;
+      }
+    }
+
+    // 7. LEDGE CATCHES
+    if (!this.onGround && this.state !== 'bounce') {
+      for (const l of level.ledges) {
+        if (simTime - l.usedAt < 0.7) continue;
+        const nearX = this.x + this.w >= l.x - 16 && this.x <= l.x + l.w + 14;
+        const nearY = this.y + this.h >= l.y - 16 && this.y <= l.y + 34;
+        if (nearX && nearY && this.vy >= -160) {
+          l.usedAt = simTime;
+          this.activeLedge = l;
+          this.state = 'ledge_hang';
+          this.ledgeHangTimer = 0;
+          this.x = l.x - 6;
+          this.y = l.y - 6;
+          this.vy = 0;
+          sound.climb();
+          callbacks.onSpark?.(l.x + l.w * 0.5, l.y, '#2dd4bf');
+          return;
+        }
+      }
+    }
+
+    // 8. STATIC PLATFORMS & VAULT OBSTACLES
+    for (const p of level.platforms) {
+      const horizOverlap = this.x + this.w > p.x + 2 && this.x < p.x + p.w - 2;
+
+      // Top landing
+      const landedTop =
+        horizOverlap &&
+        this.vy >= 0 &&
+        prevBottom <= p.y + 22 &&
+        this.y + this.h >= p.y;
+
+      if (landedTop) {
+        this.y = p.y - this.h;
+        this.vy = 0;
+        this.onGround = true;
+
+        if (p.isVaultObstacle && !p.vaultAwarded) {
+          p.vaultAwarded = true;
+          this.vaultTimer = 0.24;
+          this.state = 'vault';
+          this.chainCount += 1;
+          callbacks.onCleanMove?.('VAULT!', 'vault', p.x + p.w * 0.5, p.y);
+        } else if (this.state === 'jump' || this.state === 'fall' || this.state === 'bounce' || this.state === 'fast_drop') {
+          this.squashX = 1.2;
+          this.squashY = 0.82;
+          this.state = this.stumbleTimer > 0 ? 'stumble' : 'run';
+          callbacks.onDust?.(this.x + this.w * 0.5, p.y);
+        }
+        continue;
+      }
+
+      // Vault obstacle side collision -> stumble (never traps the player!)
+      if (p.isVaultObstacle && !p.tripped) {
+        const hitBody =
+          this.x + this.w > p.x + 4 &&
+          this.x < p.x + p.w - 4 &&
+          this.y + this.h > p.y + 10 &&
+          this.y < p.y + p.h;
+        if (hitBody) {
+          p.tripped = true;
+          if (this.triggerStumble()) {
+            callbacks.onStumble?.(p.x, p.y);
+          }
+        }
+      }
+
+      // Clean vault bonus when jumping directly over a vault obstacle without touching it
+      if (p.isVaultObstacle && !p.tripped && !p.vaultAwarded) {
+        if (prevX <= p.x + p.w && this.x > p.x + p.w && this.y + this.h <= p.y + 8) {
+          p.vaultAwarded = true;
+          this.chainCount += 1;
+          callbacks.onCleanMove?.('CLEAN VAULT!', 'vault', p.x + p.w * 0.5, p.y - 16);
+        }
+      }
+    }
+
+    // 9. MOVING PLATFORMS (scaffold)
+    for (const m of level.movingPlatforms) {
+      const horizOverlap = this.x + this.w > m.x + 2 && this.x < m.x + m.w - 2;
+      const landedTop =
+        horizOverlap &&
+        this.vy >= 0 &&
+        prevBottom <= m.y + 22 &&
+        this.y + this.h >= m.y;
+
+      if (landedTop) {
+        this.y = m.y - this.h;
+        this.vy = 0;
+        this.onGround = true;
+        this.ridingPlatform = m;
+        if (this.state !== 'run' && this.state !== 'stumble') {
+          this.state = this.stumbleTimer > 0 ? 'stumble' : 'run';
+          callbacks.onDust?.(this.x + this.w * 0.5, m.y);
+        }
+      }
+    }
+
+    // 10. FAST-DROP ZONES (bonus when fast-dropping through)
+    for (const z of level.fastDropZones) {
+      if (z.awarded) continue;
+      const inZone =
+        this.x + this.w > z.x &&
+        this.x < z.x + z.w + 90 &&
+        this.y + this.h > z.y &&
+        this.y < z.y + z.h + 80;
+      if (inZone && (this.state === 'fast_drop' || input.dropHeld)) {
+        z.awarded = true;
+        this.chainCount += 1;
+        callbacks.onCleanMove?.('FAST DROP!', 'vault', this.x, this.y);
+      }
+    }
+
+    // Airborne state updates
+    if (!this.onGround) {
+      if (this.state !== 'bounce' && this.state !== 'fast_drop') {
+        this.state = this.vy < 0 ? 'jump' : 'fall';
+      }
+    } else if (this.stumbleTimer <= 0 && this.vaultTimer <= 0) {
+      this.state = 'run';
+    }
+
+    // Pit fall check
+    if (this.y > 785) {
+      this.state = 'caught';
+      callbacks.onPitFall?.();
+      return;
+    }
+
+    this.runCycle += dt * (this.vx / 24);
+  }
+}
