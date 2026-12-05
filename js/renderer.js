@@ -64,11 +64,10 @@ export class GameRenderer {
         } catch {}
       })(),
       (async () => {
-        this.skylineFarImg = (await this._loadImage('assets/props/skyline_far_wide.png')) ||
-          (await this._loadImage('assets/props/skyline_far.png'));
+        this.skylineFarImg = await this._loadImage('assets/props/skyline_far_wide.webp');
       })(),
       (async () => {
-        this.skylineMidImg = await this._loadImage('assets/props/skyline_mid.png');
+        this.skylineMidImg = await this._loadImage('assets/props/skyline_mid.webp');
       })()
     ]);
   }
