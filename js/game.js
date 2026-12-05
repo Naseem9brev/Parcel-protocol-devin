@@ -194,6 +194,7 @@ function resetRunEntities() {
 }
 
 let assetsReadyPromise = null;
+let assetsReady = false;
 let startPending = false;
 let rooftopLoadProgress = 0;
 
@@ -207,8 +208,9 @@ function setRooftopLoadProgress(ratio) {
 
 async function startRunWithCountdown(instant = false) {
   sound.unlock();
-  if (!level && assetsReadyPromise) {
-    if (startPending) return;
+  if (startPending) return;
+  if (!assetsReady) {
+    if (!assetsReadyPromise) return;
     startPending = true;
     els.btnStartRun.textContent = 'Loading rooftops...';
     els.rooftopLoadWrap?.classList.remove('hidden');
@@ -218,7 +220,8 @@ async function startRunWithCountdown(instant = false) {
     els.btnStartRun.textContent = 'Press Space / Tap to Start';
     startPending = false;
   }
-  if (!level) return;
+  if (!assetsReady || !level) return;
+  if (mode !== 'delivery_card' && mode !== 'result' && mode !== 'paused') return;
   resetRunEntities();
   if (instant) {
     // Fast retry (< 1s) right into action
@@ -568,7 +571,10 @@ async function init() {
     level = await loadSanFranciscoLevel();
     setRooftopLoadProgress(0.14);
     await renderer.loadAssets((r) => setRooftopLoadProgress(0.14 + r * 0.86));
-    resetRunEntities();
+    assetsReady = true;
+    if (mode === 'cinematic' || mode === 'delivery_card') {
+      resetRunEntities();
+    }
     cinematic.allowStreamRemaining();
   })();
 
