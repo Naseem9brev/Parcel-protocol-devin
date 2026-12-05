@@ -195,8 +195,8 @@ export class GameRenderer {
     ctx.scale(scale, scale);
     ctx.translate(sx, sy - camY);
 
-    // 1. Sky & San Francisco Parallax Backdrop (low contrast painterly clutter)
-    this._drawSkyAndParallax(ctx, camX, worldW, worldH, simTime, level);
+    // 1. Sky & San Francisco Parallax Backdrop (fills full viewport edge-to-edge on portrait phones)
+    this._drawSkyAndParallax(ctx, camX, camY, worldW, worldH, simTime, level);
 
     // 2. World space
     ctx.save();
@@ -245,13 +245,16 @@ export class GameRenderer {
     ctx.restore();
   }
 
-  _drawSkyAndParallax(ctx, camX, worldW, worldH, simTime, level) {
-    const grad = ctx.createLinearGradient(0, -120, 0, Math.max(760, worldH));
-    grad.addColorStop(0, '#5ec7bd');
-    grad.addColorStop(0.55, '#8ad9cf');
-    grad.addColorStop(1, '#c3e9e1');
+  _drawSkyAndParallax(ctx, camX, camY, worldW, worldH, simTime, level) {
+    const topY = Math.min(-240, camY - 80);
+    const botY = Math.max(960, camY + worldH + 120);
+    const grad = ctx.createLinearGradient(0, topY, 0, botY);
+    grad.addColorStop(0, '#4bb9ae');
+    grad.addColorStop(0.45, '#7ad1c7');
+    grad.addColorStop(0.75, '#b6e3dc');
+    grad.addColorStop(1, '#1e293b');
     ctx.fillStyle = grad;
-    ctx.fillRect(0, -240, worldW, Math.max(1050, worldH + 400));
+    ctx.fillRect(0, topY, worldW, botY - topY);
 
     // Distant Golden Gate & Marin skyline from Artist Dooku's props
     if (this.skylineFarImg) {
@@ -264,7 +267,7 @@ export class GameRenderer {
       }
     }
 
-    // Mid-ground San Francisco buildings parallax
+    // Mid-ground San Francisco buildings parallax (extend down to cover portrait bottom)
     if (this.skylineMidImg) {
       const tileW = this.skylineMidImg.width;
       const tileH = this.skylineMidImg.height;
@@ -272,6 +275,10 @@ export class GameRenderer {
       const y = 720 - tileH + 10;
       for (let x = offset - tileW; x < worldW + tileW; x += tileW) {
         ctx.drawImage(this.skylineMidImg, x, y);
+      }
+      if (botY > 730) {
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(0, 720, worldW, botY - 720);
       }
     }
 
@@ -339,10 +346,11 @@ export class GameRenderer {
       if (p.x + p.w < camX - 100 || p.x > camX + worldW + 100) continue;
 
       if (p.type === 'roof') {
+        const roofDrawH = p.h + 520;
         if (this.propsImg && this.propsAtlas?.frames?.roof_mid) {
           ctx.save();
           ctx.beginPath();
-          ctx.rect(p.x, p.y, p.w, p.h + 140);
+          ctx.rect(p.x, p.y, p.w, roofDrawH);
           ctx.clip();
           const tileW = 144;
           const tileH = 216;
@@ -356,11 +364,14 @@ export class GameRenderer {
                   ? 'roof_cap_right'
                   : variants[(i + tileIdx) % variants.length];
             this._drawProp(ctx, key, tx, p.y, tileW, tileH);
+            // Extend inked building facade downward so tall portrait viewports look grounded
+            this._drawProp(ctx, 'wall_fill', tx, p.y + tileH - 12, tileW, tileH);
+            this._drawProp(ctx, 'wall_fill', tx, p.y + tileH * 2 - 24, tileW, tileH);
           }
           ctx.restore();
         } else {
           ctx.fillStyle = SF_PALETTE.roofBody;
-          ctx.fillRect(p.x, p.y, p.w, p.h + 140);
+          ctx.fillRect(p.x, p.y, p.w, roofDrawH);
           ctx.fillStyle = SF_PALETTE.roofTop;
           ctx.fillRect(p.x, p.y, p.w, 18);
           ctx.fillStyle = SF_PALETTE.roofTrim;
@@ -368,7 +379,7 @@ export class GameRenderer {
         }
         ctx.strokeStyle = SF_PALETTE.ink;
         ctx.lineWidth = 3;
-        ctx.strokeRect(p.x, p.y, p.w, p.h + 140);
+        ctx.strokeRect(p.x, p.y, p.w, roofDrawH);
       } else {
         ctx.save();
         if (p.tripped) ctx.globalAlpha = 0.45;

@@ -7,7 +7,7 @@
     "render_hint": "draw 2x sprites at 1.4x for crisp pixels at 1x logical size; parallax strips at 1.0x",
     "authority": "level JSON geometry and collision win everywhere; art collision hints are visual guidance only, deltas listed in reconciliation_notes",
     "counts": {
-      "bindings": 273,
+      "bindings": 275,
       "reconciliation_notes": 29
     }
   },
@@ -4195,14 +4195,29 @@
       "alt_sprites": [],
       "anchor": {
         "x": -400,
-        "y": 0,
+        "y": 120,
         "align": "top_left"
       },
       "scale": 1.0,
       "flip": false,
       "layer": "far_skyline",
       "parallax": 0.18,
-      "note": "tile x across the whole run; 320px tall so its base sits at world y=320 (hills + bridge = the Golden Gate layer); anchors Transamerica/Sutro/Coit greybox silhouettes which have NO sprite in this atlas -- keep engine-drawn"
+      "note": "tile x across the whole run; 320px tall so its base sits at world y=440 (hills + bridge = the Golden Gate layer), overlapping the mid skyline building tops so no flat band shows between the layers; anchors Transamerica/Sutro/Coit greybox silhouettes which have NO sprite in this atlas -- keep engine-drawn"
+    },
+    {
+      "entity": "parallax_strip_mid_b",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 112,
+        "y": 300,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "parallax": 0.38,
+      "note": "sliver fill: same strip offset half a tile (512 art px) and drawn UNDER parallax_strip_mid; column scan of the sprite shows the two copies' building gaps never align, so no flat sky column reaches the roof line"
     },
     {
       "entity": "parallax_strip_mid",
@@ -4248,6 +4263,21 @@
       "layer": "fog",
       "parallax": 0.5,
       "note": "second fog strip, half-tile x offset and 32px higher for drift parallax; tile x; same fog layer as fog_layer_a"
+    },
+    {
+      "entity": "parallax_strip_fog_hi",
+      "sprite": "fog_layer_a",
+      "alt_sprites": [],
+      "anchor": {
+        "x": -144,
+        "y": 500,
+        "align": "bottom_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "fog",
+      "parallax": 0.5,
+      "note": "high fog strip bottom-aligned at world y=500 (quarter-tile x offset): haze filling the band between the far skyline base (440) and the mid skyline building tops (~435-560); manifest says draw between the skyline layers"
     },
     {
       "entity": "crane_arm_1",

@@ -617,24 +617,23 @@ kbd,
 
 @media (max-width: 680px) {
   .hud {
-    padding: 6px 8px;
+    padding: 6px 6px;
     gap: 4px;
     flex-wrap: nowrap;
   }
 
-  .hud-progress-pill {
+  .hud-group {
+    gap: 4px;
+  }
+
+  .hud-progress-pill,
+  .hud-stage-pill {
     display: none;
   }
 
   .hud-pill {
     padding: 3px 6px;
     min-width: 44px;
-  }
-
-  .hud-stage-pill {
-    max-width: 112px;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .hud-value {
@@ -644,6 +643,11 @@ kbd,
 
   .bug-meter-track {
     width: 46px;
+  }
+
+  .hud-btn {
+    padding: 5px 8px;
+    font-size: 11px;
   }
 
   .controls-grid {
