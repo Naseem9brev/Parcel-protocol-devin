@@ -190,8 +190,20 @@ function resetRunEntities() {
   syncHud();
 }
 
-function startRunWithCountdown(instant = false) {
+let assetsReadyPromise = null;
+let startPending = false;
+
+async function startRunWithCountdown(instant = false) {
   sound.unlock();
+  if (!level && assetsReadyPromise) {
+    if (startPending) return;
+    startPending = true;
+    els.btnStartRun.textContent = 'Loading rooftops...';
+    await assetsReadyPromise;
+    els.btnStartRun.textContent = 'Start Delivery (Space / Tap)';
+    startPending = false;
+  }
+  if (!level) return;
   resetRunEntities();
   if (instant) {
     // Fast retry (< 1s) right into action
@@ -487,20 +499,25 @@ async function init() {
   updateMuteButton();
   refreshCardStats();
 
-  level = await loadSanFranciscoLevel();
-  await Promise.all([cinematic.load(), renderer.loadAssets()]);
-  resetRunEntities();
-
-  // Always play opening cinematic on first load (with persistent Skip);
-  // allow ?skipCinematic=1 toggle for fast dev testing.
+  // Start rendering loop immediately so the loading state & Skip are live from frame 1,
+  // and panel 1 shows as soon as it decodes without waiting on rooftop sprite atlases.
   if (FORCE_SKIP_CINEMATIC) {
     setMode('delivery_card');
   } else {
     cinematic.reset();
     setMode('cinematic');
   }
-
   window.requestAnimationFrame(frame);
+
+  // Load panel 1 independently first, while level + gameplay assets load in parallel.
+  const cinematicPromise = cinematic.load();
+  assetsReadyPromise = (async () => {
+    level = await loadSanFranciscoLevel();
+    await renderer.loadAssets();
+    resetRunEntities();
+  })();
+
+  await Promise.all([cinematicPromise, assetsReadyPromise]);
 }
 
 init().catch((err) => {

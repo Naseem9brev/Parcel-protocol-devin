@@ -6,7 +6,12 @@ export class OpeningCinematic {
     this.panels = [];
     this.totalDuration = 24.5;
     this.images = new Map();
+    this.failedIds = new Set();
     this.loaded = false;
+    this.panel1Ready = false;
+    this.lateWaitTimer = 0;
+    this.waitingForNextPanel = false;
+    this.loadingAnimTime = 0;
     this.reset();
   }
 
@@ -49,18 +54,29 @@ export class OpeningCinematic {
       return new Promise((resolve) => {
         const img = new Image();
         img.onload = () => {
-          this.images.set(p.id, img);
+          const finish = () => {
+            this.images.set(p.id, img);
+            resolve();
+          };
+          if (typeof img.decode === 'function') {
+            img.decode().then(finish, finish);
+          } else {
+            finish();
+          }
+        };
+        img.onerror = () => {
+          this.failedIds.add(p.id);
           resolve();
         };
-        img.onerror = () => resolve();
         img.src = p.src;
       });
     };
 
-    // Load only panel 1 up front so first paint is fast and the game never waits on panels 2–7.
+    // Wait for panel 1 to load and decode up front; panels 2–7 stream once panel 1 starts.
     if (this.panels.length > 0) {
       await this._loadPanel(this.panels[0]);
     }
+    this.panel1Ready = true;
     this.loaded = true;
   }
 
@@ -76,17 +92,46 @@ export class OpeningCinematic {
     this.time = 0;
     this.finished = false;
     this._lastPanelIdx = -1;
+    this.lateWaitTimer = 0;
+    this.waitingForNextPanel = false;
+    this.loadingAnimTime = 0;
   }
 
   skip() {
     this.finished = true;
     this.time = this.totalDuration;
+    this.waitingForNextPanel = false;
   }
 
   update(dt) {
     if (this.finished) return;
+    this.loadingAnimTime += dt;
+
+    // Hold on loading state until panel 1 has decoded; its 3.5s only starts once art shows.
+    if (!this.panel1Ready || this.panels.length === 0) return;
+
     this.streamRemainingPanels();
-    this.time += dt;
+
+    const current = this.getActivePanel();
+    const nextTime = this.time + dt;
+
+    if (current && nextTime >= current.end) {
+      const nextPanel = this.panels[current.index + 1];
+      if (nextPanel && !this.images.has(nextPanel.id)) {
+        // Hold current panel with a small loading pip until next panel decodes (5s max).
+        this.waitingForNextPanel = true;
+        this.lateWaitTimer += dt;
+        if (this.failedIds.has(nextPanel.id) || this.lateWaitTimer >= 5.0) {
+          this.waitingForNextPanel = false;
+          this.finished = true;
+        }
+        return;
+      }
+    }
+
+    this.waitingForNextPanel = false;
+    this.lateWaitTimer = 0;
+    this.time = nextTime;
 
     const active = this.getActivePanel();
     if (active && active.index !== this._lastPanelIdx) {
@@ -108,22 +153,25 @@ export class OpeningCinematic {
   }
 
   getActivePanel() {
-    if (this.panels.length === 0) return null;
+    if (!this.panel1Ready || this.panels.length === 0) return null;
     return this.panels.find((p) => this.time >= p.start && this.time < p.end) || this.panels[this.panels.length - 1];
   }
 
   getCaption() {
+    if (!this.panel1Ready) return 'Loading opening story...';
     const p = this.getActivePanel();
     return p ? p.caption : '';
   }
 
   getBadge() {
+    if (!this.panel1Ready) return 'LOADING...';
     const p = this.getActivePanel();
-    if (!p) return 'ORIGIN';
+    if (!p) return 'LOADING...';
     return `${p.title} (${p.index + 1} / ${this.panels.length})`;
   }
 
   getProgress() {
+    if (!this.panel1Ready) return 0;
     return Math.min(1, Math.max(0, this.time / Math.max(0.1, this.totalDuration)));
   }
 
@@ -137,14 +185,6 @@ export class OpeningCinematic {
     ctx.fillStyle = '#18141d';
     ctx.fillRect(0, 0, worldW, WORLD_HEIGHT);
 
-    const active = this.getActivePanel();
-    if (!active) {
-      ctx.restore();
-      return;
-    }
-
-    const localT = Math.min(1, Math.max(0, (this.time - active.start) / Math.max(0.1, active.duration)));
-
     // 16:9 comic frame centered in viewport
     const maxW = worldW - 48;
     const maxH = 365;
@@ -156,6 +196,31 @@ export class OpeningCinematic {
     }
     const frameX = (worldW - frameW) * 0.5;
     const frameY = 58;
+
+    const active = this.getActivePanel();
+    if (!active) {
+      // Clean loading state before panel 1 decodes (no counter/caption/timer over blank art)
+      ctx.fillStyle = '#221c2a';
+      ctx.fillRect(frameX, frameY, frameW, frameH);
+      ctx.strokeStyle = 'rgba(252, 246, 234, 0.25)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(frameX, frameY, frameW, frameH);
+
+      const cx = frameX + frameW * 0.5;
+      const cy = frameY + frameH * 0.5;
+      for (let i = 0; i < 3; i += 1) {
+        const phase = (this.loadingAnimTime * 4 - i * 0.6) % (Math.PI * 2);
+        const alpha = 0.3 + 0.7 * Math.max(0, Math.sin(phase));
+        ctx.fillStyle = `rgba(45, 212, 191, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(cx + (i - 1) * 20, cy, 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+      return;
+    }
+
+    const localT = Math.min(1, Math.max(0, (this.time - active.start) / Math.max(0.1, active.duration)));
 
     ctx.save();
     ctx.beginPath();
@@ -193,14 +258,29 @@ export class OpeningCinematic {
       ctx.fillRect(frameX, frameY, frameW, frameH);
     }
 
+    // Small loading pip when holding current panel for a late streaming panel
+    if (this.waitingForNextPanel) {
+      const pipX = frameX + frameW - 38;
+      const pipY = frameY + frameH - 20;
+      ctx.fillStyle = 'rgba(24, 20, 29, 0.72)';
+      ctx.beginPath();
+      ctx.roundRect(pipX - 22, pipY - 10, 44, 20, 10);
+      ctx.fill();
+      for (let i = 0; i < 3; i += 1) {
+        const phase = (this.loadingAnimTime * 5 - i * 0.7) % (Math.PI * 2);
+        const alpha = 0.3 + 0.7 * Math.max(0, Math.sin(phase));
+        ctx.fillStyle = `rgba(252, 246, 234, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(pipX + (i - 1) * 10, pipY, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
     ctx.restore();
 
     // Inked comic border
     ctx.strokeStyle = '#fcf6ea';
     ctx.lineWidth = 6;
-    ctx.strokeRect(frameX - 2, frameY - 2, frameW + 4, frameH + 4);
-    ctx.strokeStyle = '#1b1412';
-    ctx.lineWidth = 4;
     ctx.strokeRect(frameX, frameY, frameW, frameH);
 
     ctx.restore();
