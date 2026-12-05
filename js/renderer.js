@@ -234,7 +234,7 @@ export class GameRenderer {
     this._drawPickups(ctx, level.pickups, camX, worldW, simTime);
 
     // Actors
-    this._drawBug(ctx, bug, simTime);
+    this._drawBug(ctx, bug, otter, simTime);
     this._drawOtter(ctx, otter, simTime);
 
     // Particles & floating score popups
@@ -328,11 +328,10 @@ export class GameRenderer {
       } else if (d.kind === 'banner') {
         // Dropped per Yoda ruling so no start banner clips at the left edge.
       } else if (d.kind === 'water_tower') {
-        ctx.fillStyle = 'rgba(120, 92, 74, 0.55)';
-        ctx.fillRect(d.x, d.y, d.w, d.h);
-      } else {
-        ctx.fillStyle = 'rgba(72, 86, 104, 0.35)';
-        ctx.fillRect(d.x, d.y, Math.max(10, d.w), Math.max(10, d.h));
+        if (!this._drawProp(ctx, 'water_tower', d.x, d.y, d.w, d.h)) {
+          ctx.fillStyle = 'rgba(120, 92, 74, 0.55)';
+          ctx.fillRect(d.x, d.y, d.w, d.h);
+        }
       }
       ctx.restore();
     }
@@ -736,7 +735,7 @@ export class GameRenderer {
     ctx.restore();
   }
 
-  _drawBug(ctx, bug, simTime) {
+  _drawBug(ctx, bug, otter, simTime) {
     const animName = bug.snapTimer > 0 ? 'tackle' : 'run';
     const animDef = this.spritesAtlas?.bug?.animations?.[animName];
     const img = this.spriteImgs.get(`bug:${animName}`);
@@ -745,9 +744,11 @@ export class GameRenderer {
       const [ax, ay] = this.spritesAtlas.bug.anchor || [256, 300];
       const fps = animDef.fps || 14;
       const frameIdx = Math.floor(simTime * fps) % animDef.frames;
-      const scale = this._lastIsPortrait ? 0.68 : 0.50;
-      // On portrait phones, keep at least the Bug's head and claws on screen at all times
-      const drawX = this._lastIsPortrait ? Math.max(bug.x, (this._lastCamX || 0) + 64) : bug.x;
+      const scale = this._lastIsPortrait ? 0.62 : 0.50;
+      // On portrait phones, keep the Bug's head and claws visible on screen without overlapping the otter's back
+      const drawX = this._lastIsPortrait
+        ? Math.min(otter.x - 120, Math.max(bug.x, (this._lastCamX || 0) + 12))
+        : bug.x;
       ctx.save();
       ctx.translate(drawX, bug.y + 46);
       ctx.drawImage(img, frameIdx * cw, 0, cw, ch, -ax * scale, -ay * scale, cw * scale, ch * scale);
