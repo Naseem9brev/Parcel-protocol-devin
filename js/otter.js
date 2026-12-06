@@ -452,6 +452,7 @@ export class OtterPlayer {
 
     // 9. MOVING PLATFORMS (scaffold)
     for (const m of level.movingPlatforms) {
+      if (this.onGround && this.ridingPlatform !== m && prevBottom > m.y + 4) continue;
       const horizOverlap = this.x + this.w > m.x + 2 && this.x < m.x + m.w - 2;
       const landedTop =
         horizOverlap &&
@@ -467,6 +468,29 @@ export class OtterPlayer {
         if (this.state !== 'run' && this.state !== 'stumble') {
           this.state = this.stumbleTimer > 0 ? 'stumble' : 'run';
           callbacks.onDust?.(this.x + this.w * 0.5, m.y);
+        }
+      }
+    }
+
+    // 9a. BLINKING NEON SIGN PLATFORMS (Tokyo): solid only while isOn === true
+    if (level.neonSigns && level.neonSigns.length) {
+      for (const s of level.neonSigns) {
+        if (!s.isOn) continue;
+        const horizOverlap = this.x + this.w > s.x + 2 && this.x < s.x + s.w - 2;
+        const landedTop =
+          horizOverlap &&
+          this.vy >= 0 &&
+          prevBottom <= s.y + 22 &&
+          this.y + this.h >= s.y;
+        if (landedTop) {
+          this.y = s.y - this.h;
+          this.vy = 0;
+          this.onGround = true;
+          if (this.state !== 'run' && this.state !== 'stumble') {
+            this.state = this.stumbleTimer > 0 ? 'stumble' : 'run';
+            callbacks.onDust?.(this.x + this.w * 0.5, s.y);
+            callbacks.onSpark?.(this.x + this.w * 0.5, s.y, s.color || '#31e6ff');
+          }
         }
       }
     }

@@ -316,7 +316,10 @@ export class GameRenderer {
     this._drawPlatforms(ctx, level.platforms, camX, worldW);
 
     // Moving scaffolds
-    this._drawMovingPlatforms(ctx, level.movingPlatforms, camX, worldW);
+    this._drawMovingPlatforms(ctx, level.movingPlatforms, camX, worldW, simTime);
+
+    // Blinking neon sign platforms (Tokyo)
+    this._drawNeonSigns(ctx, level.neonSigns, camX, worldW, simTime);
 
     // Bounce pads (mint/cyan interactable rim)
     this._drawBouncePads(ctx, level.bouncePads, camX, worldW, simTime);
@@ -638,9 +641,24 @@ export class GameRenderer {
     }
   }
 
-  _drawMovingPlatforms(ctx, movingPlatforms, camX, worldW) {
+  _drawMovingPlatforms(ctx, movingPlatforms, camX, worldW, simTime = 0) {
     for (const m of movingPlatforms) {
       if (m.x + m.w < camX - 120 || m.x > camX + worldW + 120) continue;
+
+      if (m.style === 'bullet_train') {
+        const trainImg = this._getCityProp('bullet_train_roof');
+        const speedImg = this._getCityProp('bullet_train_speed_lines');
+        if (speedImg) {
+          ctx.save();
+          ctx.globalAlpha = 0.65 + 0.25 * Math.sin(simTime * 18);
+          ctx.drawImage(speedImg, m.x - 140, m.y - 18, m.w + 160, 76);
+          ctx.restore();
+        }
+        if (trainImg) {
+          ctx.drawImage(trainImg, m.x - 8, m.y - 8, m.w + 16, 74);
+          continue;
+        }
+      }
 
       if (m.type === 'mrt_train_roof' || m.type === 'mrt_express_roof') {
         const mrtImg = this._getCityProp('mrt_train_roof');
@@ -697,6 +715,48 @@ export class GameRenderer {
       ctx.strokeStyle = SF_PALETTE.ink;
       ctx.lineWidth = 3;
       ctx.strokeRect(m.x, m.y, m.w, m.h);
+    }
+  }
+
+  _drawNeonSigns(ctx, neonSigns, camX, worldW, simTime) {
+    if (!neonSigns || !neonSigns.length) return;
+    for (const s of neonSigns) {
+      if (s.x + s.w < camX - 120 || s.x > camX + worldW + 120) continue;
+      ctx.save();
+      const isCyan = (s.color || '').toLowerCase().includes('31e6') || (s.color || '').toLowerCase().includes('00');
+      const platImg = this._getCityProp(s.isOn ? 'neon_sign_platform' : 'neon_sign_platform_off');
+      const frameImg = this._getCityProp(
+        isCyan
+          ? s.isOn
+            ? 'neon_sign_frame_cyan_on'
+            : 'neon_sign_frame_cyan_off'
+          : s.isOn
+            ? 'neon_sign_frame_magenta_on'
+            : 'neon_sign_frame_magenta_off'
+      );
+      ctx.globalAlpha = s.isOn ? 1 : 0.35;
+      if (frameImg) {
+        ctx.drawImage(frameImg, s.x - 6, s.y - 54, s.w + 12, 52);
+      }
+      if (platImg) {
+        ctx.drawImage(platImg, s.x - 4, s.y - 4, s.w + 8, Math.max(22, s.h + 12));
+      } else {
+        ctx.fillStyle = s.isOn ? s.color || '#31e6ff' : '#334155';
+        ctx.fillRect(s.x, s.y, s.w, Math.max(12, s.h));
+        ctx.strokeStyle = SF_PALETTE.ink;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(s.x, s.y, s.w, Math.max(12, s.h));
+      }
+      if (s.isOn) {
+        const pulse = 0.65 + 0.35 * Math.sin(simTime * 10);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${pulse})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(s.x + 4, s.y);
+        ctx.lineTo(s.x + s.w - 4, s.y);
+        ctx.stroke();
+      }
+      ctx.restore();
     }
   }
 

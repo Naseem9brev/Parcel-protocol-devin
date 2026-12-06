@@ -1,0 +1,2116 @@
+{
+  "meta": {
+    "name": "tokyo-rooftop-neon-v1",
+    "units": "logical_px",
+    "logical_height": 720,
+    "y_axis": "down",
+    "coordinate_note": "x right, y down. Roof rects extend below the view. Tokyo route uses denser roof-to-roof gaps, a blink neon-sign bridge, and one bullet-train moving roof.",
+    "gravity_px_s2": 2400,
+    "run_speed_profile": [
+      {
+        "segment": "A",
+        "from_x": 0,
+        "to_x": 6800,
+        "speed_px_s": 345
+      },
+      {
+        "segment": "B",
+        "from_x": 6800,
+        "to_x": 15480,
+        "speed_px_s": 375
+      },
+      {
+        "segment": "C",
+        "from_x": 15480,
+        "to_x": 22400,
+        "speed_px_s": 398
+      },
+      {
+        "segment": "D",
+        "from_x": 22400,
+        "to_x": 28600,
+        "speed_px_s": 412
+      }
+    ],
+    "jump": {
+      "velocity_px_s": -980,
+      "hold_multiplier": 1.08,
+      "coyote_s": 0.1,
+      "buffer_s": 0.12
+    },
+    "bounce_powers": {
+      "standard": -1300,
+      "mega": -1350
+    },
+    "otter_hitbox": {
+      "w": 40,
+      "h": 30,
+      "note": "two character widths ~88px; no plain gap narrower than 220px (5 widths)"
+    },
+    "segments": [
+      {
+        "id": "A",
+        "name": "Shibuya warm-up",
+        "x0": 0,
+        "x1": 6800
+      },
+      {
+        "id": "B",
+        "name": "Yamanote clutter chain",
+        "x0": 6800,
+        "x1": 15480
+      },
+      {
+        "id": "C",
+        "name": "Neon canyon and scaffold yard",
+        "x0": 15480,
+        "x1": 22400
+      },
+      {
+        "id": "D",
+        "name": "Shinkansen delivery sprint",
+        "x0": 22400,
+        "x1": 28600
+      }
+    ],
+    "estimated_clean_run_s": 75.3,
+    "speed_tuning_note": "Auto-run speed is Obi-Wan's; these values give ~75s clean. Tokyo adds timing pressure through blink signs and the bullet-train roof."
+  },
+  "spawn": {
+    "id": "spawn",
+    "x": 80,
+    "feet_y": 595,
+    "tags": [
+      "A"
+    ]
+  },
+  "finish_marker": {
+    "id": "finish_runoff",
+    "x": 28380,
+    "y": 660,
+    "tags": [
+      "D"
+    ]
+  },
+  "delivery_zone": {
+    "id": "delivery_zone",
+    "type": "delivery_zone",
+    "x": 28080,
+    "y": 575,
+    "w": 300,
+    "h": 85,
+    "tags": [
+      "D",
+      "finish"
+    ],
+    "note": "hand over PR parcel to the waiting Cognition engineer"
+  },
+  "camera": {
+    "logical_height": 720,
+    "player_screen_fraction_x": 0.32,
+    "bottom_margin_px": 50,
+    "lead_rule": "lookahead_px = max(view_width * (1 - 0.32), ceil(1.5 * current_speed_px_s) + 80)",
+    "min_view_width_px": 1000,
+    "portrait_rule": "if viewport aspect < 1.6, zoom out uniformly until view_width >= 1000 so the 1.5 s lookahead survives on phones",
+    "vertical_rule": "all interactables sit inside y 250..700 world px, inside any framed view of the course band",
+    "parallax_layers": {
+      "sky": 0.05,
+      "far_skyline": 0.18,
+      "mid_skyline": 0.38,
+      "fog": 0.5,
+      "roof_decor": 0.8,
+      "foreground": 1.15
+    }
+  },
+  "signature_mechanics": {
+    "neon_signs": [
+      {
+        "id": "neon_kabuki_left",
+        "type": "neon_sign_platform",
+        "x": 18180,
+        "y": 610,
+        "w": 140,
+        "h": 10,
+        "color": "#ff3df2",
+        "phase_ms": 0,
+        "period_ms": 2400,
+        "duty_ms": 1400,
+        "tags": [
+          "signature",
+          "neon_sign",
+          "C"
+        ],
+        "note": "blink platform over the neon canyon gap"
+      },
+      {
+        "id": "neon_kabuki_right",
+        "type": "neon_sign_platform",
+        "x": 18420,
+        "y": 615,
+        "w": 140,
+        "h": 10,
+        "color": "#31e6ff",
+        "phase_ms": 1150,
+        "period_ms": 2400,
+        "duty_ms": 1400,
+        "tags": [
+          "signature",
+          "neon_sign",
+          "C"
+        ],
+        "note": "second blink platform; lights as the first fades"
+      }
+    ],
+    "bullet_train_roof": {
+      "id": "D3_bullet_train_roof",
+      "mechanic": "moving_platform",
+      "style": "bullet_train",
+      "speed_note": "Shinkansen roof line: fast shuttle across the final gap, period 1.35s.",
+      "needs_engine": "render/style + optional speed lines; collision can reuse moving_platforms"
+    },
+    "requires_engine_code": [
+      "neon_sign blink collision: signs are solid only during duty_ms phase, then non-solid",
+      "bullet_train roof cosmetic speed lines / train silhouette (collision already moving_platforms)"
+    ],
+    "requires_art": [
+      "TokyoTower lattice skyline strip or silhouette",
+      "neon billboard frames without readable text",
+      "bullet train roof side art",
+      "canonical orange Devin otter remains the only otter"
+    ]
+  },
+  "platforms": [
+    {
+      "id": "A0_start",
+      "type": "roof",
+      "x": -400,
+      "y": 595,
+      "w": 1320,
+      "h": 185.0,
+      "tags": [
+        "roof",
+        "A",
+        "warmup"
+      ]
+    },
+    {
+      "id": "A1_practice_roof",
+      "type": "roof",
+      "x": 1180,
+      "y": 595,
+      "w": 1100,
+      "h": 185.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A2_first_deadly",
+      "type": "roof",
+      "x": 2460,
+      "y": 615,
+      "w": 1200,
+      "h": 165.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A3_neon_approach",
+      "type": "roof",
+      "x": 3810,
+      "y": 605,
+      "w": 1190,
+      "h": 175.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A4_mega_landing",
+      "type": "roof",
+      "x": 5270,
+      "y": 630,
+      "w": 1090,
+      "h": 150.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A5_stage_join",
+      "type": "roof",
+      "x": 6580,
+      "y": 605,
+      "w": 220,
+      "h": 175.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A0_crate",
+      "type": "crate",
+      "x": 250,
+      "y": 551,
+      "w": 70,
+      "h": 44,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A0_duct",
+      "type": "duct",
+      "x": 520,
+      "y": 559,
+      "w": 90,
+      "h": 36,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A0_ac",
+      "type": "ac_unit",
+      "x": 760,
+      "y": 545,
+      "w": 80,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A1_duct",
+      "type": "duct",
+      "x": 1500,
+      "y": 555,
+      "w": 100,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A1_crate",
+      "type": "crate",
+      "x": 1850,
+      "y": 547,
+      "w": 80,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A1_ac",
+      "type": "ac_unit",
+      "x": 2090,
+      "y": 545,
+      "w": 90,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A2_crate",
+      "type": "crate",
+      "x": 2600,
+      "y": 567,
+      "w": 80,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A2_duct",
+      "type": "duct",
+      "x": 2900,
+      "y": 575,
+      "w": 100,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A2_ac",
+      "type": "ac_unit",
+      "x": 3300,
+      "y": 565,
+      "w": 90,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A3_crate",
+      "type": "crate",
+      "x": 4100,
+      "y": 557,
+      "w": 90,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A3_duct",
+      "type": "duct",
+      "x": 4500,
+      "y": 565,
+      "w": 100,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A3_ac",
+      "type": "ac_unit",
+      "x": 4800,
+      "y": 555,
+      "w": 90,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A4_ac",
+      "type": "ac_unit",
+      "x": 5400,
+      "y": 580,
+      "w": 90,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A4_crate",
+      "type": "crate",
+      "x": 5800,
+      "y": 582,
+      "w": 80,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A4_duct",
+      "type": "duct",
+      "x": 6100,
+      "y": 590,
+      "w": 100,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "B0_join_roof",
+      "type": "roof",
+      "x": 6800,
+      "y": 605,
+      "w": 1260,
+      "h": 175.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B1_water_tank",
+      "type": "roof",
+      "x": 8300,
+      "y": 615,
+      "w": 1040,
+      "h": 165.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B2_ac_alleys",
+      "type": "roof",
+      "x": 9600,
+      "y": 605,
+      "w": 1080,
+      "h": 175.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B3_hanging_ledge",
+      "type": "roof",
+      "x": 10990,
+      "y": 645,
+      "w": 990,
+      "h": 135.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B4_before_mega",
+      "type": "roof",
+      "x": 12240,
+      "y": 625,
+      "w": 860,
+      "h": 155.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B5_after_mega",
+      "type": "roof",
+      "x": 13420,
+      "y": 645,
+      "w": 1060,
+      "h": 135.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B6_stage_exit",
+      "type": "roof",
+      "x": 14740,
+      "y": 625,
+      "w": 740,
+      "h": 155.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B0_crate",
+      "type": "crate",
+      "x": 7000,
+      "y": 557,
+      "w": 80,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B0_ac",
+      "type": "ac_unit",
+      "x": 7400,
+      "y": 555,
+      "w": 90,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B1_crate",
+      "type": "crate",
+      "x": 8350,
+      "y": 567,
+      "w": 80,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B1_ac",
+      "type": "ac_unit",
+      "x": 8580,
+      "y": 565,
+      "w": 90,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B1_tokyo_water_tank",
+      "type": "water_tower",
+      "x": 8950,
+      "y": 385,
+      "w": 240,
+      "h": 230,
+      "tags": [
+        "solid",
+        "tower",
+        "B"
+      ]
+    },
+    {
+      "id": "B2_duct",
+      "type": "duct",
+      "x": 9800,
+      "y": 565,
+      "w": 100,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B2_crate",
+      "type": "crate",
+      "x": 10200,
+      "y": 557,
+      "w": 90,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B2_ac",
+      "type": "ac_unit",
+      "x": 10500,
+      "y": 555,
+      "w": 90,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B3_crate",
+      "type": "crate",
+      "x": 11150,
+      "y": 597,
+      "w": 80,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B3_duct",
+      "type": "duct",
+      "x": 11450,
+      "y": 605,
+      "w": 100,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B3_ac",
+      "type": "ac_unit",
+      "x": 11750,
+      "y": 595,
+      "w": 90,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B5_crate",
+      "type": "crate",
+      "x": 13600,
+      "y": 597,
+      "w": 80,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B5_duct",
+      "type": "duct",
+      "x": 13900,
+      "y": 605,
+      "w": 100,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B5_ac",
+      "type": "ac_unit",
+      "x": 14200,
+      "y": 595,
+      "w": 90,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B6_ac",
+      "type": "ac_unit",
+      "x": 14850,
+      "y": 575,
+      "w": 90,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B6_crate",
+      "type": "crate",
+      "x": 15100,
+      "y": 577,
+      "w": 80,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "C0_canyon_entry",
+      "type": "roof",
+      "x": 15720,
+      "y": 605,
+      "w": 800,
+      "h": 175.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C1_before_neon",
+      "type": "roof",
+      "x": 16920,
+      "y": 590,
+      "w": 1180,
+      "h": 190.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C2_after_neon",
+      "type": "roof",
+      "x": 18620,
+      "y": 645,
+      "w": 860,
+      "h": 135.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C3_scaffold_far",
+      "type": "roof",
+      "x": 20080,
+      "y": 605,
+      "w": 1120,
+      "h": 175.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C4_swing_exit",
+      "type": "roof",
+      "x": 21600,
+      "y": 595,
+      "w": 500,
+      "h": 185.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C0_crate",
+      "type": "crate",
+      "x": 15900,
+      "y": 557,
+      "w": 80,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C0_duct",
+      "type": "duct",
+      "x": 16200,
+      "y": 565,
+      "w": 100,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C1_ac",
+      "type": "ac_unit",
+      "x": 17200,
+      "y": 540,
+      "w": 90,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C1_crate",
+      "type": "crate",
+      "x": 17550,
+      "y": 542,
+      "w": 80,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C2_duct",
+      "type": "duct",
+      "x": 18700,
+      "y": 605,
+      "w": 100,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C2_crate",
+      "type": "crate",
+      "x": 19050,
+      "y": 597,
+      "w": 80,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C2_ac",
+      "type": "ac_unit",
+      "x": 19300,
+      "y": 595,
+      "w": 90,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C3_crate",
+      "type": "crate",
+      "x": 20250,
+      "y": 557,
+      "w": 80,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C3_duct",
+      "type": "duct",
+      "x": 20550,
+      "y": 565,
+      "w": 100,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C3_ac",
+      "type": "ac_unit",
+      "x": 20850,
+      "y": 555,
+      "w": 90,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C4_ac",
+      "type": "ac_unit",
+      "x": 21650,
+      "y": 545,
+      "w": 90,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "D0_train_approach",
+      "type": "roof",
+      "x": 22450,
+      "y": 635,
+      "w": 1150,
+      "h": 145.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D1_neon_billboards",
+      "type": "roof",
+      "x": 23880,
+      "y": 615,
+      "w": 1020,
+      "h": 165.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D2_awning_street",
+      "type": "roof",
+      "x": 25240,
+      "y": 660,
+      "w": 1060,
+      "h": 120.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D3_before_train",
+      "type": "roof",
+      "x": 26600,
+      "y": 635,
+      "w": 880,
+      "h": 145.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D4_delivery_terrace",
+      "type": "roof",
+      "x": 27820,
+      "y": 660,
+      "w": 780,
+      "h": 120.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D0_crate",
+      "type": "crate",
+      "x": 22900,
+      "y": 587,
+      "w": 80,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D0_ac",
+      "type": "ac_unit",
+      "x": 23200,
+      "y": 585,
+      "w": 90,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D1_duct",
+      "type": "duct",
+      "x": 24050,
+      "y": 575,
+      "w": 100,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D1_crate",
+      "type": "crate",
+      "x": 24380,
+      "y": 567,
+      "w": 90,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D2_ac",
+      "type": "ac_unit",
+      "x": 25400,
+      "y": 610,
+      "w": 90,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D2_crate",
+      "type": "crate",
+      "x": 25750,
+      "y": 612,
+      "w": 80,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D3_duct",
+      "type": "duct",
+      "x": 26800,
+      "y": 595,
+      "w": 100,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D3_crate",
+      "type": "crate",
+      "x": 27150,
+      "y": 587,
+      "w": 80,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D4_crate",
+      "type": "crate",
+      "x": 27900,
+      "y": 612,
+      "w": 80,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D4_engineer_desk",
+      "type": "desk",
+      "x": 28250,
+      "y": 590,
+      "w": 120,
+      "h": 70,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D",
+        "delivery"
+      ]
+    }
+  ],
+  "bounce_pads": [
+    {
+      "id": "A3_mega_bounce",
+      "type": "bounce_pad",
+      "style": "mega_awning",
+      "x": 5000,
+      "y": 595,
+      "w": 60,
+      "h": 10,
+      "power_px_s": -1350,
+      "tags": [
+        "interactable",
+        "A"
+      ]
+    },
+    {
+      "id": "B4_mega_bounce",
+      "type": "bounce_pad",
+      "style": "mega_awning",
+      "x": 13100,
+      "y": 615,
+      "w": 60,
+      "h": 10,
+      "power_px_s": -1350,
+      "tags": [
+        "interactable",
+        "B"
+      ]
+    },
+    {
+      "id": "C4_stage_mega",
+      "type": "bounce_pad",
+      "style": "mega_awning",
+      "x": 22100,
+      "y": 585,
+      "w": 60,
+      "h": 10,
+      "power_px_s": -1350,
+      "tags": [
+        "interactable",
+        "C"
+      ]
+    },
+    {
+      "id": "D1_awning_bounce",
+      "type": "bounce_pad",
+      "style": "awning",
+      "x": 24900,
+      "y": 605,
+      "w": 50,
+      "h": 10,
+      "power_px_s": -1300,
+      "tags": [
+        "interactable",
+        "D"
+      ]
+    }
+  ],
+  "ledges": [
+    {
+      "id": "A1_practice_ledge",
+      "type": "ledge",
+      "x": 920,
+      "y": 633,
+      "w": 260,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "A"
+      ],
+      "note": "full-width catch net for the first practice gap"
+    },
+    {
+      "id": "B1_tank_low",
+      "type": "ledge",
+      "x": 8850,
+      "y": 520,
+      "w": 60,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "B"
+      ],
+      "note": "water-tank climb low"
+    },
+    {
+      "id": "B1_tank_high",
+      "type": "ledge",
+      "x": 8900,
+      "y": 450,
+      "w": 60,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "B"
+      ],
+      "note": "water-tank climb high"
+    },
+    {
+      "id": "B2_gap_ledge",
+      "type": "ledge",
+      "x": 10860,
+      "y": 580,
+      "w": 70,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "B"
+      ],
+      "note": "mid-gap catch before B3"
+    },
+    {
+      "id": "D2_hanging_ledge",
+      "type": "ledge",
+      "x": 26480,
+      "y": 580,
+      "w": 60,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "D"
+      ],
+      "note": "mid-gap catch before D3"
+    }
+  ],
+  "swing_hooks": [
+    {
+      "id": "C0_swing_hook",
+      "type": "swing_hook",
+      "anchor": {
+        "x": 16720,
+        "y": 315
+      },
+      "cable_length_px": 150,
+      "attach_point": {
+        "x": 16720,
+        "y": 465
+      },
+      "trigger_radius_px": 85,
+      "release_hint_x": 17050,
+      "tags": [
+        "interactable",
+        "C"
+      ]
+    },
+    {
+      "id": "C3_swing_hook",
+      "type": "swing_hook",
+      "anchor": {
+        "x": 21400,
+        "y": 335
+      },
+      "cable_length_px": 150,
+      "attach_point": {
+        "x": 21400,
+        "y": 485
+      },
+      "trigger_radius_px": 85,
+      "release_hint_x": 21750,
+      "tags": [
+        "interactable",
+        "C"
+      ]
+    }
+  ],
+  "fast_drop_zones": [
+    {
+      "id": "C1_neon_drop_bonus",
+      "type": "fast_drop",
+      "x": 18280,
+      "y": 520,
+      "w": 40,
+      "h": 100,
+      "target_landing": {
+        "x": 18800,
+        "y": 600,
+        "w": 180,
+        "h": 45
+      },
+      "tags": [
+        "interactable",
+        "C"
+      ]
+    }
+  ],
+  "moving_platforms": [
+    {
+      "id": "C2_scaffold_hoist",
+      "type": "moving_platform",
+      "style": "moving_scaffold",
+      "x": 19580,
+      "y": 625,
+      "w": 180,
+      "h": 16,
+      "motion": {
+        "from_x": 19580,
+        "to_x": 20020,
+        "period_s": 2.8
+      },
+      "tags": [
+        "interactable",
+        "C"
+      ]
+    },
+    {
+      "id": "D3_bullet_train_roof",
+      "type": "moving_platform",
+      "style": "bullet_train",
+      "x": 27580,
+      "y": 647,
+      "w": 240,
+      "h": 18,
+      "motion": {
+        "from_x": 27580,
+        "to_x": 28160,
+        "period_s": 1.35
+      },
+      "tags": [
+        "interactable",
+        "D",
+        "signature",
+        "bullet_train"
+      ]
+    }
+  ],
+  "pickups": [
+    {
+      "id": "P01",
+      "type": "pr",
+      "x": 700,
+      "y": 520,
+      "value": 250,
+      "tags": [
+        "A"
+      ],
+      "note": "warm-up arc"
+    },
+    {
+      "id": "P02",
+      "type": "pr",
+      "x": 1500,
+      "y": 500,
+      "value": 250,
+      "tags": [
+        "A"
+      ],
+      "note": "practice roof arc"
+    },
+    {
+      "id": "P03",
+      "type": "commit",
+      "x": 2750,
+      "y": 500,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "first deadly landing arc"
+    },
+    {
+      "id": "P04",
+      "type": "pr",
+      "x": 4200,
+      "y": 490,
+      "value": 250,
+      "tags": [
+        "A"
+      ],
+      "note": "neon approach arc"
+    },
+    {
+      "id": "P05",
+      "type": "commit",
+      "x": 5550,
+      "y": 470,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "mega bounce arc"
+    },
+    {
+      "id": "P06",
+      "type": "pr",
+      "x": 7600,
+      "y": 490,
+      "value": 250,
+      "tags": [
+        "B"
+      ],
+      "note": "Yamanote clutter arc"
+    },
+    {
+      "id": "P07",
+      "type": "commit",
+      "x": 9000,
+      "y": 360,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "water-tank climb arc"
+    },
+    {
+      "id": "P08",
+      "type": "pr",
+      "x": 11100,
+      "y": 520,
+      "value": 250,
+      "tags": [
+        "B"
+      ],
+      "note": "ledgap arc"
+    },
+    {
+      "id": "P09",
+      "type": "pr",
+      "x": 12500,
+      "y": 500,
+      "value": 250,
+      "tags": [
+        "B"
+      ],
+      "note": "pre-mega arc"
+    },
+    {
+      "id": "P10",
+      "type": "commit",
+      "x": 13900,
+      "y": 520,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "post-mega arc"
+    },
+    {
+      "id": "P11",
+      "type": "pr",
+      "x": 15850,
+      "y": 500,
+      "value": 250,
+      "tags": [
+        "C"
+      ],
+      "note": "canyon entry arc"
+    },
+    {
+      "id": "P12",
+      "type": "commit",
+      "x": 17050,
+      "y": 430,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "swing release arc"
+    },
+    {
+      "id": "P13",
+      "type": "pr",
+      "x": 18340,
+      "y": 520,
+      "value": 250,
+      "tags": [
+        "C"
+      ],
+      "note": "neon sign bridge arc"
+    },
+    {
+      "id": "P14",
+      "type": "commit",
+      "x": 21400,
+      "y": 430,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "second swing arc"
+    },
+    {
+      "id": "P15",
+      "type": "pr",
+      "x": 23000,
+      "y": 500,
+      "value": 250,
+      "tags": [
+        "D"
+      ],
+      "note": "train approach arc"
+    },
+    {
+      "id": "P16",
+      "type": "pr",
+      "x": 25700,
+      "y": 560,
+      "value": 250,
+      "tags": [
+        "D"
+      ],
+      "note": "awning street arc"
+    },
+    {
+      "id": "P17",
+      "type": "commit",
+      "x": 27700,
+      "y": 520,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "bullet train arc"
+    },
+    {
+      "id": "P18",
+      "type": "pr",
+      "x": 28350,
+      "y": 500,
+      "value": 250,
+      "tags": [
+        "D"
+      ],
+      "note": "delivery terrace arc"
+    }
+  ],
+  "decor": [
+    {
+      "id": "D4_engineer",
+      "kind": "engineer_npc",
+      "x": 28310,
+      "y": 590,
+      "w": 36,
+      "h": 70,
+      "layer": "actor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "waiting Cognition engineer"
+    },
+    {
+      "id": "D4_laptop",
+      "kind": "laptop_prop",
+      "x": 28265,
+      "y": 564,
+      "w": 44,
+      "h": 26,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "PR parcel laptop"
+    },
+    {
+      "id": "sky_tokyo_tower",
+      "kind": "tokyo_tower",
+      "x": 11200,
+      "y": 170,
+      "w": 130,
+      "h": 430,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": "Tokyo Tower lattice silhouette"
+    },
+    {
+      "id": "sky_shibuya_scramble",
+      "kind": "skyline_block",
+      "x": 2400,
+      "y": 360,
+      "w": 360,
+      "h": 220,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": "Shibuya scramble mass"
+    },
+    {
+      "id": "sky_ikebukuro",
+      "kind": "skyline_block",
+      "x": 8200,
+      "y": 390,
+      "w": 300,
+      "h": 190,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "Ikeike block mass"
+    },
+    {
+      "id": "sky_shinjuku",
+      "kind": "skyline_block",
+      "x": 17600,
+      "y": 340,
+      "w": 420,
+      "h": 250,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": "Shinjuku tower mass"
+    },
+    {
+      "id": "mid_tokyo_block_00",
+      "kind": "skyline_block",
+      "x": -300,
+      "y": 570,
+      "w": 240,
+      "h": 80,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_01",
+      "kind": "skyline_block",
+      "x": 1021,
+      "y": 517,
+      "w": 240,
+      "h": 133,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_02",
+      "kind": "skyline_block",
+      "x": 2342,
+      "y": 464,
+      "w": 240,
+      "h": 186,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_03",
+      "kind": "skyline_block",
+      "x": 3663,
+      "y": 551,
+      "w": 240,
+      "h": 99,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_04",
+      "kind": "skyline_block",
+      "x": 4704,
+      "y": 498,
+      "w": 240,
+      "h": 152,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_05",
+      "kind": "skyline_block",
+      "x": 6025,
+      "y": 445,
+      "w": 240,
+      "h": 205,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_06",
+      "kind": "skyline_block",
+      "x": 7346,
+      "y": 532,
+      "w": 240,
+      "h": 118,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_07",
+      "kind": "skyline_block",
+      "x": 8667,
+      "y": 479,
+      "w": 240,
+      "h": 171,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_08",
+      "kind": "skyline_block",
+      "x": 9708,
+      "y": 566,
+      "w": 240,
+      "h": 84,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_09",
+      "kind": "skyline_block",
+      "x": 11029,
+      "y": 513,
+      "w": 240,
+      "h": 137,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_10",
+      "kind": "skyline_block",
+      "x": 12350,
+      "y": 460,
+      "w": 240,
+      "h": 190,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_11",
+      "kind": "skyline_block",
+      "x": 13671,
+      "y": 547,
+      "w": 240,
+      "h": 103,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_12",
+      "kind": "skyline_block",
+      "x": 14712,
+      "y": 494,
+      "w": 240,
+      "h": 156,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_13",
+      "kind": "skyline_block",
+      "x": 16033,
+      "y": 441,
+      "w": 240,
+      "h": 209,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_14",
+      "kind": "skyline_block",
+      "x": 17354,
+      "y": 528,
+      "w": 240,
+      "h": 122,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_15",
+      "kind": "skyline_block",
+      "x": 18675,
+      "y": 475,
+      "w": 240,
+      "h": 175,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_16",
+      "kind": "skyline_block",
+      "x": 19716,
+      "y": 562,
+      "w": 240,
+      "h": 88,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_17",
+      "kind": "skyline_block",
+      "x": 21037,
+      "y": 509,
+      "w": 240,
+      "h": 141,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_18",
+      "kind": "skyline_block",
+      "x": 22358,
+      "y": 456,
+      "w": 240,
+      "h": 194,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_19",
+      "kind": "skyline_block",
+      "x": 23679,
+      "y": 543,
+      "w": 240,
+      "h": 107,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_20",
+      "kind": "skyline_block",
+      "x": 24720,
+      "y": 490,
+      "w": 240,
+      "h": 160,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_21",
+      "kind": "skyline_block",
+      "x": 26041,
+      "y": 437,
+      "w": 240,
+      "h": 213,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_22",
+      "kind": "skyline_block",
+      "x": 27362,
+      "y": 524,
+      "w": 240,
+      "h": 126,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_tokyo_block_23",
+      "kind": "skyline_block",
+      "x": 28683,
+      "y": 471,
+      "w": 240,
+      "h": 179,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "neon_haze",
+      "kind": "fog_layer",
+      "x": -400,
+      "y": 410,
+      "w": 29300,
+      "h": 120,
+      "layer": "fog",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "blue-hour neon haze"
+    },
+    {
+      "id": "wt_B6",
+      "kind": "water_tower",
+      "x": 15050,
+      "y": 510,
+      "w": 90,
+      "h": 115,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": ""
+    },
+    {
+      "id": "neon_bb_kabuki",
+      "kind": "neon_billboard",
+      "x": 5200,
+      "y": 500,
+      "w": 150,
+      "h": 110,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": "abstract neon sign, no readable text"
+    },
+    {
+      "id": "neon_bb_shimbashi",
+      "kind": "neon_billboard",
+      "x": 12350,
+      "y": 515,
+      "w": 140,
+      "h": 105,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "abstract neon sign, no readable text"
+    },
+    {
+      "id": "neon_bb_akihabara",
+      "kind": "neon_billboard",
+      "x": 23050,
+      "y": 505,
+      "w": 160,
+      "h": 115,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "abstract neon sign, no readable text"
+    },
+    {
+      "id": "ant_A4",
+      "kind": "antenna_mast",
+      "x": 6000,
+      "y": 500,
+      "w": 18,
+      "h": 135,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": ""
+    },
+    {
+      "id": "ant_C3",
+      "kind": "antenna_mast",
+      "x": 20900,
+      "y": 480,
+      "w": 18,
+      "h": 145,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": ""
+    },
+    {
+      "id": "ant_D4",
+      "kind": "antenna_mast",
+      "x": 28450,
+      "y": 505,
+      "w": 18,
+      "h": 155,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": ""
+    },
+    {
+      "id": "start_torii",
+      "kind": "banner",
+      "x": 40,
+      "y": 500,
+      "w": 110,
+      "h": 127,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": "START"
+    }
+  ]
+}
