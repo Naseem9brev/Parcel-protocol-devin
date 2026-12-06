@@ -43,6 +43,7 @@ export class OtterPlayer {
     this.ridingPlatform = null;
     this.pendingCleanVaults = [];
     this.bufferedHoldBoost = false;
+    this.bounceLockTimer = 0;
   }
 
   triggerStumble() {
@@ -71,7 +72,9 @@ export class OtterPlayer {
     const actionPressed = input.consumeActionPress();
     const dropPressed = input.consumeDropPress();
 
-    if (actionPressed) {
+    this.bounceLockTimer = Math.max(0, this.bounceLockTimer - dt);
+
+    if (actionPressed && this.bounceLockTimer <= 0) {
       this.jumpBufferTimer = bufferMax;
     } else {
       this.jumpBufferTimer = Math.max(0, this.jumpBufferTimer - dt);
@@ -169,14 +172,17 @@ export class OtterPlayer {
     this.ridingPlatform = null;
 
     // 3. FAST-DROP input (one-button context press inside a fast-drop zone, plus legacy Down/S)
-    // Disabled when the otter is over a deadly gap (or fast-dropping would land in a gap).
+    // Disabled when over open air (no safe footing below, including bounce pads) or during bounce lock.
+    // Sustained Down-hold only activates once descending (vy >= 0) so holding Down at jump takeoff never cancels a jump.
     const inDropZone = level.fastDropZones.some((z) => {
       const cx = this.x + this.w * 0.5;
       return cx >= z.x - 45 && cx <= z.x + z.w + 45 && this.y + this.h <= z.y + z.h + 150;
     });
+    const dropHeldReady = input.dropHeld && this.vy >= 0;
     if (
       !this.onGround &&
-      ((actionPressed && inDropZone) || dropPressed || input.dropHeld) &&
+      this.bounceLockTimer <= 0 &&
+      ((actionPressed && inDropZone) || dropPressed || dropHeldReady) &&
       this._hasSafeLandingBelow(level)
     ) {
       this.vy = Math.max(this.vy, PHYSICS.fastFallVelocity);
@@ -299,12 +305,30 @@ export class OtterPlayer {
         };
         this.jumpBufferTimer = 0;
       } else {
-        this.vy = jumpVel;
+        const cx = this.x + this.w * 0.5;
+        const feetY = this.y + this.h;
+        const aheadPad = this.onGround
+          ? (level.bouncePads || []).find(
+              (bp) =>
+                bp.x + bp.w * 0.5 > cx + 8 &&
+                bp.x - this.x <= 150 &&
+                Math.abs(feetY - (bp.y + bp.h)) <= 36
+            )
+          : null;
+        if (aheadPad) {
+          const distToPad = Math.max(24, aheadPad.x + aheadPad.w * 0.5 - cx);
+          const flightT = distToPad / Math.max(260, this.vx);
+          this.vy = Math.max(jumpVel, Math.min(-200, -0.5 * gravity * flightT));
+          this.jumpHoldTimer = 0;
+          this.bufferedHoldBoost = false;
+        } else {
+          this.vy = jumpVel;
+          this.jumpHoldTimer = 0.16;
+          this.bufferedHoldBoost = edgeBufferHeldLaunch;
+        }
         this.onGround = false;
         this.coyoteTimer = 0;
         this.jumpBufferTimer = 0;
-        this.jumpHoldTimer = 0.16;
-        this.bufferedHoldBoost = edgeBufferHeldLaunch;
         this.state = 'jump';
         this.squashX = 0.82;
         this.squashY = 1.24;
@@ -369,6 +393,12 @@ export class OtterPlayer {
         this.y = pad.y - this.h - 2;
         this.vy = pad.power_px_s || -1300;
         this.onGround = false;
+        this.coyoteTimer = 0;
+        this.jumpBufferTimer = 0;
+        this.jumpHoldTimer = 0;
+        this.bufferedHoldBoost = false;
+        this.edgeJumpBuffer = null;
+        this.bounceLockTimer = 0.12;
         this.speedBoostTimer = 0.45;
         this.state = 'bounce';
         this.squashX = 0.76;
@@ -622,6 +652,8 @@ export class OtterPlayer {
   _hasSafeLandingBelow(level) {
     const cx = this.x + this.w * 0.5;
     const feetY = this.y + this.h;
+    const g = level.meta?.gravity_px_s2 || 2400;
+    const v0 = Math.max(1, PHYSICS.fastFallVelocity);
     const findSurfaceAt = (x) => {
       let best = null;
       const check = (sx, sy, sw) => {
@@ -632,6 +664,7 @@ export class OtterPlayer {
       for (const p of level.platforms || []) check(p.x, p.y, p.w);
       for (const m of level.movingPlatforms || []) check(m.x, m.y, m.w);
       for (const l of level.ledges || []) check(l.x, l.y, l.w);
+      for (const bp of level.bouncePads || []) check(bp.x - 30, bp.y, bp.w + 60);
       for (const s of level.neonSigns || []) {
         if (s.isOn) check(s.x, s.y, s.w);
       }
@@ -639,7 +672,8 @@ export class OtterPlayer {
     };
     const under = findSurfaceAt(cx);
     if (!under) return false;
-    const dropTime = Math.max(0, (under.y - feetY) / Math.max(1, PHYSICS.fastFallVelocity));
+    const dy = Math.max(0, under.y - feetY);
+    const dropTime = (-v0 + Math.sqrt(v0 * v0 + 2 * g * dy)) / g;
     const landX = cx + Math.max(0, this.vx) * dropTime;
     return Boolean(findSurfaceAt(landX));
   }

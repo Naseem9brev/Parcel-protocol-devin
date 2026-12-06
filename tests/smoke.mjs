@@ -19,7 +19,7 @@ assert.equal(level.platforms.length, 46);
 assert.equal(level.bounce_pads.length, 6);
 assert.equal(level.ledges.length, 7);
 assert.equal(level.swing_hooks.length, 2);
-assert.equal(level.fast_drop_zones.length, 1);
+assert.equal(level.fast_drop_zones.length, 0);
 assert.equal(level.moving_platforms.length, 1);
 assert.ok(level.delivery_zone.x > 27000);
 
@@ -272,9 +272,171 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
     }
   };
 
-  // SF C1_fast_drop: C1 ends at x=17900 before 300px gap to C2 (x=18200)
-  simGapDoubleTap(level, 17860, [40, 80]);
-  // Austin C2_fast_drop: C1 ends at x=17950 before 380px gap to C2 (x=18330)
+  // 5a. SF has no fast-drop zone; holding Down up to the C1 edge and jumping must clear cleanly with no fast-drop text
+  {
+    const lvl = new LevelRuntime(structuredClone(level), {});
+    const otter = new OtterPlayer();
+    const c1 = lvl.platforms.find((p) => p.id === 'C1');
+    const c2 = lvl.platforms.find((p) => p.id === 'C2');
+    otter.reset({ x: 17680, feet_y: c1.y }, 400);
+    let jumped = false;
+    let fell = false;
+    let enteredFastDrop = false;
+    let fastDropBonus = false;
+    let simTime = 0;
+    const dt = 1 / 60;
+    for (let i = 0; i < 240; i++) {
+      simTime += dt;
+      let actionPending = false;
+      if (!jumped && otter.x >= 17860) {
+        actionPending = true;
+        jumped = true;
+      }
+      const input = {
+        actionHeld: false,
+        dropHeld: true,
+        consumeActionPress: () => {
+          const p = actionPending;
+          actionPending = false;
+          return p;
+        },
+        consumeDropPress: () => false
+      };
+      otter.update(dt, simTime, input, lvl, {
+        onPitFall: () => { fell = true; },
+        onCleanMove: (label) => { if (label === 'FAST DROP!') fastDropBonus = true; }
+      });
+      if (otter.state === 'fast_drop') enteredFastDrop = true;
+      if (fell || (otter.onGround && otter.x >= c2.x)) break;
+    }
+    assert.equal(fell, false, 'Holding Down up to SF edge and jumping must not fall');
+    assert.equal(enteredFastDrop, false, 'Holding Down into SF jump over open air must not fast-drop');
+    assert.equal(fastDropBonus, false, 'SF must never show FAST DROP! text');
+    assert.ok(otter.x >= c2.x && otter.onGround, `SF Down-hold jump must land on C2 (ended at ${otter.x})`);
+  }
+
+  // 5b. Austin C2_mega_truck: jump before pad, then tap 40px before roof end -> fast-drop lands on truck and bounces to C2
+  for (const dist of [130, 160]) {
+    const lvl = new LevelRuntime(structuredClone(austin), {});
+    const otter = new OtterPlayer();
+    const c1 = lvl.platforms.find((p) => p.id === 'C1');
+    const c2 = lvl.platforms.find((p) => p.id === 'C2');
+    const pad = lvl.bouncePads.find((b) => b.id === 'C2_mega_truck');
+    otter.reset({ x: pad.x - 320, feet_y: c1.y }, 400);
+    let jumped = false;
+    let tappedDrop = false;
+    let enteredFastDrop = false;
+    let bounced = false;
+    let fell = false;
+    let simTime = 0;
+    const dt = 1 / 60;
+    for (let i = 0; i < 300; i++) {
+      simTime += dt;
+      let actionPending = false;
+      if (!jumped && otter.x >= pad.x - dist) {
+        actionPending = true;
+        jumped = true;
+      } else if (jumped && !tappedDrop && otter.x >= c1.x + c1.w - 40) {
+        actionPending = true;
+        tappedDrop = true;
+      }
+      const input = {
+        actionHeld: false,
+        dropHeld: false,
+        consumeActionPress: () => { const p = actionPending; actionPending = false; return p; },
+        consumeDropPress: () => false
+      };
+      otter.update(dt, simTime, input, lvl, {
+        onPitFall: () => { fell = true; },
+        onCleanMove: (label) => { if (label === 'BOUNCE!') bounced = true; }
+      });
+      if (otter.state === 'fast_drop') enteredFastDrop = true;
+      if (fell || (otter.onGround && otter.x >= c2.x)) break;
+    }
+    assert.equal(fell, false, `Austin fast-drop onto truck pad must not fall (dist=${dist})`);
+    if (dist === 160) {
+      assert.equal(enteredFastDrop, true, 'Austin fast-drop over truck pad must trigger when still airborne');
+    }
+    assert.equal(bounced, true, `Austin fast-drop must hit truck pad and bounce (dist=${dist})`);
+    assert.ok(otter.x >= c2.x && otter.onGround, `Austin fast-drop bounce must land on C2 (dist=${dist}, ended at ${otter.x})`);
+  }
+
+  // 5c. Austin C2_mega_truck: tap during first 100ms of truck bounce keeps full bounce and lands on C2
+  for (const tapDelayMs of [20, 50, 80, 100]) {
+    const lvl = new LevelRuntime(structuredClone(austin), {});
+    const otter = new OtterPlayer();
+    const c1 = lvl.platforms.find((p) => p.id === 'C1');
+    const c2 = lvl.platforms.find((p) => p.id === 'C2');
+    const pad = lvl.bouncePads.find((b) => b.id === 'C2_mega_truck');
+    otter.reset({ x: pad.x - 200, feet_y: c1.y }, 400);
+    let bounceTime = null;
+    let tappedAfter = false;
+    let fell = false;
+    let simTime = 0;
+    const dt = 1 / 60;
+    for (let i = 0; i < 300; i++) {
+      simTime += dt;
+      let actionPending = false;
+      if (bounceTime !== null && !tappedAfter && (simTime - bounceTime) * 1000 >= tapDelayMs) {
+        actionPending = true;
+        tappedAfter = true;
+      }
+      const input = {
+        actionHeld: false,
+        dropHeld: false,
+        consumeActionPress: () => { const p = actionPending; actionPending = false; return p; },
+        consumeDropPress: () => false
+      };
+      otter.update(dt, simTime, input, lvl, {
+        onPitFall: () => { fell = true; },
+        onCleanMove: (label) => { if (label === 'BOUNCE!' && bounceTime === null) bounceTime = simTime; }
+      });
+      if (fell || (otter.onGround && otter.x >= c2.x)) break;
+    }
+    assert.notEqual(bounceTime, null, `Austin truck bounce must trigger (${tapDelayMs}ms)`);
+    assert.equal(fell, false, `Tap ${tapDelayMs}ms into Austin truck bounce must keep full bounce`);
+    assert.ok(otter.x >= c2.x && otter.onGround, `Tap ${tapDelayMs}ms into Austin truck bounce must land on C2 (ended at ${otter.x})`);
+  }
+
+  // 5d. Austin C2_mega_truck: jump 70..130px before pad with no second press lands on pad and bounces to C2
+  for (const distBeforePad of [70, 85, 100, 115, 130]) {
+    const lvl = new LevelRuntime(structuredClone(austin), {});
+    const otter = new OtterPlayer();
+    const c1 = lvl.platforms.find((p) => p.id === 'C1');
+    const c2 = lvl.platforms.find((p) => p.id === 'C2');
+    const pad = lvl.bouncePads.find((b) => b.id === 'C2_mega_truck');
+    const takeoffX = pad.x - distBeforePad;
+    otter.reset({ x: takeoffX - 200, feet_y: c1.y }, 400);
+    let jumped = false;
+    let bounced = false;
+    let fell = false;
+    let simTime = 0;
+    const dt = 1 / 60;
+    for (let i = 0; i < 300; i++) {
+      simTime += dt;
+      let actionPending = false;
+      if (!jumped && otter.x >= takeoffX) {
+        actionPending = true;
+        jumped = true;
+      }
+      const input = {
+        actionHeld: false,
+        dropHeld: false,
+        consumeActionPress: () => { const p = actionPending; actionPending = false; return p; },
+        consumeDropPress: () => false
+      };
+      otter.update(dt, simTime, input, lvl, {
+        onPitFall: () => { fell = true; },
+        onCleanMove: (label) => { if (label === 'BOUNCE!') bounced = true; }
+      });
+      if (fell || (otter.onGround && otter.x >= c2.x)) break;
+    }
+    assert.equal(bounced, true, `Austin jump ${distBeforePad}px before pad must land on pad and bounce`);
+    assert.equal(fell, false, `Austin jump ${distBeforePad}px before pad must not fall`);
+    assert.ok(otter.x >= c2.x && otter.onGround, `Austin jump ${distBeforePad}px before pad must land on C2 (ended at ${otter.x})`);
+  }
+
+  // 5e. Over open air after Austin roof edge, second tap must still do nothing
   simGapDoubleTap(austin, 17910, [40, 80]);
 }
 

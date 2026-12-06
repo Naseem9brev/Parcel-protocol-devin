@@ -925,26 +925,7 @@
       ]
     }
   ],
-  "fast_drop_zones": [
-    {
-      "id": "C1_fast_drop",
-      "type": "fast_drop",
-      "x": 17860,
-      "y": 560,
-      "w": 40,
-      "h": 55,
-      "target_landing": {
-        "x": 18230,
-        "y": 625,
-        "w": 120,
-        "h": 45
-      },
-      "tags": [
-        "interactable",
-        "C"
-      ]
-    }
-  ],
+  "fast_drop_zones": [],
   "moving_platforms": [
     {
       "id": "C2_scaffold",
