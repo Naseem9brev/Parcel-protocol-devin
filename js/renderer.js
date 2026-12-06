@@ -1,4 +1,5 @@
 import { SF_PALETTE } from './config.js';
+import { resolveArtPath } from './phone-art.js';
 
 export class GameRenderer {
   constructor() {
@@ -21,11 +22,18 @@ export class GameRenderer {
   }
 
   _loadImage(src) {
+    const resolved = resolveArtPath(src);
     return new Promise((resolve) => {
-      const img = new Image();
-      img.onload = () => resolve(img);
-      img.onerror = () => resolve(null);
-      img.src = src;
+      const attempt = (url, fallback) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => {
+          if (fallback) attempt(fallback, null);
+          else resolve(null);
+        };
+        img.src = url;
+      };
+      attempt(resolved, resolved !== src ? src : null);
     });
   }
 

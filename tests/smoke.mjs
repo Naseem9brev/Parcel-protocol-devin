@@ -7,6 +7,7 @@ import { CITIES, getNextCity, isCityBuilt, isCityUnlocked } from '../js/cities.j
 import { LevelRuntime } from '../js/levelLoader.js';
 import { OtterPlayer } from '../js/otter.js';
 import { getCityStats, loadSave, recordDeliveryResult } from '../js/storage.js';
+import { PHONE_ART_MAP } from '../js/phone-art.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -669,6 +670,18 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
   assert.ok(css.includes('otter_idle.webp'), 'rotate prompt must use canonical Devin otter sprite');
   assert.ok(gameJs.includes('updateAdaptiveDpr') && gameJs.includes('visibilitychange') && gameJs.includes('syncPortraitGate'), 'game.js must wire adaptive DPR, tab-hide pause, and portrait gate');
   assert.ok(audioJs.includes('_bindFirstGestureUnlock') && audioJs.includes('suspend()'), 'audio.js must unlock on first gesture and suspend when hidden');
+
+  // 7b. Validate phone_art.json <-> js/phone-art.js parity and WebP blob headers
+  const phoneManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'phone_art.json'), 'utf8'));
+  assert.deepEqual(PHONE_ART_MAP, phoneManifest.files, 'js/phone-art.js PHONE_ART_MAP must match assets/phone_art.json 1:1');
+  for (const [origPath, phonePath] of Object.entries(phoneManifest.files)) {
+    const origAbs = path.join(ROOT, origPath);
+    const phoneAbs = path.join(ROOT, phonePath);
+    assert.ok(fs.existsSync(origAbs), `Original asset missing for phone art key: ${origPath}`);
+    assert.ok(fs.existsSync(phoneAbs), `Phone asset missing: ${phonePath}`);
+    const buf = fs.readFileSync(phoneAbs);
+    assert.ok(buf.length > 100 && buf.subarray(0, 4).toString() === 'RIFF' && buf.subarray(8, 12).toString() === 'WEBP', `Invalid WebP phone asset: ${phonePath}`);
+  }
 }
 
-console.log('Parcel Protocol smoke checks passed (level JSON, 7-panel cinematic, engineer atlas, per-city storage, gap fast-drop guard, Tokyo kabuki canyon, 150-300px pad pull, mobile UX & perf guards).');
+console.log('Parcel Protocol smoke checks passed (level JSON, 7-panel cinematic, engineer atlas, per-city storage, gap fast-drop guard, Tokyo kabuki canyon, 150-300px pad pull, mobile UX & perf guards, phone art manifest).');

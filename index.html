@@ -8,10 +8,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self';">
   <title>Parcel Protocol — Devin Rooftop Parkour</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b1412'/><circle cx='16' cy='16' r='10' fill='%232dd4bf'/></svg>">
-  <link rel="preload" as="image" href="assets/cinematic/panel1_lab_tube.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/cinematic/phone/panel1_lab_tube.webp" media="(max-width: 500px), (max-height: 500px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/cinematic/panel1_lab_tube.webp" media="(min-width: 501px) and (min-height: 501px)" fetchpriority="high">
   <link rel="preload" as="fetch" href="assets/cinematic/cinematic_panels.json" crossorigin>
   <link rel="modulepreload" href="js/story-boot.js">
   <link rel="modulepreload" href="js/cinematic.js">
+  <link rel="modulepreload" href="js/phone-art.js">
   <link rel="modulepreload" href="js/config.js">
   <link rel="modulepreload" href="js/audio.js">
   <link rel="stylesheet" href="css/style.css">

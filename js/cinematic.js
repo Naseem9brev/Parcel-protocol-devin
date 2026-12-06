@@ -1,5 +1,6 @@
 import { WORLD_HEIGHT } from './config.js';
 import { sound } from './audio.js';
+import { resolveArtPath } from './phone-art.js';
 
 const PANEL1_PRELOAD_SRC = 'assets/cinematic/panel1_lab_tube.webp';
 
@@ -19,22 +20,29 @@ export class OpeningCinematic {
   }
 
   _loadImageDecoded(src, priority = 'auto') {
+    const resolved = resolveArtPath(src);
     return new Promise((resolve) => {
-      const img = new Image();
-      img.decoding = 'async';
-      if (priority === 'high' || priority === 'low') {
-        img.fetchPriority = priority;
-      }
-      img.onload = () => {
-        const finish = () => resolve(img);
-        if (typeof img.decode === 'function') {
-          img.decode().then(finish, finish);
-        } else {
-          finish();
+      const attempt = (url, fallback) => {
+        const img = new Image();
+        img.decoding = 'async';
+        if (priority === 'high' || priority === 'low') {
+          img.fetchPriority = priority;
         }
+        img.onload = () => {
+          const finish = () => resolve(img);
+          if (typeof img.decode === 'function') {
+            img.decode().then(finish, finish);
+          } else {
+            finish();
+          }
+        };
+        img.onerror = () => {
+          if (fallback) attempt(fallback, null);
+          else resolve(null);
+        };
+        img.src = url;
       };
-      img.onerror = () => resolve(null);
-      img.src = src;
+      attempt(resolved, resolved !== src ? src : null);
     });
   }
 
