@@ -1076,6 +1076,20 @@
   ],
   "ledges": [
     {
+      "id": "A2_gap_catch_ledge",
+      "type": "ledge",
+      "x": 3900,
+      "y": 648,
+      "w": 160,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "A"
+      ],
+      "note": "first-15s steam-vent catch net: full-width ledge under the A2 vent gap"
+    },
+    {
       "id": "A0_practice_ledge",
       "type": "ledge",
       "x": 1200,
@@ -1160,6 +1174,34 @@
       "note": "catch ledge before the steam-alley roof"
     },
     {
+      "id": "C2_gap_catch_ledge",
+      "type": "ledge",
+      "x": 20300,
+      "y": 690,
+      "w": 420,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "C"
+      ],
+      "note": "C2 steam-vent catch net: full-width ledge under the 20300-20720 gap"
+    },
+    {
+      "id": "C3_gap_catch_ledge",
+      "type": "ledge",
+      "x": 21800,
+      "y": 690,
+      "w": 380,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "C"
+      ],
+      "note": "C3 mega steam catch net: full-width ledge under the 21800-22180 gap"
+    },
+    {
       "id": "D1_billboard_catch_ledge",
       "type": "ledge",
       "x": 24700,
@@ -1172,6 +1214,20 @@
         "D"
       ],
       "note": "catch ledge under the billboard overhang"
+    },
+    {
+      "id": "D2_gap_catch_ledge",
+      "type": "ledge",
+      "x": 27200,
+      "y": 690,
+      "w": 420,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "D"
+      ],
+      "note": "D2 final vent catch net: full-width ledge under the 27200-27620 gap"
     },
     {
       "id": "D4_antenna_catch_ledge",
