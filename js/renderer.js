@@ -358,8 +358,8 @@ export class GameRenderer {
     this._drawBug(ctx, bug, otter, simTime);
     this._drawOtter(ctx, otter, simTime);
 
-    // Pre-edge hazard markers drawn in front of actors so BUS READY / LIFT / TRAIN / NEON / BATS are always readable
-    this._drawAllPreEdgeMarkers(ctx, level, camX, worldW);
+    // Pre-edge hazard markers drawn in front of actors so BUS / LIFT / TRAIN / NEON / BATS are always readable
+    this._drawAllPreEdgeMarkers(ctx, level, camX, worldW, otter);
 
     // Particles & floating score popups
     this._drawParticles(ctx);
@@ -776,14 +776,14 @@ export class GameRenderer {
     }
   }
 
-  _drawAllPreEdgeMarkers(ctx, level, camX, worldW) {
+  _drawAllPreEdgeMarkers(ctx, level, camX, worldW, otter = null) {
     for (const m of level.movingPlatforms || []) {
       const fromX = m.motion?.from_x ?? m.x;
       const toX = m.motion?.to_x ?? m.x + 400;
       const markerX = (m.takeoffX ?? fromX - 40) - 110;
       if (markerX < camX - 160 || markerX > camX + worldW + 160) continue;
-      const span = Math.max(1, toX - fromX);
-      const progress = Math.max(0, Math.min(1, (m.x - fromX) / span));
+      const span = Math.max(1, Math.abs(toX - fromX));
+      const progress = Math.max(0, Math.min(1, Math.abs(m.x - fromX) / span));
       const markerY = Math.max(118, m.y - 132);
       const idStr = `${m.type || ''} ${m.id || ''}`.toLowerCase();
       const noun = idStr.includes('bus')
@@ -791,9 +791,25 @@ export class GameRenderer {
         : idStr.includes('train') || idStr.includes('mrt')
           ? 'TRAIN'
           : 'LIFT';
-      const stateText =
-        progress < 0.25 ? `${noun} READY` : progress < 0.55 ? `${noun} BOARD` : `${noun} AWAY`;
-      const accent = progress < 0.25 ? '#22c55e' : progress < 0.55 ? '#2dd4bf' : '#fbbf24';
+      const isBoarding = Boolean(
+        otter &&
+          (otter.ridingPlatform === m ||
+            (otter.x + otter.w >= (m.takeoffX ?? fromX) - 24 &&
+              otter.x <= m.x + m.w &&
+              progress < 0.55))
+      );
+      let stateText;
+      let accent;
+      if (progress >= 0.55) {
+        stateText = `${noun} AWAY`;
+        accent = '#fbbf24';
+      } else if (isBoarding || progress >= 0.01) {
+        stateText = `${noun} BOARD`;
+        accent = '#2dd4bf';
+      } else {
+        stateText = `${noun} READY`;
+        accent = '#22c55e';
+      }
       this._drawPreEdgeMarker(ctx, markerX, markerY, stateText, accent, progress);
     }
     for (const s of level.neonSigns || []) {
