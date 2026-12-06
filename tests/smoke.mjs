@@ -317,8 +317,12 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
     assert.ok(otter.x >= c2.x && otter.onGround, `SF Down-hold jump must land on C2 (ended at ${otter.x})`);
   }
 
-  // 5b. Austin C2_mega_truck: jump before pad, then tap 40px before roof end -> fast-drop lands on truck and bounces to C2
-  for (const dist of [130, 160]) {
+  // 5b. Austin C2_mega_truck: jump before pad, then tap in drop zone -> lands on truck and bounces to C2
+  for (const [dist, tapBeforeEnd, requireFastDrop] of [
+    [130, 40, false],
+    [160, 40, false],
+    [200, 85, true]
+  ]) {
     const lvl = new LevelRuntime(structuredClone(austin), {});
     const otter = new OtterPlayer();
     const c1 = lvl.platforms.find((p) => p.id === 'C1');
@@ -338,7 +342,7 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
       if (!jumped && otter.x >= pad.x - dist) {
         actionPending = true;
         jumped = true;
-      } else if (jumped && !tappedDrop && otter.x >= c1.x + c1.w - 40) {
+      } else if (jumped && !tappedDrop && otter.x >= c1.x + c1.w - tapBeforeEnd) {
         actionPending = true;
         tappedDrop = true;
       }
@@ -356,7 +360,7 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
       if (fell || (otter.onGround && otter.x >= c2.x)) break;
     }
     assert.equal(fell, false, `Austin fast-drop onto truck pad must not fall (dist=${dist})`);
-    if (dist === 160) {
+    if (requireFastDrop) {
       assert.equal(enteredFastDrop, true, 'Austin fast-drop over truck pad must trigger when still airborne');
     }
     assert.equal(bounced, true, `Austin fast-drop must hit truck pad and bounce (dist=${dist})`);
@@ -440,6 +444,167 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
 
   // 5e. Over open air after Austin roof edge, second tap must still do nothing
   simGapDoubleTap(austin, 17910, [40, 80]);
+
+  // 5f. Widened pad pull (up to 300px) + Luke's NY catch ledges: no early jump 150..300px before any edge pad falls
+  const ny = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels/ny_rooftop_greybox_v1.json'), 'utf8'));
+  const nyLedgeIds = new Set((ny.ledges || []).map((l) => l.id));
+  assert.ok(
+    [...nyLedgeIds].some((id) => /A2|a2/.test(id)) &&
+      [...nyLedgeIds].some((id) => /C2|c2/.test(id)) &&
+      [...nyLedgeIds].some((id) => /C3|c3/.test(id)) &&
+      nyLedgeIds.has('D2_gap_catch_ledge'),
+    'New York level must include A2, C2, C3, and D2 catch ledges'
+  );
+  // Post-vault / coyote-drop 80ms touch tap off D2_duct_2 (150..300px before D2_final_mega_steam_vent) must pull onto pad and bounce
+  {
+    const duct = ny.platforms.find((p) => p.id === 'D2_duct_2');
+    const pad = ny.bounce_pads.find((b) => b.id === 'D2_final_mega_steam_vent');
+    const d3 = ny.platforms.find((p) => p.id === 'D3');
+    for (const d of [300, 290, 280, 275, 265, 255, 244, 235, 220, 206, 180, 150]) {
+      const tapX = pad.x - d;
+      const lvl = new LevelRuntime(structuredClone(ny), {});
+      const otter = new OtterPlayer();
+      otter.reset({ x: duct.x + 5, feet_y: duct.y }, 400);
+      otter.vx = lvl.getTargetSpeedAtX(duct.x);
+      let tapped = false;
+      let tapT = 0;
+      let bounced = false;
+      let fell = false;
+      let simTime = 0;
+      const dt = 1 / 60;
+      for (let i = 0; i < 240; i++) {
+        simTime += dt;
+        let actionPending = false;
+        if (!tapped && otter.x >= tapX) {
+          actionPending = true;
+          tapped = true;
+          tapT = simTime;
+        }
+        const held = tapped && simTime - tapT < 0.08;
+        otter.update(
+          dt,
+          simTime,
+          {
+            actionHeld: held,
+            dropHeld: false,
+            consumeActionPress: () => {
+              const p = actionPending;
+              actionPending = false;
+              return p;
+            },
+            consumeDropPress: () => false
+          },
+          lvl,
+          { onPitFall: () => { fell = true; } }
+        );
+        if (otter.state === 'bounce') bounced = true;
+        if (fell || (otter.onGround && otter.x >= d3.x)) break;
+      }
+      assert.equal(fell, false, `NY D2 post-vault touch tap ${d}px before pad must not fall`);
+      assert.equal(bounced, true, `NY D2 post-vault touch tap ${d}px before pad must hit pad and bounce`);
+    }
+    // Verify D2_gap_catch_ledge catches an unpulled jump launched past the pad from x=26954
+    const nyNoPad = structuredClone(ny);
+    nyNoPad.bounce_pads = nyNoPad.bounce_pads.filter((b) => b.id !== 'D2_final_mega_steam_vent');
+    const lvlNoPad = new LevelRuntime(nyNoPad, {});
+    const otterCatch = new OtterPlayer();
+    otterCatch.reset({ x: 26850, feet_y: 615 }, 400);
+    otterCatch.vx = lvlNoPad.getTargetSpeedAtX(26850);
+    let tapped = false;
+    let tapT = 0;
+    let caughtLedge = false;
+    let fell = false;
+    let simTime = 0;
+    for (let i = 0; i < 300; i++) {
+      simTime += 1 / 60;
+      let actionPending = false;
+      if (!tapped && otterCatch.x >= 26954) {
+        actionPending = true;
+        tapped = true;
+        tapT = simTime;
+      }
+      otterCatch.update(
+        1 / 60,
+        simTime,
+        {
+          actionHeld: tapped && simTime - tapT < 0.08,
+          dropHeld: false,
+          consumeActionPress: () => {
+            const p = actionPending;
+            actionPending = false;
+            return p;
+          },
+          consumeDropPress: () => false
+        },
+        lvlNoPad,
+        { onPitFall: () => { fell = true; } }
+      );
+      if (otterCatch.onGround && otterCatch.x >= 27200 && otterCatch.x <= 27620 && Math.abs(otterCatch.y + otterCatch.h - 690) < 12) {
+        caughtLedge = true;
+        break;
+      }
+      if (fell) break;
+    }
+    assert.equal(fell, false, 'NY D2 unpulled overshoot from x=26954 must not fall');
+    assert.equal(caughtLedge, true, 'NY D2_gap_catch_ledge must catch an unpulled overshoot from x=26954');
+  }
+  for (const cityId of ['sf', 'london', 'ny', 'austin', 'dc', 'singapore', 'tokyo']) {
+    const cityData = JSON.parse(
+      fs.readFileSync(path.join(ROOT, `levels/${cityId}_rooftop_greybox_v1.json`), 'utf8')
+    );
+    for (const pad of cityData.bounce_pads || []) {
+      const roof = cityData.platforms.find(
+        (p) =>
+          p.type === 'roof' &&
+          pad.x >= p.x &&
+          pad.x <= p.x + p.w + 20 &&
+          Math.abs(p.y - (pad.y + pad.h)) <= 40
+      );
+      if (!roof) continue;
+      if (roof.x + roof.w - (pad.x + pad.w) > 120) continue;
+      for (const d of [150, 175, 200, 225, 250, 275, 300]) {
+        const jumpX = pad.x - d;
+        if (jumpX < roof.x + 20) continue;
+        const hasObs = cityData.platforms.some(
+          (p) => p.type !== 'roof' && p.x + p.w >= jumpX - 10 && p.x <= pad.x + 10
+        );
+        if (hasObs) continue;
+        const lvl = new LevelRuntime(structuredClone(cityData), {});
+        const otter = new OtterPlayer();
+        otter.reset({ x: Math.max(roof.x + 10, jumpX - 100), feet_y: roof.y }, 400);
+        let jumped = false;
+        let fell = false;
+        let simTime = 0;
+        const dt = 1 / 60;
+        for (let i = 0; i < 240; i++) {
+          simTime += dt;
+          let actionPending = false;
+          if (!jumped && otter.x >= jumpX) {
+            actionPending = true;
+            jumped = true;
+          }
+          otter.update(
+            dt,
+            simTime,
+            {
+              actionHeld: false,
+              dropHeld: false,
+              consumeActionPress: () => {
+                const p = actionPending;
+                actionPending = false;
+                return p;
+              },
+              consumeDropPress: () => false
+            },
+            lvl,
+            { onPitFall: () => { fell = true; } }
+          );
+          if (fell || (otter.onGround && otter.x > roof.x + roof.w + 20)) break;
+        }
+        assert.equal(fell, false, `${cityId} ${pad.id} early jump ${d}px before pad must not fall`);
+      }
+    }
+  }
 }
 
 // 6. Validate Tokyo kabuki canyon short taps near edge (x=18044..18086, <=0.12s hold) survive every arrival delay
@@ -491,4 +656,4 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
   }
 }
 
-console.log('Parcel Protocol smoke checks passed (level JSON, 7-panel cinematic, engineer atlas, per-city storage, gap fast-drop guard, Tokyo kabuki canyon).');
+console.log('Parcel Protocol smoke checks passed (level JSON, 7-panel cinematic, engineer atlas, per-city storage, gap fast-drop guard, Tokyo kabuki canyon, 150-300px pad pull).');
