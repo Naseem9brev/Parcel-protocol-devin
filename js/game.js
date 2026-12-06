@@ -84,7 +84,7 @@ const els = {
 
 const ctx = els.canvas.getContext('2d');
 const input = new InputController(els.canvas, els.touchAction);
-const cinematic = new OpeningCinematic();
+let cinematic = new OpeningCinematic();
 const otter = new OtterPlayer();
 const bug = new BugChaser();
 const renderer = new GameRenderer();
@@ -741,6 +741,9 @@ function finishRun(delivered, reasonText, failKind = 'bug') {
       : 'OFF THE ROOFTOP';
   els.resultBadge.className = delivered ? 'pr-chip success-chip' : 'pr-chip danger-chip';
   if (els.resultBugBadge) {
+    if (isBugCatch && !els.resultBugBadge.getAttribute('src') && els.resultBugBadge.dataset.src) {
+      els.resultBugBadge.src = els.resultBugBadge.dataset.src;
+    }
     els.resultBugBadge.classList.toggle('hidden', !isBugCatch);
   }
   els.resultTitle.textContent = delivered ? 'PR DELIVERED!' : 'PR DROPPED';
@@ -1129,8 +1132,14 @@ window.__PARCEL_PROTOCOL__ = {
 };
 
 let startAssetsNow = null;
+let gameBootStarted = false;
 
-async function init() {
+export async function bootGame({ cinematic: handedCinematic = null, panel1Promise = null } = {}) {
+  if (gameBootStarted) return;
+  gameBootStarted = true;
+  if (handedCinematic) {
+    cinematic = handedCinematic;
+  }
   window.__GAME_BOOTED__ = true;
   resizeCanvas();
   updateMuteButton();
@@ -1138,13 +1147,15 @@ async function init() {
 
   // Start rendering loop immediately so the loading state & Skip are live from frame 1,
   // and honor any early Skip click/keypress that arrived before module JS booted.
-  const skippedEarly = FORCE_SKIP_CINEMATIC || window.__EARLY_SKIP_REQUESTED__;
+  const skippedEarly = FORCE_SKIP_CINEMATIC || window.__EARLY_SKIP_REQUESTED__ || cinematic.finished;
   if (skippedEarly) {
     cinematic.skip();
     save = markCinematicSeen();
     setMode('delivery_card');
   } else {
-    cinematic.reset();
+    if (!handedCinematic) {
+      cinematic.reset();
+    }
     setMode('cinematic');
   }
   window.requestAnimationFrame(frame);
@@ -1153,8 +1164,10 @@ async function init() {
   // so cinematic playback time is spent fetching the game and shrinking wait after Start.
   const panel1OrSkip = new Promise((resolve) => {
     startAssetsNow = resolve;
-    if (skippedEarly) {
+    if (skippedEarly || cinematic.panel1Ready) {
       resolve();
+    } else if (panel1Promise) {
+      panel1Promise.then(resolve, resolve);
     } else {
       cinematic.load().then(resolve, resolve);
     }
@@ -1185,6 +1198,8 @@ async function init() {
   await assetsReadyPromise;
 }
 
-init().catch((err) => {
-  console.error('Parcel Protocol failed to initialize:', err);
-});
+if (!window.__STORY_BOOT_ACTIVE__) {
+  bootGame().catch((err) => {
+    console.error('Parcel Protocol failed to initialize:', err);
+  });
+}

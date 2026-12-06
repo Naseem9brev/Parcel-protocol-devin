@@ -1,0 +1,112 @@
+import { FIXED_DT } from './config.js';
+import { OpeningCinematic } from './cinematic.js';
+
+window.__STORY_BOOT_ACTIVE__ = true;
+
+const params = new URLSearchParams(window.location.search);
+const FORCE_SKIP_CINEMATIC = params.get('skipCinematic') === '1';
+
+const canvas = document.getElementById('game-canvas');
+const ctx = canvas.getContext('2d');
+const badgeEl = document.getElementById('cinematic-panel-badge');
+const captionEl = document.getElementById('cinematic-caption');
+const progressEl = document.getElementById('cinematic-progress-bar');
+
+const cinematic = new OpeningCinematic();
+
+let viewW = window.innerWidth;
+let viewH = window.innerHeight;
+let rafId = null;
+let lastTs = 0;
+let accumulator = 0;
+let handedOff = false;
+let gameImportStarted = false;
+
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  viewW = window.innerWidth;
+  viewH = window.innerHeight;
+  canvas.width = Math.max(1, Math.floor(viewW * dpr));
+  canvas.height = Math.max(1, Math.floor(viewH * dpr));
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function syncStoryUi() {
+  if (badgeEl) badgeEl.textContent = cinematic.getBadge();
+  if (captionEl) captionEl.textContent = cinematic.getCaption();
+  if (progressEl) progressEl.style.width = `${(cinematic.getProgress() * 100).toFixed(1)}%`;
+}
+
+function stopStoryLoop() {
+  handedOff = true;
+  if (rafId !== null) {
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+  window.removeEventListener('resize', resizeCanvas);
+  window.__ON_EARLY_SKIP__ = null;
+}
+
+function loadFullGame(panel1Promise) {
+  if (gameImportStarted) return;
+  gameImportStarted = true;
+  import('./game.js')
+    .then((mod) => {
+      stopStoryLoop();
+      mod.bootGame({ cinematic, panel1Promise });
+    })
+    .catch((err) => {
+      console.error('Parcel Protocol failed to load game module:', err);
+    });
+}
+
+function storyFrame(ts) {
+  if (handedOff) return;
+  if (!lastTs) lastTs = ts;
+  const rawDt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+  lastTs = ts;
+
+  if (!cinematic.finished) {
+    accumulator += rawDt;
+    while (accumulator >= FIXED_DT) {
+      cinematic.update(FIXED_DT);
+      accumulator -= FIXED_DT;
+    }
+    syncStoryUi();
+    cinematic.render(ctx, viewW, viewH);
+  }
+
+  rafId = window.requestAnimationFrame(storyFrame);
+}
+
+const skippedEarly = FORCE_SKIP_CINEMATIC || window.__EARLY_SKIP_REQUESTED__;
+if (skippedEarly) {
+  cinematic.skip();
+  loadFullGame(Promise.resolve());
+} else {
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+  cinematic.reset();
+  cinematic.render(ctx, viewW, viewH);
+  rafId = window.requestAnimationFrame(storyFrame);
+
+  const panel1Promise = cinematic.load().then(
+    () => {
+      if (!handedOff && !cinematic.finished) {
+        cinematic.update(0);
+        syncStoryUi();
+        cinematic.render(ctx, viewW, viewH);
+      }
+      loadFullGame(panel1Promise);
+    },
+    (err) => {
+      console.error('Opening story failed to load:', err);
+      loadFullGame(Promise.resolve());
+    }
+  );
+
+  window.__ON_EARLY_SKIP__ = () => {
+    cinematic.skip();
+    loadFullGame(Promise.resolve());
+  };
+}

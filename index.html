@@ -8,6 +8,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self';">
   <title>Parcel Protocol — Devin Rooftop Parkour</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b1412'/><circle cx='16' cy='16' r='10' fill='%232dd4bf'/></svg>">
+  <link rel="preload" as="image" href="assets/cinematic/panel1_lab_tube.webp" fetchpriority="high">
+  <link rel="preload" as="fetch" href="assets/cinematic/cinematic_panels.json" crossorigin>
+  <link rel="modulepreload" href="js/story-boot.js">
+  <link rel="modulepreload" href="js/cinematic.js">
+  <link rel="modulepreload" href="js/config.js">
+  <link rel="modulepreload" href="js/audio.js">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -150,7 +156,7 @@
     <!-- Result / Fail Overlay -->
     <section id="result-ui" class="overlay card-overlay hidden" aria-modal="true" role="dialog">
       <div class="delivery-card compact-card">
-        <img id="result-bug-badge" class="result-bug-badge hidden" src="assets/ui/bug_badge.png" alt="Purple Bug" />
+        <img id="result-bug-badge" class="result-bug-badge hidden" data-src="assets/ui/bug_badge.png" alt="Purple Bug" />
         <span id="result-badge" class="pr-chip danger-chip">CAUGHT BY THE BUG</span>
         <h2 id="result-title" class="modal-title">PR DROPPED</h2>
         <p id="result-new-best" class="new-best-banner hidden">NEW BEST!</p>
@@ -190,7 +196,7 @@
     </div>
   </div>
 
-  <script src="js/early-skip.js"></script>
-  <script type="module" src="js/game.js"></script>
+  <script defer src="js/early-skip.js"></script>
+  <script type="module" src="js/story-boot.js"></script>
 </body>
 </html>

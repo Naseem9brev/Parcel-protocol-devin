@@ -1,6 +1,8 @@
 import { WORLD_HEIGHT } from './config.js';
 import { sound } from './audio.js';
 
+const PANEL1_PRELOAD_SRC = 'assets/cinematic/panel1_lab_tube.webp';
+
 export class OpeningCinematic {
   constructor() {
     this.panels = [];
@@ -12,73 +14,98 @@ export class OpeningCinematic {
     this.lateWaitTimer = 0;
     this.waitingForNextPanel = false;
     this.loadingAnimTime = 0;
+    this._loadPromise = null;
     this.reset();
   }
 
-  async load() {
-    if (this.loaded) return;
-    const res = await fetch('assets/cinematic/cinematic_panels.json');
-    if (!res.ok) {
-      throw new Error(`Failed to load cinematic_panels.json: ${res.status}`);
-    }
-    const data = await res.json();
-    this.totalDuration = Number(data.total_s) || 24.5;
-
-    let cursor = 0;
-    this.panels = (data.panels || []).map((p, idx) => {
-      const dur = Number(p.duration_s) || 3.5;
-      const start = Number.isFinite(p.start_s) ? p.start_s : cursor;
-      cursor = start + dur;
-      const filename = String(p.image || '').replace(/^webp\//, '');
-      return {
-        index: idx,
-        id: p.id,
-        title: p.title || `Panel ${idx + 1}`,
-        caption: p.caption || '',
-        motion: p.motion || '',
-        sfx: p.sfx || '',
-        src: `assets/cinematic/${filename}`,
-        start,
-        duration: dur,
-        end: start + dur
+  _loadImageDecoded(src, highPriority = false) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.decoding = 'async';
+      if (highPriority) img.fetchPriority = 'high';
+      img.onload = () => {
+        const finish = () => resolve(img);
+        if (typeof img.decode === 'function') {
+          img.decode().then(finish, finish);
+        } else {
+          finish();
+        }
       };
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  load() {
+    if (this.loaded) return Promise.resolve();
+    if (this._loadPromise) return this._loadPromise;
+
+    // Fetch panel metadata and decode preloaded panel 1 in parallel to remove a full RTT.
+    const jsonPromise = fetch('assets/cinematic/cinematic_panels.json').then((res) => {
+      if (!res.ok) {
+        throw new Error(`Failed to load cinematic_panels.json: ${res.status}`);
+      }
+      return res.json();
+    });
+    const panel1ImgPromise = this._loadImageDecoded(PANEL1_PRELOAD_SRC, true);
+
+    this._loadPromise = (async () => {
+      const data = await jsonPromise;
+      this.totalDuration = Number(data.total_s) || 24.5;
+
+      let cursor = 0;
+      this.panels = (data.panels || []).map((p, idx) => {
+        const dur = Number(p.duration_s) || 3.5;
+        const start = Number.isFinite(p.start_s) ? p.start_s : cursor;
+        cursor = start + dur;
+        const filename = String(p.image || '').replace(/^webp\//, '');
+        return {
+          index: idx,
+          id: p.id,
+          title: p.title || `Panel ${idx + 1}`,
+          caption: p.caption || '',
+          motion: p.motion || '',
+          sfx: p.sfx || '',
+          src: `assets/cinematic/${filename}`,
+          start,
+          duration: dur,
+          end: start + dur
+        };
+      });
+
+      if (this.panels.length > 0) {
+        this.totalDuration = this.panels[this.panels.length - 1].end;
+      }
+
+      this._streamStarted = false;
+      this._streamAllowed = false;
+      this._loadPanel = (p, highPriority = false) => {
+        if (!p || this.images.has(p.id)) return Promise.resolve();
+        return this._loadImageDecoded(p.src, highPriority).then((img) => {
+          if (img) this.images.set(p.id, img);
+          else this.failedIds.add(p.id);
+        });
+      };
+
+      // Wait for panel 1 to load and decode up front; panels 2–7 stream once panel 1 starts.
+      if (this.panels.length > 0) {
+        const first = this.panels[0];
+        if (first.src === PANEL1_PRELOAD_SRC) {
+          const img = await panel1ImgPromise;
+          if (img) this.images.set(first.id, img);
+          else this.failedIds.add(first.id);
+        } else {
+          await this._loadPanel(first, true);
+        }
+      }
+      this.panel1Ready = true;
+      this.loaded = true;
+    })().catch((err) => {
+      this._loadPromise = null;
+      throw err;
     });
 
-    if (this.panels.length > 0) {
-      this.totalDuration = this.panels[this.panels.length - 1].end;
-    }
-
-    this._streamStarted = false;
-    this._streamAllowed = false;
-    this._loadPanel = (p) => {
-      if (!p || this.images.has(p.id)) return Promise.resolve();
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => {
-          const finish = () => {
-            this.images.set(p.id, img);
-            resolve();
-          };
-          if (typeof img.decode === 'function') {
-            img.decode().then(finish, finish);
-          } else {
-            finish();
-          }
-        };
-        img.onerror = () => {
-          this.failedIds.add(p.id);
-          resolve();
-        };
-        img.src = p.src;
-      });
-    };
-
-    // Wait for panel 1 to load and decode up front; panels 2–7 stream once panel 1 starts.
-    if (this.panels.length > 0) {
-      await this._loadPanel(this.panels[0]);
-    }
-    this.panel1Ready = true;
-    this.loaded = true;
+    return this._loadPromise;
   }
 
   allowStreamRemaining() {

@@ -10,6 +10,7 @@
     var card = document.getElementById('delivery-card-ui');
     if (cin) cin.classList.add('hidden');
     if (card) card.classList.remove('hidden');
+    if (typeof window.__ON_EARLY_SKIP__ === 'function') window.__ON_EARLY_SKIP__();
   }
 
   function triggerEarlyStart() {
@@ -26,6 +27,7 @@
     if (startBtn) startBtn.textContent = 'Loading rooftops...';
     if (loadWrap) loadWrap.classList.remove('hidden');
     if (loadBar) loadBar.style.width = '6%';
+    if (typeof window.__ON_EARLY_SKIP__ === 'function') window.__ON_EARLY_SKIP__();
   }
 
   var btn = document.getElementById('btn-skip-cinematic');
