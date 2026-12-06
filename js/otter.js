@@ -169,11 +169,16 @@ export class OtterPlayer {
     this.ridingPlatform = null;
 
     // 3. FAST-DROP input (one-button context press inside a fast-drop zone, plus legacy Down/S)
+    // Disabled when the otter is over a deadly gap (or fast-dropping would land in a gap).
     const inDropZone = level.fastDropZones.some((z) => {
       const cx = this.x + this.w * 0.5;
       return cx >= z.x - 45 && cx <= z.x + z.w + 45 && this.y + this.h <= z.y + z.h + 150;
     });
-    if (!this.onGround && ((actionPressed && inDropZone) || dropPressed || input.dropHeld)) {
+    if (
+      !this.onGround &&
+      ((actionPressed && inDropZone) || dropPressed || input.dropHeld) &&
+      this._hasSafeLandingBelow(level)
+    ) {
       this.vy = Math.max(this.vy, PHYSICS.fastFallVelocity);
       this.state = 'fast_drop';
       this.squashX = 0.8;
@@ -573,7 +578,7 @@ export class OtterPlayer {
         this.x < z.x + z.w + 90 &&
         this.y + this.h > z.y &&
         this.y < z.y + z.h + 80;
-      if (inZone && (this.state === 'fast_drop' || input.dropHeld)) {
+      if (inZone && this.state === 'fast_drop') {
         z.awarded = true;
         this.chainCount += 1;
         callbacks.onCleanMove?.('FAST DROP!', 'vault', this.x, this.y);
@@ -612,5 +617,30 @@ export class OtterPlayer {
     }
 
     this.runCycle += dt * (this.vx / 24);
+  }
+
+  _hasSafeLandingBelow(level) {
+    const cx = this.x + this.w * 0.5;
+    const feetY = this.y + this.h;
+    const findSurfaceAt = (x) => {
+      let best = null;
+      const check = (sx, sy, sw) => {
+        if (x >= sx && x <= sx + sw && sy >= feetY - 12) {
+          if (!best || sy < best.y) best = { x: sx, y: sy, w: sw };
+        }
+      };
+      for (const p of level.platforms || []) check(p.x, p.y, p.w);
+      for (const m of level.movingPlatforms || []) check(m.x, m.y, m.w);
+      for (const l of level.ledges || []) check(l.x, l.y, l.w);
+      for (const s of level.neonSigns || []) {
+        if (s.isOn) check(s.x, s.y, s.w);
+      }
+      return best;
+    };
+    const under = findSurfaceAt(cx);
+    if (!under) return false;
+    const dropTime = Math.max(0, (under.y - feetY) / Math.max(1, PHYSICS.fastFallVelocity));
+    const landX = cx + Math.max(0, this.vx) * dropTime;
+    return Boolean(findSurfaceAt(landX));
   }
 }

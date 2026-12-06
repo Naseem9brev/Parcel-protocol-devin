@@ -4,6 +4,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { CITIES, getNextCity, isCityBuilt, isCityUnlocked } from '../js/cities.js';
+import { LevelRuntime } from '../js/levelLoader.js';
+import { OtterPlayer } from '../js/otter.js';
 import { getCityStats, loadSave, recordDeliveryResult } from '../js/storage.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -212,4 +214,68 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
   }
 }
 
-console.log('Parcel Protocol smoke checks passed (level JSON, 7-panel cinematic, engineer atlas, per-city storage).');
+// 5. Validate fast-drop is disabled over deadly gaps (SF C1_fast_drop & Austin C2_fast_drop)
+{
+  const simGapDoubleTap = (levelJson, takeoffX, secondTapOffsetsPx) => {
+    for (const offsetPx of secondTapOffsetsPx) {
+      const lvl = new LevelRuntime(structuredClone(levelJson), {});
+      const otter = new OtterPlayer();
+      const c1 = lvl.platforms.find((p) => p.id === 'C1');
+      const c2 = lvl.platforms.find((p) => p.id === 'C2');
+      otter.reset({ x: takeoffX - 180, feet_y: c1.y }, 400);
+      let jumped = false;
+      let tappedSecond = false;
+      let jumpX = 0;
+      let fell = false;
+      let fastDropBonus = false;
+      let enteredFastDrop = false;
+      let simTime = 0;
+      const dt = 1 / 60;
+
+      for (let i = 0; i < 240; i++) {
+        simTime += dt;
+        let actionPending = false;
+        if (!jumped && otter.x >= takeoffX) {
+          actionPending = true;
+          jumped = true;
+          jumpX = otter.x;
+        } else if (jumped && !tappedSecond && otter.x >= jumpX + offsetPx) {
+          actionPending = true;
+          tappedSecond = true;
+        }
+        const input = {
+          actionHeld: false,
+          dropHeld: false,
+          consumeActionPress: () => {
+            const p = actionPending;
+            actionPending = false;
+            return p;
+          },
+          consumeDropPress: () => false
+        };
+        otter.update(dt, simTime, input, lvl, {
+          onPitFall: () => {
+            fell = true;
+          },
+          onCleanMove: (label) => {
+            if (label === 'FAST DROP!') fastDropBonus = true;
+          }
+        });
+        if (otter.state === 'fast_drop') enteredFastDrop = true;
+        if (fell || (otter.onGround && otter.x >= c2.x)) break;
+      }
+
+      assert.equal(fell, false, `Otter must not fall on second tap +${offsetPx}px`);
+      assert.equal(enteredFastDrop, false, `Fast drop must stay disabled over gap (+${offsetPx}px)`);
+      assert.equal(fastDropBonus, false, `FAST DROP! bonus must not fire over gap (+${offsetPx}px)`);
+      assert.ok(otter.x >= c2.x && otter.onGround, `Otter must land on C2 (+${offsetPx}px, ended at ${otter.x})`);
+    }
+  };
+
+  // SF C1_fast_drop: C1 ends at x=17900 before 300px gap to C2 (x=18200)
+  simGapDoubleTap(level, 17860, [40, 80]);
+  // Austin C2_fast_drop: C1 ends at x=17950 before 380px gap to C2 (x=18330)
+  simGapDoubleTap(austin, 17910, [40, 80]);
+}
+
+console.log('Parcel Protocol smoke checks passed (level JSON, 7-panel cinematic, engineer atlas, per-city storage, gap fast-drop guard).');
