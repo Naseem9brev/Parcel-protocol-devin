@@ -137,7 +137,7 @@ export class OtterPlayer {
       // Jump/tap (or buffered/held) pulls otter cleanly up and forward!
       if (actionPressed || this.jumpBufferTimer > 0 || this.ledgeHangTimer > 0.18) {
         const l = this.activeLedge;
-        const isPracticeLedge = l.id === 'A1_practice_ledge';
+        const isPracticeLedge = /practice/i.test(l.id || '') || (Array.isArray(l.tags) && l.tags.includes('practice'));
         this.activeLedge = null;
         this.jumpBufferTimer = 0;
         this.state = 'jump';
@@ -319,7 +319,9 @@ export class OtterPlayer {
 
     // 7. LEDGE CATCHES (full-width Stage A catch ledges span the gap as forgiving solid ledges)
     for (const l of level.ledges) {
-      const isCatchLedge = /practice|catch_ledge/i.test(l.id || '');
+      const hasCatchName = /practice|catch_ledge/i.test(l.id || '') || (Array.isArray(l.tags) && l.tags.includes('practice'));
+      const isStageA = (Array.isArray(l.tags) && l.tags.includes('A')) || l.w >= 130;
+      const isCatchLedge = hasCatchName && isStageA;
       if (isCatchLedge) {
         const horizOverlap = this.x + this.w > l.x - 10 && this.x < l.x + l.w + 10;
         const landedCatch =

@@ -1,30 +1,47 @@
-export async function loadSanFranciscoLevel() {
-  const [res, decalsRes] = await Promise.all([
-    fetch('levels/sf_rooftop_greybox_v1.json'),
-    fetch('levels/sf_rooftop_decals_v1.json').catch(() => null)
+import { getCityById } from './cities.js';
+
+const rawLevelCache = new Map();
+
+export async function loadCityLevel(cityOrId) {
+  const city = typeof cityOrId === 'string' ? getCityById(cityOrId) : cityOrId;
+  if (rawLevelCache.has(city.id)) {
+    const cached = rawLevelCache.get(city.id);
+    return new LevelRuntime(cached.raw, cached.bindings, city);
+  }
+  const primaryBindingsUrl =
+    city.id === 'sf' ? 'levels/sf_rooftop_decals_v1.json' : city.bindingsUrl;
+  const [res, primaryBindRes] = await Promise.all([
+    fetch(city.levelUrl),
+    fetch(primaryBindingsUrl).catch(() => null)
   ]);
   if (!res.ok) {
-    throw new Error(`Failed to load SF level JSON: ${res.status}`);
+    throw new Error(`Failed to load ${city.name} level JSON: ${res.status}`);
   }
   const raw = await res.json();
   let bindings = null;
-  if (decalsRes && decalsRes.ok) {
+  if (primaryBindRes && primaryBindRes.ok) {
     try {
-      bindings = await decalsRes.json();
+      bindings = await primaryBindRes.json();
     } catch {}
-  } else {
+  } else if (primaryBindingsUrl !== city.bindingsUrl) {
     try {
-      const bindRes = await fetch('levels/sf_rooftop_art_bindings_v1.json');
+      const bindRes = await fetch(city.bindingsUrl);
       if (bindRes.ok) bindings = await bindRes.json();
     } catch {}
   }
-  return new LevelRuntime(raw, bindings);
+  rawLevelCache.set(city.id, { raw, bindings });
+  return new LevelRuntime(raw, bindings, city);
+}
+
+export async function loadSanFranciscoLevel() {
+  return loadCityLevel('sf');
 }
 
 export class LevelRuntime {
-  constructor(data, bindings = null) {
+  constructor(data, bindings = null, city = null) {
     this.data = data;
     this.bindings = bindings;
+    this.city = city || getCityById('sf');
     this.decals = bindings?.decals || { chevron_stripes: [], up_arrows: [] };
     this.meta = data.meta;
     this.spawn = data.spawn;
@@ -70,6 +87,24 @@ export class LevelRuntime {
       prevX: m.motion.from_x
     }));
 
+    this.batSwarmGates = (this.data.bat_swarm_gates || []).map((g) => ({
+      ...g,
+      isOpen: true,
+      cycleT: 0,
+      lastHitAt: -10,
+      cleared: false
+    }));
+
+    this.windGustZones = (this.data.wind_gust_zones || []).map((z) => ({
+      ...z
+    }));
+
+    this.neonSigns = (this.data.signature_mechanics?.neon_signs || []).map((s) => ({
+      ...s,
+      isOn: true,
+      cycleMs: 0
+    }));
+
     this.pickups = (this.data.pickups || []).map((p) => ({
       ...p,
       collected: false
@@ -82,6 +117,23 @@ export class LevelRuntime {
       const { from_x: fromX, to_x: toX, period_s: period, phase = 0 } = m.motion;
       const wave = 0.5 - 0.5 * Math.cos(((simTime / period) * Math.PI * 2) + phase);
       m.x = fromX + (toX - fromX) * wave;
+    }
+
+    for (const g of this.batSwarmGates) {
+      const period = g.period_s || 4.0;
+      const phase = g.phase_s || 0;
+      const t = (((simTime + phase) % period) + period) % period;
+      g.cycleT = t;
+      g.isOpen = t < (g.open_s || 2.0);
+    }
+
+    for (const s of this.neonSigns) {
+      const periodMs = s.period_ms || 2400;
+      const phaseMs = s.phase_ms || 0;
+      const dutyMs = s.duty_ms || 1400;
+      const tMs = (((simTime * 1000) + phaseMs) % periodMs + periodMs) % periodMs;
+      s.cycleMs = tMs;
+      s.isOn = tMs < dutyMs;
     }
   }
 

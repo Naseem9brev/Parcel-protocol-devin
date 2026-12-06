@@ -6,15 +6,29 @@ const DEFAULT_SAVE = {
   cinematicSeen: false,
   jumpHintSeen: false,
   soundOn: true,
-  completedMaps: {}
+  completedMaps: {},
+  cityStats: {}
 };
 
-let memoryFallback = { ...DEFAULT_SAVE, completedMaps: {} };
+let memoryFallback = { ...DEFAULT_SAVE, completedMaps: {}, cityStats: {} };
+
+function sanitizeCityStats(raw) {
+  if (!raw || typeof raw !== 'object') return {};
+  const out = {};
+  for (const [k, v] of Object.entries(raw)) {
+    if (!v || typeof v !== 'object') continue;
+    out[k] = {
+      bestScore: Number.isFinite(v.bestScore) ? Math.max(0, Math.floor(v.bestScore)) : 0,
+      bestTime: Number.isFinite(v.bestTime) && v.bestTime > 0 ? Number(Number(v.bestTime).toFixed(2)) : null
+    };
+  }
+  return out;
+}
 
 export function loadSave() {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_SAVE, completedMaps: {} };
+    if (!raw) return { ...DEFAULT_SAVE, completedMaps: {}, cityStats: {} };
     const parsed = JSON.parse(raw);
     return {
       bestScore: Number.isFinite(parsed.bestScore) ? Math.max(0, Math.floor(parsed.bestScore)) : 0,
@@ -22,10 +36,15 @@ export function loadSave() {
       cinematicSeen: Boolean(parsed.cinematicSeen),
       jumpHintSeen: Boolean(parsed.jumpHintSeen),
       soundOn: parsed.soundOn === undefined ? true : Boolean(parsed.soundOn),
-      completedMaps: parsed.completedMaps && typeof parsed.completedMaps === 'object' ? { ...parsed.completedMaps } : {}
+      completedMaps: parsed.completedMaps && typeof parsed.completedMaps === 'object' ? { ...parsed.completedMaps } : {},
+      cityStats: sanitizeCityStats(parsed.cityStats)
     };
   } catch {
-    return { ...memoryFallback, completedMaps: { ...memoryFallback.completedMaps } };
+    return {
+      ...memoryFallback,
+      completedMaps: { ...memoryFallback.completedMaps },
+      cityStats: sanitizeCityStats(memoryFallback.cityStats)
+    };
   }
 }
 
@@ -36,7 +55,8 @@ export function writeSave(data) {
     cinematicSeen: Boolean(data.cinematicSeen),
     jumpHintSeen: Boolean(data.jumpHintSeen),
     soundOn: data.soundOn === undefined ? true : Boolean(data.soundOn),
-    completedMaps: data.completedMaps && typeof data.completedMaps === 'object' ? { ...data.completedMaps } : {}
+    completedMaps: data.completedMaps && typeof data.completedMaps === 'object' ? { ...data.completedMaps } : {},
+    cityStats: sanitizeCityStats(data.cityStats)
   };
   memoryFallback = clean;
   try {
@@ -45,6 +65,18 @@ export function writeSave(data) {
     // Ignore privacy-mode or quota errors
   }
   return clean;
+}
+
+export function getCityStats(save, cityId) {
+  const entry = save?.cityStats?.[cityId];
+  if (entry) return entry;
+  if (cityId === 'sf') {
+    return {
+      bestScore: save?.bestScore || 0,
+      bestTime: save?.bestTime ?? null
+    };
+  }
+  return { bestScore: 0, bestTime: null };
 }
 
 export function markCinematicSeen() {
@@ -62,33 +94,53 @@ export function setSoundPreference(soundOn) {
   return writeSave({ ...prev, soundOn: Boolean(soundOn) });
 }
 
-export function recordDeliveryResult({ mapId, score, timeSec, delivered }) {
+export function recordDeliveryResult({ mapId, cityId = 'sf', score, timeSec, delivered }) {
   const prev = loadSave();
-  const prevBestScore = prev.bestScore;
-  const prevBestTime = prev.bestTime;
+  const prevCity = getCityStats(prev, cityId);
+  const roundedScore = Math.max(0, Math.floor(score));
 
   let isNewBest = false;
-  let nextBestScore = prevBestScore;
-  let nextBestTime = prevBestTime;
-  const nextCompleted = { ...prev.completedMaps };
+  let nextCityBestScore = prevCity.bestScore;
+  let nextCityBestTime = prevCity.bestTime;
 
-  if (Math.floor(score) > prevBestScore) {
-    nextBestScore = Math.floor(score);
+  if (roundedScore > prevCity.bestScore) {
+    nextCityBestScore = roundedScore;
     isNewBest = true;
   }
 
+  const nextCompleted = { ...prev.completedMaps };
   if (delivered) {
     nextCompleted[mapId] = true;
-    if (prevBestTime === null || timeSec < prevBestTime) {
-      nextBestTime = Number(timeSec.toFixed(2));
+    if (cityId) nextCompleted[cityId] = true;
+    if (prevCity.bestTime === null || timeSec < prevCity.bestTime) {
+      nextCityBestTime = Number(timeSec.toFixed(2));
     }
   }
+
+  const nextCityStats = { ...prev.cityStats };
+  if (cityId !== 'sf' && !nextCityStats.sf && (prev.bestScore > 0 || prev.bestTime !== null)) {
+    nextCityStats.sf = {
+      bestScore: prev.bestScore,
+      bestTime: prev.bestTime
+    };
+  }
+  nextCityStats[cityId] = {
+    bestScore: nextCityBestScore,
+    bestTime: nextCityBestTime
+  };
+
+  const nextBestScore = Math.max(prev.bestScore, roundedScore);
+  const nextBestTime =
+    delivered && (prev.bestTime === null || timeSec < prev.bestTime)
+      ? Number(timeSec.toFixed(2))
+      : prev.bestTime;
 
   const save = writeSave({
     ...prev,
     bestScore: nextBestScore,
     bestTime: nextBestTime,
-    completedMaps: nextCompleted
+    completedMaps: nextCompleted,
+    cityStats: nextCityStats
   });
 
   return { save, isNewBest };
