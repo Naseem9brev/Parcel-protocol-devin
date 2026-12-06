@@ -37,6 +37,7 @@
   }
   window.addEventListener('keydown', function (e) {
     if (window.__GAME_BOOTED__) return;
+    if (e.repeat) return;
     if (e.code === 'Space') {
       e.preventDefault();
       if (window.__EARLY_SKIP_REQUESTED__) {

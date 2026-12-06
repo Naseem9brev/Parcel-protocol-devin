@@ -7,8 +7,8 @@
     "render_hint": "draw 2x sprites at 1.4x for crisp pixels at 1x logical size; parallax strips at 1.0x",
     "authority": "level JSON geometry and collision win everywhere; art collision hints are visual guidance only, deltas listed in reconciliation_notes",
     "counts": {
-      "bindings": 275,
-      "reconciliation_notes": 29
+      "bindings": 277,
+      "reconciliation_notes": 30
     }
   },
   "camera_parallax_layers": {
@@ -333,11 +333,28 @@
       "layer": "world"
     },
     {
+      "entity": "A1_mid_7",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 2081,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
       "entity": "A1_right_cap",
       "sprite": "roof_cap_right",
       "alt_sprites": [],
       "anchor": {
-        "x": 2081,
+        "x": 2215,
         "y": 608.8,
         "align": "top_left"
       },
@@ -350,7 +367,7 @@
       "sprite": "roof_cap_left",
       "alt_sprites": [],
       "anchor": {
-        "x": 2470,
+        "x": 2440,
         "y": 636.8,
         "align": "top_left"
       },
@@ -368,7 +385,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 2537,
+        "x": 2507,
         "y": 636.8,
         "align": "top_left"
       },
@@ -385,7 +402,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 2671,
+        "x": 2641,
         "y": 636.8,
         "align": "top_left"
       },
@@ -402,7 +419,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 2805,
+        "x": 2775,
         "y": 636.8,
         "align": "top_left"
       },
@@ -419,7 +436,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 2939,
+        "x": 2909,
         "y": 636.8,
         "align": "top_left"
       },
@@ -436,7 +453,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 3073,
+        "x": 3043,
         "y": 636.8,
         "align": "top_left"
       },
@@ -453,7 +470,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 3207,
+        "x": 3177,
         "y": 636.8,
         "align": "top_left"
       },
@@ -470,7 +487,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 3341,
+        "x": 3311,
         "y": 636.8,
         "align": "top_left"
       },
@@ -483,7 +500,7 @@
       "sprite": "roof_cap_right",
       "alt_sprites": [],
       "anchor": {
-        "x": 3475,
+        "x": 3445,
         "y": 636.8,
         "align": "top_left"
       },
@@ -3463,7 +3480,7 @@
         "awning_bounce_squash"
       ],
       "anchor": {
-        "x": 2066.3,
+        "x": 2186.3,
         "y": 627,
         "align": "bottom_left"
       },
@@ -3476,7 +3493,15 @@
         123.2,
         23.8
       ],
-      "note": "standard pad: art collision 123x24 hangs below the roof line over the gap; the JSON pad rect (2100..2140 at y 617) stays the bounce trigger. Squash frame on bounce."
+      "note": "standard pad: art collision 123x24 hangs below the roof line over the gap; the JSON pad rect (2220..2260 at y 617) stays the bounce trigger. Squash frame on bounce.",
+      "animation": {
+        "type": "squash_on_bounce",
+        "frames": [
+          "awning_bounce",
+          "awning_bounce_squash"
+        ],
+        "note": "Yoda ruling 4: visible spring -- awning compresses (squash frame) on every bounce; FIRST awning in the course, safe bounce"
+      }
     },
     {
       "entity": "A3_awning_2",
@@ -3498,7 +3523,15 @@
         123.2,
         23.8
       ],
-      "note": "mega pad: art collision 123x24 hangs below the roof line over the gap; the JSON pad rect (4660..4700 at y 645) stays the bounce trigger. Squash frame on bounce."
+      "note": "mega pad: art collision 123x24 hangs below the roof line over the gap; the JSON pad rect (4660..4700 at y 645) stays the bounce trigger. Squash frame on bounce.",
+      "animation": {
+        "type": "squash_on_bounce",
+        "frames": [
+          "awning_bounce",
+          "awning_bounce_squash"
+        ],
+        "note": "Yoda ruling 4: visible spring -- awning compresses (squash frame) on every bounce"
+      }
     },
     {
       "entity": "B1_tower_approach_pad",
@@ -3542,7 +3575,15 @@
         123.2,
         23.8
       ],
-      "note": "mega pad: art collision 123x24 hangs below the roof line over the gap; the JSON pad rect (13350..13400 at y 645) stays the bounce trigger. Squash frame on bounce."
+      "note": "mega pad: art collision 123x24 hangs below the roof line over the gap; the JSON pad rect (13350..13400 at y 645) stays the bounce trigger. Squash frame on bounce.",
+      "animation": {
+        "type": "squash_on_bounce",
+        "frames": [
+          "awning_bounce",
+          "awning_bounce_squash"
+        ],
+        "note": "Yoda ruling 4: visible spring -- awning compresses (squash frame) on every bounce"
+      }
     },
     {
       "entity": "D1_awning_4",
@@ -3564,7 +3605,15 @@
         123.2,
         23.8
       ],
-      "note": "standard pad: art collision 123x24 hangs below the roof line over the gap; the JSON pad rect (24550..24600 at y 635) stays the bounce trigger. Squash frame on bounce."
+      "note": "standard pad: art collision 123x24 hangs below the roof line over the gap; the JSON pad rect (24550..24600 at y 635) stays the bounce trigger. Squash frame on bounce.",
+      "animation": {
+        "type": "squash_on_bounce",
+        "frames": [
+          "awning_bounce",
+          "awning_bounce_squash"
+        ],
+        "note": "Yoda ruling 4: visible spring -- awning compresses (squash frame) on every bounce"
+      }
     },
     {
       "entity": "D3_mega_bounce",
@@ -3586,7 +3635,35 @@
         123.2,
         23.8
       ],
-      "note": "mega pad: art collision 123x24 hangs below the roof line over the gap; the JSON pad rect (26440..26500 at y 645) stays the bounce trigger. Squash frame on bounce."
+      "note": "mega pad: art collision 123x24 hangs below the roof line over the gap; the JSON pad rect (26440..26500 at y 645) stays the bounce trigger. Squash frame on bounce.",
+      "animation": {
+        "type": "squash_on_bounce",
+        "frames": [
+          "awning_bounce",
+          "awning_bounce_squash"
+        ],
+        "note": "Yoda ruling 4: visible spring -- awning compresses (squash frame) on every bounce"
+      }
+    },
+    {
+      "entity": "A1_practice_ledge",
+      "sprite": "ledge_hang",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1030,
+        "y": 690,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ],
+      "note": "art grab window [4.2, 5.6, 98.0, 12.6] is wider than the 120px level ledge; visual overhang only, JSON rect stays the trigger"
     },
     {
       "entity": "B1_ledge_low",
@@ -3896,8 +3973,8 @@
       "sprite": "commit_pickup",
       "alt_sprites": [],
       "anchor": {
-        "x": 1095,
-        "y": 477,
+        "x": 1085,
+        "y": 441,
         "align": "center"
       },
       "scale": 0.7,
@@ -3910,8 +3987,8 @@
       "sprite": "commit_pickup",
       "alt_sprites": [],
       "anchor": {
-        "x": 2305,
-        "y": 340,
+        "x": 2373,
+        "y": 296,
         "align": "center"
       },
       "scale": 0.7,
@@ -3924,8 +4001,8 @@
       "sprite": "commit_pickup",
       "alt_sprites": [],
       "anchor": {
-        "x": 3685,
-        "y": 505,
+        "x": 3665,
+        "y": 469,
         "align": "center"
       },
       "scale": 0.7,
@@ -3938,8 +4015,8 @@
       "sprite": "commit_pickup",
       "alt_sprites": [],
       "anchor": {
-        "x": 4870,
-        "y": 330,
+        "x": 4813,
+        "y": 305,
         "align": "center"
       },
       "scale": 0.7,
@@ -3966,8 +4043,8 @@
       "sprite": "commit_pickup",
       "alt_sprites": [],
       "anchor": {
-        "x": 8195,
-        "y": 487,
+        "x": 8174,
+        "y": 469,
         "align": "center"
       },
       "scale": 0.7,
@@ -3980,8 +4057,8 @@
       "sprite": "commit_pickup",
       "alt_sprites": [],
       "anchor": {
-        "x": 9435,
-        "y": 515,
+        "x": 9414,
+        "y": 469,
         "align": "center"
       },
       "scale": 0.7,
@@ -3994,8 +4071,8 @@
       "sprite": "commit_pickup",
       "alt_sprites": [],
       "anchor": {
-        "x": 10260,
-        "y": 540,
+        "x": 10214,
+        "y": 469,
         "align": "center"
       },
       "scale": 0.7,
@@ -4008,8 +4085,8 @@
       "sprite": "commit_pickup",
       "alt_sprites": [],
       "anchor": {
-        "x": 12515,
-        "y": 495,
+        "x": 12514,
+        "y": 449,
         "align": "center"
       },
       "scale": 0.7,
@@ -4022,8 +4099,8 @@
       "sprite": "commit_pickup",
       "alt_sprites": [],
       "anchor": {
-        "x": 13590,
-        "y": 330,
+        "x": 13514,
+        "y": 305,
         "align": "center"
       },
       "scale": 0.7,
@@ -4036,8 +4113,8 @@
       "sprite": "commit_pickup",
       "alt_sprites": [],
       "anchor": {
-        "x": 14740,
-        "y": 487,
+        "x": 14714,
+        "y": 469,
         "align": "center"
       },
       "scale": 0.7,
@@ -4092,8 +4169,8 @@
       "sprite": "commit_pickup",
       "alt_sprites": [],
       "anchor": {
-        "x": 21840,
-        "y": 487,
+        "x": 21820,
+        "y": 469,
         "align": "center"
       },
       "scale": 0.7,
@@ -4120,8 +4197,8 @@
       "sprite": "commit_pickup",
       "alt_sprites": [],
       "anchor": {
-        "x": 23710,
-        "y": 477,
+        "x": 23724,
+        "y": 441,
         "align": "center"
       },
       "scale": 0.7,
@@ -4134,8 +4211,8 @@
       "sprite": "commit_pickup",
       "alt_sprites": [],
       "anchor": {
-        "x": 24800,
-        "y": 330,
+        "x": 24728,
+        "y": 314,
         "align": "center"
       },
       "scale": 0.7,
@@ -4148,8 +4225,8 @@
       "sprite": "commit_pickup",
       "alt_sprites": [],
       "anchor": {
-        "x": 25770,
-        "y": 520,
+        "x": 25724,
+        "y": 484,
         "align": "center"
       },
       "scale": 0.7,
@@ -4162,8 +4239,8 @@
       "sprite": "commit_pickup",
       "alt_sprites": [],
       "anchor": {
-        "x": 26665,
-        "y": 330,
+        "x": 26618,
+        "y": 305,
         "align": "center"
       },
       "scale": 0.7,
@@ -4500,10 +4577,375 @@
       "note": "mast default; tv/dish variants for variety"
     }
   ],
+  "decals": {
+    "chevron_stripes": [
+      {
+        "id": "chevron_980",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 888,
+        "y": 603,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_2260",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 2168,
+        "y": 603,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_3560",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 3468,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_4700",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 4608,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_5900",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 5808,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_8060",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 7968,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_9300",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 9208,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_10100",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 10008,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_11300",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 11208,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_12400",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 12308,
+        "y": 611,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_13400",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 13308,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_14600",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 14508,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_16600",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 16508,
+        "y": 603,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_17900",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 17808,
+        "y": 591,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_19100",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 19008,
+        "y": 646,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_20500",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 20408,
+        "y": 611,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_21700",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 21608,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_23600",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 23508,
+        "y": 603,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_24600",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 24508,
+        "y": 621,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_25600",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 25508,
+        "y": 646,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_26500",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 26408,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      }
+    ],
+    "up_arrows": [
+      {
+        "id": "arrow_A1_awning_1",
+        "shape": "up_arrow",
+        "x": 2226.0,
+        "y": 571,
+        "w": 28,
+        "h": 36,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 4: up arrow floating over the awning so the bounce reads as an invitation, not a decoration"
+      },
+      {
+        "id": "arrow_A3_awning_2",
+        "shape": "up_arrow",
+        "x": 4666.0,
+        "y": 599,
+        "w": 28,
+        "h": 36,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 4: up arrow floating over the awning so the bounce reads as an invitation, not a decoration"
+      },
+      {
+        "id": "arrow_B5_awning_3",
+        "shape": "up_arrow",
+        "x": 13361.0,
+        "y": 599,
+        "w": 28,
+        "h": 36,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 4: up arrow floating over the awning so the bounce reads as an invitation, not a decoration"
+      },
+      {
+        "id": "arrow_D1_awning_4",
+        "shape": "up_arrow",
+        "x": 24561.0,
+        "y": 589,
+        "w": 28,
+        "h": 36,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 4: up arrow floating over the awning so the bounce reads as an invitation, not a decoration"
+      },
+      {
+        "id": "arrow_D3_mega_bounce",
+        "shape": "up_arrow",
+        "x": 26456.0,
+        "y": 599,
+        "w": 28,
+        "h": 36,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 4: up arrow floating over the awning so the bounce reads as an invitation, not a decoration"
+      }
+    ]
+  },
   "reconciliation_notes": [
     "A0: art tiling width 1340px vs level width 1380px (delta -40px, -2.9%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
-    "A1: art tiling width 938px vs level width 930px (delta +8px, +0.9%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
-    "A2: art tiling width 1072px vs level width 1090px (delta -18px, -1.7%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "A1: art tiling width 1072px vs level width 1050px (delta +22px, +2.1%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "A2: art tiling width 1072px vs level width 1120px (delta -48px, -4.3%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "A3: art tiling width 938px vs level width 890px (delta +48px, +5.4%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "A4: art tiling width 804px vs level width 860px (delta -56px, -6.5%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "A5: art tiling width 804px vs level width 860px (delta -56px, -6.5%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
@@ -4529,6 +4971,7 @@
     "D4_engineer engineer NPC: NO sprite in atlas (Pass A/B deliverable) -- greybox silhouette stays",
     "D4_laptop laptop: no sprite -- rides on the engineer silhouette",
     "D4_ci_glow CI glow: engine-drawn green glow at delivery (readability rule), no sprite needed",
-    "start_banner START banner: no sprite in atlas -- keep greybox banner or Dooku adds one later"
+    "start_banner START banner: no sprite in atlas -- keep greybox banner or Dooku adds one later",
+    "painted decals: 21 takeoff chevron stripes + 5 awning up arrows, engine-drawn (no atlas sprite)"
   ]
 }

@@ -15,6 +15,7 @@ export class GameRenderer {
     this.skylineMidImg = null;
     this.spritesAtlas = null;
     this.spriteImgs = new Map();
+    this._deferredOtterEntries = [];
   }
 
   _loadImage(src) {
@@ -57,10 +58,19 @@ export class GameRenderer {
           this.spritesAtlas = await res.json();
           const otterEntries = Object.entries(this.spritesAtlas?.otter?.animations || {});
           const bugEntries = Object.entries(this.spritesAtlas?.bug?.animations || {});
-          total += otterEntries.length + bugEntries.length;
+          // Only Stage A otter animations + all Bug animations gate the run; Stages B-D otter
+          // animations (slide, climb, hang, pullup, swing, fastdrop, celebrate) load during play.
+          const stageAAnims = new Set(['idle', 'run', 'jump', 'fall', 'vault', 'bounce', 'stumble', 'caught']);
+          const criticalOtter = [];
+          this._deferredOtterEntries = [];
+          for (const entry of otterEntries) {
+            if (stageAAnims.has(entry[0])) criticalOtter.push(entry);
+            else this._deferredOtterEntries.push(entry);
+          }
+          total += criticalOtter.length + bugEntries.length;
           onProgress?.(Math.min(1, done / Math.max(1, total)));
           const jobs = [];
-          for (const [k, def] of otterEntries) {
+          for (const [k, def] of criticalOtter) {
             jobs.push(
               this._loadImage(`assets/sprites/${def.file}`).then((img) => {
                 if (img) this.spriteImgs.set(`otter:${k}`, img);
@@ -95,6 +105,12 @@ export class GameRenderer {
   loadDeferredAssets() {
     if (this._deferredStarted) return;
     this._deferredStarted = true;
+    for (const [k, def] of this._deferredOtterEntries || []) {
+      if (this.spriteImgs.has(`otter:${k}`)) continue;
+      this._loadImage(`assets/sprites/${def.file}`).then((img) => {
+        if (img) this.spriteImgs.set(`otter:${k}`, img);
+      });
+    }
     (async () => {
       try {
         const res = await fetch('assets/engineer/engineer_atlas.json');
@@ -251,6 +267,9 @@ export class GameRenderer {
 
     // Bounce pads (mint/cyan interactable rim)
     this._drawBouncePads(ctx, level.bouncePads, camX, worldW, simTime);
+
+    // Engine-drawn painted decals (takeoff chevron stripes & awning up arrows)
+    this._drawDecals(ctx, level.decals, camX, worldW, simTime);
 
     // Grabbable ledges
     this._drawLedges(ctx, level.ledges, camX, worldW);
@@ -463,13 +482,17 @@ export class GameRenderer {
   _drawBouncePads(ctx, pads, camX, worldW, simTime) {
     for (const b of pads) {
       if (b.x + b.w < camX - 100 || b.x > camX + worldW + 100) continue;
-      const key = b.squash > 0.2 ? 'awning_bounce_squash' : 'awning_bounce';
-      if (!this._drawProp(ctx, key, b.x - 10, b.y - 6, b.w + 20, b.h + 36)) {
+      const elapsed = simTime - (b.lastTriggeredAt ?? -10);
+      const squashing = elapsed >= 0 && elapsed < 0.24;
+      const key = squashing ? 'awning_bounce_squash' : 'awning_bounce';
+      const squashOffsetY = squashing ? Math.sin((elapsed / 0.24) * Math.PI) * 7 : 0;
+      const drawH = b.h + 36 - squashOffsetY;
+      if (!this._drawProp(ctx, key, b.x - 10, b.y - 6 + squashOffsetY, b.w + 20, drawH)) {
         const pulse = 0.65 + 0.35 * Math.sin(simTime * 8);
         const isMega = b.power_px_s <= -1340;
         ctx.fillStyle = isMega ? '#06b6d4' : '#14b8a6';
         ctx.beginPath();
-        ctx.roundRect(b.x - 4, b.y - 4, b.w + 8, b.h + 6, 6);
+        ctx.roundRect(b.x - 4, b.y - 4 + squashOffsetY, b.w + 8, b.h + 6 - squashOffsetY * 0.4, 6);
         ctx.fill();
         ctx.strokeStyle = SF_PALETTE.ink;
         ctx.lineWidth = 3;
@@ -477,16 +500,81 @@ export class GameRenderer {
         ctx.strokeStyle = `rgba(94, 234, 212, ${pulse})`;
         ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.moveTo(b.x - 2, b.y - 5);
-        ctx.lineTo(b.x + b.w + 2, b.y - 5);
+        ctx.moveTo(b.x - 2, b.y - 5 + squashOffsetY);
+        ctx.lineTo(b.x + b.w + 2, b.y - 5 + squashOffsetY);
         ctx.stroke();
       }
+    }
+  }
+
+  _drawDecals(ctx, decals, camX, worldW, simTime) {
+    if (!decals) return;
+    // 21 takeoff edge amber chevron stripes (>>>)
+    for (const c of decals.chevron_stripes || []) {
+      if (c.x + c.w < camX - 100 || c.x > camX + worldW + 100) continue;
+      const count = 3;
+      const step = c.w / count;
+      const midY = c.y + c.h * 0.5;
+      const halfH = c.h * 0.42;
+      const thick = Math.max(6, step * 0.42);
+      ctx.save();
+      ctx.fillStyle = c.color || '#FFC24B';
+      ctx.strokeStyle = c.outline || '#3A2E12';
+      ctx.lineWidth = 2.2;
+      ctx.lineJoin = 'round';
+      for (let i = 0; i < count; i += 1) {
+        const x0 = c.x + i * step;
+        const tipX = x0 + step * 0.92;
+        ctx.beginPath();
+        ctx.moveTo(x0, midY - halfH);
+        ctx.lineTo(x0 + thick, midY - halfH);
+        ctx.lineTo(tipX, midY);
+        ctx.lineTo(x0 + thick, midY + halfH);
+        ctx.lineTo(x0, midY + halfH);
+        ctx.lineTo(tipX - thick, midY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 5 floating amber up arrows above awning bounce pads
+    const bob = Math.sin(simTime * 5.2) * 4;
+    for (const a of decals.up_arrows || []) {
+      if (a.x + a.w < camX - 100 || a.x > camX + worldW + 100) continue;
+      const cx = a.x + a.w * 0.5;
+      const topY = a.y + bob;
+      const botY = topY + a.h;
+      const headY = topY + a.h * 0.46;
+      const shaftHalfW = a.w * 0.2;
+      const headHalfW = a.w * 0.48;
+      ctx.save();
+      ctx.fillStyle = a.color || '#FFC24B';
+      ctx.strokeStyle = a.outline || '#3A2E12';
+      ctx.lineWidth = 2.4;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx, topY);
+      ctx.lineTo(cx + headHalfW, headY);
+      ctx.lineTo(cx + shaftHalfW, headY);
+      ctx.lineTo(cx + shaftHalfW, botY);
+      ctx.lineTo(cx - shaftHalfW, botY);
+      ctx.lineTo(cx - shaftHalfW, headY);
+      ctx.lineTo(cx - headHalfW, headY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
     }
   }
 
   _drawLedges(ctx, ledges, camX, worldW) {
     for (const l of ledges) {
       if (l.x + l.w < camX - 100 || l.x > camX + worldW + 100) continue;
+      if (this._drawProp(ctx, 'ledge_hang', l.x - 4, l.y - 4, l.w + 8, 28)) {
+        continue;
+      }
       ctx.fillStyle = '#0d9488';
       ctx.fillRect(l.x, l.y, l.w, 14);
       ctx.fillStyle = '#5eead4';
@@ -656,9 +744,13 @@ export class GameRenderer {
       delivered: 'celebrate',
       caught: 'caught'
     };
-    const animName = stateMap[otter.state] || 'run';
+    let animName = stateMap[otter.state] || 'run';
+    let img = this.spriteImgs.get(`otter:${animName}`);
+    if (!img) {
+      animName = otter.grounded ? 'run' : 'jump';
+      img = this.spriteImgs.get(`otter:${animName}`);
+    }
     const animDef = this.spritesAtlas?.otter?.animations?.[animName];
-    const img = this.spriteImgs.get(`otter:${animName}`);
     if (img && animDef) {
       const [cw, ch] = this.spritesAtlas.otter.cell || [256, 256];
       const [ax, ay] = this.spritesAtlas.otter.anchor || [128, 236];

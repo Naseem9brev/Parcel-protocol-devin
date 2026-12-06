@@ -469,6 +469,10 @@ body {
   text-align: center;
 }
 
+.controls-grid.single-input {
+  grid-template-columns: 1fr;
+}
+
 .control-item {
   background: rgba(12, 10, 18, 0.56);
   border: 1px solid rgba(203, 213, 225, 0.16);
@@ -632,6 +636,26 @@ kbd,
   margin-top: 2px;
 }
 
+.gameplay-hint {
+  position: absolute;
+  top: 24%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  background: linear-gradient(180deg, #fffaf0 0%, #f5e6c8 100%);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+  border-radius: 999px;
+  padding: 6px 18px;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 /* Phone / Touch Controls */
 .touch-controls {
   position: absolute;
@@ -760,5 +784,126 @@ kbd,
 
   .cinematic-caption {
     font-size: 14px;
+  }
+}
+
+@media (max-height: 460px) {
+  .card-overlay {
+    padding: 8px 14px;
+    overflow-y: auto;
+  }
+
+  .delivery-card {
+    width: min(640px, 100%);
+    padding: 10px 14px;
+    border-radius: 12px;
+  }
+
+  .compact-card {
+    width: min(520px, 100%);
+  }
+
+  .card-header-row {
+    margin-bottom: 4px;
+    gap: 6px;
+  }
+
+  .pr-chip,
+  .office-chip {
+    font-size: 10px;
+    padding: 2px 8px;
+  }
+
+  .game-title {
+    margin: 0 0 2px;
+    font-size: 20px;
+  }
+
+  .modal-title {
+    margin: 0 0 2px;
+    font-size: 20px;
+  }
+
+  .mission-headline {
+    margin: 0 0 2px;
+    font-size: 15px;
+  }
+
+  .mission-subtext {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .new-best-banner {
+    margin: 0 0 4px;
+    font-size: 12px;
+  }
+
+  .breakdown-line {
+    margin: 0 0 6px;
+    font-size: 11px;
+  }
+
+  .result-bug-badge {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 4px;
+  }
+
+  .card-stats-row {
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .stat-box {
+    padding: 4px 6px;
+    gap: 1px;
+  }
+
+  .stat-label {
+    font-size: 9px;
+  }
+
+  .stat-value {
+    font-size: 15px;
+  }
+
+  .controls-grid {
+    margin-bottom: 6px;
+  }
+
+  .control-item {
+    padding: 5px 8px;
+    flex-direction: row;
+    justify-content: center;
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .card-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .card-actions .btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .card-actions .btn-primary {
+    flex: 1 1 56%;
+  }
+
+  .card-actions .btn-ghost,
+  .card-actions .btn-secondary {
+    flex: 1 1 36%;
+    font-size: 12px;
+  }
+
+  .rooftop-load-wrap {
+    flex-basis: 100%;
+    padding: 0 2px 2px;
   }
 }

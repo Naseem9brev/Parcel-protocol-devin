@@ -136,6 +136,7 @@ export class OtterPlayer {
       // Jump/tap (or buffered/held) pulls otter cleanly up and forward!
       if (actionPressed || this.jumpBufferTimer > 0 || this.ledgeHangTimer > 0.18) {
         const l = this.activeLedge;
+        const isPracticeLedge = l.id === 'A1_practice_ledge';
         this.activeLedge = null;
         this.jumpBufferTimer = 0;
         this.state = 'jump';
@@ -146,9 +147,11 @@ export class OtterPlayer {
         this.onGround = false;
         this.squashX = 0.84;
         this.squashY = 1.24;
-        this.chainCount += 1;
         sound.mantle();
-        callbacks.onCleanMove?.('LEDGE VAULT!', 'ledge', this.x, this.y);
+        if (!isPracticeLedge) {
+          this.chainCount += 1;
+          callbacks.onCleanMove?.('LEDGE VAULT!', 'ledge', this.x, this.y);
+        }
       }
       return;
     }
@@ -270,7 +273,13 @@ export class OtterPlayer {
           this.y = l.y - 6;
           this.vy = 0;
           sound.climb();
-          callbacks.onSpark?.(l.x + l.w * 0.5, l.y, '#2dd4bf');
+          if (l.id === 'A1_practice_ledge') {
+            this.chainCount = 0;
+            this.hitsTaken += 1;
+            callbacks.onStumble?.(l.x + l.w * 0.5, l.y);
+          } else {
+            callbacks.onSpark?.(l.x + l.w * 0.5, l.y, '#2dd4bf');
+          }
           return;
         }
       }

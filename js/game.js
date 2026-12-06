@@ -42,6 +42,7 @@ const els = {
   stageBanner: document.getElementById('stage-banner'),
   stageBannerTitle: document.getElementById('stage-banner-title'),
   stageBannerSub: document.getElementById('stage-banner-sub'),
+  gameplayHint: document.getElementById('gameplay-hint'),
   pauseUi: document.getElementById('pause-ui'),
   btnResume: document.getElementById('btn-resume'),
   btnRestartPause: document.getElementById('btn-restart-pause'),
@@ -79,7 +80,12 @@ let simTime = 0;
 let runTime = 0;
 let countdownTimer = 0;
 let tackleBeatTimer = 0;
+let handoffBeatTimer = 0;
 let bannerTimer = 0;
+let hintTimer = 0;
+let wideGapHintShown = false;
+let firstWideGapTakeoffX = null;
+let scoreAnimRaf = null;
 let lastSegmentId = 'A';
 let pickupScore = 0;
 let parkourScore = 0;
@@ -136,7 +142,66 @@ function showBanner(title, sub, duration = 1.9) {
   bannerTimer = duration;
 }
 
+function showGameplayHint(text, duration = 2.4) {
+  if (!els.gameplayHint) return;
+  els.gameplayHint.textContent = text;
+  els.gameplayHint.classList.remove('hidden');
+  hintTimer = duration;
+}
+
+function findFirstWideGapTakeoffX(lvl) {
+  if (!lvl || !Array.isArray(lvl.platforms)) return null;
+  const roofs = lvl.platforms
+    .filter((p) => p.type === 'roof' && p.x < 7500)
+    .sort((a, b) => a.x - b.x);
+  const pads = lvl.bouncePads || [];
+  let fallback = null;
+  for (let i = 0; i < roofs.length - 1; i += 1) {
+    const curEnd = roofs[i].x + roofs[i].w;
+    const nextStart = roofs[i + 1].x;
+    const gap = nextStart - curEnd;
+    if (gap < 140) continue;
+    const hasBouncePad = pads.some((bp) => bp.x + bp.w >= curEnd - 80 && bp.x <= curEnd + 40);
+    if (hasBouncePad) continue;
+    if (fallback === null) fallback = curEnd;
+    if (gap >= 170) return curEnd;
+  }
+  return fallback;
+}
+
+function cancelScoreCountUp() {
+  if (scoreAnimRaf !== null) {
+    cancelAnimationFrame(scoreAnimRaf);
+    scoreAnimRaf = null;
+  }
+}
+
+function animateWinScore(targetScore) {
+  cancelScoreCountUp();
+  const finalVal = Math.max(0, Math.round(targetScore));
+  if (finalVal <= 0) {
+    els.resScore.textContent = '0';
+    return;
+  }
+  const durationMs = 850;
+  const startTs = performance.now();
+  els.resScore.textContent = '0';
+  const tick = (now) => {
+    const t = Math.min(1, (now - startTs) / durationMs);
+    const eased = 1 - Math.pow(1 - t, 3);
+    els.resScore.textContent = String(Math.round(finalVal * eased));
+    if (t < 1 && mode === 'result') {
+      scoreAnimRaf = requestAnimationFrame(tick);
+    } else {
+      els.resScore.textContent = String(finalVal);
+      scoreAnimRaf = null;
+    }
+  };
+  scoreAnimRaf = requestAnimationFrame(tick);
+}
+
 function setMode(next) {
+  if (next !== 'result') cancelScoreCountUp();
   mode = next;
   els.cinematicUi.classList.toggle('hidden', next !== 'cinematic');
   els.deliveryCardUi.classList.toggle('hidden', next !== 'delivery_card');
@@ -144,12 +209,19 @@ function setMode(next) {
   els.pauseUi.classList.toggle('hidden', next !== 'paused');
   els.resultUi.classList.toggle('hidden', next !== 'result');
 
-  const inRun = next === 'playing' || next === 'paused' || next === 'countdown' || next === 'caught_tackle';
+  const inRun =
+    next === 'playing' ||
+    next === 'paused' ||
+    next === 'countdown' ||
+    next === 'caught_tackle' ||
+    next === 'delivery_handoff';
   els.hud.classList.toggle('hidden', !inRun);
   els.touchControls.classList.toggle('hidden', next !== 'playing');
 
   if (next !== 'playing') {
     els.dangerVignette.classList.remove('critical');
+    els.gameplayHint?.classList.add('hidden');
+    hintTimer = 0;
   }
   if (next === 'playing') {
     renderer.loadDeferredAssets();
@@ -189,6 +261,9 @@ function resetRunEntities() {
   lastSegmentId = 'A';
   els.stageBanner.classList.add('hidden');
   bannerTimer = 0;
+  els.gameplayHint?.classList.add('hidden');
+  hintTimer = 0;
+  firstWideGapTakeoffX = findFirstWideGapTakeoffX(level);
   input.resetTransient();
   syncHud();
 }
@@ -268,23 +343,26 @@ function finishRun(delivered, reasonText, failKind = 'bug') {
   els.resultNewBest.classList.toggle('hidden', !isNewBest);
 
   els.resTime.textContent = formatTime(runTime);
-  els.resScore.textContent = String(finalScore);
   els.resBest.textContent = String(save.bestScore);
 
+  const progressPct = Math.round(level.getProgress(otter.x) * 100);
   const timeBonus = delivered ? Math.max(0, Math.round((95 - runTime) * 20)) : 0;
   const noHitTxt = delivered && otter.hitsTaken === 0 ? ' • No-Hit +1000' : '';
-  const timeTxt = delivered ? `Time Bonus +${timeBonus} • ` : '';
-  els.resBreakdown.textContent = `${timeTxt}Pickups +${pickupScore} • Parkour +${parkourScore}${noHitTxt}`;
+  const leadTxt = delivered ? `Time Bonus +${timeBonus} • ` : `Delivery ${progressPct}% • `;
+  els.resBreakdown.textContent = `${leadTxt}Pickups +${pickupScore} • Parkour +${parkourScore}${noHitTxt}`;
 
-  if (delivered) {
-    renderer.triggerEngineerCheer();
-    sound.deliver();
-  } else {
-    sound.gameover();
-    renderer.addShake(14);
+  if (!delivered) {
+    els.resScore.textContent = String(finalScore);
+    if (failKind !== 'bug') {
+      sound.gameover();
+      renderer.addShake(14);
+    }
   }
 
   setMode('result');
+  if (delivered) {
+    animateWinScore(finalScore);
+  }
 }
 
 function stepSimulation(dt) {
@@ -321,6 +399,16 @@ function stepSimulation(dt) {
     renderer.updateEffects(dt);
     if (tackleBeatTimer <= 0) {
       finishRun(false, 'The software bug tackled the Devin otter! Instant retry ready.', 'bug');
+    }
+    return;
+  }
+
+  if (mode === 'delivery_handoff') {
+    simTime += dt;
+    handoffBeatTimer -= dt;
+    renderer.updateEffects(dt);
+    if (handoffBeatTimer <= 0) {
+      finishRun(true, "Priya merged the PR before standup — the bug skidded out behind you!");
     }
     return;
   }
@@ -376,7 +464,7 @@ function stepSimulation(dt) {
     }
   }
 
-  // Delivery zone trigger!
+  // Delivery zone trigger! Wait ~1s for Priya's handoff/cheer before showing win card.
   const dz = level.deliveryZone;
   if (
     dz &&
@@ -385,9 +473,14 @@ function stepSimulation(dt) {
     otter.y + otter.h >= dz.y - 40
   ) {
     otter.state = 'delivered';
+    otter.vx = 0;
     bug.skidding = true;
+    handoffBeatTimer = 1.05;
+    renderer.triggerEngineerCheer();
+    sound.deliver();
     renderer.spawnSpark(dz.x + 120, dz.y, '#2dd4bf', 24);
-    finishRun(true, "Priya merged the PR before standup — the bug skidded out behind you!");
+    syncHud();
+    setMode('delivery_handoff');
     return;
   }
 
@@ -406,9 +499,24 @@ function stepSimulation(dt) {
 
   renderer.updateEffects(dt);
 
+  if (
+    !wideGapHintShown &&
+    firstWideGapTakeoffX !== null &&
+    otter.x >= firstWideGapTakeoffX - 360 &&
+    otter.x <= firstWideGapTakeoffX - 20
+  ) {
+    wideGapHintShown = true;
+    showGameplayHint('Hold to jump further', 2.4);
+  }
+
   if (bannerTimer > 0) {
     bannerTimer -= dt;
     if (bannerTimer <= 0) els.stageBanner.classList.add('hidden');
+  }
+
+  if (hintTimer > 0) {
+    hintTimer -= dt;
+    if (hintTimer <= 0) els.gameplayHint?.classList.add('hidden');
   }
 
   // Update HUD

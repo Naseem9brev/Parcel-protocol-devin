@@ -140,7 +140,7 @@
       "type": "roof",
       "x": 1210,
       "y": 627,
-      "w": 930,
+      "w": 1050,
       "h": 153.0,
       "tags": [
         "roof",
@@ -150,9 +150,9 @@
     {
       "id": "A2",
       "type": "roof",
-      "x": 2470,
+      "x": 2440,
       "y": 655,
-      "w": 1090,
+      "w": 1120,
       "h": 125.0,
       "tags": [
         "roof",
@@ -704,7 +704,7 @@
       "id": "A1_awning_1",
       "type": "bounce_pad",
       "style": "awning",
-      "x": 2100,
+      "x": 2220,
       "y": 617,
       "w": 40,
       "h": 10,
@@ -786,6 +786,20 @@
     }
   ],
   "ledges": [
+    {
+      "id": "A1_practice_ledge",
+      "type": "ledge",
+      "x": 1030,
+      "y": 690,
+      "w": 120,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "A"
+      ],
+      "note": "practice gap safety net: a miss drops here, costs Bug distance, never death (Yoda ruling 1)"
+    },
     {
       "id": "B1_ledge_low",
       "type": "ledge",
@@ -928,46 +942,46 @@
     {
       "id": "P01",
       "type": "commit",
-      "x": 1095,
-      "y": 477,
+      "x": 1085,
+      "y": 441,
       "value": 100,
       "tags": [
         "A"
       ],
-      "note": "gap1 arc"
+      "note": "practice gap arc from takeoff edge (Yoda ruling 3)"
     },
     {
       "id": "P02",
       "type": "commit",
-      "x": 2305,
-      "y": 340,
+      "x": 2373,
+      "y": 296,
       "value": 100,
       "tags": [
         "A"
       ],
-      "note": "bounce gap2 arc"
+      "note": "bounce arc from awning takeoff (Yoda ruling 3)"
     },
     {
       "id": "P03",
       "type": "commit",
-      "x": 3685,
-      "y": 505,
+      "x": 3665,
+      "y": 469,
       "value": 100,
       "tags": [
         "A"
       ],
-      "note": "gap3 arc"
+      "note": "gap arc from takeoff edge"
     },
     {
       "id": "P04",
       "type": "commit",
-      "x": 4870,
-      "y": 330,
+      "x": 4813,
+      "y": 305,
       "value": 100,
       "tags": [
         "A"
       ],
-      "note": "mega bounce gap4 arc"
+      "note": "mega bounce arc from takeoff"
     },
     {
       "id": "R01",
@@ -983,68 +997,68 @@
     {
       "id": "P05",
       "type": "commit",
-      "x": 8195,
-      "y": 487,
+      "x": 8174,
+      "y": 469,
       "value": 100,
       "tags": [
         "B"
       ],
-      "note": "gap arc"
+      "note": "gap arc from takeoff edge"
     },
     {
       "id": "P06",
       "type": "commit",
-      "x": 9435,
-      "y": 515,
+      "x": 9414,
+      "y": 469,
       "value": 100,
       "tags": [
         "B"
       ],
-      "note": "gap arc"
+      "note": "gap arc from takeoff edge"
     },
     {
       "id": "P07",
       "type": "commit",
-      "x": 10260,
-      "y": 540,
+      "x": 10214,
+      "y": 469,
       "value": 100,
       "tags": [
         "B"
       ],
-      "note": "ledge catch arc"
+      "note": "ledge catch arc from takeoff edge"
     },
     {
       "id": "P08",
       "type": "commit",
-      "x": 12515,
-      "y": 495,
+      "x": 12514,
+      "y": 449,
       "value": 100,
       "tags": [
         "B"
       ],
-      "note": "gap arc"
+      "note": "gap arc from takeoff edge"
     },
     {
       "id": "P09",
       "type": "commit",
-      "x": 13590,
-      "y": 330,
+      "x": 13514,
+      "y": 305,
       "value": 100,
       "tags": [
         "B"
       ],
-      "note": "mega bounce arc"
+      "note": "mega bounce arc from takeoff"
     },
     {
       "id": "P10",
       "type": "commit",
-      "x": 14740,
-      "y": 487,
+      "x": 14714,
+      "y": 469,
       "value": 100,
       "tags": [
         "B"
       ],
-      "note": "gap arc"
+      "note": "gap arc from takeoff edge"
     },
     {
       "id": "R02",
@@ -1082,13 +1096,13 @@
     {
       "id": "P13",
       "type": "commit",
-      "x": 21840,
-      "y": 487,
+      "x": 21820,
+      "y": 469,
       "value": 100,
       "tags": [
         "C"
       ],
-      "note": "gap arc"
+      "note": "gap arc from takeoff edge"
     },
     {
       "id": "R03",
@@ -1104,46 +1118,46 @@
     {
       "id": "P14",
       "type": "commit",
-      "x": 23710,
-      "y": 477,
+      "x": 23724,
+      "y": 441,
       "value": 100,
       "tags": [
         "D"
       ],
-      "note": "gap arc"
+      "note": "gap arc from takeoff edge"
     },
     {
       "id": "P15",
       "type": "commit",
-      "x": 24800,
-      "y": 330,
+      "x": 24728,
+      "y": 314,
       "value": 100,
       "tags": [
         "D"
       ],
-      "note": "bounce arc"
+      "note": "bounce arc from takeoff"
     },
     {
       "id": "P16",
       "type": "commit",
-      "x": 25770,
-      "y": 520,
+      "x": 25724,
+      "y": 484,
       "value": 100,
       "tags": [
         "D"
       ],
-      "note": "ledge catch arc"
+      "note": "ledge catch arc from takeoff edge"
     },
     {
       "id": "P17",
       "type": "commit",
-      "x": 26665,
-      "y": 330,
+      "x": 26618,
+      "y": 305,
       "value": 100,
       "tags": [
         "D"
       ],
-      "note": "final bounce arc"
+      "note": "final bounce arc from takeoff"
     }
   ],
   "decor": [
