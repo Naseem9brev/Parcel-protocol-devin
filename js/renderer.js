@@ -185,17 +185,20 @@ export class GameRenderer {
 
   _getBakedFarSkyline(farImg, skyStops, skyKey) {
     if (!farImg) return null;
-    const tileW = 4096;
-    const tileH = 320;
-    const cacheKey = `${skyKey}:${farImg.src || ''}`;
+    const iw = farImg.naturalWidth || farImg.width || 4096;
+    const ih = farImg.naturalHeight || farImg.height || 320;
+    const bakeW = iw <= 2048 ? Math.max(1024, iw) : 4096;
+    const bakeH = ih <= 160 ? Math.max(160, ih) : 320;
+    const cacheKey = `${skyKey}:${farImg.src || ''}:${bakeW}x${bakeH}`;
     const cached = this._farSkylineCache.get(cacheKey);
     if (cached) return cached;
-    const canvas = makeOffscreenCanvas(tileW, tileH);
+    const canvas = makeOffscreenCanvas(bakeW, bakeH);
     if (!canvas) return farImg;
     // Opaque offscreen canvas with the y=120..440 vertical sky gradient pre-composited behind the far skyline
     const octx = canvas.getContext('2d', { alpha: false });
     if (!octx) return farImg;
-    const grad = octx.createLinearGradient(0, -120, 0, 600);
+    const gradScaleY = bakeH / 320;
+    const grad = octx.createLinearGradient(0, -120 * gradScaleY, 0, 600 * gradScaleY);
     if (Array.isArray(skyStops) && skyStops.length >= 2) {
       for (const st of skyStops) {
         const t = Math.max(0, Math.min(1, (st.y ?? 0) / 720));
@@ -207,10 +210,8 @@ export class GameRenderer {
       grad.addColorStop(1, '#A8D8CE');
     }
     octx.fillStyle = grad;
-    octx.fillRect(0, 0, tileW, tileH);
-    const iw = farImg.naturalWidth || farImg.width;
-    const ih = farImg.naturalHeight || farImg.height;
-    octx.drawImage(farImg, 0, 0, iw, ih, 0, 0, tileW, tileH);
+    octx.fillRect(0, 0, bakeW, bakeH);
+    octx.drawImage(farImg, 0, 0, iw, ih, 0, 0, bakeW, bakeH);
     this._farSkylineCache.set(cacheKey, canvas);
     return canvas;
   }
@@ -664,6 +665,9 @@ export class GameRenderer {
       const bakedFar = this._getBakedFarSkyline(farImg, skyStops, skyKey);
       const tileW = 4096;
       const tileH = 320;
+      const srcW = bakedFar.width || tileW;
+      const srcH = bakedFar.height || tileH;
+      const scaleX = srcW / tileW;
       let startX = -Math.round(((camX + 400) * 0.18) % tileW);
       if (startX > 0) startX -= tileW;
       const y = 120;
@@ -672,7 +676,7 @@ export class GameRenderer {
         const visX1 = x + tileW > viewW ? viewW : x + tileW;
         const dw = visX1 - visX0;
         if (dw <= 0) continue;
-        ctx.drawImage(bakedFar, visX0 - x, 0, dw, tileH, visX0, y, dw, tileH);
+        ctx.drawImage(bakedFar, (visX0 - x) * scaleX, 0, dw * scaleX, srcH, visX0, y, dw, tileH);
       }
       if (!midImg && botY > 440) {
         ctx.fillStyle = grad;

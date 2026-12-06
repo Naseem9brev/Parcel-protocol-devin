@@ -159,9 +159,9 @@ let lastDprAdjustTs = 0;
 
 function initAdaptiveDpr() {
   const tiers = getAvailableDprTiers();
-  // On high-DPR phones, start at <=1.25x DPR so weak phones settle above 55 FPS immediately
-  if (isCoarseMobileViewport() && tiers[0] > 1.25) {
-    const idx = tiers.findIndex((t) => t <= 1.25);
+  // On high-DPR phones, start at <=1.0x DPR so weak phones settle above 55 FPS immediately
+  if (isCoarseMobileViewport() && tiers[0] > 1.0) {
+    const idx = tiers.findIndex((t) => t <= 1.0);
     dprTierIndex = idx >= 0 ? idx : 0;
   } else {
     dprTierIndex = 0;
@@ -202,7 +202,7 @@ function updateAdaptiveDpr(rawFrameMs, nowTs) {
   }
 
   // Step back up gradually only with sustained 60 Hz headroom (~16.67ms/frame)
-  if (emaFrameMs <= 17.2 && slowFrameStreak === 0 && dprTierIndex > 0 && elapsed >= 3500) {
+  if (emaFrameMs <= 17.2 && slowFrameStreak === 0 && dprTierIndex > 0 && elapsed >= 5000) {
     dprTierIndex -= 1;
     effectiveDpr = tiers[dprTierIndex];
     lastDprAdjustTs = nowTs;
@@ -729,12 +729,19 @@ function setMode(next) {
   syncPortraitGate();
 }
 
-function syncHud() {
+let lastHudSyncAt = -1;
+
+function syncHud(force = false) {
   if (!level) return;
+  const prox = bug.getProximityState();
+  const isCritical = prox === 'critical';
+  if (!force && lastHudSyncAt >= 0 && simTime - lastHudSyncAt < 0.1 && isCritical === _lastHud.critical) {
+    return;
+  }
+  lastHudSyncAt = simTime;
   const seg = level.getSegmentAtX(otter.x);
   const pct = Math.round(level.getProgress(otter.x) * 100);
   const danger = bug.getDangerRatio();
-  const prox = bug.getProximityState();
 
   const segText = `${seg.id} • ${seg.name}`;
   if (segText !== _lastHud.segText) {
@@ -756,17 +763,16 @@ function syncHud() {
     _lastHud.scoreText = scoreText;
     els.hudScore.textContent = scoreText;
   }
-  const bugWidth = `${Math.round(danger * 100)}%`;
-  if (bugWidth !== _lastHud.bugWidth) {
-    _lastHud.bugWidth = bugWidth;
-    els.hudBugBar.style.width = bugWidth;
+  const bugScale = Math.max(0, Math.min(1, Math.round(danger * 100) / 100));
+  if (bugScale !== _lastHud.bugWidth) {
+    _lastHud.bugWidth = bugScale;
+    els.hudBugBar.style.transform = `scaleX(${bugScale})`;
   }
   const bugState = prox === 'critical' ? 'DANGER!' : prox === 'snapping' ? 'CLOSE' : 'BUG';
   if (bugState !== _lastHud.bugState) {
     _lastHud.bugState = bugState;
     els.hudBugState.textContent = bugState;
   }
-  const isCritical = prox === 'critical';
   if (isCritical !== _lastHud.critical) {
     _lastHud.critical = isCritical;
     els.dangerVignette.classList.toggle('critical', isCritical);
@@ -781,6 +787,7 @@ function resetRunEntities() {
   renderer.reset();
   simTime = 0;
   runTime = 0;
+  lastHudSyncAt = -1;
   pickupScore = 0;
   parkourScore = 0;
   usedTestDeliveryHook = false;
@@ -1093,7 +1100,7 @@ function stepSimulation(dt) {
     renderer.triggerEngineerCheer();
     sound.deliver();
     renderer.spawnSpark(dz.x + 120, dz.y, '#2dd4bf', 24);
-    syncHud();
+    syncHud(true);
     setMode('delivery_handoff');
     return;
   }
