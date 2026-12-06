@@ -123,6 +123,14 @@ export class GameRenderer {
       if (city.assets?.skylineFar) this.skylineFarImg = this.cityImgCache.get(city.assets.skylineFar) || this.skylineFarImg;
       if (city.assets?.skylineMid) this.skylineMidImg = this.cityImgCache.get(city.assets.skylineMid) || this.skylineMidImg;
     }
+    if (city?.id) {
+      if (!this.loadedCityIds) this.loadedCityIds = new Set();
+      this.loadedCityIds.add(city.id);
+    }
+  }
+
+  isCityAssetsReady(cityId) {
+    return Boolean(this.loadedCityIds && this.loadedCityIds.has(cityId));
   }
 
   _getCityProp(name) {
@@ -131,8 +139,9 @@ export class GameRenderer {
   }
 
   loadDeferredAssets() {
-    if (this._deferredStarted) return;
+    if (this._deferredPromise) return this._deferredPromise;
     this._deferredStarted = true;
+    this.deferredSpritesReady = false;
     const priorityOrder = [
       'otter:stumble',
       'otter:vault',
@@ -153,7 +162,7 @@ export class GameRenderer {
       return idx === -1 ? 99 : idx;
     };
     const ordered = [...(this._deferredEntries || [])].sort((a, b) => rank(a) - rank(b));
-    (async () => {
+    this._deferredPromise = (async () => {
       for (const item of ordered) {
         const mapKey = `${item.who}:${item.key}`;
         if (this.spriteImgs.has(mapKey)) continue;
@@ -167,7 +176,9 @@ export class GameRenderer {
           this.engineerImg = await this._loadImage(`assets/engineer/${this.engineerAtlas.image || 'engineer_atlas.webp'}`);
         }
       } catch {}
+      this.deferredSpritesReady = true;
     })();
+    return this._deferredPromise;
   }
 
   _drawProp(ctx, name, dx, dy, dw, dh) {

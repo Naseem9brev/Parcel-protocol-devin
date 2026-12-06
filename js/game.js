@@ -376,6 +376,7 @@ async function selectCity(cityId, { persist = true } = {}) {
   if (!target || !isCityBuilt(target.id)) return false;
 
   activeCity = target;
+  syncSpriteReadyFlags();
   if (persist) {
     save = setLastCityId(target.id);
   } else {
@@ -388,6 +389,7 @@ async function selectCity(cityId, { persist = true } = {}) {
     await renderer.loadCityAssets(target);
     if (activeCity.id !== target.id) return false;
     level = nextLevel;
+    syncSpriteReadyFlags();
     resetRunEntities();
     return true;
   })();
@@ -553,7 +555,9 @@ function setMode(next) {
     hintTimer = 0;
   }
   if (next === 'playing') {
-    renderer.loadDeferredAssets();
+    renderer.loadDeferredAssets()?.then(() => {
+      syncSpriteReadyFlags();
+    });
     maybeShowPortraitRotateHint();
   }
   if (next === 'delivery_card') {
@@ -600,7 +604,18 @@ function resetRunEntities() {
 }
 
 let assetsReadyPromise = null;
+let gateAssetsReady = false;
+let allSpritesReady = false;
 let assetsReady = false;
+
+function syncSpriteReadyFlags() {
+  assetsReady = gateAssetsReady;
+  allSpritesReady = Boolean(
+    gateAssetsReady &&
+    renderer.deferredSpritesReady &&
+    renderer.isCityAssetsReady(activeCity.id)
+  );
+}
 let startPending = false;
 let rooftopLoadProgress = 0;
 
@@ -1029,6 +1044,8 @@ window.__PARCEL_PROTOCOL__ = {
     return {
       mode,
       assetsReady,
+      gateAssetsReady,
+      allSpritesReady,
       runTime,
       activeCityId: activeCity.id,
       activeMapId: level?.meta?.name || activeCity.mapId,
@@ -1099,7 +1116,8 @@ async function init() {
     await renderer.loadAssets((r) => setRooftopLoadProgress(0.14 + r * 0.78));
     await renderer.loadCityAssets(activeCity);
     setRooftopLoadProgress(1);
-    assetsReady = true;
+    gateAssetsReady = true;
+    syncSpriteReadyFlags();
     if (mode === 'cinematic' || mode === 'delivery_card') {
       resetRunEntities();
     }

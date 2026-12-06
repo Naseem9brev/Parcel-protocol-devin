@@ -229,7 +229,7 @@ export class OtterPlayer {
         if (curRoof) {
           const edgeX = curRoof.x + curRoof.w;
           const distToEdge = edgeX - cx;
-          if (distToEdge >= 32 && distToEdge <= 155) {
+          if (distToEdge >= 32 && distToEdge <= 230) {
             const hasNextFlushRoof = level.platforms.some(
               (p) =>
                 p !== curRoof &&
@@ -246,7 +246,19 @@ export class OtterPlayer {
             const hasBounceBeforeEdge = level.bouncePads.some(
               (bp) => bp.x + bp.w >= this.x && bp.x <= edgeX + 10
             );
-            if (!hasNextFlushRoof && !hasObstacleBeforeEdge && !hasBounceBeforeEdge) {
+            const hasHighPickupBeforeEdge = (level.pickups || []).some(
+              (c) => !c.collected && c.x >= this.x && c.x <= edgeX + 10 && c.y < feetY - 60
+            );
+            const hasBatGateBeforeEdge = (level.batSwarmGates || []).some(
+              (g) => g.x + g.w >= this.x && g.x <= edgeX + 10
+            );
+            if (
+              !hasNextFlushRoof &&
+              !hasObstacleBeforeEdge &&
+              !hasBounceBeforeEdge &&
+              !hasHighPickupBeforeEdge &&
+              !hasBatGateBeforeEdge
+            ) {
               deferToEdgeX = edgeX;
             }
           }
@@ -257,7 +269,7 @@ export class OtterPlayer {
         this.edgeJumpBuffer = {
           edgeX: deferToEdgeX,
           held: input.actionHeld,
-          timer: 0.55
+          timer: 0.85
         };
         this.jumpBufferTimer = 0;
       } else {
