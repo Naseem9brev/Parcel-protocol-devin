@@ -126,7 +126,6 @@ export class GameRenderer {
       ['otter_idle.webp', this._loadImage('assets/sprites/otter_idle.webp', priority)],
       ['otter_run.webp', this._loadImage('assets/sprites/otter_run.webp', priority)],
       ['otter_jump.webp', this._loadImage('assets/sprites/otter_jump.webp', priority)],
-      ['otter_fall.webp', this._loadImage('assets/sprites/otter_fall.webp', priority)],
       ['bug_run.webp', this._loadImage('assets/sprites/bug_run.webp', priority)]
     ]);
     const propsImgPromise = this._loadImage('assets/props/atlas.webp', priority);
@@ -159,7 +158,7 @@ export class GameRenderer {
           // Minimum Stage A opening gate: only animations visible at run start gate launch.
           // Everything else (stumble, vault, bounce, Bug tackle/idle, caught, Stages B-D, Priya)
           // loads in strict gameplay priority order as soon as play starts.
-          const openingOtterAnims = new Set(['idle', 'run', 'jump', 'fall']);
+          const openingOtterAnims = new Set(['idle', 'run', 'jump']);
           const openingBugAnims = new Set(['run']);
           const criticalOtter = [];
           const criticalBug = [];
@@ -429,6 +428,7 @@ export class GameRenderer {
     this._deferredStarted = true;
     this.deferredSpritesReady = false;
     const priorityOrder = [
+      'otter:fall',
       'otter:stumble',
       'otter:vault',
       'otter:bounce',
