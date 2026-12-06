@@ -455,16 +455,16 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
       nyLedgeIds.has('D2_gap_catch_ledge'),
     'New York level must include A2, C2, C3, and D2 catch ledges'
   );
-  // Post-vault / coyote-drop 80ms touch tap off D2_duct_2 (150..275px before D2_final_mega_steam_vent) must pull onto pad and bounce
+  // Post-vault / coyote-drop 80ms touch tap off D2_duct_2 (150..300px before D2_final_mega_steam_vent) must pull onto pad and bounce
   {
     const duct = ny.platforms.find((p) => p.id === 'D2_duct_2');
     const pad = ny.bounce_pads.find((b) => b.id === 'D2_final_mega_steam_vent');
     const d3 = ny.platforms.find((p) => p.id === 'D3');
-    for (const d of [275, 265, 255, 244, 235, 220, 206, 180, 150]) {
+    for (const d of [300, 290, 280, 275, 265, 255, 244, 235, 220, 206, 180, 150]) {
       const tapX = pad.x - d;
       const lvl = new LevelRuntime(structuredClone(ny), {});
       const otter = new OtterPlayer();
-      otter.reset({ x: duct.x + 10, feet_y: duct.y }, 400);
+      otter.reset({ x: duct.x + 5, feet_y: duct.y }, 400);
       otter.vx = lvl.getTargetSpeedAtX(duct.x);
       let tapped = false;
       let tapT = 0;
@@ -503,6 +503,50 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
       assert.equal(fell, false, `NY D2 post-vault touch tap ${d}px before pad must not fall`);
       assert.equal(bounced, true, `NY D2 post-vault touch tap ${d}px before pad must hit pad and bounce`);
     }
+    // Verify D2_gap_catch_ledge catches an unpulled jump launched past the pad from x=26954
+    const nyNoPad = structuredClone(ny);
+    nyNoPad.bounce_pads = nyNoPad.bounce_pads.filter((b) => b.id !== 'D2_final_mega_steam_vent');
+    const lvlNoPad = new LevelRuntime(nyNoPad, {});
+    const otterCatch = new OtterPlayer();
+    otterCatch.reset({ x: 26850, feet_y: 615 }, 400);
+    otterCatch.vx = lvlNoPad.getTargetSpeedAtX(26850);
+    let tapped = false;
+    let tapT = 0;
+    let caughtLedge = false;
+    let fell = false;
+    let simTime = 0;
+    for (let i = 0; i < 300; i++) {
+      simTime += 1 / 60;
+      let actionPending = false;
+      if (!tapped && otterCatch.x >= 26954) {
+        actionPending = true;
+        tapped = true;
+        tapT = simTime;
+      }
+      otterCatch.update(
+        1 / 60,
+        simTime,
+        {
+          actionHeld: tapped && simTime - tapT < 0.08,
+          dropHeld: false,
+          consumeActionPress: () => {
+            const p = actionPending;
+            actionPending = false;
+            return p;
+          },
+          consumeDropPress: () => false
+        },
+        lvlNoPad,
+        { onPitFall: () => { fell = true; } }
+      );
+      if (otterCatch.onGround && otterCatch.x >= 27200 && otterCatch.x <= 27620 && Math.abs(otterCatch.y + otterCatch.h - 690) < 12) {
+        caughtLedge = true;
+        break;
+      }
+      if (fell) break;
+    }
+    assert.equal(fell, false, 'NY D2 unpulled overshoot from x=26954 must not fall');
+    assert.equal(caughtLedge, true, 'NY D2_gap_catch_ledge must catch an unpulled overshoot from x=26954');
   }
   for (const cityId of ['sf', 'london', 'ny', 'austin', 'dc', 'singapore', 'tokyo']) {
     const cityData = JSON.parse(
