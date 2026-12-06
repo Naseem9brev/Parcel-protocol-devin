@@ -159,6 +159,13 @@ export class OpeningCinematic {
     if (current && nextTime >= current.end) {
       const nextPanel = this.panels[current.index + 1];
       if (nextPanel && !this.images.has(nextPanel.id)) {
+        // If the viewer watched to the panel boundary before rooftop preloading unlocked streaming,
+        // request the next panel immediately so the comic never times out on an unrequested image.
+        if (!this._requestedIds) this._requestedIds = new Set();
+        if (!this._requestedIds.has(nextPanel.id) && this._loadPanel) {
+          this._requestedIds.add(nextPanel.id);
+          this._loadPanel(nextPanel, true);
+        }
         // Hold current panel with a small loading pip until next panel decodes (5s max).
         this.waitingForNextPanel = true;
         this.lateWaitTimer += dt;
