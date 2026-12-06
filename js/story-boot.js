@@ -1,4 +1,5 @@
 import { FIXED_DT } from './config.js';
+import { sound } from './audio.js';
 import { OpeningCinematic } from './cinematic.js';
 
 window.__STORY_BOOT_ACTIVE__ = true;
@@ -37,6 +38,10 @@ function syncStoryUi() {
   if (progressEl) progressEl.style.width = `${(cinematic.getProgress() * 100).toFixed(1)}%`;
 }
 
+function unlockOnGesture() {
+  sound.unlock();
+}
+
 function stopStoryLoop() {
   handedOff = true;
   if (rafId !== null) {
@@ -44,6 +49,8 @@ function stopStoryLoop() {
     rafId = null;
   }
   window.removeEventListener('resize', resizeCanvas);
+  window.removeEventListener('pointerdown', unlockOnGesture);
+  window.removeEventListener('keydown', unlockOnGesture);
   window.__ON_EARLY_SKIP__ = null;
 }
 
@@ -86,6 +93,8 @@ if (skippedEarly) {
 } else {
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
+  window.addEventListener('pointerdown', unlockOnGesture, { passive: true });
+  window.addEventListener('keydown', unlockOnGesture, { passive: true });
   cinematic.reset();
   cinematic.render(ctx, viewW, viewH);
   rafId = window.requestAnimationFrame(storyFrame);
