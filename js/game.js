@@ -1251,6 +1251,7 @@ input.setCallbacks({
   },
   onDebugToggle: () => {
     debugMode = !debugMode;
+    resultFramePainted = false;
   }
 });
 
