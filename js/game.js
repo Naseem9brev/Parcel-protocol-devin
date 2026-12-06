@@ -969,12 +969,18 @@ input.setCallbacks({
   },
   onStartOrRetry: () => {
     const focused = document.activeElement;
-    if (
+    const isUnselectedCityCard =
       focused &&
       focused.tagName === 'BUTTON' &&
       !focused.disabled &&
-      (focused.classList.contains('city-card') || focused.id === 'btn-next-city')
-    ) {
+      focused.classList.contains('city-card') &&
+      !focused.classList.contains('active');
+    const isNextCityBtn =
+      focused &&
+      focused.tagName === 'BUTTON' &&
+      !focused.disabled &&
+      focused.id === 'btn-next-city';
+    if (isUnselectedCityCard || isNextCityBtn) {
       input.resetTransient();
       focused.click();
       return true;

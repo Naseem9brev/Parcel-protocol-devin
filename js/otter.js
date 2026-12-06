@@ -246,9 +246,6 @@ export class OtterPlayer {
             const hasBounceBeforeEdge = level.bouncePads.some(
               (bp) => bp.x + bp.w >= this.x && bp.x <= edgeX + 10
             );
-            const hasHighPickupBeforeEdge = (level.pickups || []).some(
-              (c) => !c.collected && c.x >= this.x && c.x <= edgeX + 10 && c.y < feetY - 60
-            );
             const hasBatGateBeforeEdge = (level.batSwarmGates || []).some(
               (g) => g.x + g.w >= this.x && g.x <= edgeX + 10
             );
@@ -256,7 +253,6 @@ export class OtterPlayer {
               !hasNextFlushRoof &&
               !hasObstacleBeforeEdge &&
               !hasBounceBeforeEdge &&
-              !hasHighPickupBeforeEdge &&
               !hasBatGateBeforeEdge
             ) {
               deferToEdgeX = edgeX;

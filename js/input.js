@@ -95,6 +95,17 @@ export class InputController {
         return;
       }
 
+      if (e.code === 'Enter' && !e.repeat) {
+        if (this.callbacks.onSkip?.()) {
+          e.preventDefault();
+          return;
+        }
+        if (this.callbacks.onStartOrRetry?.()) {
+          e.preventDefault();
+          return;
+        }
+      }
+
       if (e.code === 'ArrowDown' || e.code === 'KeyS') {
         if (!e.repeat) this._pressDrop();
         return;
