@@ -122,6 +122,7 @@ let scoreAnimRaf = null;
 let lastSegmentId = 'A';
 let pickupScore = 0;
 let parkourScore = 0;
+let usedTestDeliveryHook = false;
 let lastFrameTs = 0;
 let accumulator = 0;
 let viewW = window.innerWidth;
@@ -782,6 +783,7 @@ function resetRunEntities() {
   runTime = 0;
   pickupScore = 0;
   parkourScore = 0;
+  usedTestDeliveryHook = false;
   lastSegmentId = 'A';
   els.stageBanner.classList.add('hidden');
   bannerTimer = 0;
@@ -883,14 +885,18 @@ function computeCurrentScore(delivered = false) {
 
 function finishRun(delivered, reasonText, failKind = 'bug') {
   const finalScore = computeCurrentScore(delivered);
-  const { save: updated, isNewBest } = recordDeliveryResult({
-    mapId: level.meta.name || activeCity.mapId,
-    cityId: activeCity.id,
-    score: finalScore,
-    timeSec: runTime,
-    delivered
-  });
-  save = updated;
+  let isNewBest = false;
+  if (!usedTestDeliveryHook) {
+    const res = recordDeliveryResult({
+      mapId: level.meta.name || activeCity.mapId,
+      cityId: activeCity.id,
+      score: finalScore,
+      timeSec: runTime,
+      delivered
+    });
+    save = res.save;
+    isNewBest = res.isNewBest;
+  }
 
   const isBugCatch = !delivered && failKind === 'bug';
   els.resultBadge.textContent = delivered
@@ -1356,6 +1362,7 @@ window.__PARCEL_PROTOCOL__ = {
   selectCity: (cityId, opts) => selectCity(cityId, opts),
   triggerDeliveryForTest: () => {
     if (!level) return;
+    usedTestDeliveryHook = true;
     otter.x = level.deliveryZone.x + 40;
     otter.y = level.deliveryZone.y;
   }
