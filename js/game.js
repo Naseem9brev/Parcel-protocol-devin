@@ -726,9 +726,9 @@ function finishRun(delivered, reasonText, failKind = 'bug') {
   els.resBest.textContent = String(cityStats.bestScore);
 
   if (els.btnNextCity) {
-    const nextCity = getNextCity(activeCity.id);
+    const nextCity = delivered ? getNextCity(activeCity.id) : null;
     const nextBuilt = Boolean(nextCity && isCityBuilt(nextCity.id));
-    if (!nextCity || !nextBuilt) {
+    if (!delivered || !nextCity || !nextBuilt) {
       els.btnNextCity.classList.add('hidden');
       els.btnNextCity.disabled = true;
     } else {
@@ -737,6 +737,9 @@ function finishRun(delivered, reasonText, failKind = 'bug') {
       els.btnNextCity.textContent = `Next City: ${nextCity.name}`;
       els.btnNextCity.title = `Play ${nextCity.name}`;
     }
+  }
+  if (els.btnMenu) {
+    els.btnMenu.textContent = delivered ? 'Mission Card' : 'Change City';
   }
 
   const progressPct = Math.round(level.getProgress(otter.x) * 100);
