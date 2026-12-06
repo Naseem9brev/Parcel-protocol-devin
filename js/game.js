@@ -557,6 +557,7 @@ function resizeCanvas() {
   if (els.canvas.width !== targetW || els.canvas.height !== targetH) {
     els.canvas.width = targetW;
     els.canvas.height = targetH;
+    resultFramePainted = false;
   }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   syncPortraitGate();
@@ -669,11 +670,15 @@ function animateWinScore(targetScore) {
   }
   const durationMs = 850;
   const startTs = performance.now();
+  let lastPaintTs = 0;
   els.resScore.textContent = '0';
   const tick = (now) => {
     const t = Math.min(1, (now - startTs) / durationMs);
-    const eased = 1 - Math.pow(1 - t, 3);
-    els.resScore.textContent = String(Math.round(finalVal * eased));
+    if (t >= 1 || now - lastPaintTs >= 50) {
+      lastPaintTs = now;
+      const eased = 1 - Math.pow(1 - t, 3);
+      els.resScore.textContent = String(Math.round(finalVal * eased));
+    }
     if (t < 1 && mode === 'result') {
       scoreAnimRaf = requestAnimationFrame(tick);
     } else {
@@ -694,8 +699,13 @@ const _lastHud = {
   critical: false
 };
 
+let resultFramePainted = false;
+
 function setMode(next) {
-  if (next !== 'result') cancelScoreCountUp();
+  if (next !== 'result') {
+    cancelScoreCountUp();
+    resultFramePainted = false;
+  }
   mode = next;
   els.cinematicUi.classList.toggle('hidden', next !== 'cinematic');
   els.deliveryCardUi.classList.toggle('hidden', next !== 'delivery_card');
@@ -1174,8 +1184,9 @@ function frame(ts) {
 
   if (mode === 'cinematic') {
     cinematic.render(ctx, viewW, viewH);
-  } else if (level) {
+  } else if (level && (mode !== 'result' || !resultFramePainted)) {
     renderer.render(ctx, viewW, viewH, level, otter, bug, simTime, debugMode);
+    if (mode === 'result') resultFramePainted = true;
   }
 
   window.requestAnimationFrame(frame);

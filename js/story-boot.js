@@ -16,6 +16,9 @@ try {
 
 const params = new URLSearchParams(window.location.search);
 const FORCE_SKIP_CINEMATIC = params.get('skipCinematic') === '1';
+const skippedEarly = FORCE_SKIP_CINEMATIC || window.__EARLY_SKIP_REQUESTED__;
+// Kick off the game module fetch immediately when skipping the opening story
+const earlyGameImport = skippedEarly ? import('./game.js') : null;
 
 const canvas = document.getElementById('game-canvas');
 const ctx = canvas.getContext('2d');
@@ -79,7 +82,7 @@ function onStoryVisibilityChange() {
 function loadFullGame(panel1Promise) {
   if (gameImportStarted) return;
   gameImportStarted = true;
-  import('./game.js')
+  (earlyGameImport || import('./game.js'))
     .then((mod) => {
       stopStoryLoop();
       mod.bootGame({ cinematic, panel1Promise });
@@ -113,7 +116,6 @@ function storyFrame(ts) {
   rafId = window.requestAnimationFrame(storyFrame);
 }
 
-const skippedEarly = FORCE_SKIP_CINEMATIC || window.__EARLY_SKIP_REQUESTED__;
 if (skippedEarly) {
   cinematic.skip();
   loadFullGame(Promise.resolve());
