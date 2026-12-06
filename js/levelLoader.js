@@ -8,18 +8,25 @@ export async function loadCityLevel(cityOrId) {
     const cached = rawLevelCache.get(city.id);
     return new LevelRuntime(cached.raw, cached.bindings, city);
   }
-  const [res, bindRes] = await Promise.all([
+  const primaryBindingsUrl =
+    city.id === 'sf' ? 'levels/sf_rooftop_decals_v1.json' : city.bindingsUrl;
+  const [res, primaryBindRes] = await Promise.all([
     fetch(city.levelUrl),
-    fetch(city.bindingsUrl).catch(() => null)
+    fetch(primaryBindingsUrl).catch(() => null)
   ]);
   if (!res.ok) {
     throw new Error(`Failed to load ${city.name} level JSON: ${res.status}`);
   }
   const raw = await res.json();
   let bindings = null;
-  if (bindRes && bindRes.ok) {
+  if (primaryBindRes && primaryBindRes.ok) {
     try {
-      bindings = await bindRes.json();
+      bindings = await primaryBindRes.json();
+    } catch {}
+  } else if (primaryBindingsUrl !== city.bindingsUrl) {
+    try {
+      const bindRes = await fetch(city.bindingsUrl);
+      if (bindRes.ok) bindings = await bindRes.json();
     } catch {}
   }
   rawLevelCache.set(city.id, { raw, bindings });

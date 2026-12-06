@@ -229,7 +229,7 @@ export class OtterPlayer {
         if (curRoof) {
           const edgeX = curRoof.x + curRoof.w;
           const distToEdge = edgeX - cx;
-          if (distToEdge >= 32 && distToEdge <= 115) {
+          if (distToEdge >= 32 && distToEdge <= 155) {
             const hasNextFlushRoof = level.platforms.some(
               (p) =>
                 p !== curRoof &&
@@ -257,7 +257,7 @@ export class OtterPlayer {
         this.edgeJumpBuffer = {
           edgeX: deferToEdgeX,
           held: input.actionHeld,
-          timer: 0.42
+          timer: 0.55
         };
         this.jumpBufferTimer = 0;
       } else {
@@ -476,19 +476,26 @@ export class OtterPlayer {
       for (const gate of level.batSwarmGates) {
         const overlapX = this.x + this.w > gate.x + 8 && this.x < gate.x + gate.w - 8;
         const overlapY = this.y + this.h > gate.y + 6 && this.y < gate.y + gate.h - 6;
-        if (!overlapX || !overlapY) continue;
-        if (gate.isOpen) {
-          if (!gate.cleared) {
+        if (overlapX && overlapY) {
+          gate.crossing = true;
+          if (!gate.isOpen) {
+            gate.hitDuringCrossing = true;
+            if (simTime - gate.lastHitAt > 0.75) {
+              gate.lastHitAt = simTime;
+              if (this.triggerStumble()) {
+                callbacks.onStumble?.(gate.x + gate.w * 0.5, gate.y + gate.h * 0.5);
+              }
+            }
+          }
+        } else if (gate.crossing && !overlapX) {
+          if (!gate.cleared && !gate.hitDuringCrossing && this.x >= gate.x + gate.w - 8) {
             gate.cleared = true;
             this.chainCount += 1;
             callbacks.onCleanMove?.('SWARM CLEAR!', 'vault', gate.x + gate.w * 0.5, gate.y);
             callbacks.onSpark?.(gate.x + gate.w * 0.5, gate.y + gate.h * 0.5, '#5eead4');
           }
-        } else if (simTime - gate.lastHitAt > 0.75) {
-          gate.lastHitAt = simTime;
-          if (this.triggerStumble()) {
-            callbacks.onStumble?.(gate.x + gate.w * 0.5, gate.y + gate.h * 0.5);
-          }
+          gate.crossing = false;
+          gate.hitDuringCrossing = false;
         }
       }
     }
