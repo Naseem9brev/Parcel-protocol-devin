@@ -217,66 +217,7 @@
     </div>
   </div>
 
-  <script>
-    (function () {
-      if (window.__EARLY_SKIP_BOUND__) return;
-      window.__EARLY_SKIP_BOUND__ = true;
-      window.__EARLY_SKIP_REQUESTED__ = false;
-      window.__EARLY_START_REQUESTED__ = false;
-      window.__SPACE_HELD__ = false;
-      function earlySkip() {
-        if (window.__GAME_BOOTED__) return;
-        window.__EARLY_SKIP_REQUESTED__ = true;
-        var cin = document.getElementById('cinematic-ui');
-        var card = document.getElementById('delivery-card-ui');
-        if (cin) cin.classList.add('hidden');
-        if (card) card.classList.remove('hidden');
-        if (typeof window.__ON_EARLY_SKIP__ === 'function') window.__ON_EARLY_SKIP__();
-      }
-      function earlyStart() {
-        if (window.__GAME_BOOTED__) return;
-        window.__EARLY_SKIP_REQUESTED__ = true;
-        window.__EARLY_START_REQUESTED__ = true;
-        var cin = document.getElementById('cinematic-ui');
-        var card = document.getElementById('delivery-card-ui');
-        var startBtn = document.getElementById('btn-start-run');
-        var loadWrap = document.getElementById('rooftop-load-wrap');
-        var loadBar = document.getElementById('rooftop-load-bar');
-        if (cin) cin.classList.add('hidden');
-        if (card) card.classList.remove('hidden');
-        if (startBtn) startBtn.textContent = 'Loading rooftops...';
-        if (loadWrap) loadWrap.classList.remove('hidden');
-        if (loadBar) loadBar.style.width = '6%';
-        if (typeof window.__ON_EARLY_SKIP__ === 'function') window.__ON_EARLY_SKIP__();
-      }
-      var skipBtn = document.getElementById('btn-skip-cinematic');
-      if (skipBtn) skipBtn.addEventListener('click', earlySkip);
-      var startBtn = document.getElementById('btn-start-run');
-      if (startBtn) startBtn.addEventListener('click', earlyStart);
-      window.addEventListener('keydown', function (e) {
-        if (window.__GAME_BOOTED__) return;
-        if (e.code === 'Space') {
-          if (e.repeat || window.__SPACE_HELD__) { e.preventDefault(); return; }
-          window.__SPACE_HELD__ = true;
-          e.preventDefault();
-          if (window.__EARLY_SKIP_REQUESTED__) earlyStart(); else earlySkip();
-        } else if (e.code === 'Enter') {
-          if (e.repeat) return;
-          var focused = document.activeElement;
-          if (focused && focused.tagName === 'BUTTON' && focused.id !== 'btn-skip-cinematic' && focused.id !== 'btn-start-run' && !focused.classList.contains('city-card')) return;
-          e.preventDefault();
-          if (window.__EARLY_SKIP_REQUESTED__) earlyStart(); else earlySkip();
-        } else if (e.code === 'Escape') {
-          if (e.repeat) return;
-          e.preventDefault();
-          earlySkip();
-        }
-      });
-      window.addEventListener('keyup', function (e) { if (e.code === 'Space') window.__SPACE_HELD__ = false; });
-      window.addEventListener('blur', function () { window.__SPACE_HELD__ = false; });
-    })();
-  </script>
-  <script defer src="js/early-skip.js"></script>
+  <script src="js/early-skip.js"></script>
   <script type="module" src="js/story-boot.js"></script>
 </body>
 </html>
