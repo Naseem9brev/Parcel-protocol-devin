@@ -1,0 +1,10 @@
+{
+  "requiredPlugins": [
+    {
+      "source": "git-subdir",
+      "url": "https://github.com/CognitionAI/devin-marketplace.git",
+      "path": "plugins/xbox-development",
+      "sha": "c935e03dc902b2d7a51875f34277258d02594b37"
+    }
+  ]
+}
