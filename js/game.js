@@ -670,6 +670,16 @@ function animateWinScore(targetScore) {
   scoreAnimRaf = requestAnimationFrame(tick);
 }
 
+const _lastHud = {
+  segText: '',
+  pctText: '',
+  timeText: '',
+  scoreText: '',
+  bugWidth: '',
+  bugState: '',
+  critical: false
+};
+
 function setMode(next) {
   if (next !== 'result') cancelScoreCountUp();
   mode = next;
@@ -690,6 +700,7 @@ function setMode(next) {
 
   if (next !== 'playing') {
     els.dangerVignette.classList.remove('critical');
+    _lastHud.critical = false;
     els.gameplayHint?.classList.add('hidden');
     hintTimer = 0;
   }
@@ -703,16 +714,6 @@ function setMode(next) {
   }
   syncPortraitGate();
 }
-
-const _lastHud = {
-  segText: '',
-  pctText: '',
-  timeText: '',
-  scoreText: '',
-  bugWidth: '',
-  bugState: '',
-  critical: false
-};
 
 function syncHud() {
   if (!level) return;
