@@ -4,6 +4,16 @@ import { OpeningCinematic } from './cinematic.js';
 
 window.__STORY_BOOT_ACTIVE__ = true;
 
+try {
+  const rawSave = window.localStorage.getItem('parcel_protocol_save_v1');
+  if (rawSave) {
+    const parsedSave = JSON.parse(rawSave);
+    if (parsedSave && parsedSave.soundOn === false) {
+      sound.setMuted(true);
+    }
+  }
+} catch {}
+
 const params = new URLSearchParams(window.location.search);
 const FORCE_SKIP_CINEMATIC = params.get('skipCinematic') === '1';
 
