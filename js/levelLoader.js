@@ -114,6 +114,7 @@ export class LevelRuntime {
         }
       }
 
+      const startsAheadOfEdge = fromX > takeoffX;
       return {
         ...m,
         y: alignedY,
@@ -121,7 +122,8 @@ export class LevelRuntime {
         prevX: fromX,
         takeoffX,
         landX,
-        triggerX: takeoffX - 180,
+        triggerX: startsAheadOfEdge ? takeoffX - 40 : takeoffX - 180,
+        boardHoldS: startsAheadOfEdge ? 0.25 : 0.20,
         triggeredAt: null
       };
     });
@@ -181,7 +183,7 @@ export class LevelRuntime {
             continue;
           }
         }
-        const localT = Math.max(0, simTime - m.triggeredAt - 0.25);
+        const localT = Math.max(0, simTime - m.triggeredAt - (m.boardHoldS ?? 0.25));
         const wave = 0.5 - 0.5 * Math.cos((localT / period) * Math.PI * 2);
         m.x = fromX + (toX - fromX) * wave;
       } else {
