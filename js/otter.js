@@ -453,6 +453,7 @@ export class OtterPlayer {
 
     // 9. MOVING PLATFORMS (scaffold)
     for (const m of level.movingPlatforms) {
+      if (this.onGround && this.ridingPlatform !== m && prevBottom > m.y + 4) continue;
       const horizOverlap = this.x + this.w > m.x + 2 && this.x < m.x + m.w - 2;
       const landedTop =
         horizOverlap &&
