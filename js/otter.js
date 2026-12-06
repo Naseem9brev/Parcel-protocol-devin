@@ -293,19 +293,18 @@ export class OtterPlayer {
 
     // Airborne wind gust zones (Washington D.C.): +x tailwind boost while airborne
     if (!this.onGround && level.windGustZones && level.windGustZones.length) {
+      const cx = this.x + this.w * 0.5;
+      const cy = this.y + this.h * 0.5;
       for (const z of level.windGustZones) {
-        const inZone =
-          this.x + this.w > z.x &&
-          this.x < z.x + z.w &&
-          this.y + this.h > z.y &&
-          this.y < z.y + z.h;
+        const inZone = cx >= z.x && cx <= z.x + z.w && cy >= z.y && cy <= z.y + z.h;
         if (inZone) {
           const boost = (z.direction === '-x' ? -1 : 1) * (z.boost_px_s || 140);
           this.x += boost * dt;
           if (!z.enteredAt || simTime - z.enteredAt > 1.2) {
             z.enteredAt = simTime;
-            callbacks.onCleanMove?.('TAILWIND!', 'vault', this.x + this.w * 0.5, this.y);
-            callbacks.onSpark?.(this.x, this.y + this.h * 0.5, '#fde68a');
+            this.chainCount += 1;
+            callbacks.onCleanMove?.('TAILWIND!', 'vault', cx, this.y);
+            callbacks.onSpark?.(this.x, cy, '#fde68a');
           }
           break;
         }
@@ -453,6 +452,7 @@ export class OtterPlayer {
 
     // 9. MOVING PLATFORMS (scaffold)
     for (const m of level.movingPlatforms) {
+      if (this.onGround && this.ridingPlatform !== m && prevBottom > m.y + 4) continue;
       const horizOverlap = this.x + this.w > m.x + 2 && this.x < m.x + m.w - 2;
       const landedTop =
         horizOverlap &&
@@ -500,19 +500,26 @@ export class OtterPlayer {
       for (const gate of level.batSwarmGates) {
         const overlapX = this.x + this.w > gate.x + 8 && this.x < gate.x + gate.w - 8;
         const overlapY = this.y + this.h > gate.y + 6 && this.y < gate.y + gate.h - 6;
-        if (!overlapX || !overlapY) continue;
-        if (gate.isOpen) {
-          if (!gate.cleared) {
+        if (overlapX && overlapY) {
+          gate.crossing = true;
+          if (!gate.isOpen) {
+            gate.hitDuringCrossing = true;
+            if (simTime - gate.lastHitAt > 0.75) {
+              gate.lastHitAt = simTime;
+              if (this.triggerStumble()) {
+                callbacks.onStumble?.(gate.x + gate.w * 0.5, gate.y + gate.h * 0.5);
+              }
+            }
+          }
+        } else if (gate.crossing && !overlapX) {
+          if (!gate.cleared && !gate.hitDuringCrossing && this.x >= gate.x + gate.w - 8) {
             gate.cleared = true;
             this.chainCount += 1;
             callbacks.onCleanMove?.('SWARM CLEAR!', 'vault', gate.x + gate.w * 0.5, gate.y);
             callbacks.onSpark?.(gate.x + gate.w * 0.5, gate.y + gate.h * 0.5, '#5eead4');
           }
-        } else if (simTime - gate.lastHitAt > 0.75) {
-          gate.lastHitAt = simTime;
-          if (this.triggerStumble()) {
-            callbacks.onStumble?.(gate.x + gate.w * 0.5, gate.y + gate.h * 0.5);
-          }
+          gate.crossing = false;
+          gate.hitDuringCrossing = false;
         }
       }
     }

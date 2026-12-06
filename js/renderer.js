@@ -31,7 +31,7 @@ export class GameRenderer {
 
   async loadAssets(onProgress) {
     this._deferredStarted = false;
-    let total = 4; // propsAtlas + propsImg + skylineFar + skylineMid (sprite jobs added once sprites/atlas.json loads)
+    let total = 2; // propsAtlas + propsImg (sprite jobs added once sprites/atlas.json loads; city skylines load lazily per picked city)
     let done = 0;
     const tick = () => {
       done += 1;
@@ -97,16 +97,6 @@ export class GameRenderer {
           }
           await Promise.all(jobs);
         } catch {}
-      })(),
-      (async () => {
-        this.skylineFarImg = await this._loadImage('assets/props/skyline_far_wide.webp');
-        if (this.skylineFarImg) this.cityImgCache.set('assets/props/skyline_far_wide.webp', this.skylineFarImg);
-        tick();
-      })(),
-      (async () => {
-        this.skylineMidImg = await this._loadImage('assets/props/skyline_mid.webp');
-        if (this.skylineMidImg) this.cityImgCache.set('assets/props/skyline_mid.webp', this.skylineMidImg);
-        tick();
       })()
     ]);
     onProgress?.(1);
@@ -121,13 +111,18 @@ export class GameRenderer {
       if (url) urls.push(url);
     }
     const pending = urls.filter((u) => !this.cityImgCache.has(u));
-    if (pending.length === 0) return;
-    await Promise.all(
-      pending.map(async (url) => {
-        const img = await this._loadImage(url);
-        this.cityImgCache.set(url, img);
-      })
-    );
+    if (pending.length > 0) {
+      await Promise.all(
+        pending.map(async (url) => {
+          const img = await this._loadImage(url);
+          this.cityImgCache.set(url, img);
+        })
+      );
+    }
+    if (city?.id === 'sf') {
+      if (city.assets?.skylineFar) this.skylineFarImg = this.cityImgCache.get(city.assets.skylineFar) || this.skylineFarImg;
+      if (city.assets?.skylineMid) this.skylineMidImg = this.cityImgCache.get(city.assets.skylineMid) || this.skylineMidImg;
+    }
   }
 
   _getCityProp(name) {

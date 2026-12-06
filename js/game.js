@@ -1,11 +1,12 @@
 import { FIXED_DT, BUG_CONFIG, SCORING, SF_SEGMENTS } from './config.js';
-import { CITIES, getCityById, getNextCity, isCityCompleted, isCityUnlocked } from './cities.js';
+import { CITIES, getCityById, getNextCity, isCityBuilt, isCityCompleted, isCityUnlocked } from './cities.js';
 import {
   getCityStats,
   loadSave,
   markCinematicSeen,
   markJumpHintSeen,
   recordDeliveryResult,
+  setLastCityId,
   setSoundPreference
 } from './storage.js';
 import { sound } from './audio.js';
@@ -90,9 +91,16 @@ const renderer = new GameRenderer();
 
 let level = null;
 let save = loadSave();
-let activeCity = getCityById(
-  REQUESTED_CITY && isCityUnlocked(REQUESTED_CITY, save, UNLOCK_ALL_CITIES) ? REQUESTED_CITY : 'sf'
-);
+function resolveInitialCity() {
+  if (REQUESTED_CITY && isCityBuilt(REQUESTED_CITY)) {
+    return getCityById(REQUESTED_CITY);
+  }
+  if (save.lastCityId && isCityBuilt(save.lastCityId)) {
+    return getCityById(save.lastCityId);
+  }
+  return getCityById('sf');
+}
+let activeCity = resolveInitialCity();
 let cityLoadPromise = null;
 let mode = 'loading'; // loading | cinematic | delivery_card | countdown | playing | paused | result
 let debugMode = INITIAL_DEBUG;
@@ -143,43 +151,215 @@ function formatTime(sec) {
   return sec === null || sec === undefined ? '--' : `${sec.toFixed(1)}s`;
 }
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function svgEl(tag, attrs = {}) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    node.setAttribute(k, String(v));
+  }
+  return node;
+}
+
+function buildCitySkylineSvg(cityId) {
+  const svg = svgEl('svg', {
+    viewBox: '0 0 120 48',
+    preserveAspectRatio: 'xMidYMax slice',
+    class: 'city-skyline-svg',
+    'aria-hidden': 'true',
+    focusable: 'false'
+  });
+
+  const add = (tag, attrs) => svg.appendChild(svgEl(tag, attrs));
+  const sil = '#151926';
+  const far = 'rgba(21, 25, 38, 0.45)';
+
+  // Warm horizon glow disc
+  add('circle', { cx: 96, cy: 13, r: 7, fill: 'rgba(255, 247, 230, 0.42)' });
+
+  if (cityId === 'sf') {
+    // Far bay hills
+    add('path', { d: 'M0 40 Q22 30 48 36 T120 34 L120 48 L0 48 Z', fill: far });
+    // Transamerica Pyramid + downtown towers
+    add('polygon', { points: '86,48 92,12 98,48', fill: sil });
+    add('rect', { x: 100, y: 22, width: 9, height: 26, fill: sil });
+    add('rect', { x: 111, y: 28, width: 9, height: 20, fill: sil });
+    add('rect', { x: 74, y: 27, width: 9, height: 21, fill: sil });
+    // Golden Gate Bridge
+    add('rect', { x: 0, y: 36, width: 76, height: 3, fill: '#dc2626' });
+    add('rect', { x: 16, y: 14, width: 4, height: 34, fill: '#dc2626' });
+    add('rect', { x: 52, y: 14, width: 4, height: 34, fill: '#dc2626' });
+    add('path', { d: 'M0 31 Q8 34 18 16 Q36 37 54 16 Q65 34 76 31', fill: 'none', stroke: '#ef4444', 'stroke-width': 1.8 });
+    add('rect', { x: 0, y: 42, width: 120, height: 6, fill: sil });
+  } else if (cityId === 'london') {
+    add('path', { d: 'M0 39 L120 39 L120 48 L0 48 Z', fill: far });
+    // London Eye
+    add('circle', { cx: 22, cy: 27, r: 12, fill: 'none', stroke: sil, 'stroke-width': 2.2 });
+    add('line', { x1: 14, y1: 42, x2: 22, y2: 27, stroke: sil, 'stroke-width': 1.8 });
+    add('line', { x1: 30, y1: 42, x2: 22, y2: 27, stroke: sil, 'stroke-width': 1.8 });
+    // Elizabeth Tower (Big Ben)
+    add('rect', { x: 43, y: 17, width: 9, height: 31, fill: sil });
+    add('polygon', { points: '42,17 47.5,7 53,17', fill: sil });
+    add('circle', { cx: 47.5, cy: 22, r: 2.3, fill: '#fef08a' });
+    // The Shard
+    add('polygon', { points: '65,48 71,8 77,48', fill: sil });
+    // Tower Bridge twin towers
+    add('rect', { x: 88, y: 22, width: 6, height: 26, fill: sil });
+    add('rect', { x: 105, y: 22, width: 6, height: 26, fill: sil });
+    add('rect', { x: 88, y: 26, width: 23, height: 2.5, fill: sil });
+    add('rect', { x: 82, y: 36, width: 38, height: 3, fill: sil });
+    add('rect', { x: 0, y: 42, width: 120, height: 6, fill: sil });
+  } else if (cityId === 'ny') {
+    add('rect', { x: 4, y: 26, width: 14, height: 22, fill: far });
+    add('rect', { x: 100, y: 24, width: 16, height: 24, fill: far });
+    // One WTC
+    add('polygon', { points: '16,48 19,14 27,14 30,48', fill: sil });
+    add('line', { x1: 23, y1: 6, x2: 23, y2: 14, stroke: sil, 'stroke-width': 1.8 });
+    // Empire State Building
+    add('rect', { x: 50, y: 20, width: 16, height: 28, fill: sil });
+    add('rect', { x: 53, y: 14, width: 10, height: 8, fill: sil });
+    add('rect', { x: 56, y: 10, width: 4, height: 5, fill: sil });
+    add('line', { x1: 58, y1: 4, x2: 58, y2: 10, stroke: sil, 'stroke-width': 1.8 });
+    // Chrysler Building
+    add('rect', { x: 80, y: 22, width: 11, height: 26, fill: sil });
+    add('polygon', { points: '81,22 85.5,11 90,22', fill: sil });
+    add('line', { x1: 85.5, y1: 7, x2: 85.5, y2: 11, stroke: sil, 'stroke-width': 1.6 });
+    // Mid-rises
+    add('rect', { x: 34, y: 29, width: 13, height: 19, fill: sil });
+    add('rect', { x: 94, y: 28, width: 14, height: 20, fill: sil });
+    add('rect', { x: 0, y: 42, width: 120, height: 6, fill: sil });
+  } else if (cityId === 'austin') {
+    add('path', { d: 'M0 40 Q30 33 60 38 T120 35 L120 48 L0 48 Z', fill: far });
+    // Texas Capitol Dome
+    add('rect', { x: 10, y: 31, width: 26, height: 17, fill: sil });
+    add('path', { d: 'M16 31 Q23 15 30 31 Z', fill: sil });
+    add('line', { x1: 23, y1: 14, x2: 23, y2: 19, stroke: sil, 'stroke-width': 1.6 });
+    // Frost Bank Tower (faceted crown)
+    add('rect', { x: 46, y: 18, width: 14, height: 30, fill: sil });
+    add('polygon', { points: '46,18 53,8 60,18', fill: sil });
+    // Independent "Jenga" Tower
+    add('rect', { x: 69, y: 13, width: 11, height: 9, fill: sil });
+    add('rect', { x: 72, y: 22, width: 11, height: 8, fill: sil });
+    add('rect', { x: 68, y: 30, width: 12, height: 18, fill: sil });
+    // Congress Bridge arches + bat silhouettes
+    add('path', { d: 'M88 42 Q96 34 104 42 Q112 34 120 42 L120 48 L88 48 Z', fill: sil });
+    add('path', { d: 'M90 19 Q93 16 96 19 Q99 16 102 19', fill: 'none', stroke: sil, 'stroke-width': 1.5 });
+    add('path', { d: 'M103 14 Q105 12 107 14 Q109 12 111 14', fill: 'none', stroke: sil, 'stroke-width': 1.3 });
+    add('rect', { x: 0, y: 42, width: 120, height: 6, fill: sil });
+  } else if (cityId === 'dc') {
+    add('rect', { x: 0, y: 38, width: 120, height: 10, fill: far });
+    // Lincoln Memorial
+    add('rect', { x: 8, y: 30, width: 26, height: 14, fill: sil });
+    add('rect', { x: 6, y: 28, width: 30, height: 3, fill: sil });
+    // Washington Monument obelisk
+    add('polygon', { points: '52,48 54,10 56,6 58,10 60,48', fill: sil });
+    // U.S. Capitol Dome
+    add('rect', { x: 74, y: 30, width: 36, height: 16, fill: sil });
+    add('rect', { x: 83, y: 24, width: 18, height: 7, fill: sil });
+    add('path', { d: 'M84 24 Q92 10 100 24 Z', fill: sil });
+    add('line', { x1: 92, y1: 11, x2: 92, y2: 15, stroke: sil, 'stroke-width': 1.6 });
+    add('rect', { x: 0, y: 42, width: 120, height: 6, fill: sil });
+  } else if (cityId === 'singapore') {
+    add('rect', { x: 0, y: 38, width: 120, height: 10, fill: far });
+    // Marina Bay Sands (3 towers + SkyPark)
+    add('rect', { x: 16, y: 17, width: 8, height: 31, fill: sil });
+    add('rect', { x: 28, y: 17, width: 8, height: 31, fill: sil });
+    add('rect', { x: 40, y: 17, width: 8, height: 31, fill: sil });
+    add('path', { d: 'M10 16 Q32 13 56 15 L52 19 L13 19 Z', fill: sil });
+    // ArtScience lotus
+    add('path', { d: 'M61 42 L65 30 L70 37 L74 28 L78 37 L83 30 L86 42 Z', fill: sil });
+    // Supertrees
+    add('path', { d: 'M96 44 L98 24 M91 26 Q98 20 105 26', fill: 'none', stroke: '#2dd4bf', 'stroke-width': 2.2 });
+    add('path', { d: 'M110 44 L111 28 M106 30 Q111 25 116 30', fill: 'none', stroke: '#f472b6', 'stroke-width': 2 });
+    add('rect', { x: 0, y: 42, width: 120, height: 6, fill: sil });
+  } else {
+    // Tokyo: Mt. Fuji + Tokyo Tower + Skytree + Shibuya skyline
+    add('polygon', { points: '0,44 26,18 35,18 62,44', fill: far });
+    add('polygon', { points: '22,22 26,18 35,18 39,22 33,21 30,23 27,21', fill: 'rgba(255, 250, 240, 0.72)' });
+    // Tokyo Tower
+    add('polygon', { points: '44,46 50,12 52,12 58,46 54,46 51,26 48,46', fill: '#ef4444' });
+    add('line', { x1: 51, y1: 7, x2: 51, y2: 13, stroke: '#ef4444', 'stroke-width': 1.6 });
+    // Shibuya blocks
+    add('rect', { x: 66, y: 24, width: 13, height: 24, fill: sil });
+    add('rect', { x: 82, y: 28, width: 12, height: 20, fill: sil });
+    // Tokyo Skytree
+    add('polygon', { points: '99,46 103,10 105,10 109,46', fill: sil });
+    add('line', { x1: 104, y1: 4, x2: 104, y2: 10, stroke: sil, 'stroke-width': 1.6 });
+    add('rect', { x: 0, y: 42, width: 120, height: 6, fill: sil });
+  }
+
+  return svg;
+}
+
 function renderCitySelector() {
   if (!els.citySelector) return;
   els.citySelector.textContent = '';
   for (const city of CITIES) {
-    const unlocked = isCityUnlocked(city.id, save, UNLOCK_ALL_CITIES);
+    const built = isCityBuilt(city.id);
     const completed = isCityCompleted(city.id, save);
+    const stats = getCityStats(save, city.id);
+    const isActive = city.id === activeCity.id;
+
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'city-pill';
-    if (city.id === activeCity.id) btn.classList.add('active');
+    btn.className = 'city-card';
+    if (isActive) btn.classList.add('active');
     if (completed) btn.classList.add('completed');
-    if (!unlocked) btn.classList.add('locked');
-    btn.disabled = !unlocked;
+    if (!built) btn.classList.add('coming-soon');
+    btn.disabled = !built;
     btn.setAttribute('role', 'tab');
-    btn.setAttribute('aria-selected', city.id === activeCity.id ? 'true' : 'false');
+    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
     btn.dataset.cityId = city.id;
-    const prefix = !unlocked ? '🔒 ' : completed ? '✓ ' : '';
-    btn.textContent = `${prefix}${city.shortName}`;
-    if (!unlocked && city.unlockAfter) {
-      const prev = getCityById(city.unlockAfter);
-      btn.title = `Deliver in ${prev.name} to unlock ${city.name}`;
-    } else {
-      btn.title = city.name;
+    btn.dataset.built = built ? 'true' : 'false';
+    btn.title = built ? `${city.name} — Best score: ${stats.bestScore}` : `${city.name} — Coming soon`;
+
+    const skyWrap = document.createElement('span');
+    skyWrap.className = `city-card-skyline city-sky-${city.id}`;
+    skyWrap.appendChild(buildCitySkylineSvg(city.id));
+
+    if (completed) {
+      const badge = document.createElement('span');
+      badge.className = 'city-card-badge';
+      badge.textContent = '✓';
+      skyWrap.appendChild(badge);
+    } else if (!built) {
+      const badge = document.createElement('span');
+      badge.className = 'city-card-soon-tag';
+      badge.textContent = 'SOON';
+      skyWrap.appendChild(badge);
     }
-    btn.addEventListener('click', () => {
-      selectCity(city.id);
-    });
+
+    const meta = document.createElement('span');
+    meta.className = 'city-card-meta';
+
+    const nameEl = document.createElement('span');
+    nameEl.className = 'city-card-name';
+    nameEl.textContent = city.shortName || city.name;
+
+    const scoreEl = document.createElement('span');
+    scoreEl.className = 'city-card-score';
+    scoreEl.textContent = built ? `Best ${stats.bestScore.toLocaleString()}` : 'Coming soon';
+
+    meta.appendChild(nameEl);
+    meta.appendChild(scoreEl);
+    btn.appendChild(skyWrap);
+    btn.appendChild(meta);
+
+    if (built) {
+      btn.addEventListener('click', () => {
+        selectCity(city.id);
+      });
+    }
     els.citySelector.appendChild(btn);
   }
 }
 
 function syncCityCopy() {
   if (els.hudCity) els.hudCity.textContent = activeCity.hudLabel || activeCity.name.toUpperCase();
-  if (els.cardHqChip) els.cardHqChip.textContent = activeCity.hqChip;
-  if (els.cardDurationChip) els.cardDurationChip.textContent = activeCity.durationChip;
-  if (els.deliveryMissionText) els.deliveryMissionText.textContent = activeCity.mission;
-  if (els.pauseMissionText) els.pauseMissionText.textContent = activeCity.mission;
+  if (els.cardHqChip) els.cardHqChip.textContent = activeCity.hqChip || activeCity.hqLabel || activeCity.name.toUpperCase();
+  if (els.cardDurationChip) els.cardDurationChip.textContent = activeCity.durationChip || activeCity.durationLabel || '~75s SPRINT';
+  if (els.deliveryMissionText) els.deliveryMissionText.textContent = activeCity.mission || activeCity.brief || '';
+  if (els.pauseMissionText) els.pauseMissionText.textContent = activeCity.pauseMission || activeCity.mission || '';
 }
 
 function refreshCardStats() {
@@ -191,13 +371,16 @@ function refreshCardStats() {
   els.cardBestTime.textContent = formatTime(stats.bestTime);
 }
 
-async function selectCity(cityId, { force = false } = {}) {
+async function selectCity(cityId, { persist = true } = {}) {
   const target = getCityById(cityId);
-  if (!target) return false;
-  save = loadSave();
-  if (!force && !isCityUnlocked(target.id, save, UNLOCK_ALL_CITIES)) return false;
+  if (!target || !isCityBuilt(target.id)) return false;
 
   activeCity = target;
+  if (persist) {
+    save = setLastCityId(target.id);
+  } else {
+    save = loadSave();
+  }
   refreshCardStats();
 
   const loadJob = (async () => {
@@ -446,9 +629,14 @@ async function startRunWithCountdown(instant = false) {
   if (cityLoadPromise) {
     startPending = true;
     els.btnStartRun.textContent = `Loading ${activeCity.name}...`;
-    await cityLoadPromise;
-    els.btnStartRun.textContent = 'Press Space / Tap to Start';
-    startPending = false;
+    try {
+      await cityLoadPromise;
+    } catch {
+      return;
+    } finally {
+      els.btnStartRun.textContent = 'Press Space / Tap to Start';
+      startPending = false;
+    }
   }
   if (!assetsReady || !level) return;
   if (mode !== 'delivery_card' && mode !== 'result' && mode !== 'paused') return;
@@ -508,14 +696,14 @@ function finishRun(delivered, reasonText, failKind = 'bug') {
       els.btnNextCity.classList.add('hidden');
     } else {
       els.btnNextCity.classList.remove('hidden');
-      const nextUnlocked = isCityUnlocked(nextCity.id, save, UNLOCK_ALL_CITIES);
-      els.btnNextCity.disabled = !nextUnlocked;
-      els.btnNextCity.textContent = nextUnlocked
+      const nextBuilt = isCityBuilt(nextCity.id);
+      els.btnNextCity.disabled = !nextBuilt;
+      els.btnNextCity.textContent = nextBuilt
         ? `Next City: ${nextCity.name}`
-        : `${nextCity.name} (Deliver here to unlock)`;
-      els.btnNextCity.title = nextUnlocked
+        : `${nextCity.name} (Coming Soon)`;
+      els.btnNextCity.title = nextBuilt
         ? `Play ${nextCity.name}`
-        : `Complete a delivery in ${activeCity.name} to unlock ${nextCity.name}`;
+        : `${nextCity.name} is coming soon`;
     }
   }
 
@@ -745,6 +933,17 @@ input.setCallbacks({
     return false;
   },
   onStartOrRetry: () => {
+    const focused = document.activeElement;
+    if (
+      focused &&
+      focused.tagName === 'BUTTON' &&
+      !focused.disabled &&
+      (focused.classList.contains('city-card') || focused.id === 'btn-next-city')
+    ) {
+      input.resetTransient();
+      focused.click();
+      return true;
+    }
     if (mode === 'delivery_card') {
       input.resetTransient();
       startRunWithCountdown(false);
@@ -825,27 +1024,33 @@ window.addEventListener('resize', resizeCanvas);
 
 // Expose minimal read-only state & test hooks for automated verification
 window.__PARCEL_PROTOCOL__ = {
-  getState: () => ({
-    mode,
-    assetsReady,
-    runTime,
-    activeCityId: activeCity.id,
-    activeMapId: level?.meta?.name || activeCity.mapId,
-    cities: CITIES.map((c) => ({
-      id: c.id,
-      name: c.name,
-      unlocked: isCityUnlocked(c.id, loadSave(), UNLOCK_ALL_CITIES),
-      completed: isCityCompleted(c.id, loadSave())
-    })),
-    otterX: otter.x,
-    otterY: otter.y,
-    otterState: otter.state,
-    bugGap: bug.gap,
-    bugProximity: bug.getProximityState(),
-    score: level ? computeCurrentScore(false) : 0,
-    save: loadSave(),
-    stageA: stageASnapshot
-  }),
+  getState: () => {
+    const curSave = loadSave();
+    return {
+      mode,
+      assetsReady,
+      runTime,
+      activeCityId: activeCity.id,
+      activeMapId: level?.meta?.name || activeCity.mapId,
+      lastCityId: curSave.lastCityId,
+      cities: CITIES.map((c) => ({
+        id: c.id,
+        name: c.name,
+        built: isCityBuilt(c.id),
+        unlocked: isCityUnlocked(c.id, curSave, UNLOCK_ALL_CITIES),
+        completed: isCityCompleted(c.id, curSave),
+        bestScore: getCityStats(curSave, c.id).bestScore
+      })),
+      otterX: otter.x,
+      otterY: otter.y,
+      otterState: otter.state,
+      bugGap: bug.gap,
+      bugProximity: bug.getProximityState(),
+      score: level ? computeCurrentScore(false) : 0,
+      save: curSave,
+      stageA: stageASnapshot
+    };
+  },
   selectCity: (cityId, opts) => selectCity(cityId, opts),
   triggerDeliveryForTest: () => {
     if (!level) return;

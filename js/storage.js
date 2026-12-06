@@ -6,6 +6,7 @@ const DEFAULT_SAVE = {
   cinematicSeen: false,
   jumpHintSeen: false,
   soundOn: true,
+  lastCityId: 'sf',
   completedMaps: {},
   cityStats: {}
 };
@@ -36,6 +37,7 @@ export function loadSave() {
       cinematicSeen: Boolean(parsed.cinematicSeen),
       jumpHintSeen: Boolean(parsed.jumpHintSeen),
       soundOn: parsed.soundOn === undefined ? true : Boolean(parsed.soundOn),
+      lastCityId: typeof parsed.lastCityId === 'string' && parsed.lastCityId.trim() ? parsed.lastCityId.trim() : 'sf',
       completedMaps: parsed.completedMaps && typeof parsed.completedMaps === 'object' ? { ...parsed.completedMaps } : {},
       cityStats: sanitizeCityStats(parsed.cityStats)
     };
@@ -55,6 +57,7 @@ export function writeSave(data) {
     cinematicSeen: Boolean(data.cinematicSeen),
     jumpHintSeen: Boolean(data.jumpHintSeen),
     soundOn: data.soundOn === undefined ? true : Boolean(data.soundOn),
+    lastCityId: typeof data.lastCityId === 'string' && data.lastCityId.trim() ? data.lastCityId.trim() : 'sf',
     completedMaps: data.completedMaps && typeof data.completedMaps === 'object' ? { ...data.completedMaps } : {},
     cityStats: sanitizeCityStats(data.cityStats)
   };
@@ -94,6 +97,12 @@ export function setSoundPreference(soundOn) {
   return writeSave({ ...prev, soundOn: Boolean(soundOn) });
 }
 
+export function setLastCityId(cityId) {
+  const prev = loadSave();
+  const nextId = typeof cityId === 'string' && cityId.trim() ? cityId.trim() : 'sf';
+  return writeSave({ ...prev, lastCityId: nextId });
+}
+
 export function recordDeliveryResult({ mapId, cityId = 'sf', score, timeSec, delivered }) {
   const prev = loadSave();
   const prevCity = getCityStats(prev, cityId);
@@ -117,12 +126,16 @@ export function recordDeliveryResult({ mapId, cityId = 'sf', score, timeSec, del
     }
   }
 
-  const nextCityStats = {
-    ...prev.cityStats,
-    [cityId]: {
-      bestScore: nextCityBestScore,
-      bestTime: nextCityBestTime
-    }
+  const nextCityStats = { ...prev.cityStats };
+  if (cityId !== 'sf' && !nextCityStats.sf && (prev.bestScore > 0 || prev.bestTime !== null)) {
+    nextCityStats.sf = {
+      bestScore: prev.bestScore,
+      bestTime: prev.bestTime
+    };
+  }
+  nextCityStats[cityId] = {
+    bestScore: nextCityBestScore,
+    bestTime: nextCityBestTime
   };
 
   const nextBestScore = Math.max(prev.bestScore, roundedScore);

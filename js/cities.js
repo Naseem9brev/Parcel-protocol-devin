@@ -9,7 +9,9 @@ export const CITIES = [
     durationChip: '~75s ROOFTOP SPRINT',
     mission: "Deliver Priya's PR before standup",
     deliveredText: 'Priya merged the PR before standup — the bug skidded out behind you!',
+    built: true,
     levelUrl: 'levels/sf_rooftop_greybox_v1.json',
+    decalsUrl: 'levels/sf_rooftop_decals_v1.json',
     bindingsUrl: 'levels/sf_rooftop_art_bindings_v1.json',
     unlockAfter: null,
     assets: {
@@ -28,6 +30,7 @@ export const CITIES = [
     durationChip: '~73s THAMES SPRINT',
     mission: "Deliver Oliver's PR before standup",
     deliveredText: 'Oliver merged the PR overlooking the Thames — the bug missed the bus!',
+    built: true,
     levelUrl: 'levels/london_rooftop_greybox_v1.json',
     bindingsUrl: 'levels/london_rooftop_art_bindings_v1.json',
     unlockAfter: 'sf',
@@ -51,12 +54,17 @@ export const CITIES = [
     id: 'ny',
     mapId: 'ny-rooftop-sprint-v1',
     name: 'New York',
-    shortName: 'NEW YORK',
+    shortName: 'New York',
+    hudLabel: 'NEW YORK',
+    hqChip: 'PR #404 • MIDTOWN HQ',
+    durationChip: '~75s MANHATTAN SPRINT',
+    mission: "Deliver Maya's PR before standup",
     hqLabel: 'MIDTOWN HQ',
     durationLabel: '75s SPRINT',
     brief: 'Climb water towers, ride moving fire escapes, and launch off subway steam vents across Manhattan!',
     pauseMission: 'Deliver the hotfix across Manhattan before the bug reaches Midtown HQ!',
     deliveredText: 'Maya merged the PR over Midtown — the bug missed the uptown express!',
+    built: true,
     levelUrl: 'levels/ny_rooftop_greybox_v1.json',
     bindingsUrl: 'levels/ny_rooftop_art_bindings_v1.json',
     unlockAfter: 'london',
@@ -89,12 +97,17 @@ export const CITIES = [
     id: 'austin',
     mapId: 'austin-rooftop-sprint-v1',
     name: 'Austin',
-    shortName: 'AUSTIN',
+    shortName: 'Austin',
+    hudLabel: 'AUSTIN',
+    hqChip: 'PR #405 • CONGRESS AVE HQ',
+    durationChip: '~73s AUSTIN SPRINT',
+    mission: "Deliver Devon's PR before standup",
     hqLabel: 'CONGRESS AVE HQ',
     durationLabel: '73s SPRINT',
     brief: 'Bounce off food truck roofs, leap through live oak courtyards, and time the Congress Avenue bat swarm gates!',
     pauseMission: 'Deliver the hotfix across Austin before the bug reaches Congress Ave HQ!',
     deliveredText: 'Devon merged the PR on Congress Ave — the bug got stuck in bat traffic!',
+    built: true,
     levelUrl: 'levels/austin_rooftop_greybox_v1.json',
     bindingsUrl: 'levels/austin_rooftop_art_bindings_v1.json',
     unlockAfter: 'ny',
@@ -136,12 +149,17 @@ export const CITIES = [
     id: 'dc',
     mapId: 'dc-rooftop-sprint-v1',
     name: 'Washington D.C.',
-    shortName: 'WASHINGTON D.C.',
+    shortName: 'D.C.',
+    hudLabel: 'WASHINGTON D.C.',
+    hqChip: 'PR #406 • CAPITOL HQ',
+    durationChip: '~74s MALL SPRINT',
+    mission: "Deliver Elena's PR before standup",
     hqLabel: 'CAPITOL HQ',
     durationLabel: '74s SPRINT',
     brief: 'Sprint across neoclassical marble colonnades and ride autumn tailwind gusts across wide National Mall gaps!',
     pauseMission: 'Deliver the hotfix across Washington D.C. before the bug reaches Capitol HQ!',
     deliveredText: 'Elena merged the PR on the Mall — the bug blew away in the autumn gust!',
+    built: true,
     levelUrl: 'levels/dc_rooftop_greybox_v1.json',
     bindingsUrl: 'levels/dc_rooftop_art_bindings_v1.json',
     unlockAfter: 'austin',
@@ -180,12 +198,17 @@ export const CITIES = [
     id: 'singapore',
     mapId: 'singapore-rooftop-sprint-v1',
     name: 'Singapore',
-    shortName: 'SINGAPORE',
+    shortName: 'Singapore',
+    hudLabel: 'SINGAPORE',
+    hqChip: 'PR #407 • MARINA BAY HQ',
+    durationChip: '~73s BAY SPRINT',
+    mission: "Deliver Wei's PR before standup",
     hqLabel: 'MARINA BAY HQ',
     durationLabel: '73s SPRINT',
     brief: 'Hop across Supertree canopy steps and ride moving MRT train roofs above Marina Bay!',
     pauseMission: 'Deliver the hotfix across Singapore before the bug reaches Marina Bay HQ!',
     deliveredText: 'Wei merged the PR at Marina Bay — the bug missed the MRT express!',
+    built: true,
     levelUrl: 'levels/singapore_rooftop_greybox_v1.json',
     bindingsUrl: 'levels/singapore_rooftop_art_bindings_v1.json',
     unlockAfter: 'dc',
@@ -217,12 +240,17 @@ export const CITIES = [
     id: 'tokyo',
     mapId: 'tokyo-rooftop-sprint-v1',
     name: 'Tokyo',
-    shortName: 'TOKYO',
+    shortName: 'Tokyo',
+    hudLabel: 'TOKYO',
+    hqChip: 'PR #408 • SHIBUYA HQ',
+    durationChip: '~74s SHIBUYA SPRINT',
+    mission: "Deliver Kenji's PR before standup",
     hqLabel: 'SHIBUYA HQ',
     durationLabel: '74s SPRINT',
     brief: 'Time blinking neon sign platforms and ride the full-speed Shinkansen bullet train roof across Tokyo!',
     pauseMission: 'Deliver the hotfix across Tokyo before the bug reaches Shibuya HQ!',
     deliveredText: 'Kenji merged the PR in Shibuya — the bug missed the Shinkansen!',
+    built: true,
     levelUrl: 'levels/tokyo_rooftop_greybox_v1.json',
     bindingsUrl: 'levels/tokyo_rooftop_art_bindings_v1.json',
     unlockAfter: 'singapore',
@@ -249,6 +277,15 @@ export function getCityById(cityId) {
   return CITIES.find((c) => c.id === cityId) || CITIES[0];
 }
 
+export function getBuiltCities() {
+  return CITIES.filter((c) => Boolean(c.built && c.levelUrl));
+}
+
+export function isCityBuilt(cityId) {
+  const city = CITIES.find((c) => c.id === cityId);
+  return Boolean(city && city.built && city.levelUrl);
+}
+
 export function getNextCity(cityId) {
   const idx = CITIES.findIndex((c) => c.id === cityId);
   if (idx < 0 || idx >= CITIES.length - 1) return null;
@@ -261,10 +298,6 @@ export function isCityCompleted(cityId, save) {
   return Boolean(save.completedMaps[city.mapId] || save.completedMaps[city.id]);
 }
 
-export function isCityUnlocked(cityId, save, unlockAll = false) {
-  if (unlockAll) return true;
-  const city = getCityById(cityId);
-  if (!city) return false;
-  if (!city.unlockAfter) return true;
-  return isCityCompleted(city.unlockAfter, save);
+export function isCityUnlocked(cityId) {
+  return isCityBuilt(cityId);
 }
