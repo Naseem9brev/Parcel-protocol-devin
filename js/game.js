@@ -84,7 +84,7 @@ const els = {
   resultBugBadge: document.getElementById('result-bug-badge')
 };
 
-const ctx = els.canvas.getContext('2d');
+const ctx = els.canvas.getContext('2d', { alpha: false });
 const input = new InputController(els.canvas, els.touchAction);
 let cinematic = new OpeningCinematic();
 const otter = new OtterPlayer();

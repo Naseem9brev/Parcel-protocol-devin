@@ -1,6 +1,29 @@
 import { SF_PALETTE } from './config.js';
 import { resolveArtPath } from './phone-art.js';
 
+const OTTER_STATE_ANIM = {
+  run: 'run',
+  jump: 'jump',
+  fall: 'fall',
+  vault: 'vault',
+  bounce: 'bounce',
+  ledge_hang: 'hang',
+  ledge_pull: 'pullup',
+  swing: 'swing',
+  fast_drop: 'fastdrop',
+  stumble: 'stumble',
+  delivered: 'celebrate',
+  caught: 'caught'
+};
+
+function makeOffscreenCanvas(w, h) {
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  return c;
+}
+
 export class GameRenderer {
   constructor() {
     this.particles = [];
@@ -19,6 +42,15 @@ export class GameRenderer {
     this._deferredOtterEntries = [];
     this.cityImgCache = new Map();
     this.activeCity = null;
+    this._skyGradCache = null;
+    this._farSkylineCache = new Map();
+    this._midSkylineCache = new Map();
+    this._fogTileCache = new Map();
+    this._roofTileCache = new Map();
+    this._propsRoofTiles = null;
+    this._scaledSpriteCache = new WeakMap();
+    this._wideDecorCache = new Map();
+    this._deliveryBannerWidthCache = new Map();
   }
 
   _loadImage(src) {
@@ -147,7 +179,189 @@ export class GameRenderer {
     if (city?.id) {
       if (!this.loadedCityIds) this.loadedCityIds = new Set();
       this.loadedCityIds.add(city.id);
+      this._roofTileCache.delete(city.id);
     }
+  }
+
+  _getBakedFarSkyline(farImg, skyStops, skyKey) {
+    if (!farImg) return null;
+    const tileW = 4096;
+    const tileH = 320;
+    const cacheKey = `${skyKey}:${farImg.src || ''}`;
+    const cached = this._farSkylineCache.get(cacheKey);
+    if (cached) return cached;
+    const canvas = makeOffscreenCanvas(tileW, tileH);
+    if (!canvas) return farImg;
+    // Opaque offscreen canvas with the y=120..440 vertical sky gradient pre-composited behind the far skyline
+    const octx = canvas.getContext('2d', { alpha: false });
+    if (!octx) return farImg;
+    const grad = octx.createLinearGradient(0, -120, 0, 600);
+    if (Array.isArray(skyStops) && skyStops.length >= 2) {
+      for (const st of skyStops) {
+        const t = Math.max(0, Math.min(1, (st.y ?? 0) / 720));
+        grad.addColorStop(t, st.color);
+      }
+    } else {
+      grad.addColorStop(0, '#58B6A5');
+      grad.addColorStop(0.55, '#8FD4C8');
+      grad.addColorStop(1, '#A8D8CE');
+    }
+    octx.fillStyle = grad;
+    octx.fillRect(0, 0, tileW, tileH);
+    const iw = farImg.naturalWidth || farImg.width;
+    const ih = farImg.naturalHeight || farImg.height;
+    octx.drawImage(farImg, 0, 0, iw, ih, 0, 0, tileW, tileH);
+    this._farSkylineCache.set(cacheKey, canvas);
+    return canvas;
+  }
+
+  _getScaledSprite(img, scale) {
+    if (!img || Math.abs(scale - 1) < 0.01) return null;
+    const cached = this._scaledSpriteCache.get(img);
+    if (cached && cached.scale === scale) return cached.canvas;
+    const iw = img.naturalWidth || img.width;
+    const ih = img.naturalHeight || img.height;
+    const sw = Math.max(1, Math.round(iw * scale));
+    const sh = Math.max(1, Math.round(ih * scale));
+    const canvas = makeOffscreenCanvas(sw, sh);
+    if (!canvas) return null;
+    const octx = canvas.getContext('2d');
+    if (!octx) return null;
+    octx.drawImage(img, 0, 0, iw, ih, 0, 0, sw, sh);
+    this._scaledSpriteCache.set(img, { scale, canvas });
+    return canvas;
+  }
+
+  _getBakedMidSkyline(midImg, skyStops, skyKey) {
+    if (!midImg) return null;
+    const cacheKey = `${skyKey}:${midImg.src || ''}`;
+    const cached = this._midSkylineCache.get(cacheKey);
+    if (cached) return cached;
+    const tileW = 1024;
+    const tileH = 360;
+    const splitY = 140; // world y=300..440 overlaps far skyline; y=440..660 has only sky behind it
+    const botH = tileH - splitY; // 220px
+    const full = makeOffscreenCanvas(tileW, tileH);
+    const topC = makeOffscreenCanvas(tileW, splitY);
+    const botC = makeOffscreenCanvas(tileW, botH);
+    if (!full || !topC || !botC) return null;
+    const fctx = full.getContext('2d');
+    const tctx = topC.getContext('2d');
+    const bctx = botC.getContext('2d', { alpha: false });
+    if (!fctx || !tctx || !bctx) return null;
+
+    // Pre-composite the two offset mid-skyline copies (offsetB behind offsetA, fixed 194.56px phase shift)
+    const phaseShift = 512 * 0.38; // 194.56px
+    fctx.drawImage(midImg, phaseShift - tileW, 0, tileW, tileH);
+    fctx.drawImage(midImg, phaseShift, 0, tileW, tileH);
+    fctx.drawImage(midImg, 0, 0, tileW, tileH);
+
+    // Top 140px keeps transparency so far skyline shows behind it
+    tctx.drawImage(full, 0, 0, tileW, splitY, 0, 0, tileW, splitY);
+
+    // Bottom 220px is 100% opaque with the y=440..660 vertical sky gradient baked behind it
+    const grad = bctx.createLinearGradient(0, -440, 0, 280);
+    if (Array.isArray(skyStops) && skyStops.length >= 2) {
+      for (const st of skyStops) {
+        const t = Math.max(0, Math.min(1, (st.y ?? 0) / 720));
+        grad.addColorStop(t, st.color);
+      }
+    } else {
+      grad.addColorStop(0, '#58B6A5');
+      grad.addColorStop(0.55, '#8FD4C8');
+      grad.addColorStop(1, '#A8D8CE');
+    }
+    bctx.fillStyle = grad;
+    bctx.fillRect(0, 0, tileW, botH);
+    bctx.drawImage(full, 0, splitY, tileW, botH, 0, 0, tileW, botH);
+
+    const entry = { top: topC, bot: botC, splitY, botH };
+    this._midSkylineCache.set(cacheKey, entry);
+    return entry;
+  }
+
+  _getBakedFogTile(color) {
+    const cached = this._fogTileCache.get(color);
+    if (cached) return cached;
+    const tileW = 520;
+    const tileH = 100;
+    const canvas = makeOffscreenCanvas(tileW, tileH);
+    if (!canvas) return null;
+    const octx = canvas.getContext('2d');
+    if (!octx) return null;
+    octx.fillStyle = color;
+    for (let dx = -tileW; dx <= tileW; dx += tileW) {
+      octx.beginPath();
+      octx.ellipse(dx + 260, 50, 310, 46, 0, 0, Math.PI * 2);
+      octx.fill();
+    }
+    this._fogTileCache.set(color, canvas);
+    return canvas;
+  }
+
+  _bakeTileImage(img, sx, sy, sw, sh, dstW, dstH) {
+    const canvas = makeOffscreenCanvas(dstW, dstH);
+    if (!canvas) return null;
+    const octx = canvas.getContext('2d');
+    if (!octx) return null;
+    octx.drawImage(img, sx, sy, sw, sh, 0, 0, dstW, dstH);
+    return canvas;
+  }
+
+  _getRoofTileSet() {
+    const tileW = 144;
+    const tileH = 216;
+    const cityId = this.activeCity?.id;
+    const cityRoofMid = this._getCityProp('roof_mid');
+    if (cityRoofMid && cityId) {
+      const cached = this._roofTileCache.get(cityId);
+      if (cached) return cached;
+      const bake = (img) => {
+        if (!img) return null;
+        const iw = img.naturalWidth || img.width;
+        const ih = img.naturalHeight || img.height;
+        if (iw === tileW && ih === tileH) return img;
+        return this._bakeTileImage(img, 0, 0, iw, ih, tileW, tileH) || img;
+      };
+      const midBaked = bake(cityRoofMid);
+      const variantKeys = ['roof_mid', 'roof_mid_window', 'roof_mid_window_lit', 'roof_mid_poster'];
+      const variants = [];
+      for (const k of variantKeys) {
+        const img = this._getCityProp(k);
+        if (img) variants.push(k === 'roof_mid' ? midBaked : bake(img));
+      }
+      const set = {
+        capL: bake(this._getCityProp('roof_cap_left')) || midBaked,
+        capR: bake(this._getCityProp('roof_cap_right')) || midBaked,
+        wall: bake(this._getCityProp('wall_fill')) || midBaked,
+        variants: variants.length > 0 ? variants : [midBaked]
+      };
+      this._roofTileCache.set(cityId, set);
+      return set;
+    }
+    if (this.propsImg && this.propsAtlas?.frames?.roof_mid) {
+      if (this._propsRoofTiles) return this._propsRoofTiles;
+      const bakeAtlas = (key) => {
+        const f = this.propsAtlas.frames[key];
+        if (!f) return null;
+        return this._bakeTileImage(this.propsImg, f.x, f.y, f.w, f.h, tileW, tileH);
+      };
+      const midBaked = bakeAtlas('roof_mid');
+      if (!midBaked) return null;
+      const variants = [midBaked];
+      const winBaked = bakeAtlas('roof_mid_window');
+      if (winBaked) variants.push(winBaked);
+      const posterBaked = bakeAtlas('roof_mid_poster');
+      if (posterBaked) variants.push(posterBaked);
+      this._propsRoofTiles = {
+        capL: bakeAtlas('roof_cap_left') || midBaked,
+        capR: bakeAtlas('roof_cap_right') || midBaked,
+        wall: bakeAtlas('wall_fill') || midBaked,
+        variants
+      };
+      return this._propsRoofTiles;
+    }
+    return null;
   }
 
   isCityAssetsReady(cityId) {
@@ -184,13 +398,16 @@ export class GameRenderer {
     };
     const ordered = [...(this._deferredEntries || [])].sort((a, b) => rank(a) - rank(b));
     this._deferredPromise = (async () => {
+      const pause = (ms = 60) => new Promise((r) => setTimeout(r, ms));
       for (const item of ordered) {
         const mapKey = `${item.who}:${item.key}`;
         if (this.spriteImgs.has(mapKey)) continue;
+        await pause(60);
         const img = await this._loadImage(`assets/sprites/${item.def.file}`);
         if (img) this.spriteImgs.set(mapKey, img);
       }
       try {
+        await pause(400);
         const res = await fetch('assets/engineer/engineer_atlas.json');
         if (res.ok) {
           this.engineerAtlas = await res.json();
@@ -273,19 +490,31 @@ export class GameRenderer {
         this.engineerAnimTime = 0;
       }
     }
-    for (const p of this.particles) {
+    let pWrite = 0;
+    for (let i = 0; i < this.particles.length; i += 1) {
+      const p = this.particles[i];
       p.x += p.vx * dt;
       p.y += p.vy * dt;
       p.vy += 420 * dt;
       p.life -= dt;
+      if (p.life > 0) {
+        if (pWrite !== i) this.particles[pWrite] = p;
+        pWrite += 1;
+      }
     }
-    this.particles = this.particles.filter((p) => p.life > 0);
+    this.particles.length = pWrite;
 
-    for (const pop of this.popups) {
+    let popWrite = 0;
+    for (let i = 0; i < this.popups.length; i += 1) {
+      const pop = this.popups[i];
       pop.y -= 48 * dt;
       pop.life -= dt;
+      if (pop.life > 0) {
+        if (popWrite !== i) this.popups[popWrite] = pop;
+        popWrite += 1;
+      }
     }
-    this.popups = this.popups.filter((pop) => pop.life > 0);
+    this.popups.length = popWrite;
   }
 
   /**
@@ -318,12 +547,16 @@ export class GameRenderer {
   }
 
   render(ctx, viewW, viewH, level, otter, bug, simTime, debugMode = false) {
-    const { scale, worldW, worldH, camX, camY, isPortrait } = this.computeCamera(viewW, viewH, otter, level);
+    const cam = this.computeCamera(viewW, viewH, otter, level);
+    const { scale, worldW, worldH, isPortrait } = cam;
+    // Snap camera to integer logical pixels so 1:1 desktop renders hit Skia's fast integer blit path
+    const camX = Math.round(cam.camX);
+    const camY = Math.round(cam.camY);
     this._lastIsPortrait = isPortrait;
     this._lastCamX = camX;
 
-    const sx = this.shake > 0 ? (Math.random() - 0.5) * this.shake : 0;
-    const sy = this.shake > 0 ? (Math.random() - 0.5) * this.shake : 0;
+    const sx = this.shake > 0 ? Math.round((Math.random() - 0.5) * this.shake) : 0;
+    const sy = this.shake > 0 ? Math.round((Math.random() - 0.5) * this.shake) : 0;
 
     ctx.save();
     ctx.scale(scale, scale);
@@ -340,7 +573,7 @@ export class GameRenderer {
     this._drawDecor(ctx, level.decor, camX, worldW, 'back');
 
     // Platforms & vault obstacles
-    this._drawPlatforms(ctx, level.platforms, camX, worldW);
+    this._drawPlatforms(ctx, level.platforms, camX, worldW, camY, worldH);
 
     // Moving scaffolds
     this._drawMovingPlatforms(ctx, level.movingPlatforms, camX, worldW, simTime);
@@ -370,7 +603,7 @@ export class GameRenderer {
     this._drawFastDropZones(ctx, level.fastDropZones, camX, worldW);
 
     // Delivery Zone & waiting Cognition engineer
-    this._drawDeliveryZone(ctx, level.deliveryZone, level.decor, simTime);
+    this._drawDeliveryZone(ctx, level.deliveryZone, level.decor, simTime, camX, worldW);
 
     // Pickups (Commits +100, Fixups +250)
     this._drawPickups(ctx, level.pickups, camX, worldW, simTime);
@@ -395,76 +628,125 @@ export class GameRenderer {
   }
 
   _drawSkyAndParallax(ctx, camX, camY, worldW, worldH, simTime, level) {
-    const topY = Math.min(-360, camY - 120);
-    const botY = Math.max(1080, camY + worldH + 160);
+    const topY = Math.floor(camY - 2);
+    const botY = Math.ceil(camY + worldH + 2);
+    const viewW = Math.ceil(worldW);
     const skyStops = level?.bindings?.sky?.stops;
-    const grad = ctx.createLinearGradient(0, 0, 0, 720);
-    let bottomSkyColor = '#A8D8CE';
-    if (Array.isArray(skyStops) && skyStops.length >= 2) {
-      for (const st of skyStops) {
-        const t = Math.max(0, Math.min(1, (st.y ?? 0) / 720));
-        grad.addColorStop(t, st.color);
+    const skyKey = this.activeCity?.id || 'default';
+    let skyCache = this._skyGradCache;
+    if (!skyCache || skyCache.ctx !== ctx || skyCache.key !== skyKey || skyCache.stopsRef !== skyStops) {
+      const grad = ctx.createLinearGradient(0, 0, 0, 720);
+      let bottomSkyColor = '#A8D8CE';
+      if (Array.isArray(skyStops) && skyStops.length >= 2) {
+        for (const st of skyStops) {
+          const t = Math.max(0, Math.min(1, (st.y ?? 0) / 720));
+          grad.addColorStop(t, st.color);
+        }
+        bottomSkyColor = skyStops[skyStops.length - 1].color;
+      } else {
+        grad.addColorStop(0, '#58B6A5');
+        grad.addColorStop(0.55, '#8FD4C8');
+        grad.addColorStop(1, '#A8D8CE');
       }
-      bottomSkyColor = skyStops[skyStops.length - 1].color;
-    } else {
-      grad.addColorStop(0, '#58B6A5');
-      grad.addColorStop(0.55, '#8FD4C8');
-      grad.addColorStop(1, '#A8D8CE');
+      skyCache = { ctx, key: skyKey, stopsRef: skyStops, grad, bottomSkyColor };
+      this._skyGradCache = skyCache;
     }
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, topY, worldW, botY - topY);
-
+    const { grad, bottomSkyColor } = skyCache;
     const farUrl = this.activeCity?.assets?.skylineFar;
     const midUrl = this.activeCity?.assets?.skylineMid;
     const farImg = (farUrl && this.cityImgCache.get(farUrl)) || this.skylineFarImg;
     const midImg = (midUrl && this.cityImgCache.get(midUrl)) || this.skylineMidImg;
 
-    // Distant skyline strip (4096x320 at 0.18 parallax)
+    // Distant skyline strip (opaque with sky gradient pre-composited for y=120..440)
     if (farImg) {
+      ctx.fillStyle = grad;
+      if (topY < 120) ctx.fillRect(0, topY, viewW, 120 - topY);
+      const bakedFar = this._getBakedFarSkyline(farImg, skyStops, skyKey);
       const tileW = 4096;
       const tileH = 320;
-      const offset = -(((camX + 400) * 0.18) % tileW);
+      let startX = -Math.round(((camX + 400) * 0.18) % tileW);
+      if (startX > 0) startX -= tileW;
       const y = 120;
-      for (let x = offset - tileW; x < worldW + tileW; x += tileW) {
-        ctx.drawImage(farImg, x, y, tileW, tileH);
+      for (let x = startX; x < viewW; x += tileW) {
+        const visX0 = x < 0 ? 0 : x;
+        const visX1 = x + tileW > viewW ? viewW : x + tileW;
+        const dw = visX1 - visX0;
+        if (dw <= 0) continue;
+        ctx.drawImage(bakedFar, visX0 - x, 0, dw, tileH, visX0, y, dw, tileH);
       }
+      if (!midImg && botY > 440) {
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 440, viewW, botY - 440);
+      }
+    } else {
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, topY, viewW, botY - topY);
     }
 
-    // Mid-ground buildings parallax (two offset copies per Luke's bindings so zero sky slivers reach roofs)
+    // Mid-ground buildings parallax: top 140px alpha over far skyline, bottom 220px opaque with sky baked in
     if (midImg) {
+      const bakedMid = this._getBakedMidSkyline(midImg, skyStops, skyKey);
       const tileW = 1024;
-      const tileH = 360;
-      const offsetA = -(((camX + 400) * 0.38) % tileW);
-      const offsetB = -(((camX - 112) * 0.38) % tileW);
-      const y = 300;
-      for (let x = offsetB - tileW; x < worldW + tileW; x += tileW) {
-        ctx.drawImage(midImg, x, y, tileW, tileH);
-      }
-      for (let x = offsetA - tileW; x < worldW + tileW; x += tileW) {
-        ctx.drawImage(midImg, x, y, tileW, tileH);
+      let startX = -Math.round(((camX + 400) * 0.38) % tileW);
+      if (startX > 0) startX -= tileW;
+      if (bakedMid) {
+        for (let x = startX; x < viewW; x += tileW) {
+          const visX0 = x < 0 ? 0 : x;
+          const visX1 = x + tileW > viewW ? viewW : x + tileW;
+          const dw = visX1 - visX0;
+          if (dw <= 0) continue;
+          const sx = visX0 - x;
+          ctx.drawImage(bakedMid.top, sx, 0, dw, bakedMid.splitY, visX0, 300, dw, bakedMid.splitY);
+          ctx.drawImage(bakedMid.bot, sx, 0, dw, bakedMid.botH, visX0, 300 + bakedMid.splitY, dw, bakedMid.botH);
+        }
+      } else {
+        for (let x = startX; x < viewW; x += tileW) {
+          const visX0 = x < 0 ? 0 : x;
+          const visX1 = x + tileW > viewW ? viewW : x + tileW;
+          const dw = visX1 - visX0;
+          if (dw <= 0) continue;
+          ctx.drawImage(midImg, visX0 - x, 0, dw, 360, visX0, 300, dw, 360);
+        }
       }
       if (botY > 660) {
         ctx.fillStyle = bottomSkyColor;
-        ctx.fillRect(0, 660, worldW, botY - 660);
+        ctx.fillRect(0, 660, viewW, botY - 660);
       }
     }
 
-    // Painterly fog / atmospheric ribbons
-    const fogShift = -(camX * 0.42 + simTime * 14) % 520;
-    ctx.fillStyle = this.activeCity?.id === 'london' ? 'rgba(225, 205, 225, 0.22)' : 'rgba(225, 248, 245, 0.24)';
-    for (let x = fogShift - 520; x < worldW + 520; x += 520) {
-      ctx.beginPath();
-      ctx.ellipse(x + 260, 625, 310, 46, 0, 0, Math.PI * 2);
-      ctx.fill();
+    // Painterly fog / atmospheric ribbons (pre-baked seamless tile, integer-aligned visible slices)
+    const fogColor = this.activeCity?.id === 'london' ? 'rgba(225, 205, 225, 0.22)' : 'rgba(225, 248, 245, 0.24)';
+    const fogTile = this._getBakedFogTile(fogColor);
+    let fogStart = -Math.round((camX * 0.42 + simTime * 14) % 520);
+    if (fogStart > 0) fogStart -= 520;
+    if (fogTile) {
+      for (let x = fogStart; x < viewW; x += 520) {
+        const visX0 = x < 0 ? 0 : x;
+        const visX1 = x + 520 > viewW ? viewW : x + 520;
+        const dw = visX1 - visX0;
+        if (dw <= 0) continue;
+        ctx.drawImage(fogTile, visX0 - x, 0, dw, 100, visX0, 575, dw, 100);
+      }
+    } else {
+      ctx.fillStyle = fogColor;
+      for (let x = fogStart - 520; x < viewW + 520; x += 520) {
+        if (x + 570 < 0 || x - 50 > viewW) continue;
+        ctx.beginPath();
+        ctx.ellipse(x + 260, 625, 310, 46, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
   }
 
   _drawDecor(ctx, decor, camX, worldW) {
-    for (const d of decor) {
-      if (d.x + (d.w || 80) < camX - 240 || d.x > camX + worldW + 240) continue;
+    const viewRight = camX + worldW;
+    for (let i = 0; i < decor.length; i += 1) {
+      const d = decor[i];
+      const dw = d.w || 80;
+      if (d.x + dw < camX - 240 || d.x > viewRight + 240) continue;
       if (d.kind === 'engineer_npc' || d.kind === 'laptop_prop' || d.kind === 'ci_glow') continue;
+      if (d.kind === 'tower_crane' || d.kind === 'banner') continue;
 
-      ctx.save();
       if (d.kind === 'transamerica_pyramid') {
         ctx.fillStyle = 'rgba(130, 148, 168, 0.45)';
         ctx.beginPath();
@@ -481,10 +763,6 @@ export class GameRenderer {
         ctx.lineTo(d.x + d.w * 0.5, d.y);
         ctx.lineTo(d.x + d.w * 0.8, d.y + d.h);
         ctx.stroke();
-      } else if (d.kind === 'tower_crane') {
-        // Skipped raw strokeRect fallback so no stray orange debug box draws across bus scenes.
-      } else if (d.kind === 'banner') {
-        // Dropped per Yoda ruling so no start banner clips at the left edge.
       } else if (d.kind === 'water_tower') {
         if (!this._drawProp(ctx, 'water_tower', d.x, d.y, d.w, d.h)) {
           ctx.fillStyle = 'rgba(120, 92, 74, 0.55)';
@@ -523,83 +801,138 @@ export class GameRenderer {
       } else {
         const cityDecorImg = this._getCityProp(d.kind);
         if (cityDecorImg) {
-          if (d.kind === 'autumn_fog') ctx.globalAlpha = 0.7;
-          ctx.drawImage(cityDecorImg, d.x, d.y, d.w || cityDecorImg.width, d.h || cityDecorImg.height);
+          const drawW = d.w || cityDecorImg.width;
+          const drawH = d.h || cityDecorImg.height;
+          const isFog = d.kind === 'autumn_fog';
+          if (drawW > worldW + 256) {
+            const visX0 = Math.max(d.x, camX);
+            const visX1 = Math.min(d.x + drawW, viewRight);
+            const visW = Math.ceil(visX1 - visX0);
+            if (visW > 0) {
+              // Pre-bake a 1024px-wide seamless tile (with alpha baked in for autumn_fog)
+              const tileW = 1024;
+              const tileH = Math.round(drawH);
+              const cacheKey = `${cityDecorImg.src || d.kind}:${tileW}x${tileH}:${isFog ? '07' : '1'}`;
+              let bakedBand = this._wideDecorCache.get(cacheKey);
+              if (!bakedBand) {
+                const c = makeOffscreenCanvas(tileW, tileH);
+                if (c) {
+                  const octx = c.getContext('2d');
+                  if (octx) {
+                    const iw = cityDecorImg.naturalWidth || cityDecorImg.width;
+                    const ih = cityDecorImg.naturalHeight || cityDecorImg.height;
+                    if (isFog) octx.globalAlpha = 0.7;
+                    octx.drawImage(cityDecorImg, 0, 0, iw, ih, 0, 0, tileW, tileH);
+                    bakedBand = c;
+                    this._wideDecorCache.set(cacheKey, bakedBand);
+                  }
+                }
+              }
+              if (bakedBand) {
+                const startX = Math.floor((visX0 - d.x) / tileW) * tileW + d.x;
+                for (let tx = startX; tx < visX1; tx += tileW) {
+                  const dx = Math.round(tx < visX0 ? visX0 : tx);
+                  const dxEnd = Math.round(tx + tileW > visX1 ? visX1 : tx + tileW);
+                  const dwSeg = dxEnd - dx;
+                  if (dwSeg <= 0) continue;
+                  ctx.drawImage(bakedBand, dx - Math.round(tx), 0, dwSeg, tileH, dx, Math.round(d.y), dwSeg, tileH);
+                }
+              } else {
+                if (isFog) ctx.globalAlpha = 0.7;
+                const iw = cityDecorImg.naturalWidth || cityDecorImg.width;
+                const ih = cityDecorImg.naturalHeight || cityDecorImg.height;
+                const sx = ((visX0 - d.x) / drawW) * iw;
+                const sw = (visW / drawW) * iw;
+                ctx.drawImage(cityDecorImg, sx, 0, sw, ih, visX0, d.y, visW, drawH);
+                if (isFog) ctx.globalAlpha = 1;
+              }
+            }
+          } else {
+            if (isFog) ctx.globalAlpha = 0.7;
+            ctx.drawImage(cityDecorImg, d.x, d.y, drawW, drawH);
+            if (isFog) ctx.globalAlpha = 1;
+          }
         }
       }
-      ctx.restore();
     }
   }
 
-  _drawPlatforms(ctx, platforms, camX, worldW) {
-    for (let i = 0; i < platforms.length; i++) {
+  _drawPlatforms(ctx, platforms, camX, worldW, camY = 0, worldH = 720) {
+    const viewRight = camX + worldW;
+    const viewBot = camY + worldH + 20;
+    const roofTiles = this._getRoofTileSet();
+    const tileW = 144;
+    const tileH = 216;
+    for (let i = 0; i < platforms.length; i += 1) {
       const p = platforms[i];
-      if (p.x + p.w < camX - 100 || p.x > camX + worldW + 100) continue;
+      if (p.x + p.w < camX - 100 || p.x > viewRight + 100) continue;
 
       if (p.type === 'roof') {
         const roofDrawH = p.h + 520;
-        const cityRoofMid = this._getCityProp('roof_mid');
-        if (cityRoofMid) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(p.x, p.y, p.w, roofDrawH);
-          ctx.clip();
-          const tileW = 144;
-          const tileH = 216;
-          const variants = ['roof_mid', 'roof_mid_window', 'roof_mid_window_lit', 'roof_mid_poster'].filter((k) =>
-            this._getCityProp(k)
-          );
-          const capL = this._getCityProp('roof_cap_left') || cityRoofMid;
-          const capR = this._getCityProp('roof_cap_right') || cityRoofMid;
-          const wallImg = this._getCityProp('wall_fill') || cityRoofMid;
-          for (let tx = p.x; tx < p.x + p.w; tx += tileW) {
-            const tileIdx = Math.floor((tx - p.x) / tileW);
-            const img =
-              tx === p.x
-                ? capL
-                : tx + tileW >= p.x + p.w
-                  ? capR
-                  : this._getCityProp(variants[(i + tileIdx) % variants.length]) || cityRoofMid;
-            ctx.drawImage(img, tx, p.y, tileW, tileH);
-            ctx.drawImage(wallImg, tx, p.y + tileH - 12, tileW, tileH);
-            ctx.drawImage(wallImg, tx, p.y + tileH * 2 - 24, tileW, tileH);
+        const roofRight = p.x + p.w;
+        const visLeft = p.x > camX ? p.x : camX;
+        const visRight = roofRight < viewRight ? roofRight : viewRight;
+        const visRoofBot = Math.min(p.y + roofDrawH, viewBot);
+        if (visRight > visLeft && p.y < visRoofBot) {
+          if (roofTiles) {
+            const { capL, capR, wall, variants } = roofTiles;
+            const vLen = variants.length;
+            const firstIdx = Math.max(0, Math.floor((visLeft - p.x) / tileW));
+            const row1Y = p.y + tileH - 12;
+            const row2Y = p.y + tileH * 2 - 24;
+            const drawRow1 = row1Y < visRoofBot;
+            const drawRow2 = row2Y < visRoofBot;
+            const row0H = Math.min(tileH, visRoofBot - p.y);
+            const row1H = drawRow1 ? Math.min(tileH, visRoofBot - row1Y) : 0;
+            const row2H = drawRow2 ? Math.min(tileH, visRoofBot - row2Y) : 0;
+            for (let tileIdx = firstIdx; ; tileIdx += 1) {
+              const tx = p.x + tileIdx * tileW;
+              if (tx >= visRight) break;
+              const dx = tx < visLeft ? visLeft : tx;
+              const dxEnd = tx + tileW > visRight ? visRight : tx + tileW;
+              const dw = dxEnd - dx;
+              if (dw <= 0) continue;
+              const sx = dx - tx;
+              const img =
+                tileIdx === 0
+                  ? capL
+                  : tx + tileW >= roofRight
+                    ? capR
+                    : variants[(i + tileIdx) % vLen];
+              ctx.drawImage(img, sx, 0, dw, row0H, dx, p.y, dw, row0H);
+              if (drawRow1) {
+                ctx.drawImage(wall, sx, 0, dw, row1H, dx, row1Y, dw, row1H);
+              }
+              if (drawRow2) {
+                ctx.drawImage(wall, sx, 0, dw, row2H, dx, row2Y, dw, row2H);
+              }
+            }
+          } else {
+            const visW = visRight - visLeft;
+            const visH = visRoofBot - p.y;
+            ctx.fillStyle = SF_PALETTE.roofBody;
+            ctx.fillRect(visLeft, p.y, visW, visH);
+            ctx.fillStyle = SF_PALETTE.roofTop;
+            ctx.fillRect(visLeft, p.y, visW, Math.min(18, visH));
+            ctx.fillStyle = SF_PALETTE.roofTrim;
+            ctx.fillRect(visLeft, p.y, visW, Math.min(4, visH));
           }
-          ctx.restore();
-        } else if (this.propsImg && this.propsAtlas?.frames?.roof_mid) {
-          ctx.save();
+          ctx.strokeStyle = SF_PALETTE.ink;
+          ctx.lineWidth = 3;
           ctx.beginPath();
-          ctx.rect(p.x, p.y, p.w, roofDrawH);
-          ctx.clip();
-          const tileW = 144;
-          const tileH = 216;
-          const variants = ['roof_mid', 'roof_mid_window', 'roof_mid_poster'];
-          for (let tx = p.x; tx < p.x + p.w; tx += tileW) {
-            const tileIdx = Math.floor((tx - p.x) / tileW);
-            const key =
-              tx === p.x
-                ? 'roof_cap_left'
-                : tx + tileW >= p.x + p.w
-                  ? 'roof_cap_right'
-                  : variants[(i + tileIdx) % variants.length];
-            this._drawProp(ctx, key, tx, p.y, tileW, tileH);
-            // Extend inked building facade downward so tall portrait viewports look grounded
-            this._drawProp(ctx, 'wall_fill', tx, p.y + tileH - 12, tileW, tileH);
-            this._drawProp(ctx, 'wall_fill', tx, p.y + tileH * 2 - 24, tileW, tileH);
+          ctx.moveTo(visLeft, p.y);
+          ctx.lineTo(visRight, p.y);
+          if (p.x >= camX - 4) {
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p.x, visRoofBot);
           }
-          ctx.restore();
-        } else {
-          ctx.fillStyle = SF_PALETTE.roofBody;
-          ctx.fillRect(p.x, p.y, p.w, roofDrawH);
-          ctx.fillStyle = SF_PALETTE.roofTop;
-          ctx.fillRect(p.x, p.y, p.w, 18);
-          ctx.fillStyle = SF_PALETTE.roofTrim;
-          ctx.fillRect(p.x, p.y, p.w, 4);
+          if (roofRight <= viewRight + 4) {
+            ctx.moveTo(roofRight, p.y);
+            ctx.lineTo(roofRight, visRoofBot);
+          }
+          ctx.stroke();
         }
-        ctx.strokeStyle = SF_PALETTE.ink;
-        ctx.lineWidth = 3;
-        ctx.strokeRect(p.x, p.y, p.w, roofDrawH);
       } else if (p.type === 'marble_column') {
-        ctx.save();
         if (p.tripped) ctx.globalAlpha = 0.45;
         const colImg = this._getCityProp(p.h >= 120 ? 'marble_column_tall' : 'marble_column') || this._getCityProp('marble_column');
         if (colImg) {
@@ -611,9 +944,8 @@ export class GameRenderer {
           ctx.lineWidth = 3;
           ctx.strokeRect(p.x, p.y, p.w, p.h);
         }
-        ctx.restore();
+        if (p.tripped) ctx.globalAlpha = 1;
       } else if (p.type === 'planter_box' || p.type === 'mrt_signal' || p.type === 'solar_array') {
-        ctx.save();
         if (p.tripped) ctx.globalAlpha = 0.45;
         const propImg = this._getCityProp(p.type);
         if (propImg) {
@@ -625,9 +957,8 @@ export class GameRenderer {
           ctx.lineWidth = 3;
           ctx.strokeRect(p.x, p.y, p.w, p.h);
         }
-        ctx.restore();
+        if (p.tripped) ctx.globalAlpha = 1;
       } else if (p.type === 'chimney_stack') {
-        ctx.save();
         if (p.tripped) ctx.globalAlpha = 0.45;
         const chimneyImg = this._getCityProp('chimney_stack');
         if (chimneyImg) {
@@ -643,9 +974,8 @@ export class GameRenderer {
           ctx.lineWidth = 3;
           ctx.strokeRect(p.x, p.y, p.w, p.h);
         }
-        ctx.restore();
+        if (p.tripped) ctx.globalAlpha = 1;
       } else {
-        ctx.save();
         if (p.tripped) ctx.globalAlpha = 0.45;
         const spriteKey =
           p.type === 'water_tower'
@@ -664,7 +994,7 @@ export class GameRenderer {
           ctx.lineWidth = 3;
           ctx.strokeRect(p.x, p.y, p.w, p.h);
         }
-        ctx.restore();
+        if (p.tripped) ctx.globalAlpha = 1;
       }
     }
   }
@@ -677,10 +1007,9 @@ export class GameRenderer {
         const trainImg = this._getCityProp('bullet_train_roof');
         const speedImg = this._getCityProp('bullet_train_speed_lines');
         if (speedImg) {
-          ctx.save();
           ctx.globalAlpha = 0.65 + 0.25 * Math.sin(simTime * 18);
           ctx.drawImage(speedImg, m.x - 140, m.y - 18, m.w + 160, 76);
-          ctx.restore();
+          ctx.globalAlpha = 1;
         }
         if (trainImg) {
           ctx.drawImage(trainImg, m.x - 8, m.y - 8, m.w + 16, 74);
@@ -1020,7 +1349,10 @@ export class GameRenderer {
       const shift = (simTime * 220) % 240;
       if (streakImg) {
         ctx.globalAlpha = 0.78;
-        for (let sx = z.x - 240 + shift; sx < z.x + z.w; sx += 240) {
+        const visStart = Math.max(z.x - 240, camX - 240);
+        const visEnd = Math.min(z.x + z.w, camX + worldW + 240);
+        const firstStep = Math.floor((visStart - (z.x - 240 + shift)) / 240);
+        for (let sx = z.x - 240 + shift + Math.max(0, firstStep) * 240; sx < visEnd; sx += 240) {
           ctx.drawImage(streakImg, Math.max(z.x, sx), z.y + 30, 220, 90);
           ctx.drawImage(streakImg, Math.max(z.x, sx + 90), z.y + 145, 220, 90);
         }
@@ -1228,8 +1560,9 @@ export class GameRenderer {
     }
   }
 
-  _drawDeliveryZone(ctx, dz, decor, simTime) {
+  _drawDeliveryZone(ctx, dz, decor, simTime, camX = -Infinity, worldW = Infinity) {
     if (!dz) return;
+    if (dz.x + Math.max(dz.w, 360) < camX - 100 || dz.x - 100 > camX + worldW + 100) return;
     const pulse = 0.55 + 0.45 * Math.sin(simTime * 6);
 
     // Green CI check glow
@@ -1240,7 +1573,11 @@ export class GameRenderer {
     const recipient = (this.activeCity?.recipient || 'Priya').toUpperCase();
     const bannerText = `PR DELIVERY • ${recipient}`;
     ctx.font = 'bold 14px monospace';
-    const bannerW = Math.max(220, Math.ceil(ctx.measureText(bannerText).width) + 32);
+    let bannerW = this._deliveryBannerWidthCache.get(bannerText);
+    if (bannerW === undefined) {
+      bannerW = Math.max(220, Math.ceil(ctx.measureText(bannerText).width) + 32);
+      this._deliveryBannerWidthCache.set(bannerText, bannerW);
+    }
     ctx.fillStyle = '#0d9488';
     ctx.strokeStyle = SF_PALETTE.ink;
     ctx.lineWidth = 3;
@@ -1325,21 +1662,7 @@ export class GameRenderer {
     const feetY = otter.y + otter.h;
 
     // Map gameplay state -> Artist Dooku's 15 otter animations
-    const stateMap = {
-      run: 'run',
-      jump: 'jump',
-      fall: 'fall',
-      vault: 'vault',
-      bounce: 'bounce',
-      ledge_hang: 'hang',
-      ledge_pull: 'pullup',
-      swing: 'swing',
-      fast_drop: 'fastdrop',
-      stumble: 'stumble',
-      delivered: 'celebrate',
-      caught: 'caught'
-    };
-    let animName = stateMap[otter.state] || 'run';
+    let animName = OTTER_STATE_ANIM[otter.state] || 'run';
     let img = this.spriteImgs.get(`otter:${animName}`);
     if (!img) {
       animName = otter.grounded ? 'run' : 'jump';
@@ -1354,11 +1677,28 @@ export class GameRenderer {
       const frameIdx = animDef.loop ? rawIdx % animDef.frames : Math.min(animDef.frames - 1, rawIdx % animDef.frames);
       // >= 100px tall at 1280x720 (174*0.62 = 108px) and >= 70px tall at 390x844 (174*0.88*0.4875 = 75px)
       const scale = this._lastIsPortrait ? 0.88 : 0.62;
-      ctx.save();
-      ctx.translate(cx, feetY);
-      ctx.scale(otter.squashX, otter.squashY);
-      ctx.drawImage(img, frameIdx * cw, 0, cw, ch, -ax * scale, -ay * scale, cw * scale, ch * scale);
-      ctx.restore();
+      const dw = Math.round(cw * scale);
+      const dh = Math.round(ch * scale);
+      const scaledSheet = this._getScaledSprite(img, scale);
+      if (Math.abs(otter.squashX - 1) < 0.002 && Math.abs(otter.squashY - 1) < 0.002) {
+        const dx = Math.round(cx - ax * scale);
+        const dy = Math.round(feetY - ay * scale);
+        if (scaledSheet) {
+          ctx.drawImage(scaledSheet, Math.round(frameIdx * cw * scale), 0, dw, dh, dx, dy, dw, dh);
+        } else {
+          ctx.drawImage(img, frameIdx * cw, 0, cw, ch, dx, dy, dw, dh);
+        }
+      } else {
+        ctx.save();
+        ctx.translate(cx, feetY);
+        ctx.scale(otter.squashX, otter.squashY);
+        if (scaledSheet) {
+          ctx.drawImage(scaledSheet, Math.round(frameIdx * cw * scale), 0, dw, dh, -ax * scale, -ay * scale, dw, dh);
+        } else {
+          ctx.drawImage(img, frameIdx * cw, 0, cw, ch, -ax * scale, -ay * scale, dw, dh);
+        }
+        ctx.restore();
+      }
       return;
     }
 
@@ -1470,10 +1810,16 @@ export class GameRenderer {
       const drawX = this._lastIsPortrait
         ? Math.min(otter.x - 120, Math.max(bug.x, (this._lastCamX || 0) + 12))
         : bug.x;
-      ctx.save();
-      ctx.translate(drawX, bug.y + 46);
-      ctx.drawImage(img, frameIdx * cw, 0, cw, ch, -ax * scale, -ay * scale, cw * scale, ch * scale);
-      ctx.restore();
+      const dw = Math.round(cw * scale);
+      const dh = Math.round(ch * scale);
+      const dx = Math.round(drawX - ax * scale);
+      const dy = Math.round(bug.y + 46 - ay * scale);
+      const scaledSheet = this._getScaledSprite(img, scale);
+      if (scaledSheet) {
+        ctx.drawImage(scaledSheet, Math.round(frameIdx * cw * scale), 0, dw, dh, dx, dy, dw, dh);
+      } else {
+        ctx.drawImage(img, frameIdx * cw, 0, cw, ch, dx, dy, dw, dh);
+      }
       return;
     }
 
@@ -1536,29 +1882,31 @@ export class GameRenderer {
   }
 
   _drawParticles(ctx) {
-    for (const p of this.particles) {
-      ctx.save();
+    if (this.particles.length === 0) return;
+    for (let i = 0; i < this.particles.length; i += 1) {
+      const p = this.particles[i];
       ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
       ctx.fillStyle = p.color;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
-      ctx.restore();
     }
+    ctx.globalAlpha = 1;
   }
 
   _drawPopups(ctx) {
+    if (this.popups.length === 0) return;
     ctx.font = 'bold 14px monospace';
     ctx.textAlign = 'center';
-    for (const pop of this.popups) {
-      ctx.save();
+    for (let i = 0; i < this.popups.length; i += 1) {
+      const pop = this.popups[i];
       ctx.globalAlpha = Math.max(0, pop.life / pop.maxLife);
       ctx.fillStyle = SF_PALETTE.ink;
       ctx.fillText(pop.text, pop.x + 2, pop.y + 2);
       ctx.fillStyle = pop.color;
       ctx.fillText(pop.text, pop.x, pop.y);
-      ctx.restore();
     }
+    ctx.globalAlpha = 1;
     ctx.textAlign = 'left';
   }
 
