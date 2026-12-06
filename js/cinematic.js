@@ -18,11 +18,13 @@ export class OpeningCinematic {
     this.reset();
   }
 
-  _loadImageDecoded(src, highPriority = false) {
+  _loadImageDecoded(src, priority = 'auto') {
     return new Promise((resolve) => {
       const img = new Image();
       img.decoding = 'async';
-      if (highPriority) img.fetchPriority = 'high';
+      if (priority === 'high' || priority === 'low') {
+        img.fetchPriority = priority;
+      }
       img.onload = () => {
         const finish = () => resolve(img);
         if (typeof img.decode === 'function') {
@@ -47,7 +49,7 @@ export class OpeningCinematic {
       }
       return res.json();
     });
-    const panel1ImgPromise = this._loadImageDecoded(PANEL1_PRELOAD_SRC, true);
+    const panel1ImgPromise = this._loadImageDecoded(PANEL1_PRELOAD_SRC, 'high');
 
     this._loadPromise = (async () => {
       const data = await jsonPromise;
@@ -79,9 +81,9 @@ export class OpeningCinematic {
 
       this._streamStarted = false;
       this._streamAllowed = false;
-      this._loadPanel = (p, highPriority = false) => {
+      this._loadPanel = (p, priority = 'low') => {
         if (!p || this.images.has(p.id)) return Promise.resolve();
-        return this._loadImageDecoded(p.src, highPriority).then((img) => {
+        return this._loadImageDecoded(p.src, priority).then((img) => {
           if (img) this.images.set(p.id, img);
           else this.failedIds.add(p.id);
         });
@@ -95,7 +97,7 @@ export class OpeningCinematic {
           if (img) this.images.set(first.id, img);
           else this.failedIds.add(first.id);
         } else {
-          await this._loadPanel(first, true);
+          await this._loadPanel(first, 'high');
         }
       }
       this.panel1Ready = true;
@@ -116,17 +118,18 @@ export class OpeningCinematic {
   }
 
   streamRemainingPanels() {
-    if (!this._streamAllowed || this.finished || this.panels.length <= 1) return;
+    if (this.finished || this.panels.length <= 1) return;
     if (!this._requestedIds) this._requestedIds = new Set();
     const current = this.getActivePanel();
     if (!current) return;
-    // Preload at most one panel ahead once the viewer has watched 0.5 s of the current panel
-    // (leaves 3.0 s of lead time on 3.5 s panels while avoiding wasted fetches on quick Skip).
+    // Preload the next panel at low priority once the viewer has watched 0.5 s of the current
+    // panel (leaves 3.0 s of lead time on 3.5 s panels while avoiding wasted fetches on quick Skip),
+    // independent of rooftop asset loading so slow links never truncate the film.
     if (this.time < current.start + 0.5) return;
     const nextPanel = this.panels[current.index + 1];
     if (!nextPanel || this.images.has(nextPanel.id) || this._requestedIds.has(nextPanel.id)) return;
     this._requestedIds.add(nextPanel.id);
-    this._loadPanel(nextPanel);
+    this._loadPanel(nextPanel, 'low');
   }
 
   reset() {
@@ -164,12 +167,12 @@ export class OpeningCinematic {
         if (!this._requestedIds) this._requestedIds = new Set();
         if (!this._requestedIds.has(nextPanel.id) && this._loadPanel) {
           this._requestedIds.add(nextPanel.id);
-          this._loadPanel(nextPanel, true);
+          this._loadPanel(nextPanel, 'high');
         }
-        // Hold current panel with a small loading pip until next panel decodes (5s max).
+        // Hold current panel with a small loading pip until next panel decodes (15s max on slow links).
         this.waitingForNextPanel = true;
         this.lateWaitTimer += dt;
-        if (this.failedIds.has(nextPanel.id) || this.lateWaitTimer >= 5.0) {
+        if (this.failedIds.has(nextPanel.id) || this.lateWaitTimer >= 15.0) {
           this.waitingForNextPanel = false;
           this.finished = true;
         }
