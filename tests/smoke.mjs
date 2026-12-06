@@ -37,10 +37,11 @@ assert.equal(getNextCity('london')?.id, 'ny');
 assert.equal(getNextCity('ny')?.id, 'austin');
 assert.equal(getNextCity('austin')?.id, 'dc');
 assert.equal(getNextCity('dc')?.id, 'singapore');
-assert.equal(getNextCity('singapore')?.id, 'tokyo');
+assert.equal(getNextCity('singapore')?.id ?? null, isCityBuilt('tokyo') ? 'tokyo' : null);
 assert.equal(getNextCity('tokyo'), null);
 
 for (const city of CITIES) {
+  assert.ok(city.recipient, `Missing recipient for ${city.id}`);
   assert.ok(city.hqChip, `Missing hqChip for ${city.id}`);
   assert.ok(city.durationChip, `Missing durationChip for ${city.id}`);
   assert.ok(city.mission, `Missing mission for ${city.id}`);

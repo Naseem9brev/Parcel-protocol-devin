@@ -7,7 +7,7 @@ export const CITY_OPEN_SWITCH = {
   austin: true,
   dc: true,
   singapore: true,
-  tokyo: true
+  tokyo: false
 };
 
 export const CITIES = [
@@ -17,6 +17,7 @@ export const CITIES = [
     name: 'San Francisco',
     shortName: 'SF',
     hudLabel: 'SAN FRANCISCO',
+    recipient: 'Priya',
     hqChip: 'PR #402 • SAN FRANCISCO HQ',
     durationChip: '~75s ROOFTOP SPRINT',
     mission: "Deliver Priya's PR before standup",
@@ -38,6 +39,7 @@ export const CITIES = [
     name: 'London',
     shortName: 'London',
     hudLabel: 'LONDON',
+    recipient: 'Oliver',
     hqChip: 'PR #403 • LONDON OFFICE',
     durationChip: '~73s THAMES SPRINT',
     mission: "Deliver Oliver's PR before standup",
@@ -68,6 +70,7 @@ export const CITIES = [
     name: 'New York',
     shortName: 'New York',
     hudLabel: 'NEW YORK',
+    recipient: 'Maya',
     hqChip: 'PR #404 • MIDTOWN HQ',
     durationChip: '~75s MANHATTAN SPRINT',
     mission: "Deliver Maya's PR before standup",
@@ -111,6 +114,7 @@ export const CITIES = [
     name: 'Austin',
     shortName: 'Austin',
     hudLabel: 'AUSTIN',
+    recipient: 'Devon',
     hqChip: 'PR #405 • CONGRESS AVE HQ',
     durationChip: '~73s AUSTIN SPRINT',
     mission: "Deliver Devon's PR before standup",
@@ -163,6 +167,7 @@ export const CITIES = [
     name: 'Washington D.C.',
     shortName: 'D.C.',
     hudLabel: 'WASHINGTON D.C.',
+    recipient: 'Elena',
     hqChip: 'PR #406 • CAPITOL HQ',
     durationChip: '~74s MALL SPRINT',
     mission: "Deliver Elena's PR before standup",
@@ -212,6 +217,7 @@ export const CITIES = [
     name: 'Singapore',
     shortName: 'Singapore',
     hudLabel: 'SINGAPORE',
+    recipient: 'Wei',
     hqChip: 'PR #407 • MARINA BAY HQ',
     durationChip: '~73s BAY SPRINT',
     mission: "Deliver Wei's PR before standup",
@@ -254,6 +260,7 @@ export const CITIES = [
     name: 'Tokyo',
     shortName: 'Tokyo',
     hudLabel: 'TOKYO',
+    recipient: 'Kenji',
     hqChip: 'PR #408 • SHIBUYA HQ',
     durationChip: '~74s SHIBUYA SPRINT',
     mission: "Deliver Kenji's PR before standup",

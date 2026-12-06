@@ -1157,14 +1157,17 @@ export class GameRenderer {
     ctx.fillRect(dz.x, dz.y - 40, dz.w, dz.h + 40);
 
     // Archway banner
+    const recipient = (this.activeCity?.recipient || 'Priya').toUpperCase();
+    const bannerText = `PR DELIVERY • ${recipient}`;
+    ctx.font = 'bold 14px monospace';
+    const bannerW = Math.max(220, Math.ceil(ctx.measureText(bannerText).width) + 32);
     ctx.fillStyle = '#0d9488';
     ctx.strokeStyle = SF_PALETTE.ink;
     ctx.lineWidth = 3;
-    ctx.fillRect(dz.x + 12, dz.y - 68, 220, 34);
-    ctx.strokeRect(dz.x + 12, dz.y - 68, 220, 34);
+    ctx.fillRect(dz.x + 12, dz.y - 68, bannerW, 34);
+    ctx.strokeRect(dz.x + 12, dz.y - 68, bannerW, 34);
     ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 14px monospace';
-    ctx.fillText('PR DELIVERY • PRIYA', dz.x + 28, dz.y - 46);
+    ctx.fillText(bannerText, dz.x + 28, dz.y - 46);
 
     // Waiting Cognition engineer (Artist Dooku's animated sprite atlas, with fallback)
     const engX = dz.x + 215;
