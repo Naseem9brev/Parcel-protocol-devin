@@ -1191,7 +1191,7 @@
       "id": "C3_gap_catch_ledge",
       "type": "ledge",
       "x": 21800,
-      "y": 690,
+      "y": 660,
       "w": 380,
       "side": "right",
       "grabbable": true,
@@ -1199,7 +1199,7 @@
         "interactable",
         "C"
       ],
-      "note": "C3 mega steam catch net: full-width ledge under the 21800-22180 gap"
+      "note": "C3 mega steam catch net: walk-out ledge under the 21800-22180 gap"
     },
     {
       "id": "D1_billboard_catch_ledge",
