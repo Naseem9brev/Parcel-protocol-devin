@@ -83,7 +83,9 @@ export class InputController {
       this.callbacks.onAnyGesture?.();
 
       if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
-        if (!e.repeat) {
+        const alreadyHeld = e.code === 'Space' && window.__SPACE_HELD__;
+        if (e.code === 'Space') window.__SPACE_HELD__ = true;
+        if (!e.repeat && !alreadyHeld) {
           if (e.code === 'Space') {
             if (this.callbacks.onSkip?.()) return;
             if (this.callbacks.onStartOrRetry?.()) return;
