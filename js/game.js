@@ -1192,10 +1192,13 @@ export async function bootGame({ cinematic: handedCinematic = null, panel1Promis
       renderer.releaseFilmGate();
     }
     const bgPriority = watchingFilm ? 'low' : 'auto';
+    let coreRatio = 0;
+    let cityRatio = 0;
+    const updateStartupProgress = () => setRooftopLoadProgress(0.14 + coreRatio * 0.44 + cityRatio * 0.38);
     const [loadedLevel] = await Promise.all([
       loadCityLevel(startupCity),
-      renderer.loadAssets((r) => setRooftopLoadProgress(0.14 + r * 0.78), bgPriority),
-      renderer.loadCityAssets(startupCity, bgPriority)
+      renderer.loadAssets((r) => { coreRatio = r; updateStartupProgress(); }, bgPriority),
+      renderer.loadCityAssets(startupCity, bgPriority, (r) => { cityRatio = r; updateStartupProgress(); })
     ]);
     if (activeCity.id === startupCity.id) {
       level = loadedLevel;

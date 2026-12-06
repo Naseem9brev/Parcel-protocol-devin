@@ -159,9 +159,9 @@ export class OpeningCinematic {
     if (this.finished || this.panels.length <= 1) return;
     const current = this.getActivePanel();
     if (!current) return;
-    // Wait 0.5 s on panel 1 so an instant Skip fetches no extra panels; otherwise fetch
-    // only the next upcoming panel at high priority so Skip never pays for later panels.
-    if (current.index === 0 && this.time < current.start + 0.5) return;
+    // Wait 0.5 s into each panel so an immediate Skip fetches no next-panel bytes;
+    // leaves 3.0 s of lead time on 3.5 s panels (~0.8-1.3 s at 400 kbps).
+    if (this.time < current.start + 0.5) return;
     const nextPanel = this.panels[current.index + 1];
     if (!nextPanel || this.images.has(nextPanel.id) || this._requestedIds.has(nextPanel.id)) return;
     this._requestedIds.add(nextPanel.id);
@@ -191,7 +191,10 @@ export class OpeningCinematic {
   }
 
   waitForPanelIdle() {
-    if (this.finished || this._panelFetchCount === 0) return Promise.resolve();
+    const active = this.getActivePanel();
+    if (this.finished || this._panelFetchCount === 0 || (active && active.index < 2)) {
+      return Promise.resolve();
+    }
     return new Promise((resolve) => {
       this._panelIdleWaiters.push(resolve);
     });

@@ -165,7 +165,7 @@ export class GameRenderer {
     onProgress?.(1);
   }
 
-  async loadCityAssets(city, priority = 'auto') {
+  async loadCityAssets(city, priority = 'auto', onProgress = null) {
     this.activeCity = city;
     const urls = [];
     if (city?.assets?.skylineFar) urls.push(city.assets.skylineFar);
@@ -175,12 +175,17 @@ export class GameRenderer {
     }
     const pending = urls.filter((u) => !this.cityImgCache.has(u));
     if (pending.length > 0) {
+      let done = 0;
       await Promise.all(
         pending.map(async (url) => {
           const img = await this._loadImage(url, priority);
           this.cityImgCache.set(url, img);
+          done += 1;
+          onProgress?.(done / pending.length);
         })
       );
+    } else {
+      onProgress?.(1);
     }
     if (city?.id === 'sf') {
       if (city.assets?.skylineFar) this.skylineFarImg = this.cityImgCache.get(city.assets.skylineFar) || this.skylineFarImg;
