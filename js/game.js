@@ -1178,12 +1178,15 @@ export async function bootGame({ cinematic: handedCinematic = null, panel1Promis
   assetsReadyPromise = (async () => {
     await panel1OrSkip;
     setRooftopLoadProgress(0.08);
+    const startupCity = activeCity;
     const [loadedLevel] = await Promise.all([
-      loadCityLevel(activeCity),
+      loadCityLevel(startupCity),
       renderer.loadAssets((r) => setRooftopLoadProgress(0.14 + r * 0.78)),
-      renderer.loadCityAssets(activeCity)
+      renderer.loadCityAssets(startupCity)
     ]);
-    level = loadedLevel;
+    if (activeCity.id === startupCity.id) {
+      level = loadedLevel;
+    }
     setRooftopLoadProgress(1);
     gateAssetsReady = true;
     syncSpriteReadyFlags();
