@@ -46,6 +46,44 @@ export const CITIES = [
         wall_fill: 'assets/cities/london/london_wall_fill.png'
       }
     }
+  },
+  {
+    id: 'ny',
+    mapId: 'ny-rooftop-sprint-v1',
+    name: 'New York',
+    shortName: 'NEW YORK',
+    hqLabel: 'MIDTOWN HQ',
+    durationLabel: '75s SPRINT',
+    brief: 'Climb water towers, ride moving fire escapes, and launch off subway steam vents across Manhattan!',
+    pauseMission: 'Deliver the hotfix across Manhattan before the bug reaches Midtown HQ!',
+    deliveredText: 'Maya merged the PR over Midtown — the bug missed the uptown express!',
+    levelUrl: 'levels/ny_rooftop_greybox_v1.json',
+    bindingsUrl: 'levels/ny_rooftop_art_bindings_v1.json',
+    unlockAfter: 'london',
+    assets: {
+      skylineFar: 'assets/cities/ny/nyc_skyline_far_wide.png',
+      skylineMid: 'assets/cities/ny/nyc_skyline_mid.png',
+      props: {
+        roof_cap_left: 'assets/cities/ny/nyc_roof_cap_left.png',
+        roof_cap_right: 'assets/cities/ny/nyc_roof_cap_right.png',
+        roof_mid: 'assets/cities/ny/nyc_roof_mid.png',
+        roof_mid_window: 'assets/cities/ny/nyc_roof_mid_window.png',
+        roof_mid_poster: 'assets/cities/ny/nyc_roof_mid_poster.png',
+        wall_fill: 'assets/cities/ny/nyc_wall_fill.png',
+        steam_vent: 'assets/cities/ny/nyc_subway_steam_vent.png',
+        steam_vent_burst: 'assets/cities/ny/nyc_subway_steam_vent_burst.png',
+        mega_steam_vent: 'assets/cities/ny/nyc_subway_steam_vent_mega.png',
+        mega_steam_vent_burst: 'assets/cities/ny/nyc_subway_steam_vent_mega_burst.png',
+        moving_fire_escape: 'assets/cities/ny/nyc_fire_escape_platform.png',
+        fire_escape: 'assets/cities/ny/nyc_fire_escape.png',
+        roof_poster_panel: 'assets/cities/ny/nyc_roof_poster_panel.png',
+        empire_state: 'assets/cities/ny/nyc_empire_state.png',
+        chrysler_building: 'assets/cities/ny/nyc_chrysler_building.png',
+        one_wtc: 'assets/cities/ny/nyc_one_wtc.png',
+        brooklyn_bridge: 'assets/cities/ny/nyc_brooklyn_bridge.png',
+        manhattan_block: 'assets/cities/ny/nyc_manhattan_block.png'
+      }
+    }
   }
 ];
 
