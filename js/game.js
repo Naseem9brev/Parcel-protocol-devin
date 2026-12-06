@@ -175,11 +175,12 @@ function renderCitySelector() {
 }
 
 function syncCityCopy() {
-  if (els.hudCity) els.hudCity.textContent = activeCity.hudLabel || activeCity.name.toUpperCase();
-  if (els.cardHqChip) els.cardHqChip.textContent = activeCity.hqChip;
-  if (els.cardDurationChip) els.cardDurationChip.textContent = activeCity.durationChip;
-  if (els.deliveryMissionText) els.deliveryMissionText.textContent = activeCity.mission;
-  if (els.pauseMissionText) els.pauseMissionText.textContent = activeCity.mission;
+  if (els.hudCity) els.hudCity.textContent = activeCity.hudLabel || activeCity.shortName || activeCity.name.toUpperCase();
+  if (els.cardHqChip) els.cardHqChip.textContent = activeCity.hqChip || activeCity.hqLabel || '';
+  if (els.cardDurationChip) els.cardDurationChip.textContent = activeCity.durationChip || activeCity.durationLabel || '';
+  const missionText = activeCity.mission || activeCity.brief || '';
+  if (els.deliveryMissionText) els.deliveryMissionText.textContent = missionText;
+  if (els.pauseMissionText) els.pauseMissionText.textContent = activeCity.pauseMission || missionText;
 }
 
 function refreshCardStats() {
@@ -441,9 +442,14 @@ async function startRunWithCountdown(instant = false) {
   if (cityLoadPromise) {
     startPending = true;
     els.btnStartRun.textContent = `Loading ${activeCity.name}...`;
-    await cityLoadPromise;
-    els.btnStartRun.textContent = 'Press Space / Tap to Start';
-    startPending = false;
+    try {
+      await cityLoadPromise;
+    } catch {
+      return;
+    } finally {
+      els.btnStartRun.textContent = 'Press Space / Tap to Start';
+      startPending = false;
+    }
   }
   if (!assetsReady || !level) return;
   if (mode !== 'delivery_card' && mode !== 'result' && mode !== 'paused') return;
@@ -733,6 +739,17 @@ input.setCallbacks({
     return false;
   },
   onStartOrRetry: () => {
+    const focused = document.activeElement;
+    if (
+      focused &&
+      focused.tagName === 'BUTTON' &&
+      !focused.disabled &&
+      (focused.classList.contains('city-pill') || focused.id === 'btn-next-city')
+    ) {
+      input.resetTransient();
+      focused.click();
+      return true;
+    }
     if (mode === 'delivery_card') {
       input.resetTransient();
       startRunWithCountdown(false);
