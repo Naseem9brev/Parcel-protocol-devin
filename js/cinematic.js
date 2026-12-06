@@ -237,8 +237,9 @@ export class OpeningCinematic {
     ctx.fillRect(0, 0, worldW, WORLD_HEIGHT);
 
     // 16:9 comic frame centered in viewport
-    const maxW = worldW - 48;
-    const maxH = 365;
+    const isPortrait = viewH > viewW;
+    const maxW = worldW - (isPortrait ? 28 : 48);
+    const maxH = isPortrait ? 310 : 365;
     let frameW = maxW;
     let frameH = frameW * (9 / 16);
     if (frameH > maxH) {
@@ -246,7 +247,7 @@ export class OpeningCinematic {
       frameW = frameH * (16 / 9);
     }
     const frameX = (worldW - frameW) * 0.5;
-    const frameY = 58;
+    const frameY = isPortrait ? Math.max(76, (WORLD_HEIGHT - 220 - frameH) * 0.5) : 58;
 
     const active = this.getActivePanel();
     if (!active) {

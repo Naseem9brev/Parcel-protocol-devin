@@ -59,9 +59,21 @@ function stopStoryLoop() {
     rafId = null;
   }
   window.removeEventListener('resize', resizeCanvas);
+  window.removeEventListener('touchstart', unlockOnGesture);
   window.removeEventListener('pointerdown', unlockOnGesture);
   window.removeEventListener('keydown', unlockOnGesture);
+  document.removeEventListener('visibilitychange', onStoryVisibilityChange);
   window.__ON_EARLY_SKIP__ = null;
+}
+
+function onStoryVisibilityChange() {
+  if (document.hidden) {
+    sound.suspend();
+  } else {
+    lastTs = 0;
+    accumulator = 0;
+    sound.resume();
+  }
 }
 
 function loadFullGame(panel1Promise) {
@@ -79,6 +91,11 @@ function loadFullGame(panel1Promise) {
 
 function storyFrame(ts) {
   if (handedOff) return;
+  if (document.hidden) {
+    lastTs = 0;
+    rafId = window.requestAnimationFrame(storyFrame);
+    return;
+  }
   if (!lastTs) lastTs = ts;
   const rawDt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
   lastTs = ts;
@@ -103,8 +120,10 @@ if (skippedEarly) {
 } else {
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
+  window.addEventListener('touchstart', unlockOnGesture, { passive: true });
   window.addEventListener('pointerdown', unlockOnGesture, { passive: true });
   window.addEventListener('keydown', unlockOnGesture, { passive: true });
+  document.addEventListener('visibilitychange', onStoryVisibilityChange);
   cinematic.reset();
   cinematic.render(ctx, viewW, viewH);
   rafId = window.requestAnimationFrame(storyFrame);

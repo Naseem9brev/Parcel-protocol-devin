@@ -79,6 +79,8 @@ const els = {
   touchControls: document.getElementById('touch-controls'),
   touchAction: document.getElementById('touch-action'),
   rotateHint: document.getElementById('rotate-hint'),
+  rotateOverlay: document.getElementById('rotate-overlay'),
+  btnContinuePortrait: document.getElementById('btn-continue-portrait'),
   resultBugBadge: document.getElementById('result-bug-badge')
 };
 
@@ -124,6 +126,81 @@ let lastFrameTs = 0;
 let accumulator = 0;
 let viewW = window.innerWidth;
 let viewH = window.innerHeight;
+let portraitPaused = false;
+let portraitOverride = false;
+let tabHidden = typeof document !== 'undefined' ? Boolean(document.hidden) : false;
+
+// Adaptive render resolution (drops backing DPR on slow frames for weak phones; recovers smoothly)
+const RENDER_DPR_TIERS = [2.0, 1.5, 1.25, 1.0, 0.85, 0.72, 0.6, 0.5];
+function getNativeDpr() {
+  return Math.min(window.devicePixelRatio || 1, 2);
+}
+function isCoarseMobileViewport() {
+  try {
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return true;
+  } catch {}
+  return Math.min(window.innerWidth, window.innerHeight) <= 500;
+}
+function getAvailableDprTiers() {
+  const cap = getNativeDpr();
+  const tiers = RENDER_DPR_TIERS.filter((t) => t <= cap + 0.001);
+  if (tiers.length === 0 || Math.abs(tiers[0] - cap) > 0.05) {
+    tiers.unshift(Number(cap.toFixed(2)));
+  }
+  return tiers;
+}
+let dprTierIndex = 0;
+let effectiveDpr = getNativeDpr();
+let emaFrameMs = 16.67;
+let slowFrameStreak = 0;
+let lastDprAdjustTs = 0;
+
+function initAdaptiveDpr() {
+  const tiers = getAvailableDprTiers();
+  // On high-DPR phones, start at <=1.5x DPR (still crisp on small screens, 44% less fillrate)
+  if (isCoarseMobileViewport() && tiers[0] > 1.5) {
+    const idx = tiers.findIndex((t) => t <= 1.5);
+    dprTierIndex = idx >= 0 ? idx : 0;
+  } else {
+    dprTierIndex = 0;
+  }
+  effectiveDpr = tiers[dprTierIndex];
+}
+initAdaptiveDpr();
+
+function updateAdaptiveDpr(rawFrameMs, nowTs) {
+  if (rawFrameMs <= 0 || rawFrameMs > 120) return;
+  emaFrameMs = emaFrameMs * 0.84 + rawFrameMs * 0.16;
+  if (rawFrameMs > 19.8) {
+    slowFrameStreak += 1;
+  } else if (rawFrameMs < 17.5) {
+    slowFrameStreak = Math.max(0, slowFrameStreak - 1);
+  }
+
+  const tiers = getAvailableDprTiers();
+  if (dprTierIndex >= tiers.length) dprTierIndex = tiers.length - 1;
+  const elapsed = nowTs - lastDprAdjustTs;
+
+  // Drop resolution quickly on slow frames so FPS stays above Maul's 55 avg / >=45 floor
+  if ((emaFrameMs > 19.5 || slowFrameStreak >= 5) && dprTierIndex < tiers.length - 1 && elapsed >= 200) {
+    const step = emaFrameMs > 28 ? 2 : 1;
+    dprTierIndex = Math.min(tiers.length - 1, dprTierIndex + step);
+    effectiveDpr = tiers[dprTierIndex];
+    slowFrameStreak = 0;
+    emaFrameMs = 16.67;
+    lastDprAdjustTs = nowTs;
+    resizeCanvas();
+    return;
+  }
+
+  // Step back up gradually only with sustained headroom
+  if (emaFrameMs < 15.6 && slowFrameStreak === 0 && dprTierIndex > 0 && elapsed >= 3000) {
+    dprTierIndex -= 1;
+    effectiveDpr = tiers[dprTierIndex];
+    lastDprAdjustTs = nowTs;
+    resizeCanvas();
+  }
+}
 
 sound.setMuted(!save.soundOn);
 
@@ -133,17 +210,39 @@ function updateMuteButton() {
   }
 }
 
-let rotateHintShown = false;
-let rotateHintTimer = null;
-function maybeShowPortraitRotateHint() {
-  if (rotateHintShown || !els.rotateHint) return;
-  if (window.innerHeight > window.innerWidth) {
-    rotateHintShown = true;
-    els.rotateHint.classList.remove('hidden');
-    clearTimeout(rotateHintTimer);
-    rotateHintTimer = setTimeout(() => {
-      els.rotateHint?.classList.add('hidden');
-    }, 4500);
+function isPortraitViewport() {
+  return window.innerHeight > window.innerWidth;
+}
+
+function isActiveRunMode(m) {
+  return m === 'countdown' || m === 'playing' || m === 'caught_tackle' || m === 'delivery_handoff';
+}
+
+function syncPortraitGate() {
+  const portrait = isPortraitViewport();
+  if (!portrait) {
+    portraitOverride = false;
+    if (portraitPaused) {
+      portraitPaused = false;
+      els.rotateOverlay?.classList.add('hidden');
+      lastFrameTs = 0;
+      accumulator = 0;
+      input.resetTransient();
+    }
+    return;
+  }
+
+  const shouldPause = isActiveRunMode(mode) && !portraitOverride;
+  if (shouldPause !== portraitPaused) {
+    portraitPaused = shouldPause;
+    els.rotateOverlay?.classList.toggle('hidden', !portraitPaused);
+    if (portraitPaused) {
+      input.resetTransient();
+    } else {
+      lastFrameTs = 0;
+      accumulator = 0;
+      input.resetTransient();
+    }
   }
 }
 
@@ -435,12 +534,18 @@ async function selectCity(cityId, { persist = true } = {}) {
 }
 
 function resizeCanvas() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cap = getNativeDpr();
+  const dpr = Math.max(0.5, Math.min(cap, effectiveDpr || cap));
   viewW = window.innerWidth;
   viewH = window.innerHeight;
-  els.canvas.width = Math.max(1, Math.floor(viewW * dpr));
-  els.canvas.height = Math.max(1, Math.floor(viewH * dpr));
+  const targetW = Math.max(1, Math.floor(viewW * dpr));
+  const targetH = Math.max(1, Math.floor(viewH * dpr));
+  if (els.canvas.width !== targetW || els.canvas.height !== targetH) {
+    els.canvas.width = targetW;
+    els.canvas.height = targetH;
+  }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  syncPortraitGate();
 }
 
 function showBanner(title, sub, duration = 1.9) {
@@ -592,12 +697,22 @@ function setMode(next) {
     renderer.loadDeferredAssets()?.then(() => {
       syncSpriteReadyFlags();
     });
-    maybeShowPortraitRotateHint();
   }
   if (next === 'delivery_card') {
     refreshCardStats();
   }
+  syncPortraitGate();
 }
+
+const _lastHud = {
+  segText: '',
+  pctText: '',
+  timeText: '',
+  scoreText: '',
+  bugWidth: '',
+  bugState: '',
+  critical: false
+};
 
 function syncHud() {
   if (!level) return;
@@ -606,13 +721,41 @@ function syncHud() {
   const danger = bug.getDangerRatio();
   const prox = bug.getProximityState();
 
-  els.hudSegment.textContent = `${seg.id} • ${seg.name}`;
-  els.hudProgress.textContent = `${pct}%`;
-  els.hudTime.textContent = formatTime(runTime);
-  els.hudScore.textContent = String(computeCurrentScore(false));
-  els.hudBugBar.style.width = `${Math.round(danger * 100)}%`;
-  els.hudBugState.textContent = prox === 'critical' ? 'DANGER!' : prox === 'snapping' ? 'CLOSE' : 'BUG';
-  els.dangerVignette.classList.toggle('critical', prox === 'critical');
+  const segText = `${seg.id} • ${seg.name}`;
+  if (segText !== _lastHud.segText) {
+    _lastHud.segText = segText;
+    els.hudSegment.textContent = segText;
+  }
+  const pctText = `${pct}%`;
+  if (pctText !== _lastHud.pctText) {
+    _lastHud.pctText = pctText;
+    els.hudProgress.textContent = pctText;
+  }
+  const timeText = formatTime(runTime);
+  if (timeText !== _lastHud.timeText) {
+    _lastHud.timeText = timeText;
+    els.hudTime.textContent = timeText;
+  }
+  const scoreText = String(computeCurrentScore(false));
+  if (scoreText !== _lastHud.scoreText) {
+    _lastHud.scoreText = scoreText;
+    els.hudScore.textContent = scoreText;
+  }
+  const bugWidth = `${Math.round(danger * 100)}%`;
+  if (bugWidth !== _lastHud.bugWidth) {
+    _lastHud.bugWidth = bugWidth;
+    els.hudBugBar.style.width = bugWidth;
+  }
+  const bugState = prox === 'critical' ? 'DANGER!' : prox === 'snapping' ? 'CLOSE' : 'BUG';
+  if (bugState !== _lastHud.bugState) {
+    _lastHud.bugState = bugState;
+    els.hudBugState.textContent = bugState;
+  }
+  const isCritical = prox === 'critical';
+  if (isCritical !== _lastHud.critical) {
+    _lastHud.critical = isCritical;
+    els.dangerVignette.classList.toggle('critical', isCritical);
+  }
 }
 
 function resetRunEntities() {
@@ -965,14 +1108,27 @@ function stepSimulation(dt) {
 }
 
 function frame(ts) {
+  if (tabHidden) {
+    lastFrameTs = 0;
+    window.requestAnimationFrame(frame);
+    return;
+  }
+  const prevTs = lastFrameTs;
   if (!lastFrameTs) lastFrameTs = ts;
-  const rawDt = Math.min(0.05, Math.max(0, (ts - lastFrameTs) / 1000)) * SLOWMO_SCALE;
+  const rawFrameMs = prevTs ? Math.max(0, ts - prevTs) : 16.67;
+  const rawDt = Math.min(0.05, rawFrameMs / 1000) * SLOWMO_SCALE;
   lastFrameTs = ts;
 
-  accumulator += rawDt;
-  while (accumulator >= FIXED_DT) {
-    stepSimulation(FIXED_DT);
-    accumulator -= FIXED_DT;
+  if (!portraitPaused) {
+    accumulator += rawDt;
+    while (accumulator >= FIXED_DT) {
+      stepSimulation(FIXED_DT);
+      accumulator -= FIXED_DT;
+    }
+
+    if (mode === 'playing' || mode === 'cinematic' || mode === 'countdown') {
+      updateAdaptiveDpr(rawFrameMs, ts);
+    }
   }
 
   if (mode === 'cinematic') {
@@ -987,6 +1143,7 @@ function frame(ts) {
 // Wire UI & Input callbacks
 input.setCallbacks({
   onAnyGesture: () => sound.unlock(),
+  isPlaying: () => mode === 'playing' && !portraitPaused && !tabHidden,
   onSkip: () => {
     if (mode === 'cinematic') {
       cinematic.skip();
@@ -1092,14 +1249,67 @@ els.btnBackCard.addEventListener('click', () => {
   setMode('delivery_card');
 });
 
+els.btnContinuePortrait?.addEventListener('click', () => {
+  sound.unlock();
+  portraitOverride = true;
+  syncPortraitGate();
+});
+
+function handleVisibilityOrPageHide() {
+  tabHidden = Boolean(document.hidden);
+  if (tabHidden) {
+    input.resetTransient();
+    sound.suspend();
+    if (mode === 'playing' && !portraitPaused) {
+      setMode('paused');
+    }
+  } else {
+    lastFrameTs = 0;
+    accumulator = 0;
+    if (save.soundOn) sound.resume();
+    syncPortraitGate();
+  }
+}
+
+document.addEventListener('visibilitychange', handleVisibilityOrPageHide);
+window.addEventListener('pagehide', () => {
+  tabHidden = true;
+  input.resetTransient();
+  sound.suspend();
+  if (mode === 'playing' && !portraitPaused) {
+    setMode('paused');
+  }
+});
+window.addEventListener('pageshow', () => {
+  tabHidden = Boolean(document.hidden);
+  if (!tabHidden) {
+    lastFrameTs = 0;
+    accumulator = 0;
+    if (save.soundOn) sound.resume();
+    syncPortraitGate();
+  }
+});
+
 window.addEventListener('resize', resizeCanvas);
+window.addEventListener('orientationchange', () => {
+  window.setTimeout(resizeCanvas, 60);
+});
+try {
+  window.screen?.orientation?.addEventListener?.('change', resizeCanvas);
+} catch {}
 
 // Expose minimal read-only state & test hooks for automated verification
 window.__PARCEL_PROTOCOL__ = {
   getState: () => {
     const curSave = loadSave();
+    const nativeDpr = getNativeDpr();
     return {
       mode,
+      portraitPaused,
+      tabHidden,
+      effectiveDpr,
+      renderScale: Number((effectiveDpr / Math.max(0.1, nativeDpr)).toFixed(2)),
+      audioState: sound.ctx ? sound.ctx.state : 'uninitialized',
       assetsReady,
       gateAssetsReady,
       allSpritesReady,

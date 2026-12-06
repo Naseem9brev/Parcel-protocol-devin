@@ -37,17 +37,22 @@
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
   user-select: none;
   -webkit-user-select: none;
 }
 
 html,
 body {
+  position: fixed;
+  inset: 0;
   margin: 0;
   padding: 0;
   width: 100%;
-  height: 100%;
+  height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
@@ -56,9 +61,11 @@ body {
 
 .app-shell {
   position: relative;
-  width: 100vw;
+  width: 100%;
   height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
   background: var(--bg);
 }
 
@@ -192,7 +199,7 @@ body {
 
 .rotate-hint {
   position: absolute;
-  top: 66px;
+  top: max(66px, calc(env(safe-area-inset-top) + 56px));
   left: 50%;
   transform: translateX(-50%);
   background: linear-gradient(180deg, #fffaf0 0%, #f5e6c8 100%);
@@ -207,6 +214,78 @@ body {
   white-space: nowrap;
   z-index: 25;
   pointer-events: none;
+}
+
+.rotate-overlay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  background: rgba(14, 11, 20, 0.88);
+  backdrop-filter: blur(6px);
+  z-index: 45;
+}
+
+.rotate-card {
+  width: min(360px, 100%);
+  padding: 22px 18px 18px;
+}
+
+.rotate-art-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 10px;
+}
+
+.rotate-otter-sprite {
+  width: 112px;
+  height: 112px;
+  background-image: url('../assets/sprites/otter_idle.webp');
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 400% 100%;
+  image-rendering: auto;
+  animation: rotateOtterIdle 0.8s steps(4) infinite;
+  flex-shrink: 0;
+}
+
+@keyframes rotateOtterIdle {
+  from {
+    background-position-x: 0%;
+  }
+  to {
+    background-position-x: -400%;
+  }
+}
+
+.rotate-phone-icon {
+  flex-shrink: 0;
+  animation: rotatePhoneTilt 2.2s ease-in-out infinite;
+}
+
+@keyframes rotatePhoneTilt {
+  0%, 20% {
+    transform: rotate(0deg);
+  }
+  55%, 80% {
+    transform: rotate(-90deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.rotate-title {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.rotate-copy {
+  margin-bottom: 14px;
 }
 
 .result-bug-badge {
@@ -313,9 +392,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
   background: rgba(12, 10, 16, 0.62);
   backdrop-filter: blur(4px);
+  overscroll-behavior: none;
 }
 
 .delivery-card {
@@ -620,7 +700,7 @@ kbd,
 
 .stage-banner {
   position: absolute;
-  top: 15%;
+  top: max(15%, calc(env(safe-area-inset-top) + 56px));
   left: 50%;
   transform: translateX(-50%);
   z-index: 25;
@@ -652,7 +732,7 @@ kbd,
 
 .gameplay-hint {
   position: absolute;
-  top: 24%;
+  top: max(24%, calc(env(safe-area-inset-top) + 104px));
   left: 50%;
   transform: translateX(-50%);
   z-index: 25;
@@ -908,8 +988,8 @@ kbd,
 @media (max-width: 680px) {
   .hud {
     top: max(8px, env(safe-area-inset-top));
-    left: 8px;
-    right: 8px;
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
     gap: 5px;
     flex-wrap: nowrap;
   }
@@ -965,20 +1045,35 @@ kbd,
   }
 
   .card-overlay {
-    align-items: flex-start;
+    align-items: center;
     overflow-y: auto;
-    padding: 10px 8px;
+    overscroll-behavior: contain;
+    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
   }
 
   .delivery-card {
-    padding: 15px 14px;
+    padding: 14px 12px;
     margin: auto 0;
+    max-height: calc(100dvh - max(20px, env(safe-area-inset-top) + env(safe-area-inset-bottom) + 12px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .delivery-card.mission-card {
     padding: 12px 10px;
-    max-height: calc(100dvh - 20px);
+    max-height: calc(100dvh - max(20px, env(safe-area-inset-top) + env(safe-area-inset-bottom) + 12px));
     overflow-y: auto;
+  }
+
+  .mission-card .mission-subtext {
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .card-header-row {
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 6px;
   }
 
   .city-selector {
@@ -988,7 +1083,7 @@ kbd,
   }
 
   .city-card-skyline {
-    height: 32px;
+    height: 30px;
   }
 
   .city-card-name {
@@ -999,6 +1094,20 @@ kbd,
     font-size: 9px;
   }
 
+  .card-stats-row {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .controls-grid {
+    margin-bottom: 10px;
+  }
+
+  .btn {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+
   .cinematic-caption {
     font-size: 14px;
   }
@@ -1006,8 +1115,9 @@ kbd,
 
 @media (max-height: 460px) {
   .card-overlay {
-    padding: 6px 10px;
+    padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .delivery-card {

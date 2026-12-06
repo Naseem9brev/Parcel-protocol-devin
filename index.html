@@ -58,10 +58,31 @@
       </div>
     </header>
 
-    <!-- One-time portrait orientation tip -->
+    <!-- One-time portrait orientation tip (kept hidden; superseded by rotate-overlay) -->
     <div id="rotate-hint" class="rotate-hint hidden" role="status">
       Turn your phone sideways for a bigger view
     </div>
+
+    <!-- Portrait Rotate Prompt Overlay (auto-pauses run in portrait, resumes cleanly on landscape) -->
+    <section id="rotate-overlay" class="overlay rotate-overlay hidden" aria-modal="true" role="dialog" aria-label="Rotate your phone">
+      <div class="delivery-card compact-card rotate-card">
+        <div class="rotate-art-row" aria-hidden="true">
+          <div class="rotate-otter-sprite"></div>
+          <svg class="rotate-phone-icon" viewBox="0 0 64 64" width="54" height="54" fill="none">
+            <rect x="20" y="10" width="24" height="40" rx="5" stroke="#2dd4bf" stroke-width="3.2" fill="rgba(45, 212, 191, 0.14)"/>
+            <circle cx="32" cy="44" r="2.2" fill="#2dd4bf"/>
+            <path d="M49 20 A18 18 0 0 1 49 42" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+            <polyline points="45,39 49,43 54,39" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="pr-chip">LANDSCAPE RECOMMENDED</span>
+        <h2 class="modal-title rotate-title">ROTATE YOUR PHONE</h2>
+        <p class="mission-subtext rotate-copy">Turn your phone sideways for the rooftop view. Your run resumes automatically when you turn.</p>
+        <div class="card-actions">
+          <button id="btn-continue-portrait" class="btn btn-ghost" type="button">Continue in Portrait</button>
+        </div>
+      </div>
+    </section>
 
     <!-- 7-Panel Opening Cinematic Overlay (Skip bottom-right from frame 1) -->
     <div id="cinematic-ui" class="overlay cinematic-overlay">

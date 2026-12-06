@@ -656,4 +656,19 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
   }
 }
 
-console.log('Parcel Protocol smoke checks passed (level JSON, 7-panel cinematic, engineer atlas, per-city storage, gap fast-drop guard, Tokyo kabuki canyon, 150-300px pad pull).');
+// 7. Validate mobile UX & performance guards (rotate prompt, touch/overscroll locks, tab-hide pause, adaptive DPR, audio unlock)
+{
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'css', 'style.css'), 'utf8');
+  const gameJs = fs.readFileSync(path.join(ROOT, 'js', 'game.js'), 'utf8');
+  const audioJs = fs.readFileSync(path.join(ROOT, 'js', 'audio.js'), 'utf8');
+  assert.ok(html.includes('id="rotate-overlay"') && html.includes('rotate-otter-sprite'), 'index.html must include portrait rotate overlay with otter sprite');
+  assert.ok(html.includes('viewport-fit=cover') && html.includes('user-scalable=no'), 'index.html viewport must lock zoom and support safe areas');
+  assert.ok(css.includes('overscroll-behavior: none') && css.includes('touch-action: none'), 'style.css must disable pull-to-refresh and double-tap zoom');
+  assert.ok(css.includes('env(safe-area-inset-top)') && css.includes('env(safe-area-inset-bottom)'), 'style.css must respect notch/home-bar safe areas');
+  assert.ok(css.includes('otter_idle.webp'), 'rotate prompt must use canonical Devin otter sprite');
+  assert.ok(gameJs.includes('updateAdaptiveDpr') && gameJs.includes('visibilitychange') && gameJs.includes('syncPortraitGate'), 'game.js must wire adaptive DPR, tab-hide pause, and portrait gate');
+  assert.ok(audioJs.includes('_bindFirstGestureUnlock') && audioJs.includes('suspend()'), 'audio.js must unlock on first gesture and suspend when hidden');
+}
+
+console.log('Parcel Protocol smoke checks passed (level JSON, 7-panel cinematic, engineer atlas, per-city storage, gap fast-drop guard, Tokyo kabuki canyon, 150-300px pad pull, mobile UX & perf guards).');
