@@ -669,6 +669,8 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
   assert.ok(css.includes('env(safe-area-inset-top)') && css.includes('env(safe-area-inset-bottom)'), 'style.css must respect notch/home-bar safe areas');
   assert.ok(css.includes('otter_idle.webp'), 'rotate prompt must use canonical Devin otter sprite');
   assert.ok(gameJs.includes('updateAdaptiveDpr') && gameJs.includes('visibilitychange') && gameJs.includes('syncPortraitGate'), 'game.js must wire adaptive DPR, tab-hide pause, and portrait gate');
+  assert.ok(gameJs.includes('usedTestDeliveryHook') && gameJs.includes('if (!usedTestDeliveryHook)'), 'game.js must keep triggerDeliveryForTest from saving best score/time');
+  assert.ok(gameJs.includes('function computeScoreBreakdown') && gameJs.includes('Distance +${breakdown.distScore}') && gameJs.includes('Time Bonus +${breakdown.timeBonus}'), 'game.js result breakdown must share computeScoreBreakdown and include Distance');
   assert.ok(audioJs.includes('_bindFirstGestureUnlock') && audioJs.includes('suspend()'), 'audio.js must unlock on first gesture and suspend when hidden');
 
   // 7b. Validate phone_art.json <-> js/phone-art.js parity and WebP blob headers

@@ -872,19 +872,23 @@ async function startRunWithCountdown(instant = false) {
   setMode('countdown');
 }
 
-function computeCurrentScore(delivered = false) {
+function computeScoreBreakdown(delivered = false) {
   const distScore = Math.floor(Math.max(0, (otter.x - level.spawn.x) * 0.04));
-  let total = distScore + pickupScore + parkourScore;
-  if (delivered) {
-    const timeBonus = Math.max(250, Math.floor(SCORING.timeBonusBase + (SCORING.targetClearSeconds - runTime) * 30));
-    const noHit = otter.hitsTaken === 0 ? SCORING.noHitBonus : 0;
-    total += timeBonus + noHit;
-  }
-  return total;
+  const timeBonus = delivered
+    ? Math.max(250, Math.floor(SCORING.timeBonusBase + (SCORING.targetClearSeconds - runTime) * 30))
+    : 0;
+  const noHit = delivered && otter.hitsTaken === 0 ? SCORING.noHitBonus : 0;
+  const total = distScore + pickupScore + parkourScore + timeBonus + noHit;
+  return { distScore, timeBonus, noHit, pickupScore, parkourScore, total };
+}
+
+function computeCurrentScore(delivered = false) {
+  return computeScoreBreakdown(delivered).total;
 }
 
 function finishRun(delivered, reasonText, failKind = 'bug') {
-  const finalScore = computeCurrentScore(delivered);
+  const breakdown = computeScoreBreakdown(delivered);
+  const finalScore = breakdown.total;
   let isNewBest = false;
   if (!usedTestDeliveryHook) {
     const res = recordDeliveryResult({
@@ -937,10 +941,20 @@ function finishRun(delivered, reasonText, failKind = 'bug') {
   }
 
   const progressPct = Math.round(level.getProgress(otter.x) * 100);
-  const timeBonus = delivered ? Math.max(0, Math.round((95 - runTime) * 20)) : 0;
-  const noHitTxt = delivered && otter.hitsTaken === 0 ? ' • No-Hit +1000' : '';
-  const leadTxt = delivered ? `Time Bonus +${timeBonus} • ` : `Delivery ${progressPct}% • `;
-  els.resBreakdown.textContent = `${leadTxt}Pickups +${pickupScore} • Parkour +${parkourScore}${noHitTxt}`;
+  const parts = [];
+  if (delivered) {
+    parts.push(`Distance +${breakdown.distScore}`);
+    parts.push(`Time Bonus +${breakdown.timeBonus}`);
+  } else {
+    parts.push(`Delivery ${progressPct}%`);
+    parts.push(`Distance +${breakdown.distScore}`);
+  }
+  parts.push(`Pickups +${breakdown.pickupScore}`);
+  parts.push(`Parkour +${breakdown.parkourScore}`);
+  if (breakdown.noHit > 0) {
+    parts.push(`No-Hit +${breakdown.noHit}`);
+  }
+  els.resBreakdown.textContent = parts.join(' • ');
 
   if (!delivered) {
     els.resScore.textContent = String(finalScore);
