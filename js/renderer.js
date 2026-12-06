@@ -741,7 +741,7 @@ export class GameRenderer {
             ? 'neon_sign_frame_magenta_on'
             : 'neon_sign_frame_magenta_off'
       );
-      ctx.globalAlpha = s.isOn ? 1 : 0.35;
+      ctx.globalAlpha = s.isOn ? 1 : 0.72;
       if (frameImg) {
         ctx.drawImage(frameImg, s.x - 6, s.y - 54, s.w + 12, 52);
       }
@@ -753,6 +753,14 @@ export class GameRenderer {
         ctx.strokeStyle = SF_PALETTE.ink;
         ctx.lineWidth = 2;
         ctx.strokeRect(s.x, s.y, s.w, Math.max(12, s.h));
+      }
+      if (!s.isOn) {
+        ctx.save();
+        ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(s.x, s.y, s.w, Math.max(14, s.h));
+        ctx.restore();
       }
       if (s.isOn) {
         const pulse = 0.65 + 0.35 * Math.sin(simTime * 10);
