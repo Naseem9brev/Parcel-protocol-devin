@@ -466,7 +466,7 @@ export class OtterPlayer {
               }
             }
           }
-        } else if (gate.crossing) {
+        } else if (gate.crossing && !overlapX) {
           if (!gate.cleared && !gate.hitDuringCrossing && this.x >= gate.x + gate.w - 8) {
             gate.cleared = true;
             this.chainCount += 1;
