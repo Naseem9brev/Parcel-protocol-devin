@@ -78,6 +78,12 @@ const dc = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels/dc_rooftop_greybox
 assert.ok(dc.wind_gust_zones.length >= 3);
 assert.ok(dc.platforms.some((p) => p.type === 'marble_column'));
 
+assert.equal(CITIES[5].id, 'singapore');
+assert.equal(isCityUnlocked('singapore', { completedMaps: { 'austin-rooftop-sprint-v1': true } }), false);
+assert.equal(isCityUnlocked('singapore', { completedMaps: { 'dc-rooftop-sprint-v1': true } }), true);
+const sg = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels/singapore_rooftop_greybox_v1.json'), 'utf8'));
+assert.ok(sg.moving_platforms.some((m) => m.type === 'mrt_train_roof'));
+
 // 2. Validate Artist Dooku's 7-panel cinematic JSON + WebP files
 const cineDir = path.join(ROOT, 'assets/cinematic');
 const cine = JSON.parse(fs.readFileSync(path.join(cineDir, 'cinematic_panels.json'), 'utf8'));

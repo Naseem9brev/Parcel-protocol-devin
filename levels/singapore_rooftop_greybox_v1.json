@@ -1,0 +1,2008 @@
+{
+  "meta": {
+    "name": "singapore-rooftop-sprint-v1",
+    "city": "Singapore",
+    "estimated_clean_run_s": 74.5,
+    "units": "logical_px",
+    "logical_height": 720,
+    "y_axis": "down",
+    "gravity_px_s2": 2400,
+    "run_speed_profile": [
+      {
+        "segment": "A",
+        "from_x": 0,
+        "to_x": 6800,
+        "speed_px_s": 340
+      },
+      {
+        "segment": "B",
+        "from_x": 6800,
+        "to_x": 15000,
+        "speed_px_s": 385
+      },
+      {
+        "segment": "C",
+        "from_x": 15000,
+        "to_x": 21800,
+        "speed_px_s": 415
+      },
+      {
+        "segment": "D",
+        "from_x": 21800,
+        "to_x": 27800,
+        "speed_px_s": 435
+      }
+    ],
+    "segments": [
+      {
+        "id": "A",
+        "name": "Supertree canopy approach",
+        "x0": 0,
+        "x1": 6800
+      },
+      {
+        "id": "B",
+        "name": "MRT depot crossing",
+        "x0": 6800,
+        "x1": 15000
+      },
+      {
+        "id": "C",
+        "name": "Marina Bay skypark",
+        "x0": 15000,
+        "x1": 21800
+      },
+      {
+        "id": "D",
+        "name": "Garden delivery sprint",
+        "x0": 21800,
+        "x1": 27800
+      }
+    ],
+    "jump": {
+      "velocity_px_s": -980,
+      "hold_multiplier": 1.08,
+      "coyote_s": 0.1,
+      "buffer_s": 0.12
+    },
+    "bounce_powers": {
+      "standard": -1300,
+      "mega": -1350
+    }
+  },
+  "spawn": {
+    "id": "spawn",
+    "x": 80,
+    "feet_y": 645,
+    "tags": [
+      "A"
+    ]
+  },
+  "finish_marker": {
+    "id": "finish_runoff",
+    "x": 27680,
+    "y": 635,
+    "tags": [
+      "D"
+    ]
+  },
+  "delivery_zone": {
+    "id": "delivery_zone",
+    "type": "delivery_zone",
+    "x": 27000,
+    "y": 555,
+    "w": 280,
+    "h": 95,
+    "tags": [
+      "D",
+      "finish"
+    ],
+    "note": "hand over the Marina Bay parcel; bug skids behind"
+  },
+  "camera": {
+    "logical_height": 720,
+    "player_screen_fraction_x": 0.32,
+    "bottom_margin_px": 50,
+    "lead_rule": "lookahead_px = max(view_width * (1 - 0.32), ceil(1.5 * current_speed_px_s) + 80)",
+    "min_view_width_px": 1000,
+    "portrait_rule": "if viewport aspect < 1.6, zoom out uniformly until view_width >= 1000 so the 1.5 s lookahead survives on phones",
+    "vertical_rule": "all interactables sit inside y 300..700 world px, inside any framed view of the course band",
+    "parallax_layers": {
+      "sky": 0.05,
+      "far_skyline": 0.18,
+      "mid_skyline": 0.38,
+      "fog": 0.5,
+      "roof_decor": 0.8,
+      "foreground": 1.15
+    }
+  },
+  "platforms": [
+    {
+      "id": "A0_start_roof",
+      "type": "roof",
+      "x": -400,
+      "y": 645,
+      "w": 1480,
+      "h": 135.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A1_depot_roof",
+      "type": "roof",
+      "x": 1300,
+      "y": 645,
+      "w": 1080,
+      "h": 135.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A2_supertree_base",
+      "type": "roof",
+      "x": 2530,
+      "y": 663,
+      "w": 1070,
+      "h": 117.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A3_supertree_canopy_01",
+      "type": "roof",
+      "x": 3780,
+      "y": 652,
+      "w": 180,
+      "h": 128.0,
+      "tags": [
+        "roof",
+        "A",
+        "supertree_canopy"
+      ]
+    },
+    {
+      "id": "A4_supertree_canopy_02",
+      "type": "roof",
+      "x": 4140,
+      "y": 665,
+      "w": 180,
+      "h": 115.0,
+      "tags": [
+        "roof",
+        "A",
+        "supertree_canopy"
+      ]
+    },
+    {
+      "id": "A5_supertree_canopy_03",
+      "type": "roof",
+      "x": 4500,
+      "y": 650,
+      "w": 180,
+      "h": 130.0,
+      "tags": [
+        "roof",
+        "A",
+        "supertree_canopy"
+      ]
+    },
+    {
+      "id": "A6_supertree_canopy_04",
+      "type": "roof",
+      "x": 4860,
+      "y": 660,
+      "w": 180,
+      "h": 120.0,
+      "tags": [
+        "roof",
+        "A",
+        "supertree_canopy"
+      ]
+    },
+    {
+      "id": "A7_skypark_approach",
+      "type": "roof",
+      "x": 5220,
+      "y": 650,
+      "w": 1580,
+      "h": 130.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A1_solar_array_1",
+      "type": "solar_array",
+      "x": 1700,
+      "y": 611,
+      "w": 90,
+      "h": 34,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A1_planter_box_1",
+      "type": "planter_box",
+      "x": 2050,
+      "y": 597,
+      "w": 72,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A1_ac_unit_1",
+      "type": "ac_unit",
+      "x": 2300,
+      "y": 603,
+      "w": 60,
+      "h": 42,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A2_solar_array_1",
+      "type": "solar_array",
+      "x": 2900,
+      "y": 629,
+      "w": 90,
+      "h": 34,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A2_ac_unit_1",
+      "type": "ac_unit",
+      "x": 3150,
+      "y": 617,
+      "w": 60,
+      "h": 46,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A2_parcel_stack_1",
+      "type": "crate",
+      "x": 3400,
+      "y": 621,
+      "w": 52,
+      "h": 42,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A7_planter_box_1",
+      "type": "planter_box",
+      "x": 5600,
+      "y": 602,
+      "w": 72,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A7_ac_unit_1",
+      "type": "ac_unit",
+      "x": 5900,
+      "y": 606,
+      "w": 60,
+      "h": 44,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A7_solar_array_1",
+      "type": "solar_array",
+      "x": 6200,
+      "y": 616,
+      "w": 90,
+      "h": 34,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "B0_mrt_depot_roof",
+      "type": "roof",
+      "x": 6800,
+      "y": 650,
+      "w": 1400,
+      "h": 130.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B1_mrt_platform_roof",
+      "type": "roof",
+      "x": 8680,
+      "y": 650,
+      "w": 1120,
+      "h": 130.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B2_train_yard_roof",
+      "type": "roof",
+      "x": 10300,
+      "y": 650,
+      "w": 800,
+      "h": 130.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B3_service_canopy_roof",
+      "type": "roof",
+      "x": 11360,
+      "y": 635,
+      "w": 1240,
+      "h": 145.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B4_solar_bounce_roof",
+      "type": "roof",
+      "x": 12950,
+      "y": 655,
+      "w": 1050,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B5_express_transfer_roof",
+      "type": "roof",
+      "x": 14420,
+      "y": 655,
+      "w": 580,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B0_planter_box_1",
+      "type": "planter_box",
+      "x": 7300,
+      "y": 604,
+      "w": 64,
+      "h": 46,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B0_parcel_stack_1",
+      "type": "crate",
+      "x": 7600,
+      "y": 608,
+      "w": 56,
+      "h": 42,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B0_solar_array_1",
+      "type": "solar_array",
+      "x": 7900,
+      "y": 616,
+      "w": 84,
+      "h": 34,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B1_mrt_signal_1",
+      "type": "mrt_signal",
+      "x": 9000,
+      "y": 590,
+      "w": 56,
+      "h": 60,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B1_planter_box_1",
+      "type": "planter_box",
+      "x": 9350,
+      "y": 602,
+      "w": 72,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B3_mrt_signal_1",
+      "type": "mrt_signal",
+      "x": 11800,
+      "y": 575,
+      "w": 56,
+      "h": 60,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B3_planter_box_1",
+      "type": "planter_box",
+      "x": 12150,
+      "y": 589,
+      "w": 72,
+      "h": 46,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B4_solar_array_1",
+      "type": "solar_array",
+      "x": 13250,
+      "y": 621,
+      "w": 90,
+      "h": 34,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B4_planter_box_1",
+      "type": "planter_box",
+      "x": 13580,
+      "y": 607,
+      "w": 72,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B4_ac_unit_1",
+      "type": "ac_unit",
+      "x": 13850,
+      "y": 611,
+      "w": 60,
+      "h": 44,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "C0_marina_roof",
+      "type": "roof",
+      "x": 15000,
+      "y": 655,
+      "w": 900,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C1_sky_lotus_landing",
+      "type": "roof",
+      "x": 16480,
+      "y": 625,
+      "w": 920,
+      "h": 155.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C2_art_science_roof",
+      "type": "roof",
+      "x": 17720,
+      "y": 655,
+      "w": 880,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C3_flower_dome_roof",
+      "type": "roof",
+      "x": 18990,
+      "y": 635,
+      "w": 1010,
+      "h": 145.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C4_skybridge_roof",
+      "type": "roof",
+      "x": 20400,
+      "y": 640,
+      "w": 1400,
+      "h": 140.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C0_planter_box_1",
+      "type": "planter_box",
+      "x": 15350,
+      "y": 607,
+      "w": 72,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C0_solar_array_1",
+      "type": "solar_array",
+      "x": 15650,
+      "y": 621,
+      "w": 84,
+      "h": 34,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C1_solar_array_1",
+      "type": "solar_array",
+      "x": 16850,
+      "y": 591,
+      "w": 90,
+      "h": 34,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C1_planter_box_1",
+      "type": "planter_box",
+      "x": 17180,
+      "y": 579,
+      "w": 72,
+      "h": 46,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C3_solar_array_1",
+      "type": "solar_array",
+      "x": 19250,
+      "y": 601,
+      "w": 90,
+      "h": 34,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C3_ac_unit_1",
+      "type": "ac_unit",
+      "x": 19580,
+      "y": 593,
+      "w": 60,
+      "h": 42,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C4_planter_box_1",
+      "type": "planter_box",
+      "x": 20750,
+      "y": 592,
+      "w": 72,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C4_solar_array_1",
+      "type": "solar_array",
+      "x": 21080,
+      "y": 606,
+      "w": 84,
+      "h": 34,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "D0_garden_roof",
+      "type": "roof",
+      "x": 21800,
+      "y": 640,
+      "w": 800,
+      "h": 140.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D1_orchard_roof",
+      "type": "roof",
+      "x": 23000,
+      "y": 655,
+      "w": 900,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D2_cloud_forest_roof",
+      "type": "roof",
+      "x": 24320,
+      "y": 630,
+      "w": 880,
+      "h": 150.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D3a_canopy_step_01",
+      "type": "roof",
+      "x": 25420,
+      "y": 640,
+      "w": 180,
+      "h": 140.0,
+      "tags": [
+        "roof",
+        "D",
+        "supertree_canopy"
+      ]
+    },
+    {
+      "id": "D3b_canopy_step_02",
+      "type": "roof",
+      "x": 25900,
+      "y": 630,
+      "w": 300,
+      "h": 150.0,
+      "tags": [
+        "roof",
+        "D",
+        "supertree_canopy"
+      ]
+    },
+    {
+      "id": "D4_delivery_garden",
+      "type": "roof",
+      "x": 26600,
+      "y": 650,
+      "w": 1200,
+      "h": 130.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D0_solar_array_1",
+      "type": "solar_array",
+      "x": 22100,
+      "y": 606,
+      "w": 90,
+      "h": 34,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D0_planter_box_1",
+      "type": "planter_box",
+      "x": 22400,
+      "y": 592,
+      "w": 72,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D1_planter_box_1",
+      "type": "planter_box",
+      "x": 23300,
+      "y": 607,
+      "w": 72,
+      "h": 48,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D1_ac_unit_1",
+      "type": "ac_unit",
+      "x": 23600,
+      "y": 611,
+      "w": 60,
+      "h": 44,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D2_solar_array_1",
+      "type": "solar_array",
+      "x": 24500,
+      "y": 596,
+      "w": 90,
+      "h": 34,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D2_planter_box_1",
+      "type": "planter_box",
+      "x": 24850,
+      "y": 584,
+      "w": 72,
+      "h": 46,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D3b_planter_box_1",
+      "type": "planter_box",
+      "x": 26000,
+      "y": 590,
+      "w": 60,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D4_delivery_desk",
+      "type": "desk",
+      "x": 27480,
+      "y": 580,
+      "w": 110,
+      "h": 70,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D",
+        "delivery"
+      ]
+    }
+  ],
+  "bounce_pads": [
+    {
+      "id": "B3_solar_canopy_bounce",
+      "type": "bounce_pad",
+      "style": "solar_canopy",
+      "x": 12560,
+      "y": 625,
+      "w": 50,
+      "h": 10,
+      "power_px_s": -1350,
+      "tags": [
+        "interactable",
+        "B"
+      ]
+    },
+    {
+      "id": "C2_flower_dome_bounce",
+      "type": "bounce_pad",
+      "style": "lotus_canopy",
+      "x": 18560,
+      "y": 645,
+      "w": 50,
+      "h": 10,
+      "power_px_s": -1350,
+      "tags": [
+        "interactable",
+        "C"
+      ]
+    },
+    {
+      "id": "C3_skybridge_bounce",
+      "type": "bounce_pad",
+      "style": "solar_canopy",
+      "x": 19960,
+      "y": 625,
+      "w": 50,
+      "h": 10,
+      "power_px_s": -1350,
+      "tags": [
+        "interactable",
+        "C"
+      ]
+    },
+    {
+      "id": "D0_orchard_bounce",
+      "type": "bounce_pad",
+      "style": "orchard_canopy",
+      "x": 22560,
+      "y": 630,
+      "w": 50,
+      "h": 10,
+      "power_px_s": -1350,
+      "tags": [
+        "interactable",
+        "D"
+      ]
+    },
+    {
+      "id": "D3b_delivery_bounce",
+      "type": "bounce_pad",
+      "style": "solar_canopy",
+      "x": 26160,
+      "y": 620,
+      "w": 50,
+      "h": 10,
+      "power_px_s": -1350,
+      "tags": [
+        "interactable",
+        "D"
+      ]
+    }
+  ],
+  "ledges": [
+    {
+      "id": "A1_practice_ledge",
+      "type": "ledge",
+      "x": 1100,
+      "y": 685,
+      "w": 170,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "A",
+        "catch_ledge",
+        "practice"
+      ]
+    },
+    {
+      "id": "D1_cloud_forest_ledge",
+      "type": "ledge",
+      "x": 24120,
+      "y": 575,
+      "w": 60,
+      "side": "left",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "D",
+        "catch_ledge"
+      ]
+    }
+  ],
+  "swing_hooks": [
+    {
+      "id": "C1_supertree_swing",
+      "type": "swing_hook",
+      "anchor": {
+        "x": 16150,
+        "y": 335
+      },
+      "cable_length_px": 170,
+      "attach_point": {
+        "x": 16150,
+        "y": 505
+      },
+      "trigger_radius_px": 85,
+      "release_hint_x": 16750,
+      "tags": [
+        "interactable",
+        "C"
+      ]
+    }
+  ],
+  "fast_drop_zones": [],
+  "moving_platforms": [
+    {
+      "id": "B1_mrt_train_roof_01",
+      "type": "mrt_train_roof",
+      "y": 650,
+      "w": 300,
+      "h": 18,
+      "motion": {
+        "axis": "x",
+        "from_x": 8240,
+        "to_x": 8420,
+        "period_s": 3.0,
+        "phase": 0.0
+      },
+      "tags": [
+        "solid",
+        "moving",
+        "B"
+      ]
+    },
+    {
+      "id": "B2_mrt_train_roof_02",
+      "type": "mrt_train_roof",
+      "y": 650,
+      "w": 300,
+      "h": 18,
+      "motion": {
+        "axis": "x",
+        "from_x": 9880,
+        "to_x": 10000,
+        "period_s": 2.8,
+        "phase": 0.0
+      },
+      "tags": [
+        "solid",
+        "moving",
+        "B"
+      ]
+    },
+    {
+      "id": "B5_mrt_express_roof",
+      "type": "mrt_express_roof",
+      "y": 655,
+      "w": 300,
+      "h": 18,
+      "motion": {
+        "axis": "x",
+        "from_x": 14060,
+        "to_x": 14240,
+        "period_s": 2.6,
+        "phase": 0.0
+      },
+      "tags": [
+        "solid",
+        "moving",
+        "B"
+      ]
+    }
+  ],
+  "pickups": [
+    {
+      "id": "P01",
+      "type": "commit",
+      "x": 1500,
+      "y": 520,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "safe after practice gap"
+    },
+    {
+      "id": "P02",
+      "type": "commit",
+      "x": 2100,
+      "y": 510,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "depot roof arc"
+    },
+    {
+      "id": "P03",
+      "type": "commit",
+      "x": 2600,
+      "y": 535,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "gap arc before Supertree base"
+    },
+    {
+      "id": "P04",
+      "type": "commit",
+      "x": 3150,
+      "y": 505,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "base roof arc"
+    },
+    {
+      "id": "R01",
+      "type": "risky",
+      "x": 3500,
+      "y": 510,
+      "value": 250,
+      "tags": [
+        "A"
+      ],
+      "note": "risky near A2 edge"
+    },
+    {
+      "id": "P05",
+      "type": "commit",
+      "x": 3850,
+      "y": 500,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "canopy step 1"
+    },
+    {
+      "id": "P06",
+      "type": "commit",
+      "x": 4210,
+      "y": 495,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "canopy step 2"
+    },
+    {
+      "id": "P07",
+      "type": "commit",
+      "x": 4570,
+      "y": 500,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "canopy step 3"
+    },
+    {
+      "id": "P08",
+      "type": "commit",
+      "x": 4930,
+      "y": 505,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "canopy step 4"
+    },
+    {
+      "id": "P09",
+      "type": "commit",
+      "x": 5600,
+      "y": 510,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "skypark approach"
+    },
+    {
+      "id": "R02",
+      "type": "risky",
+      "x": 6300,
+      "y": 500,
+      "value": 250,
+      "tags": [
+        "A"
+      ],
+      "note": "risky A7 runway"
+    },
+    {
+      "id": "P10",
+      "type": "commit",
+      "x": 7000,
+      "y": 510,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "MRT depot safe"
+    },
+    {
+      "id": "P11",
+      "type": "commit",
+      "x": 7600,
+      "y": 505,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "depot clutter arc"
+    },
+    {
+      "id": "P12",
+      "type": "commit",
+      "x": 8400,
+      "y": 500,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "MRT train roof 1 arc"
+    },
+    {
+      "id": "P13",
+      "type": "commit",
+      "x": 9200,
+      "y": 505,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "platform roof"
+    },
+    {
+      "id": "P14",
+      "type": "commit",
+      "x": 9900,
+      "y": 500,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "MRT train roof 2 arc"
+    },
+    {
+      "id": "P15",
+      "type": "commit",
+      "x": 10800,
+      "y": 500,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "train yard"
+    },
+    {
+      "id": "P16",
+      "type": "commit",
+      "x": 12000,
+      "y": 500,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "service canopy"
+    },
+    {
+      "id": "P17",
+      "type": "commit",
+      "x": 13300,
+      "y": 505,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "solar bounce arc"
+    },
+    {
+      "id": "P18",
+      "type": "commit",
+      "x": 14600,
+      "y": 505,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "express roof arc"
+    },
+    {
+      "id": "P19",
+      "type": "commit",
+      "x": 15550,
+      "y": 510,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "Marina roof safe"
+    },
+    {
+      "id": "P20",
+      "type": "commit",
+      "x": 16650,
+      "y": 480,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "swing gap arc"
+    },
+    {
+      "id": "R03",
+      "type": "risky",
+      "x": 17050,
+      "y": 470,
+      "value": 250,
+      "tags": [
+        "C"
+      ],
+      "note": "swing apex risky"
+    },
+    {
+      "id": "P21",
+      "type": "commit",
+      "x": 18100,
+      "y": 520,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "ArtScience landing"
+    },
+    {
+      "id": "P22",
+      "type": "commit",
+      "x": 19200,
+      "y": 500,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "Flower Dome bounce arc"
+    },
+    {
+      "id": "P23",
+      "type": "commit",
+      "x": 20700,
+      "y": 510,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "skybridge roof"
+    },
+    {
+      "id": "P24",
+      "type": "commit",
+      "x": 22200,
+      "y": 510,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "garden roof safe"
+    },
+    {
+      "id": "P25",
+      "type": "commit",
+      "x": 23400,
+      "y": 510,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "orchard roof"
+    },
+    {
+      "id": "P26",
+      "type": "commit",
+      "x": 24650,
+      "y": 500,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "Cloud Forest roof"
+    },
+    {
+      "id": "P27",
+      "type": "commit",
+      "x": 25500,
+      "y": 490,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "canopy step arc"
+    },
+    {
+      "id": "P28",
+      "type": "commit",
+      "x": 26050,
+      "y": 480,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "final canopy step"
+    },
+    {
+      "id": "P29",
+      "type": "commit",
+      "x": 26800,
+      "y": 480,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "delivery bounce arc"
+    },
+    {
+      "id": "P30",
+      "type": "commit",
+      "x": 27300,
+      "y": 520,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "delivery garden safe"
+    }
+  ],
+  "decor": [
+    {
+      "id": "D4_engineer",
+      "kind": "engineer_npc",
+      "x": 27580,
+      "y": 580,
+      "w": 36,
+      "h": 70,
+      "layer": "actor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "waiting Cognition engineer"
+    },
+    {
+      "id": "D4_laptop",
+      "kind": "laptop_prop",
+      "x": 27535,
+      "y": 554,
+      "w": 44,
+      "h": 26,
+      "layer": "actor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "engineer laptop"
+    },
+    {
+      "id": "D4_ci_glow",
+      "kind": "ci_glow",
+      "x": 27560,
+      "y": 525,
+      "w": 60,
+      "h": 55,
+      "layer": "fx",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "green CI glow"
+    },
+    {
+      "id": "sky_mbs_skypark",
+      "kind": "marina_bay_sands_skypark",
+      "x": 5150,
+      "y": 270,
+      "w": 260,
+      "h": 58,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": "Marina Bay Sands skypark"
+    },
+    {
+      "id": "sky_mbs_tower_a",
+      "kind": "marina_bay_sands_tower",
+      "x": 5360,
+      "y": 328,
+      "w": 72,
+      "h": 242,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "MBS tower A"
+    },
+    {
+      "id": "sky_mbs_tower_b",
+      "kind": "marina_bay_sands_tower",
+      "x": 5450,
+      "y": 352,
+      "w": 72,
+      "h": 218,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "MBS tower B"
+    },
+    {
+      "id": "sky_mbs_tower_c",
+      "kind": "marina_bay_sands_tower",
+      "x": 5540,
+      "y": 328,
+      "w": 72,
+      "h": 242,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "MBS tower C"
+    },
+    {
+      "id": "sky_supertree_far_01",
+      "kind": "supertree_far",
+      "x": 2800,
+      "y": 350,
+      "w": 78,
+      "h": 255,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": "far Supertree"
+    },
+    {
+      "id": "sky_supertree_far_02",
+      "kind": "supertree_far",
+      "x": 11200,
+      "y": 360,
+      "w": 86,
+      "h": 235,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "far Supertree"
+    },
+    {
+      "id": "sky_supertree_far_03",
+      "kind": "supertree_far",
+      "x": 20500,
+      "y": 350,
+      "w": 82,
+      "h": 250,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": "far Supertree"
+    },
+    {
+      "id": "mid_supertree_01",
+      "kind": "supertree_mid",
+      "x": 3900,
+      "y": 420,
+      "w": 104,
+      "h": 225,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": "mid Supertree"
+    },
+    {
+      "id": "mid_supertree_02",
+      "kind": "supertree_mid",
+      "x": 16800,
+      "y": 430,
+      "w": 112,
+      "h": 210,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": "mid Supertree"
+    },
+    {
+      "id": "mid_supertree_03",
+      "kind": "supertree_mid",
+      "x": 24600,
+      "y": 420,
+      "w": 106,
+      "h": 225,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "mid Supertree"
+    },
+    {
+      "id": "sky_lotus_dome",
+      "kind": "artscience_lotus",
+      "x": 14900,
+      "y": 420,
+      "w": 140,
+      "h": 150,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": "ArtScience Museum lotus"
+    },
+    {
+      "id": "sky_flower_dome",
+      "kind": "flower_dome",
+      "x": 19000,
+      "y": 430,
+      "w": 180,
+      "h": 135,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": "Flower Dome"
+    },
+    {
+      "id": "sky_cloud_forest",
+      "kind": "cloud_forest",
+      "x": 24300,
+      "y": 440,
+      "w": 165,
+      "h": 120,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "Cloud Forest"
+    },
+    {
+      "id": "mrt_viaduct_00",
+      "kind": "mrt_viaduct",
+      "x": 7000,
+      "y": 520,
+      "w": 180,
+      "h": 72,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "MRT viaduct rhythm"
+    },
+    {
+      "id": "mrt_viaduct_01",
+      "kind": "mrt_viaduct",
+      "x": 8800,
+      "y": 520,
+      "w": 180,
+      "h": 72,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "MRT viaduct rhythm"
+    },
+    {
+      "id": "mrt_viaduct_02",
+      "kind": "mrt_viaduct",
+      "x": 10600,
+      "y": 520,
+      "w": 180,
+      "h": 72,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "MRT viaduct rhythm"
+    },
+    {
+      "id": "mrt_viaduct_03",
+      "kind": "mrt_viaduct",
+      "x": 12500,
+      "y": 520,
+      "w": 180,
+      "h": 72,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "MRT viaduct rhythm"
+    },
+    {
+      "id": "mrt_viaduct_04",
+      "kind": "mrt_viaduct",
+      "x": 14300,
+      "y": 520,
+      "w": 180,
+      "h": 72,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "MRT viaduct rhythm"
+    },
+    {
+      "id": "mrt_viaduct_05",
+      "kind": "mrt_viaduct",
+      "x": 16000,
+      "y": 520,
+      "w": 180,
+      "h": 72,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "MRT viaduct rhythm"
+    },
+    {
+      "id": "mrt_viaduct_06",
+      "kind": "mrt_viaduct",
+      "x": 19600,
+      "y": 520,
+      "w": 180,
+      "h": 72,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "MRT viaduct rhythm"
+    },
+    {
+      "id": "mrt_viaduct_07",
+      "kind": "mrt_viaduct",
+      "x": 22400,
+      "y": 520,
+      "w": 180,
+      "h": 72,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "MRT viaduct rhythm"
+    },
+    {
+      "id": "mrt_viaduct_08",
+      "kind": "mrt_viaduct",
+      "x": 25400,
+      "y": 520,
+      "w": 180,
+      "h": 72,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "MRT viaduct rhythm"
+    },
+    {
+      "id": "roof_dress_00",
+      "kind": "garden_bed",
+      "x": 1450,
+      "y": 610,
+      "w": 120,
+      "h": 28,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "non-collision rooftop dressing"
+    },
+    {
+      "id": "roof_dress_01",
+      "kind": "garden_bed",
+      "x": 2850,
+      "y": 628,
+      "w": 120,
+      "h": 28,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "non-collision rooftop dressing"
+    },
+    {
+      "id": "roof_dress_02",
+      "kind": "solar_panel_array",
+      "x": 5900,
+      "y": 616,
+      "w": 120,
+      "h": 28,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "non-collision rooftop dressing"
+    },
+    {
+      "id": "roof_dress_03",
+      "kind": "garden_bed",
+      "x": 7100,
+      "y": 616,
+      "w": 120,
+      "h": 28,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "non-collision rooftop dressing"
+    },
+    {
+      "id": "roof_dress_04",
+      "kind": "solar_panel_array",
+      "x": 9700,
+      "y": 616,
+      "w": 120,
+      "h": 28,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "non-collision rooftop dressing"
+    },
+    {
+      "id": "roof_dress_05",
+      "kind": "garden_bed",
+      "x": 11700,
+      "y": 600,
+      "w": 120,
+      "h": 28,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "non-collision rooftop dressing"
+    },
+    {
+      "id": "roof_dress_06",
+      "kind": "garden_bed",
+      "x": 15200,
+      "y": 620,
+      "w": 120,
+      "h": 28,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "non-collision rooftop dressing"
+    },
+    {
+      "id": "roof_dress_07",
+      "kind": "solar_panel_array",
+      "x": 16600,
+      "y": 590,
+      "w": 120,
+      "h": 28,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "non-collision rooftop dressing"
+    },
+    {
+      "id": "roof_dress_08",
+      "kind": "garden_bed",
+      "x": 18800,
+      "y": 600,
+      "w": 120,
+      "h": 28,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "non-collision rooftop dressing"
+    },
+    {
+      "id": "roof_dress_09",
+      "kind": "solar_panel_array",
+      "x": 20900,
+      "y": 606,
+      "w": 120,
+      "h": 28,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "non-collision rooftop dressing"
+    },
+    {
+      "id": "roof_dress_10",
+      "kind": "garden_bed",
+      "x": 22000,
+      "y": 606,
+      "w": 120,
+      "h": 28,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "non-collision rooftop dressing"
+    },
+    {
+      "id": "roof_dress_11",
+      "kind": "garden_bed",
+      "x": 24600,
+      "y": 596,
+      "w": 120,
+      "h": 28,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "non-collision rooftop dressing"
+    },
+    {
+      "id": "roof_dress_12",
+      "kind": "solar_panel_array",
+      "x": 26900,
+      "y": 616,
+      "w": 120,
+      "h": 28,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "non-collision rooftop dressing"
+    },
+    {
+      "id": "connector_bridge_b",
+      "kind": "garden_bridge",
+      "x": 8200,
+      "y": 590,
+      "w": 480,
+      "h": 42,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "depot footbridge"
+    },
+    {
+      "id": "connector_bridge_c",
+      "kind": "garden_bridge",
+      "x": 15900,
+      "y": 590,
+      "w": 580,
+      "h": 34,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": "skypark swing bridge"
+    },
+    {
+      "id": "connector_gate_d",
+      "kind": "mrt_gate",
+      "x": 21800,
+      "y": 575,
+      "w": 90,
+      "h": 65,
+      "layer": "world",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "delivery garden gate"
+    }
+  ]
+}
