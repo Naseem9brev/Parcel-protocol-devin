@@ -950,12 +950,21 @@ kbd,
     grid-template-columns: 1fr;
   }
 
+  .card-overlay {
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: 10px 8px;
+  }
+
   .delivery-card {
     padding: 15px 14px;
+    margin: auto 0;
   }
 
   .delivery-card.mission-card {
     padding: 12px 10px;
+    max-height: calc(100dvh - 20px);
+    overflow-y: auto;
   }
 
   .city-selector {
