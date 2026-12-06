@@ -1,4 +1,6 @@
 (function () {
+  if (window.__EARLY_SKIP_BOUND__) return;
+  window.__EARLY_SKIP_BOUND__ = true;
   window.__EARLY_SKIP_REQUESTED__ = false;
   window.__EARLY_START_REQUESTED__ = false;
   window.__SPACE_HELD__ = false;

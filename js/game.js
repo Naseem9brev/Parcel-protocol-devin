@@ -1146,6 +1146,10 @@ input.setCallbacks({
   onAnyGesture: () => sound.unlock(),
   isPlaying: () => mode === 'playing' && !portraitPaused && !tabHidden,
   onSkip: () => {
+    if (mode === 'loading') {
+      window.__EARLY_SKIP_REQUESTED__ = true;
+      return true;
+    }
     if (mode === 'cinematic') {
       cinematic.skip();
       save = markCinematicSeen();
