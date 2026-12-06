@@ -1269,3 +1269,105 @@ kbd,
     font-size: 9px;
   }
 }
+
+@media (max-width: 480px) and (max-height: 640px) {
+  .card-overlay {
+    padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  }
+
+  .delivery-card,
+  .delivery-card.mission-card {
+    padding: 8px 10px;
+    border-radius: 12px;
+  }
+
+  .card-header-row {
+    margin-bottom: 3px;
+    gap: 4px;
+  }
+
+  .pr-chip {
+    font-size: 9px;
+    padding: 2px 6px;
+  }
+
+  .game-title {
+    font-size: 20px;
+    line-height: 1.05;
+    margin-bottom: 3px;
+  }
+
+  .mission-card .mission-headline {
+    font-size: 12px;
+    line-height: 1.2;
+    margin-bottom: 2px;
+  }
+
+  .mission-card .mission-subtext {
+    display: none;
+  }
+
+  .city-selector {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    margin: 4px 0 6px;
+    max-height: 146px;
+    overflow-y: auto;
+  }
+
+  .city-card-skyline {
+    height: 24px;
+  }
+
+  .city-card-meta {
+    padding: 2px 3px 3px;
+  }
+
+  .city-card-name {
+    font-size: 9px;
+  }
+
+  .city-card-score {
+    font-size: 8px;
+  }
+
+  .card-stats-row {
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  .stat-box {
+    padding: 4px 4px;
+  }
+
+  .stat-label {
+    font-size: 8px;
+  }
+
+  .stat-value {
+    font-size: 13px;
+  }
+
+  .controls-grid {
+    margin-bottom: 6px;
+  }
+
+  .controls-grid.single-input .control-item,
+  .control-item {
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+
+  .card-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .card-actions .btn {
+    min-height: 40px;
+    padding: 6px 10px;
+    font-size: 12px;
+    flex: 1 1 46%;
+  }
+}

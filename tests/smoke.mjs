@@ -671,6 +671,7 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
   assert.ok(gameJs.includes('updateAdaptiveDpr') && gameJs.includes('visibilitychange') && gameJs.includes('syncPortraitGate'), 'game.js must wire adaptive DPR, tab-hide pause, and portrait gate');
   assert.ok(gameJs.includes('usedTestDeliveryHook') && gameJs.includes('if (!usedTestDeliveryHook)'), 'game.js must keep triggerDeliveryForTest from saving best score/time');
   assert.ok(gameJs.includes('function computeScoreBreakdown') && gameJs.includes('Distance +${breakdown.distScore}') && gameJs.includes('Time Bonus +${breakdown.timeBonus}'), 'game.js result breakdown must share computeScoreBreakdown and include Distance');
+  assert.ok(gameJs.includes("els.resultNewBest.classList.toggle('hidden', !delivered || !isNewBest)"), 'game.js must not show NEW BEST! badge on failed PR DROPPED runs');
   assert.ok(audioJs.includes('_bindFirstGestureUnlock') && audioJs.includes('suspend()'), 'audio.js must unlock on first gesture and suspend when hidden');
 
   // 7b. Validate phone_art.json <-> js/phone-art.js parity and WebP blob headers

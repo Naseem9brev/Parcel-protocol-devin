@@ -934,7 +934,7 @@ function finishRun(delivered, reasonText, failKind = 'bug') {
   }
   els.resultTitle.textContent = delivered ? 'PR DELIVERED!' : 'PR DROPPED';
   els.resultSubtitle.textContent = reasonText;
-  els.resultNewBest.classList.toggle('hidden', !isNewBest);
+  els.resultNewBest.classList.toggle('hidden', !delivered || !isNewBest);
 
   const cityStats = getCityStats(save, activeCity.id);
   els.resTime.textContent = formatTime(runTime);
