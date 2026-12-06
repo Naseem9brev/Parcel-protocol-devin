@@ -450,6 +450,35 @@ export class OtterPlayer {
       }
     }
 
+    // 9b. TIMED BAT SWARM GATES (Austin): pass unharmed only while open
+    if (level.batSwarmGates && level.batSwarmGates.length) {
+      for (const gate of level.batSwarmGates) {
+        const overlapX = this.x + this.w > gate.x + 8 && this.x < gate.x + gate.w - 8;
+        const overlapY = this.y + this.h > gate.y + 6 && this.y < gate.y + gate.h - 6;
+        if (overlapX && overlapY) {
+          gate.crossing = true;
+          if (!gate.isOpen) {
+            gate.hitDuringCrossing = true;
+            if (simTime - gate.lastHitAt > 0.75) {
+              gate.lastHitAt = simTime;
+              if (this.triggerStumble()) {
+                callbacks.onStumble?.(gate.x + gate.w * 0.5, gate.y + gate.h * 0.5);
+              }
+            }
+          }
+        } else if (gate.crossing && !overlapX) {
+          if (!gate.cleared && !gate.hitDuringCrossing && this.x >= gate.x + gate.w - 8) {
+            gate.cleared = true;
+            this.chainCount += 1;
+            callbacks.onCleanMove?.('SWARM CLEAR!', 'vault', gate.x + gate.w * 0.5, gate.y);
+            callbacks.onSpark?.(gate.x + gate.w * 0.5, gate.y + gate.h * 0.5, '#5eead4');
+          }
+          gate.crossing = false;
+          gate.hitDuringCrossing = false;
+        }
+      }
+    }
+
     // 10. FAST-DROP ZONES (bonus when fast-dropping through)
     for (const z of level.fastDropZones) {
       if (z.awarded) continue;

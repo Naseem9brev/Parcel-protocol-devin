@@ -1,0 +1,5780 @@
+{
+  "meta": {
+    "name": "austin_rooftop_art_bindings_v1",
+    "source_level": "austin_rooftop_greybox_v1.json",
+    "source_atlas": "Artist Dooku parcel-props.zip (out/manifest.json, out/2x/*.png) -- Austin skins PENDING",
+    "art_scale_gameplay": 0.7,
+    "render_hint": "draw 2x sprites at 1.4x for crisp pixels at 1x logical size; parallax strips at 1.0x",
+    "authority": "level JSON geometry and collision win everywhere; art collision hints are visual guidance only, deltas listed in reconciliation_notes",
+    "counts": {
+      "bindings": 336,
+      "reconciliation_notes": 0
+    }
+  },
+  "camera_parallax_layers": {
+    "sky": 0.05,
+    "far_skyline": 0.18,
+    "mid_skyline": 0.38,
+    "fog": 0.5,
+    "roof_decor": 0.8,
+    "foreground": 1.15
+  },
+  "sky": {
+    "type": "vertical_gradient",
+    "parallax_layer": "sky",
+    "parallax": 0.05,
+    "stops": [
+      {
+        "y": 0,
+        "color": "#34255E"
+      },
+      {
+        "y": 360,
+        "color": "#B85C7E"
+      },
+      {
+        "y": 720,
+        "color": "#FFB469"
+      }
+    ],
+    "note": "Austin sunset sky (concept preview: purple dusk top -> pink -> peach horizon sun). Engine-drawn gradient behind EVERY layer, so no pale band can show between layers at any scroll position."
+  },
+  "bindings": [
+    {
+      "entity": "A0_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": -400,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 627"
+    },
+    {
+      "entity": "A0_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": -333,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": -199,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": -65,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 69,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 203,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 337,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_mid_7",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 471,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_mid_8",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 605,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_mid_9",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 739,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 873,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 980"
+    },
+    {
+      "entity": "A1_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1210,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 627"
+    },
+    {
+      "entity": "A1_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1277,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1411,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1545,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1679,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1813,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1947,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_mid_7",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 2081,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2133,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 2240"
+    },
+    {
+      "entity": "A2_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2420,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "A2_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 2487,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 2621,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 2755,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 2889,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 3023,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 3157,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_mid_7",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 3291,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3413,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 3520"
+    },
+    {
+      "entity": "A3_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3660,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "A3_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 3727,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A3_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 3861,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A3_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 3995,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A3_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 4129,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A3_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 4263,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A3_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 4397,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A3_mid_7",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 4531,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A3_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4553,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 4660"
+    },
+    {
+      "entity": "A4_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4980,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "A4_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5047,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A4_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5181,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A4_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5315,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A4_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5449,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A4_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5583,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A4_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5717,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A4_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5813,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 5920"
+    },
+    {
+      "entity": "A5_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 6140,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "A5_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6207,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A5_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6341,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A5_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6475,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A5_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6609,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A5_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6743,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A5_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6877,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A5_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 6893,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 7000"
+    },
+    {
+      "entity": "B0_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7000,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "B0_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7067,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7201,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7335,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7469,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7603,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7737,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mid_7",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7871,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7953,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 8060"
+    },
+    {
+      "entity": "B1_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8330,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "B1_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 8397,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B1_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 8531,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B1_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 8665,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B1_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 8799,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B1_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 8933,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B1_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 9067,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B1_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9193,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 9300"
+    },
+    {
+      "entity": "B2_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9570,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "B2_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 9637,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B2_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 9771,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B2_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 9905,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B2_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9993,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 10100"
+    },
+    {
+      "entity": "B3_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 10460,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "B3_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 10527,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 10661,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 10795,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 10929,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 11063,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 11193,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 11300"
+    },
+    {
+      "entity": "B4_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 11570,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 635"
+    },
+    {
+      "entity": "B4_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 11637,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B4_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 11771,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B4_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 11905,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B4_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 12039,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B4_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12093,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 12200"
+    },
+    {
+      "entity": "B5_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12650,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "B5_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 12717,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B5_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 12851,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B5_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 12985,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B5_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 13119,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B5_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 13253,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B5_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 13293,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 13400"
+    },
+    {
+      "entity": "B6_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 13760,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "B6_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 13827,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B6_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 13961,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B6_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 14095,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B6_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 14229,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B6_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 14363,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B6_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14493,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 14600"
+    },
+    {
+      "entity": "B7_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14860,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 627"
+    },
+    {
+      "entity": "B7_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 14927,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B7_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15061,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B7_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15195,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B7_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15329,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B7_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15463,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B7_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 15593,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 15700"
+    },
+    {
+      "entity": "C0_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 15700,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 627"
+    },
+    {
+      "entity": "C0_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15767,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C0_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15901,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C0_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 16035,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C0_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 16169,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C0_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 16303,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C0_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16393,
+        "y": 608.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 16500"
+    },
+    {
+      "entity": "C1_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17000,
+        "y": 600.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 619"
+    },
+    {
+      "entity": "C1_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 17067,
+        "y": 600.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C1_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 17201,
+        "y": 600.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C1_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 17335,
+        "y": 600.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C1_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 17469,
+        "y": 600.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C1_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 17603,
+        "y": 600.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C1_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 17737,
+        "y": 600.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C1_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17843,
+        "y": 600.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 17950"
+    },
+    {
+      "entity": "C2_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18330,
+        "y": 624.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 643"
+    },
+    {
+      "entity": "C2_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 18397,
+        "y": 624.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C2_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 18531,
+        "y": 624.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C2_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 18665,
+        "y": 624.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C2_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 18799,
+        "y": 624.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C2_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 18933,
+        "y": 624.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C2_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 19067,
+        "y": 624.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C2_mid_7",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 19201,
+        "y": 624.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C2_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19243,
+        "y": 624.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 19350"
+    },
+    {
+      "entity": "C3_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19630,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "C3_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 19697,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C3_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 19831,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C3_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 19965,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C3_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 20099,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C3_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 20233,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C3_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20243,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 20350"
+    },
+    {
+      "entity": "C4_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20950,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 631"
+    },
+    {
+      "entity": "C4_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21017,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21151,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21285,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21419,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21553,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21687,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 21693,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 21800"
+    },
+    {
+      "entity": "C5_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 22060,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 631"
+    },
+    {
+      "entity": "C5_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22127,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C5_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22261,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C5_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22395,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C5_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22529,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C5_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22663,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C5_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 22693,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 22800"
+    },
+    {
+      "entity": "D0_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 22800,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 631"
+    },
+    {
+      "entity": "D0_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22867,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D0_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 23001,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D0_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 23135,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D0_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 23269,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D0_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 23403,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D0_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23493,
+        "y": 612.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 23600"
+    },
+    {
+      "entity": "D1_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23860,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 645"
+    },
+    {
+      "entity": "D1_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 23927,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D1_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 24061,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D1_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 24195,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D1_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 24329,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D1_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 24463,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D1_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24593,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 24700"
+    },
+    {
+      "entity": "D2_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25100,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 670"
+    },
+    {
+      "entity": "D2_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 25167,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D2_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 25301,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D2_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 25435,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D2_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 25569,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D2_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 25703,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D2_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 25837,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D2_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25893,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 26000"
+    },
+    {
+      "entity": "D3_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26360,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "D3_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 26427,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D3_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 26561,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D3_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26693,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 26800"
+    },
+    {
+      "entity": "D4_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27180,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "limestone roof edge, walk line 18.2px above roof top 670"
+    },
+    {
+      "entity": "D4_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 27247,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D4_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 27381,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D4_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 27515,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D4_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 27649,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D4_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27693,
+        "y": 651.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "roof right edge at 27800"
+    },
+    {
+      "entity": "A1_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [
+        "crate_small"
+      ],
+      "anchor": {
+        "x": 1500,
+        "y": 627,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "crate on roof; level rect 48x42 is authority"
+    },
+    {
+      "entity": "A1_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [
+        "duct_low"
+      ],
+      "anchor": {
+        "x": 1830,
+        "y": 627,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "duct on roof; level rect 70x26 is authority"
+    },
+    {
+      "entity": "A2_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [
+        "crate_small"
+      ],
+      "anchor": {
+        "x": 2900,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "crate on roof; level rect 48x40 is authority"
+    },
+    {
+      "entity": "A2_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [
+        "duct_low"
+      ],
+      "anchor": {
+        "x": 3200,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "duct on roof; level rect 70x26 is authority"
+    },
+    {
+      "entity": "A4_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [
+        "crate_small"
+      ],
+      "anchor": {
+        "x": 5400,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "crate on roof; level rect 48x42 is authority"
+    },
+    {
+      "entity": "A4_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [
+        "duct_low"
+      ],
+      "anchor": {
+        "x": 5700,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "duct on roof; level rect 70x26 is authority"
+    },
+    {
+      "entity": "A5_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [
+        "crate_small"
+      ],
+      "anchor": {
+        "x": 6500,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "crate on roof; level rect 48x42 is authority"
+    },
+    {
+      "entity": "A5_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [
+        "duct_low"
+      ],
+      "anchor": {
+        "x": 6800,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "duct on roof; level rect 70x26 is authority"
+    },
+    {
+      "entity": "B0_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [
+        "crate_small"
+      ],
+      "anchor": {
+        "x": 7300,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "crate on roof; level rect 50x44 is authority"
+    },
+    {
+      "entity": "B0_crate_2a",
+      "sprite": "crate_small",
+      "alt_sprites": [
+        "crate_small"
+      ],
+      "anchor": {
+        "x": 7600,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "crate on roof; level rect 50x44 is authority"
+    },
+    {
+      "entity": "B0_crate_2b",
+      "sprite": "crate_small",
+      "alt_sprites": [
+        "crate_small"
+      ],
+      "anchor": {
+        "x": 7600,
+        "y": 611,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "crate on roof; level rect 50x44 is authority"
+    },
+    {
+      "entity": "B0_ac_1",
+      "sprite": "ac_unit",
+      "alt_sprites": [
+        "ac_unit"
+      ],
+      "anchor": {
+        "x": 7900,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "ac_unit on roof; level rect 60x50 is authority"
+    },
+    {
+      "entity": "B2_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [
+        "crate_small"
+      ],
+      "anchor": {
+        "x": 9700,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "crate on roof; level rect 48x40 is authority"
+    },
+    {
+      "entity": "B2_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [
+        "duct_low"
+      ],
+      "anchor": {
+        "x": 9950,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "duct on roof; level rect 70x26 is authority"
+    },
+    {
+      "entity": "B3_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [
+        "crate_small"
+      ],
+      "anchor": {
+        "x": 10850,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "crate on roof; level rect 48x40 is authority"
+    },
+    {
+      "entity": "B3_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [
+        "duct_low"
+      ],
+      "anchor": {
+        "x": 11100,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "duct on roof; level rect 70x26 is authority"
+    },
+    {
+      "entity": "B4_ac_1",
+      "sprite": "ac_unit",
+      "alt_sprites": [
+        "ac_unit"
+      ],
+      "anchor": {
+        "x": 11700,
+        "y": 635,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "ac_unit on roof; level rect 60x50 is authority"
+    },
+    {
+      "entity": "B4_ac_2",
+      "sprite": "ac_unit",
+      "alt_sprites": [
+        "ac_unit"
+      ],
+      "anchor": {
+        "x": 11950,
+        "y": 635,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "ac_unit on roof; level rect 60x50 is authority"
+    },
+    {
+      "entity": "B6_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [
+        "crate_small"
+      ],
+      "anchor": {
+        "x": 14000,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "crate on roof; level rect 48x40 is authority"
+    },
+    {
+      "entity": "B6_crate_2",
+      "sprite": "crate_small",
+      "alt_sprites": [
+        "crate_small"
+      ],
+      "anchor": {
+        "x": 14250,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "crate on roof; level rect 48x40 is authority"
+    },
+    {
+      "entity": "B7_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [
+        "crate_small"
+      ],
+      "anchor": {
+        "x": 15200,
+        "y": 627,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "crate on roof; level rect 48x40 is authority"
+    },
+    {
+      "entity": "B7_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [
+        "duct_low"
+      ],
+      "anchor": {
+        "x": 15500,
+        "y": 627,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "duct on roof; level rect 70x26 is authority"
+    },
+    {
+      "entity": "C3_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [
+        "crate_small"
+      ],
+      "anchor": {
+        "x": 19800,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "crate on roof; level rect 48x40 is authority"
+    },
+    {
+      "entity": "C3_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [
+        "duct_low"
+      ],
+      "anchor": {
+        "x": 20260,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "duct on roof; level rect 70x26 is authority"
+    },
+    {
+      "entity": "C4_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [
+        "crate_small"
+      ],
+      "anchor": {
+        "x": 21200,
+        "y": 631,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "crate on roof; level rect 48x40 is authority"
+    },
+    {
+      "entity": "C4_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [
+        "duct_low"
+      ],
+      "anchor": {
+        "x": 21500,
+        "y": 631,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "duct on roof; level rect 70x26 is authority"
+    },
+    {
+      "entity": "C5_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [
+        "crate_small"
+      ],
+      "anchor": {
+        "x": 22300,
+        "y": 631,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "crate on roof; level rect 48x40 is authority"
+    },
+    {
+      "entity": "C5_ac_1",
+      "sprite": "ac_unit",
+      "alt_sprites": [
+        "ac_unit"
+      ],
+      "anchor": {
+        "x": 22580,
+        "y": 631,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "ac_unit on roof; level rect 60x50 is authority"
+    },
+    {
+      "entity": "D0_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [
+        "crate_small"
+      ],
+      "anchor": {
+        "x": 23100,
+        "y": 631,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "crate on roof; level rect 48x40 is authority"
+    },
+    {
+      "entity": "D0_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [
+        "duct_low"
+      ],
+      "anchor": {
+        "x": 23350,
+        "y": 631,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "duct on roof; level rect 70x26 is authority"
+    },
+    {
+      "entity": "D2_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [
+        "crate_small"
+      ],
+      "anchor": {
+        "x": 25400,
+        "y": 670,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "crate on roof; level rect 48x40 is authority"
+    },
+    {
+      "entity": "D2_ac_1",
+      "sprite": "ac_unit",
+      "alt_sprites": [
+        "ac_unit"
+      ],
+      "anchor": {
+        "x": 25700,
+        "y": 670,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "ac_unit on roof; level rect 60x50 is authority"
+    },
+    {
+      "entity": "D4_engineer_desk",
+      "sprite": "delivery_desk",
+      "alt_sprites": [
+        "delivery_desk"
+      ],
+      "anchor": {
+        "x": 27480,
+        "y": 670,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "desk on roof; level rect 120x70 is authority"
+    },
+    {
+      "entity": "D4_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [
+        "crate_small"
+      ],
+      "anchor": {
+        "x": 27240,
+        "y": 670,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "crate on roof; level rect 48x40 is authority"
+    },
+    {
+      "entity": "A4_food_truck_1",
+      "sprite": "food_truck_bounce",
+      "alt_sprites": [
+        "awning_bounce"
+      ],
+      "anchor": {
+        "x": 4595,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        5.6,
+        15.4,
+        123.2,
+        23.8
+      ],
+      "animation": {
+        "type": "squash_on_bounce",
+        "frames": [
+          "food_truck_bounce",
+          "food_truck_squash"
+        ],
+        "note": "Yoda ruling 4: visible spring -- truck roof compresses on every bounce"
+      },
+      "note": "PENDING DOOKU ART: food truck parked at takeoff edge; its roof is the bounce pad. Greybox fallback sprite awning_bounce keeps the level loadable today."
+    },
+    {
+      "entity": "B1_truck_approach",
+      "sprite": "food_truck_bounce",
+      "alt_sprites": [
+        "awning_bounce"
+      ],
+      "anchor": {
+        "x": 8635,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        5.6,
+        15.4,
+        123.2,
+        23.8
+      ],
+      "animation": {
+        "type": "squash_on_bounce",
+        "frames": [
+          "food_truck_bounce",
+          "food_truck_squash"
+        ],
+        "note": "Yoda ruling 4: visible spring -- truck roof compresses on every bounce"
+      },
+      "note": "PENDING DOOKU ART: food truck parked at takeoff edge; its roof is the bounce pad. Greybox fallback sprite awning_bounce keeps the level loadable today."
+    },
+    {
+      "entity": "B5_mega_truck",
+      "sprite": "mega_food_truck_bounce",
+      "alt_sprites": [
+        "awning_bounce_squash"
+      ],
+      "anchor": {
+        "x": 13335,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        5.6,
+        15.4,
+        123.2,
+        23.8
+      ],
+      "animation": {
+        "type": "squash_on_bounce",
+        "frames": [
+          "mega_food_truck_bounce",
+          "mega_food_truck_squash"
+        ],
+        "note": "Yoda ruling 4: visible spring -- truck roof compresses on every bounce"
+      },
+      "note": "PENDING DOOKU ART: food truck parked at takeoff edge; its roof is the bounce pad. Greybox fallback sprite awning_bounce keeps the level loadable today."
+    },
+    {
+      "entity": "C2_mega_truck",
+      "sprite": "mega_food_truck_bounce",
+      "alt_sprites": [
+        "awning_bounce_squash"
+      ],
+      "anchor": {
+        "x": 17885,
+        "y": 619,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        5.6,
+        15.4,
+        123.2,
+        23.8
+      ],
+      "animation": {
+        "type": "squash_on_bounce",
+        "frames": [
+          "mega_food_truck_bounce",
+          "mega_food_truck_squash"
+        ],
+        "note": "Yoda ruling 4: visible spring -- truck roof compresses on every bounce"
+      },
+      "note": "PENDING DOOKU ART: food truck parked at takeoff edge; its roof is the bounce pad. Greybox fallback sprite awning_bounce keeps the level loadable today."
+    },
+    {
+      "entity": "D1_mega_truck",
+      "sprite": "mega_food_truck_bounce",
+      "alt_sprites": [
+        "awning_bounce_squash"
+      ],
+      "anchor": {
+        "x": 24635,
+        "y": 645,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        5.6,
+        15.4,
+        123.2,
+        23.8
+      ],
+      "animation": {
+        "type": "squash_on_bounce",
+        "frames": [
+          "mega_food_truck_bounce",
+          "mega_food_truck_squash"
+        ],
+        "note": "Yoda ruling 4: visible spring -- truck roof compresses on every bounce"
+      },
+      "note": "PENDING DOOKU ART: food truck parked at takeoff edge; its roof is the bounce pad. Greybox fallback sprite awning_bounce keeps the level loadable today."
+    },
+    {
+      "entity": "D3_mega_truck_final",
+      "sprite": "mega_food_truck_bounce",
+      "alt_sprites": [
+        "awning_bounce_squash"
+      ],
+      "anchor": {
+        "x": 26735,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        5.6,
+        15.4,
+        123.2,
+        23.8
+      ],
+      "animation": {
+        "type": "squash_on_bounce",
+        "frames": [
+          "mega_food_truck_bounce",
+          "mega_food_truck_squash"
+        ],
+        "note": "Yoda ruling 4: visible spring -- truck roof compresses on every bounce"
+      },
+      "note": "PENDING DOOKU ART: food truck parked at takeoff edge; its roof is the bounce pad. Greybox fallback sprite awning_bounce keeps the level loadable today."
+    },
+    {
+      "entity": "A1_practice_ledge",
+      "sprite": "oak_branch_ledge",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 980,
+        "y": 655,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ],
+      "note": "practice catch net: full-width branch under the practice gap"
+    },
+    {
+      "entity": "A2_gap3_catch_ledge",
+      "sprite": "oak_branch_ledge",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 3520,
+        "y": 683,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ],
+      "note": "first-15s catch net: full-width branch under the gap"
+    },
+    {
+      "entity": "A3_gap4_catch_ledge",
+      "sprite": "oak_branch_ledge",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 4660,
+        "y": 683,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ],
+      "note": "first-15s catch net: full-width branch under the gap"
+    },
+    {
+      "entity": "B1_branch_low",
+      "sprite": "oak_branch_ledge",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 8720,
+        "y": 565,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ],
+      "note": "live oak branch mid-gap catch"
+    },
+    {
+      "entity": "B1_branch_high",
+      "sprite": "oak_branch_ledge",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 8720,
+        "y": 485,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ],
+      "note": "live oak branch mid-gap catch"
+    },
+    {
+      "entity": "B2_hanging_branch",
+      "sprite": "oak_branch_ledge",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 10380,
+        "y": 595,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ],
+      "note": "live oak branch mid-gap catch"
+    },
+    {
+      "entity": "D2_hanging_branch",
+      "sprite": "oak_branch_ledge",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 26300,
+        "y": 603,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ],
+      "note": "live oak branch mid-gap catch"
+    },
+    {
+      "entity": "B2_oak_swing_cable_1",
+      "sprite": "crane_cable",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12400,
+        "y": 320.0,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical cable tile (PENDING DOOKU ART: oak vine cable skin)"
+    },
+    {
+      "entity": "B2_oak_swing_cable_2",
+      "sprite": "crane_cable",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12400,
+        "y": 364.8,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical cable tile (PENDING DOOKU ART: oak vine cable skin)"
+    },
+    {
+      "entity": "B2_oak_swing_cable_3",
+      "sprite": "crane_cable",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12400,
+        "y": 409.6,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical cable tile (PENDING DOOKU ART: oak vine cable skin)"
+    },
+    {
+      "entity": "B2_oak_swing_cable_4",
+      "sprite": "crane_cable",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12400,
+        "y": 454.4,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical cable tile (PENDING DOOKU ART: oak vine cable skin)"
+    },
+    {
+      "entity": "B2_oak_swing_hook",
+      "sprite": "crane_hook",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12400,
+        "y": 405.4,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "grab bowl lands on JSON attach_point (12400,495); release hint x=12900"
+    },
+    {
+      "entity": "C1_oak_swing_cable_1",
+      "sprite": "crane_cable",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16750,
+        "y": 315.0,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical cable tile (PENDING DOOKU ART: oak vine cable skin)"
+    },
+    {
+      "entity": "C1_oak_swing_cable_2",
+      "sprite": "crane_cable",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16750,
+        "y": 359.8,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical cable tile (PENDING DOOKU ART: oak vine cable skin)"
+    },
+    {
+      "entity": "C1_oak_swing_cable_3",
+      "sprite": "crane_cable",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16750,
+        "y": 404.6,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical cable tile (PENDING DOOKU ART: oak vine cable skin)"
+    },
+    {
+      "entity": "C1_oak_swing_cable_4",
+      "sprite": "crane_cable",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16750,
+        "y": 449.4,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical cable tile (PENDING DOOKU ART: oak vine cable skin)"
+    },
+    {
+      "entity": "C1_oak_swing_hook",
+      "sprite": "crane_hook",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16750,
+        "y": 395.4,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "grab bowl lands on JSON attach_point (16750,485); release hint x=17280"
+    },
+    {
+      "entity": "C2_fast_drop_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17870,
+        "y": 573.2,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "skylight lip; red hazard zone and target landing stay engine-drawn from JSON"
+    },
+    {
+      "entity": "C2_fast_drop_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17803,
+        "y": 573.2,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "skylight lip"
+    },
+    {
+      "entity": "C2_fast_drop_marker",
+      "sprite": "duct_elbow",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17882.0,
+        "y": 564,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "fast-drop skylight marker"
+    },
+    {
+      "entity": "C3_pergola_platform",
+      "sprite": "scaffold_platform",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20425.0,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PENDING DOOKU ART: moving vine pergola slat (mechanic = SF moving scaffold); motion span and period stay JSON"
+    },
+    {
+      "entity": "C3_pergola_frame_left",
+      "sprite": "scaffold_frame",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20400,
+        "y": 595,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "pergola post, left travel end"
+    },
+    {
+      "entity": "BAT1",
+      "sprite": "bat_swarm_gate",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17450,
+        "y": 495,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "TIMED GATE period 4.2s open 2.0s phase 0.0s; swarm fills the frame while closed, thins to sparse while open. Greybox fallback: engine-drawn translucent swarm rect from JSON geometry."
+    },
+    {
+      "entity": "BAT1_telegraph",
+      "sprite": "bat_swarm_telegraph",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17430,
+        "y": 465,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "density telegraph glow above the gate (PENDING DOOKU ART)"
+    },
+    {
+      "entity": "BAT2",
+      "sprite": "bat_swarm_gate",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18850,
+        "y": 520,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "TIMED GATE period 4.8s open 1.8s phase 1.3s; swarm fills the frame while closed, thins to sparse while open. Greybox fallback: engine-drawn translucent swarm rect from JSON geometry."
+    },
+    {
+      "entity": "BAT2_telegraph",
+      "sprite": "bat_swarm_telegraph",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18830,
+        "y": 490,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "density telegraph glow above the gate (PENDING DOOKU ART)"
+    },
+    {
+      "entity": "BAT3",
+      "sprite": "bat_swarm_gate",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20050,
+        "y": 530,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "TIMED GATE period 5.4s open 2.2s phase 2.6s; swarm fills the frame while closed, thins to sparse while open. Greybox fallback: engine-drawn translucent swarm rect from JSON geometry."
+    },
+    {
+      "entity": "BAT3_telegraph",
+      "sprite": "bat_swarm_telegraph",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20030,
+        "y": 500,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "density telegraph glow above the gate (PENDING DOOKU ART)"
+    },
+    {
+      "entity": "P01",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 1095,
+        "y": 450,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "practice gap arc from takeoff edge (Yoda ruling 3)"
+    },
+    {
+      "entity": "P02",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 2330,
+        "y": 452,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "plain tap arc from deadly-gap takeoff edge (Yoda ruling 3)"
+    },
+    {
+      "entity": "P03",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 3590,
+        "y": 480,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "entity": "P04",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 4800,
+        "y": 380,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "food truck bounce arc from takeoff"
+    },
+    {
+      "entity": "P05",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 6030,
+        "y": 480,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "entity": "R01",
+      "sprite": "risky_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 8900,
+        "y": 380,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "tower top, fast food truck line"
+    },
+    {
+      "entity": "P10",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 12530,
+        "y": 390,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "swing arc, oak hook"
+    },
+    {
+      "entity": "R03",
+      "sprite": "risky_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 12400,
+        "y": 350,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "swing apex, oak hook"
+    },
+    {
+      "entity": "P06",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 8195,
+        "y": 480,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "entity": "P07",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 9435,
+        "y": 480,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "entity": "P08",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 10280,
+        "y": 560,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "branch catch arc from takeoff edge"
+    },
+    {
+      "entity": "P09",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 11435,
+        "y": 480,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "entity": "P11",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 13550,
+        "y": 400,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "mega truck bounce arc from takeoff"
+    },
+    {
+      "entity": "P12",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 14730,
+        "y": 452,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "entity": "P13",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 16740,
+        "y": 400,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "swing arc, oak hook"
+    },
+    {
+      "entity": "R02",
+      "sprite": "risky_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 16750,
+        "y": 340,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "swing apex, oak hook"
+    },
+    {
+      "entity": "P14",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 18140,
+        "y": 380,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "mega truck bounce arc from takeoff"
+    },
+    {
+      "entity": "P15",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 19500,
+        "y": 590,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "fast-drop gap arc"
+    },
+    {
+      "entity": "P16",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 20650,
+        "y": 600,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "pergola path"
+    },
+    {
+      "entity": "P17",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 21930,
+        "y": 456,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "entity": "P18",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 23730,
+        "y": 456,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "entity": "P19",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 24900,
+        "y": 400,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "mega truck bounce arc from takeoff"
+    },
+    {
+      "entity": "P20",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 26180,
+        "y": 570,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "branch catch arc from takeoff edge"
+    },
+    {
+      "entity": "P21",
+      "sprite": "commit_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 26990,
+        "y": 405,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "final bounce arc from takeoff"
+    },
+    {
+      "entity": "delivery_zone",
+      "sprite": "ci_gate",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27520.0,
+        "y": 670,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "delivery zone gate; hand over PR parcel, bug skids behind"
+    },
+    {
+      "entity": "D4_engineer",
+      "sprite": "engineer_npc",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27540,
+        "y": 530,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PENDING DOOKU ART: waiting Cognition engineer (otter is canonical orange Devin otter)"
+    },
+    {
+      "entity": "D4_laptop",
+      "sprite": "laptop_prop",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27495,
+        "y": 600,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "engineer laptop"
+    },
+    {
+      "entity": "D4_ci_glow",
+      "sprite": "ci_glow",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27530,
+        "y": 545,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "fx",
+      "note": "green CI glow"
+    },
+    {
+      "entity": "skyline_far_strip",
+      "sprite": "skyline_far_wide_austin",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "PENDING DookU STRIP: Austin far skyline (Capitol dome, Frost Bank crown, Jenga tower) at parallax 0.18; until the strip exists the engine draws flat skyline silhouettes from the far_skyline decor entries"
+    },
+    {
+      "entity": "skyline_mid_strip",
+      "sprite": "skyline_mid_austin",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 0,
+        "y": 640,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "PENDING DookU STRIP: Austin mid limestone blocks at parallax 0.38"
+    },
+    {
+      "entity": "golden_haze_a",
+      "sprite": "haze_layer_a",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 0,
+        "y": 430,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "fog",
+      "note": "sunset golden haze band at parallax 0.5 (Austin replacement for Karl fog)"
+    },
+    {
+      "entity": "sky_capitol",
+      "sprite": "texas_capitol_dome",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4300,
+        "y": 620,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "PENDING DookU ART: Texas State Capitol dome silhouette; greybox fallback = engine-drawn shape"
+    },
+    {
+      "entity": "sky_frost",
+      "sprite": "frost_bank_tower",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19500,
+        "y": 620,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "PENDING DookU ART: Frost Bank Tower pointed crown silhouette; greybox fallback = engine-drawn shape"
+    },
+    {
+      "entity": "sky_jenga",
+      "sprite": "jenga_tower",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26200,
+        "y": 620,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "PENDING DookU ART: Independent (Jenga) tower silhouette; greybox fallback = engine-drawn shape"
+    },
+    {
+      "entity": "mid_block_00",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": -200,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "mid_block_01",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1261,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "mid_block_02",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2722,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "mid_block_03",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4183,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "mid_block_04",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5644,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "mid_block_05",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7105,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "mid_block_06",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8246,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "mid_block_07",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9707,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "mid_block_08",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 11168,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "mid_block_09",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12629,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "mid_block_10",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14090,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "mid_block_11",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 15231,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "mid_block_12",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16692,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "mid_block_13",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18153,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "mid_block_14",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19614,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "mid_block_15",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 21075,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "mid_block_16",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 22216,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "mid_block_17",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23677,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "mid_block_18",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25138,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "mid_block_19",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26599,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "mid_block_20",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 28060,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline"
+    },
+    {
+      "entity": "golden_haze",
+      "sprite": "haze_layer_a",
+      "alt_sprites": [],
+      "anchor": {
+        "x": -400,
+        "y": 530,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "fog",
+      "note": "sunset golden haze"
+    },
+    {
+      "entity": "oak_A3",
+      "sprite": "live_oak",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4300,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "live oak on A3"
+    },
+    {
+      "entity": "oak_B4",
+      "sprite": "live_oak",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 11800,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "live oak over the swing courtyard"
+    },
+    {
+      "entity": "oak_D1",
+      "sprite": "live_oak",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24000,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "live oak on D1"
+    },
+    {
+      "entity": "solar_A2",
+      "sprite": "solar_panel_array",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3100,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor"
+    },
+    {
+      "entity": "solar_B6",
+      "sprite": "solar_panel_array",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14300,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor"
+    },
+    {
+      "entity": "solar_C5",
+      "sprite": "solar_panel_array",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 22150,
+        "y": 661,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor"
+    },
+    {
+      "entity": "pergola_A4",
+      "sprite": "pergola_vines",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5600,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor"
+    },
+    {
+      "entity": "pergola_D0",
+      "sprite": "pergola_vines",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23200,
+        "y": 671,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor"
+    },
+    {
+      "entity": "stringlights_C1",
+      "sprite": "string_lights",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17100,
+        "y": 545,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor"
+    },
+    {
+      "entity": "cactus_A1",
+      "sprite": "cactus_cluster",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1700,
+        "y": 675,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor"
+    },
+    {
+      "entity": "cactus_B2",
+      "sprite": "cactus_cluster",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9850,
+        "y": 675,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor"
+    },
+    {
+      "entity": "cactus_C3",
+      "sprite": "cactus_cluster",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19750,
+        "y": 680,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor"
+    },
+    {
+      "entity": "cactus_D2",
+      "sprite": "cactus_cluster",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25500,
+        "y": 690,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor"
+    },
+    {
+      "entity": "truck_decor_A1",
+      "sprite": "food_truck",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1950,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "taco truck parked on A1"
+    },
+    {
+      "entity": "truck_decor_B7",
+      "sprite": "food_truck",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 15350,
+        "y": 647,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "bbq truck parked on B7"
+    },
+    {
+      "entity": "wt_D3",
+      "sprite": "water_tower",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26500,
+        "y": 670,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor"
+    },
+    {
+      "entity": "bats_sky_1",
+      "sprite": "bat_swarm_ambient",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9000,
+        "y": 240,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "dusk bat flock"
+    },
+    {
+      "entity": "bats_sky_2",
+      "sprite": "bat_swarm_ambient",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 21000,
+        "y": 220,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "dusk bat flock over Bat Alley"
+    },
+    {
+      "entity": "bb_taco",
+      "sprite": "billboard_taco_bout_it",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5560,
+        "y": 540,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "Taco 'Bout It Catering"
+    },
+    {
+      "entity": "bb_weird",
+      "sprite": "billboard_keep_it_weird",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12450,
+        "y": 505,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "Keep It Weird Bakery"
+    },
+    {
+      "entity": "bb_barton",
+      "sprite": "billboard_barton_springs",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24900,
+        "y": 515,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "Barton Springs Plumbing"
+    },
+    {
+      "entity": "ant_A5",
+      "sprite": "antenna_mast",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 6900,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor"
+    },
+    {
+      "entity": "ant_D4",
+      "sprite": "antenna_mast",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27680,
+        "y": 670,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor"
+    },
+    {
+      "entity": "start_banner",
+      "sprite": "start_banner",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 40,
+        "y": 627,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "START"
+    }
+  ],
+  "decals": {
+    "chevron_stripes": [
+      {
+        "id": "chevron_980",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 888,
+        "y": 603,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_2240",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 2148,
+        "y": 603,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_3520",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 3428,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_4660",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 4568,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_5920",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 5828,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_8060",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 7968,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_9300",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 9208,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_10100",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 10008,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_11300",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 11208,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_12200",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 12108,
+        "y": 611,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_13400",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 13308,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_14600",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 14508,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_16500",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 16408,
+        "y": 603,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_17950",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 17858,
+        "y": 595,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_19350",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 19258,
+        "y": 619,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_20350",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 20258,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_21800",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 21708,
+        "y": 607,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_23600",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 23508,
+        "y": 607,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_24700",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 24608,
+        "y": 621,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_26000",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 25908,
+        "y": 646,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      },
+      {
+        "id": "chevron_26800",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 26708,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 3: painted chevron stripe on the takeoff roof just before the edge, pointing into the gap; every takeoff edge in the course has one"
+      }
+    ],
+    "up_arrows": [
+      {
+        "id": "uparrow_A4_food_truck_1",
+        "shape": "up_arrow",
+        "x": 4610,
+        "y": 599,
+        "w": 60,
+        "h": 40,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 4: up arrow over every food truck bounce pad"
+      },
+      {
+        "id": "uparrow_B1_truck_approach",
+        "shape": "up_arrow",
+        "x": 8650,
+        "y": 599,
+        "w": 60,
+        "h": 40,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 4: up arrow over every food truck bounce pad"
+      },
+      {
+        "id": "uparrow_B5_mega_truck",
+        "shape": "up_arrow",
+        "x": 13350,
+        "y": 599,
+        "w": 60,
+        "h": 40,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 4: up arrow over every food truck bounce pad"
+      },
+      {
+        "id": "uparrow_C2_mega_truck",
+        "shape": "up_arrow",
+        "x": 17900,
+        "y": 563,
+        "w": 60,
+        "h": 40,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 4: up arrow over every food truck bounce pad"
+      },
+      {
+        "id": "uparrow_D1_mega_truck",
+        "shape": "up_arrow",
+        "x": 24650,
+        "y": 589,
+        "w": 60,
+        "h": 40,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 4: up arrow over every food truck bounce pad"
+      },
+      {
+        "id": "uparrow_D3_mega_truck_final",
+        "shape": "up_arrow",
+        "x": 26750,
+        "y": 599,
+        "w": 60,
+        "h": 40,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "Yoda ruling 4: up arrow over every food truck bounce pad"
+      }
+    ]
+  },
+  "reconciliation_notes": [
+    "Austin signature art PENDING DOOKU: food_truck_bounce / mega_food_truck_bounce (truck roofs), bat_swarm_gate + telegraph, oak_branch_ledge, live_oak, solar_panel_array, pergola_vines, string_lights, cactus_cluster, bat_swarm_ambient, parallax strips (skyline_far_wide_austin, skyline_mid_austin, haze_layer_a). Until they ship, engine-known greybox sprites (awning_bounce, ledge_hang, scaffold_*, crane_cable/hook) keep the level loadable.",
+    "Bat swarm gate is a NEW MECHANIC (timed path blocker): needs Obi-Wan code for swarm visual + open/closed timing; JSON carries geometry and timing (period_s, open_s, closed_s, phase_s).",
+    "Food truck bounce pads reuse the awning bounce powers (standard -1300, mega -1350); only the skin is new, so Obi-Wan's bounce code is unchanged.",
+    "Roof tiles reuse the SF roof_mid/roof_cap sprites tinted to limestone by the bindings consumer; Austin limestone skin variant PENDING DOOKU."
+  ]
+}

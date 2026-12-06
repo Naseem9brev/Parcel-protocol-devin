@@ -1,0 +1,2211 @@
+{
+  "meta": {
+    "name": "austin-rooftop-sprint-v1",
+    "units": "logical_px",
+    "logical_height": 720,
+    "y_axis": "down",
+    "coordinate_note": "x right, y down. Roof rects extend below the view (h reaches y=780). All y values are world pixels after the fixed WORLD_DY offset used at build time.",
+    "gravity_px_s2": 2400,
+    "run_speed_profile": [
+      {
+        "segment": "A",
+        "from_x": 0,
+        "to_x": 7000,
+        "speed_px_s": 350
+      },
+      {
+        "segment": "B",
+        "from_x": 7000,
+        "to_x": 15700,
+        "speed_px_s": 380
+      },
+      {
+        "segment": "C",
+        "from_x": 15700,
+        "to_x": 22800,
+        "speed_px_s": 400
+      },
+      {
+        "segment": "D",
+        "from_x": 22800,
+        "to_x": 27800,
+        "speed_px_s": 415
+      }
+    ],
+    "jump": {
+      "velocity_px_s": -980,
+      "hold_multiplier": 1.08,
+      "coyote_s": 0.1,
+      "buffer_s": 0.12
+    },
+    "bounce_powers": {
+      "standard": -1300,
+      "mega": -1350
+    },
+    "otter_hitbox": {
+      "w": 40,
+      "h": 30,
+      "note": "two character widths ~88px; no gap narrower than 220px (5 widths)"
+    },
+    "segments": [
+      {
+        "id": "A",
+        "name": "Sunset strip warm-up",
+        "x0": 0,
+        "x1": 7000
+      },
+      {
+        "id": "B",
+        "name": "Live oak courtyards",
+        "x0": 7000,
+        "x1": 15700
+      },
+      {
+        "id": "C",
+        "name": "Bat alley",
+        "x0": 15700,
+        "x1": 22800
+      },
+      {
+        "id": "D",
+        "name": "Jenga tower sprint",
+        "x0": 22800,
+        "x1": 27800
+      }
+    ],
+    "estimated_clean_run_s": 72.7,
+    "speed_tuning_note": "Auto-run speed is Obi-Wan's; these values give ~73s clean. Mastery lines (55-65s per design doc) come from cleaner optional routes, not slower obstacles.",
+    "austin_signature": {
+      "food_truck_bounce": "bounce_pad style food_truck / mega_food_truck: a parked food truck at the takeoff edge; its roof is the bounce pad (same powers as awnings)",
+      "bat_swarm_gate": "NEW MECHANIC (needs Obi-Wan code): timed swarm wall on a roof. Otter passes unharmed only while gate state is open; closed windows are telegraphed by the swarm density. Visual + timing are Obi-Wan's; geometry here is greybox."
+    }
+  },
+  "spawn": {
+    "id": "spawn",
+    "x": 80,
+    "feet_y": 627,
+    "tags": [
+      "A"
+    ]
+  },
+  "finish_marker": {
+    "id": "finish_runoff",
+    "x": 27680,
+    "y": 670,
+    "tags": [
+      "D"
+    ]
+  },
+  "delivery_zone": {
+    "id": "delivery_zone",
+    "type": "delivery_zone",
+    "x": 27400,
+    "y": 585,
+    "w": 300,
+    "h": 85,
+    "tags": [
+      "D",
+      "finish"
+    ],
+    "note": "hand over PR parcel at the food truck rally; bug skids behind"
+  },
+  "camera": {
+    "logical_height": 720,
+    "player_screen_fraction_x": 0.32,
+    "bottom_margin_px": 50,
+    "lead_rule": "lookahead_px = max(view_width * (1 - 0.32), ceil(1.5 * current_speed_px_s) + 80)",
+    "min_view_width_px": 1000,
+    "portrait_rule": "if viewport aspect < 1.6, zoom out uniformly until view_width >= 1000 so the 1.5 s lookahead survives on phones",
+    "vertical_rule": "all interactables sit inside y 300..700 world px, inside any framed view of the course band",
+    "parallax_layers": {
+      "sky": 0.05,
+      "far_skyline": 0.18,
+      "mid_skyline": 0.38,
+      "fog": 0.5,
+      "roof_decor": 0.8,
+      "foreground": 1.15
+    }
+  },
+  "platforms": [
+    {
+      "id": "A0",
+      "type": "roof",
+      "x": -400,
+      "y": 627,
+      "w": 1380,
+      "h": 153.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A1",
+      "type": "roof",
+      "x": 1210,
+      "y": 627,
+      "w": 1030,
+      "h": 153.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A2",
+      "type": "roof",
+      "x": 2420,
+      "y": 655,
+      "w": 1100,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A3",
+      "type": "roof",
+      "x": 3660,
+      "y": 655,
+      "w": 1000,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A4",
+      "type": "roof",
+      "x": 4980,
+      "y": 655,
+      "w": 940,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A5",
+      "type": "roof",
+      "x": 6140,
+      "y": 655,
+      "w": 860,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A1_crate_1",
+      "type": "crate",
+      "x": 1500,
+      "y": 585,
+      "w": 48,
+      "h": 42,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A1_duct_1",
+      "type": "duct",
+      "x": 1830,
+      "y": 601,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A2_crate_1",
+      "type": "crate",
+      "x": 2900,
+      "y": 615,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A2_duct_1",
+      "type": "duct",
+      "x": 3200,
+      "y": 629,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A4_crate_1",
+      "type": "crate",
+      "x": 5400,
+      "y": 613,
+      "w": 48,
+      "h": 42,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A4_duct_1",
+      "type": "duct",
+      "x": 5700,
+      "y": 629,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A5_crate_1",
+      "type": "crate",
+      "x": 6500,
+      "y": 613,
+      "w": 48,
+      "h": 42,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A5_duct_1",
+      "type": "duct",
+      "x": 6800,
+      "y": 629,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "B0",
+      "type": "roof",
+      "x": 7000,
+      "y": 655,
+      "w": 1060,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B1",
+      "type": "roof",
+      "x": 8330,
+      "y": 655,
+      "w": 970,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B2",
+      "type": "roof",
+      "x": 9570,
+      "y": 655,
+      "w": 530,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B3",
+      "type": "roof",
+      "x": 10460,
+      "y": 655,
+      "w": 840,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B4",
+      "type": "roof",
+      "x": 11570,
+      "y": 635,
+      "w": 630,
+      "h": 145.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B5",
+      "type": "roof",
+      "x": 12650,
+      "y": 655,
+      "w": 750,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B6",
+      "type": "roof",
+      "x": 13760,
+      "y": 655,
+      "w": 840,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B7",
+      "type": "roof",
+      "x": 14860,
+      "y": 627,
+      "w": 840,
+      "h": 153.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B0_crate_1",
+      "type": "crate",
+      "x": 7300,
+      "y": 611,
+      "w": 50,
+      "h": 44,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B0_crate_2a",
+      "type": "crate",
+      "x": 7600,
+      "y": 611,
+      "w": 50,
+      "h": 44,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B0_crate_2b",
+      "type": "crate",
+      "x": 7600,
+      "y": 567,
+      "w": 50,
+      "h": 44,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B",
+        "stacked"
+      ]
+    },
+    {
+      "id": "B0_ac_1",
+      "type": "ac_unit",
+      "x": 7900,
+      "y": 605,
+      "w": 60,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B1_water_tower",
+      "type": "water_tower",
+      "x": 8780,
+      "y": 425,
+      "w": 260,
+      "h": 230,
+      "tags": [
+        "solid",
+        "tower",
+        "B"
+      ]
+    },
+    {
+      "id": "B2_crate_1",
+      "type": "crate",
+      "x": 9700,
+      "y": 615,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B2_duct_1",
+      "type": "duct",
+      "x": 9950,
+      "y": 629,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B3_crate_1",
+      "type": "crate",
+      "x": 10850,
+      "y": 615,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B3_duct_1",
+      "type": "duct",
+      "x": 11100,
+      "y": 629,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B4_ac_1",
+      "type": "ac_unit",
+      "x": 11700,
+      "y": 585,
+      "w": 60,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B4_ac_2",
+      "type": "ac_unit",
+      "x": 11950,
+      "y": 585,
+      "w": 60,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B6_crate_1",
+      "type": "crate",
+      "x": 14000,
+      "y": 615,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B6_crate_2",
+      "type": "crate",
+      "x": 14250,
+      "y": 615,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B7_crate_1",
+      "type": "crate",
+      "x": 15200,
+      "y": 587,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B7_duct_1",
+      "type": "duct",
+      "x": 15500,
+      "y": 601,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "C0",
+      "type": "roof",
+      "x": 15700,
+      "y": 627,
+      "w": 800,
+      "h": 153.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C1",
+      "type": "roof",
+      "x": 17000,
+      "y": 619,
+      "w": 950,
+      "h": 161.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C2",
+      "type": "roof",
+      "x": 18330,
+      "y": 643,
+      "w": 1020,
+      "h": 137.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C3",
+      "type": "roof",
+      "x": 19630,
+      "y": 655,
+      "w": 720,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C4",
+      "type": "roof",
+      "x": 20950,
+      "y": 631,
+      "w": 850,
+      "h": 149.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C5",
+      "type": "roof",
+      "x": 22060,
+      "y": 631,
+      "w": 740,
+      "h": 149.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C3_crate_1",
+      "type": "crate",
+      "x": 19800,
+      "y": 615,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C3_duct_1",
+      "type": "duct",
+      "x": 20260,
+      "y": 629,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C4_crate_1",
+      "type": "crate",
+      "x": 21200,
+      "y": 591,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C4_duct_1",
+      "type": "duct",
+      "x": 21500,
+      "y": 605,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C5_crate_1",
+      "type": "crate",
+      "x": 22300,
+      "y": 591,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C5_ac_1",
+      "type": "ac_unit",
+      "x": 22580,
+      "y": 581,
+      "w": 60,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "D0",
+      "type": "roof",
+      "x": 22800,
+      "y": 631,
+      "w": 800,
+      "h": 149.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D1",
+      "type": "roof",
+      "x": 23860,
+      "y": 645,
+      "w": 840,
+      "h": 135.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D2",
+      "type": "roof",
+      "x": 25100,
+      "y": 670,
+      "w": 900,
+      "h": 110.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D3",
+      "type": "roof",
+      "x": 26360,
+      "y": 655,
+      "w": 440,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D4",
+      "type": "roof",
+      "x": 27180,
+      "y": 670,
+      "w": 620,
+      "h": 110.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D0_crate_1",
+      "type": "crate",
+      "x": 23100,
+      "y": 591,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D0_duct_1",
+      "type": "duct",
+      "x": 23350,
+      "y": 605,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D2_crate_1",
+      "type": "crate",
+      "x": 25400,
+      "y": 630,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D2_ac_1",
+      "type": "ac_unit",
+      "x": 25700,
+      "y": 620,
+      "w": 60,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D4_engineer_desk",
+      "type": "desk",
+      "x": 27480,
+      "y": 600,
+      "w": 120,
+      "h": 70,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D",
+        "delivery"
+      ]
+    },
+    {
+      "id": "D4_crate_1",
+      "type": "crate",
+      "x": 27240,
+      "y": 630,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    }
+  ],
+  "bounce_pads": [
+    {
+      "id": "A4_food_truck_1",
+      "type": "bounce_pad",
+      "style": "food_truck",
+      "x": 4620,
+      "y": 645,
+      "w": 40,
+      "h": 10,
+      "power_px_s": -1300,
+      "tags": [
+        "interactable",
+        "A"
+      ]
+    },
+    {
+      "id": "B1_truck_approach",
+      "type": "bounce_pad",
+      "style": "food_truck",
+      "x": 8660,
+      "y": 645,
+      "w": 70,
+      "h": 10,
+      "power_px_s": -1300,
+      "tags": [
+        "interactable",
+        "B"
+      ]
+    },
+    {
+      "id": "B5_mega_truck",
+      "type": "bounce_pad",
+      "style": "mega_food_truck",
+      "x": 13360,
+      "y": 645,
+      "w": 40,
+      "h": 10,
+      "power_px_s": -1350,
+      "tags": [
+        "interactable",
+        "B"
+      ]
+    },
+    {
+      "id": "C2_mega_truck",
+      "type": "bounce_pad",
+      "style": "mega_food_truck",
+      "x": 17910,
+      "y": 609,
+      "w": 40,
+      "h": 10,
+      "power_px_s": -1350,
+      "tags": [
+        "interactable",
+        "C"
+      ]
+    },
+    {
+      "id": "D1_mega_truck",
+      "type": "bounce_pad",
+      "style": "mega_food_truck",
+      "x": 24660,
+      "y": 635,
+      "w": 40,
+      "h": 10,
+      "power_px_s": -1350,
+      "tags": [
+        "interactable",
+        "D"
+      ]
+    },
+    {
+      "id": "D3_mega_truck_final",
+      "type": "bounce_pad",
+      "style": "mega_food_truck",
+      "x": 26760,
+      "y": 645,
+      "w": 40,
+      "h": 10,
+      "power_px_s": -1350,
+      "tags": [
+        "interactable",
+        "D"
+      ]
+    }
+  ],
+  "ledges": [
+    {
+      "id": "A1_practice_ledge",
+      "type": "ledge",
+      "x": 980,
+      "y": 655,
+      "w": 230,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "A"
+      ],
+      "note": "practice gap full-width catch ledge: spans the whole gap, a short jump lands on it and costs only Bug distance, never a death (Yoda ruling)"
+    },
+    {
+      "id": "A2_gap3_catch_ledge",
+      "type": "ledge",
+      "x": 3520,
+      "y": 683,
+      "w": 140,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "A"
+      ],
+      "note": "gap3 full-width catch ledge: tap-clearable gap, a miss costs Bug distance only (Yoda first-15s ruling 1)"
+    },
+    {
+      "id": "A3_gap4_catch_ledge",
+      "type": "ledge",
+      "x": 4660,
+      "y": 683,
+      "w": 320,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "A"
+      ],
+      "note": "gap4 full-width catch ledge under the food-truck gap: a missed bounce costs Bug distance only (Yoda first-15s ruling 2)"
+    },
+    {
+      "id": "B1_branch_low",
+      "type": "ledge",
+      "x": 8720,
+      "y": 565,
+      "w": 60,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "B"
+      ],
+      "note": "oak branch, rise 90px from roof"
+    },
+    {
+      "id": "B1_branch_high",
+      "type": "ledge",
+      "x": 8720,
+      "y": 485,
+      "w": 60,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "B"
+      ],
+      "note": "oak branch, rise 80px from low branch"
+    },
+    {
+      "id": "B2_hanging_branch",
+      "type": "ledge",
+      "x": 10380,
+      "y": 595,
+      "w": 50,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "B"
+      ],
+      "note": "mid-gap oak branch catch before B3 wall"
+    },
+    {
+      "id": "D2_hanging_branch",
+      "type": "ledge",
+      "x": 26300,
+      "y": 603,
+      "w": 50,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "D"
+      ],
+      "note": "mid-gap oak branch catch before D3 wall"
+    }
+  ],
+  "swing_hooks": [
+    {
+      "id": "B2_oak_swing",
+      "type": "swing_hook",
+      "anchor": {
+        "x": 12400,
+        "y": 320
+      },
+      "cable_length_px": 175,
+      "attach_point": {
+        "x": 12400,
+        "y": 495
+      },
+      "trigger_radius_px": 85,
+      "release_hint_x": 12900,
+      "tags": [
+        "interactable",
+        "B"
+      ]
+    },
+    {
+      "id": "C1_oak_swing",
+      "type": "swing_hook",
+      "anchor": {
+        "x": 16750,
+        "y": 315
+      },
+      "cable_length_px": 170,
+      "attach_point": {
+        "x": 16750,
+        "y": 485
+      },
+      "trigger_radius_px": 85,
+      "release_hint_x": 17280,
+      "tags": [
+        "interactable",
+        "C"
+      ]
+    }
+  ],
+  "fast_drop_zones": [
+    {
+      "id": "C2_fast_drop",
+      "type": "fast_drop",
+      "x": 17870,
+      "y": 564,
+      "w": 40,
+      "h": 55,
+      "target_landing": {
+        "x": 18260,
+        "y": 598,
+        "w": 120,
+        "h": 45
+      },
+      "tags": [
+        "interactable",
+        "C"
+      ]
+    }
+  ],
+  "moving_platforms": [
+    {
+      "id": "C3_pergola",
+      "type": "moving_scaffold",
+      "y": 655,
+      "w": 200,
+      "h": 16,
+      "motion": {
+        "axis": "x",
+        "from_x": 20400,
+        "to_x": 20800,
+        "period_s": 3.4,
+        "phase": 0.0
+      },
+      "tags": [
+        "solid",
+        "moving",
+        "C"
+      ],
+      "note": "moving vine pergola: same motion mechanic as the SF moving scaffold, Austin skin"
+    }
+  ],
+  "bat_swarm_gates": [
+    {
+      "id": "BAT1",
+      "type": "bat_swarm_gate",
+      "x": 17450,
+      "y": 495,
+      "w": 120,
+      "h": 124,
+      "period_s": 4.2,
+      "open_s": 2.0,
+      "closed_s": 2.2,
+      "phase_s": 0.0,
+      "telegraph": "swarm density: sparse=open, dense=closed",
+      "pass_rule": "otter crosses unharmed only while state=open",
+      "tags": [
+        "interactable",
+        "timed",
+        "C"
+      ]
+    },
+    {
+      "id": "BAT2",
+      "type": "bat_swarm_gate",
+      "x": 18850,
+      "y": 520,
+      "w": 120,
+      "h": 123,
+      "period_s": 4.8,
+      "open_s": 1.8,
+      "closed_s": 3.0,
+      "phase_s": 1.3,
+      "telegraph": "swarm density: sparse=open, dense=closed",
+      "pass_rule": "otter crosses unharmed only while state=open",
+      "tags": [
+        "interactable",
+        "timed",
+        "C"
+      ]
+    },
+    {
+      "id": "BAT3",
+      "type": "bat_swarm_gate",
+      "x": 20050,
+      "y": 530,
+      "w": 120,
+      "h": 125,
+      "period_s": 5.4,
+      "open_s": 2.2,
+      "closed_s": 3.2,
+      "phase_s": 2.6,
+      "telegraph": "swarm density: sparse=open, dense=closed",
+      "pass_rule": "otter crosses unharmed only while state=open",
+      "tags": [
+        "interactable",
+        "timed",
+        "C"
+      ]
+    }
+  ],
+  "pickups": [
+    {
+      "id": "P01",
+      "type": "commit",
+      "x": 1095,
+      "y": 450,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "practice gap arc from takeoff edge (Yoda ruling 3)"
+    },
+    {
+      "id": "P02",
+      "type": "commit",
+      "x": 2330,
+      "y": 452,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "plain tap arc from deadly-gap takeoff edge (Yoda ruling 3)"
+    },
+    {
+      "id": "P03",
+      "type": "commit",
+      "x": 3590,
+      "y": 480,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "id": "P04",
+      "type": "commit",
+      "x": 4800,
+      "y": 380,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "food truck bounce arc from takeoff"
+    },
+    {
+      "id": "P05",
+      "type": "commit",
+      "x": 6030,
+      "y": 480,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "id": "R01",
+      "type": "risky",
+      "x": 8900,
+      "y": 380,
+      "value": 250,
+      "tags": [
+        "B"
+      ],
+      "note": "tower top, fast food truck line"
+    },
+    {
+      "id": "P10",
+      "type": "commit",
+      "x": 12530,
+      "y": 390,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "swing arc, oak hook"
+    },
+    {
+      "id": "R03",
+      "type": "risky",
+      "x": 12400,
+      "y": 350,
+      "value": 250,
+      "tags": [
+        "B"
+      ],
+      "note": "swing apex, oak hook"
+    },
+    {
+      "id": "P06",
+      "type": "commit",
+      "x": 8195,
+      "y": 480,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "id": "P07",
+      "type": "commit",
+      "x": 9435,
+      "y": 480,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "id": "P08",
+      "type": "commit",
+      "x": 10280,
+      "y": 560,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "branch catch arc from takeoff edge"
+    },
+    {
+      "id": "P09",
+      "type": "commit",
+      "x": 11435,
+      "y": 480,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "id": "P11",
+      "type": "commit",
+      "x": 13550,
+      "y": 400,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "mega truck bounce arc from takeoff"
+    },
+    {
+      "id": "P12",
+      "type": "commit",
+      "x": 14730,
+      "y": 452,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "id": "P13",
+      "type": "commit",
+      "x": 16740,
+      "y": 400,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "swing arc, oak hook"
+    },
+    {
+      "id": "R02",
+      "type": "risky",
+      "x": 16750,
+      "y": 340,
+      "value": 250,
+      "tags": [
+        "C"
+      ],
+      "note": "swing apex, oak hook"
+    },
+    {
+      "id": "P14",
+      "type": "commit",
+      "x": 18140,
+      "y": 380,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "mega truck bounce arc from takeoff"
+    },
+    {
+      "id": "P15",
+      "type": "commit",
+      "x": 19500,
+      "y": 590,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "fast-drop gap arc"
+    },
+    {
+      "id": "P16",
+      "type": "commit",
+      "x": 20650,
+      "y": 600,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "pergola path"
+    },
+    {
+      "id": "P17",
+      "type": "commit",
+      "x": 21930,
+      "y": 456,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "id": "P18",
+      "type": "commit",
+      "x": 23730,
+      "y": 456,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "id": "P19",
+      "type": "commit",
+      "x": 24900,
+      "y": 400,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "mega truck bounce arc from takeoff"
+    },
+    {
+      "id": "P20",
+      "type": "commit",
+      "x": 26180,
+      "y": 570,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "branch catch arc from takeoff edge"
+    },
+    {
+      "id": "P21",
+      "type": "commit",
+      "x": 26990,
+      "y": 405,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "final bounce arc from takeoff"
+    }
+  ],
+  "decor": [
+    {
+      "id": "D4_engineer",
+      "kind": "engineer_npc",
+      "x": 27540,
+      "y": 530,
+      "w": 36,
+      "h": 70,
+      "layer": "actor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "waiting Cognition engineer"
+    },
+    {
+      "id": "D4_laptop",
+      "kind": "laptop_prop",
+      "x": 27495,
+      "y": 574,
+      "w": 44,
+      "h": 26,
+      "layer": "actor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "engineer laptop"
+    },
+    {
+      "id": "D4_ci_glow",
+      "kind": "ci_glow",
+      "x": 27530,
+      "y": 545,
+      "w": 60,
+      "h": 55,
+      "layer": "fx",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "green CI glow"
+    },
+    {
+      "id": "sky_capitol",
+      "kind": "texas_capitol_dome",
+      "x": 4300,
+      "y": 410,
+      "w": 260,
+      "h": 210,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": "Texas State Capitol dome"
+    },
+    {
+      "id": "sky_frost",
+      "kind": "frost_bank_tower",
+      "x": 19500,
+      "y": 360,
+      "w": 110,
+      "h": 260,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": "Frost Bank Tower pointed crown"
+    },
+    {
+      "id": "sky_jenga",
+      "kind": "jenga_tower",
+      "x": 26200,
+      "y": 330,
+      "w": 120,
+      "h": 290,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "Independent (Jenga) tower"
+    },
+    {
+      "id": "mid_block_00",
+      "kind": "skyline_block",
+      "x": -200,
+      "y": 570,
+      "w": 240,
+      "h": 70,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_01",
+      "kind": "skyline_block",
+      "x": 1261,
+      "y": 529,
+      "w": 240,
+      "h": 111,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_02",
+      "kind": "skyline_block",
+      "x": 2722,
+      "y": 488,
+      "w": 240,
+      "h": 152,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_03",
+      "kind": "skyline_block",
+      "x": 4183,
+      "y": 537,
+      "w": 240,
+      "h": 103,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_04",
+      "kind": "skyline_block",
+      "x": 5644,
+      "y": 496,
+      "w": 240,
+      "h": 144,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_05",
+      "kind": "skyline_block",
+      "x": 7105,
+      "y": 545,
+      "w": 240,
+      "h": 95,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_06",
+      "kind": "skyline_block",
+      "x": 8246,
+      "y": 504,
+      "w": 240,
+      "h": 136,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_07",
+      "kind": "skyline_block",
+      "x": 9707,
+      "y": 553,
+      "w": 240,
+      "h": 87,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_08",
+      "kind": "skyline_block",
+      "x": 11168,
+      "y": 512,
+      "w": 240,
+      "h": 128,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_09",
+      "kind": "skyline_block",
+      "x": 12629,
+      "y": 561,
+      "w": 240,
+      "h": 79,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_10",
+      "kind": "skyline_block",
+      "x": 14090,
+      "y": 520,
+      "w": 240,
+      "h": 120,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_11",
+      "kind": "skyline_block",
+      "x": 15231,
+      "y": 569,
+      "w": 240,
+      "h": 71,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_12",
+      "kind": "skyline_block",
+      "x": 16692,
+      "y": 528,
+      "w": 240,
+      "h": 112,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_13",
+      "kind": "skyline_block",
+      "x": 18153,
+      "y": 487,
+      "w": 240,
+      "h": 153,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_14",
+      "kind": "skyline_block",
+      "x": 19614,
+      "y": 536,
+      "w": 240,
+      "h": 104,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_15",
+      "kind": "skyline_block",
+      "x": 21075,
+      "y": 495,
+      "w": 240,
+      "h": 145,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_16",
+      "kind": "skyline_block",
+      "x": 22216,
+      "y": 544,
+      "w": 240,
+      "h": 96,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_17",
+      "kind": "skyline_block",
+      "x": 23677,
+      "y": 503,
+      "w": 240,
+      "h": 137,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_18",
+      "kind": "skyline_block",
+      "x": 25138,
+      "y": 552,
+      "w": 240,
+      "h": 88,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_19",
+      "kind": "skyline_block",
+      "x": 26599,
+      "y": 511,
+      "w": 240,
+      "h": 129,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_20",
+      "kind": "skyline_block",
+      "x": 28060,
+      "y": 560,
+      "w": 240,
+      "h": 80,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "golden_haze",
+      "kind": "haze_layer",
+      "x": -400,
+      "y": 410,
+      "w": 28600,
+      "h": 120,
+      "layer": "fog",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "sunset golden haze"
+    },
+    {
+      "id": "oak_A3",
+      "kind": "live_oak",
+      "x": 4300,
+      "y": 430,
+      "w": 150,
+      "h": 225,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": "live oak on A3"
+    },
+    {
+      "id": "oak_B4",
+      "kind": "live_oak",
+      "x": 11800,
+      "y": 430,
+      "w": 150,
+      "h": 225,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "live oak over the swing courtyard"
+    },
+    {
+      "id": "oak_D1",
+      "kind": "live_oak",
+      "x": 24000,
+      "y": 480,
+      "w": 150,
+      "h": 175,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "live oak on D1"
+    },
+    {
+      "id": "solar_A2",
+      "kind": "solar_panel_array",
+      "x": 3100,
+      "y": 640,
+      "w": 120,
+      "h": 15,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": ""
+    },
+    {
+      "id": "solar_B6",
+      "kind": "solar_panel_array",
+      "x": 14300,
+      "y": 640,
+      "w": 120,
+      "h": 15,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": ""
+    },
+    {
+      "id": "solar_C5",
+      "kind": "solar_panel_array",
+      "x": 22150,
+      "y": 646,
+      "w": 120,
+      "h": 15,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": ""
+    },
+    {
+      "id": "pergola_A4",
+      "kind": "pergola_vines",
+      "x": 5600,
+      "y": 560,
+      "w": 160,
+      "h": 95,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": ""
+    },
+    {
+      "id": "pergola_D0",
+      "kind": "pergola_vines",
+      "x": 23200,
+      "y": 566,
+      "w": 160,
+      "h": 105,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": ""
+    },
+    {
+      "id": "stringlights_C1",
+      "kind": "string_lights",
+      "x": 17100,
+      "y": 505,
+      "w": 240,
+      "h": 40,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": ""
+    },
+    {
+      "id": "cactus_A1",
+      "kind": "cactus_cluster",
+      "x": 1700,
+      "y": 645,
+      "w": 60,
+      "h": 30,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": ""
+    },
+    {
+      "id": "cactus_B2",
+      "kind": "cactus_cluster",
+      "x": 9850,
+      "y": 645,
+      "w": 60,
+      "h": 30,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": ""
+    },
+    {
+      "id": "cactus_C3",
+      "kind": "cactus_cluster",
+      "x": 19750,
+      "y": 650,
+      "w": 60,
+      "h": 30,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": ""
+    },
+    {
+      "id": "cactus_D2",
+      "kind": "cactus_cluster",
+      "x": 25500,
+      "y": 660,
+      "w": 60,
+      "h": 30,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": ""
+    },
+    {
+      "id": "truck_decor_A1",
+      "kind": "food_truck",
+      "x": 1950,
+      "y": 590,
+      "w": 110,
+      "h": 65,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": "taco truck parked on A1"
+    },
+    {
+      "id": "truck_decor_B7",
+      "kind": "food_truck",
+      "x": 15350,
+      "y": 582,
+      "w": 110,
+      "h": 65,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "bbq truck parked on B7"
+    },
+    {
+      "id": "wt_D3",
+      "kind": "water_tower",
+      "x": 26500,
+      "y": 555,
+      "w": 90,
+      "h": 115,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": ""
+    },
+    {
+      "id": "bats_sky_1",
+      "kind": "bat_swarm_ambient",
+      "x": 9000,
+      "y": 180,
+      "w": 180,
+      "h": 60,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "dusk bat flock"
+    },
+    {
+      "id": "bats_sky_2",
+      "kind": "bat_swarm_ambient",
+      "x": 21000,
+      "y": 150,
+      "w": 200,
+      "h": 70,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": "dusk bat flock over Bat Alley"
+    },
+    {
+      "id": "bb_taco",
+      "kind": "billboard",
+      "x": 5560,
+      "y": 540,
+      "w": 130,
+      "h": 115,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": "Taco 'Bout It Catering"
+    },
+    {
+      "id": "bb_weird",
+      "kind": "billboard",
+      "x": 12450,
+      "y": 505,
+      "w": 150,
+      "h": 130,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "Keep It Weird Bakery"
+    },
+    {
+      "id": "bb_barton",
+      "kind": "billboard",
+      "x": 24900,
+      "y": 515,
+      "w": 150,
+      "h": 120,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "Barton Springs Plumbing"
+    },
+    {
+      "id": "ant_A5",
+      "kind": "antenna",
+      "x": 6900,
+      "y": 520,
+      "w": 16,
+      "h": 135,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": ""
+    },
+    {
+      "id": "ant_D4",
+      "kind": "antenna",
+      "x": 27680,
+      "y": 520,
+      "w": 16,
+      "h": 150,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": ""
+    },
+    {
+      "id": "start_banner",
+      "kind": "banner",
+      "x": 40,
+      "y": 500,
+      "w": 110,
+      "h": 127,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": "START"
+    }
+  ]
+}
