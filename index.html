@@ -21,7 +21,7 @@
     <header id="hud" class="hud hidden" aria-live="polite">
       <div class="hud-left">
         <div class="hud-pill hud-stage-pill">
-          <span class="hud-label">SAN FRANCISCO</span>
+          <span id="hud-city" class="hud-label">SAN FRANCISCO</span>
           <span id="hud-segment" class="hud-value">A &bull; Warm-Up</span>
         </div>
         <div class="hud-pill hud-progress-pill">
@@ -78,12 +78,14 @@
     <section id="delivery-card-ui" class="overlay card-overlay hidden" aria-modal="true" role="dialog">
       <div class="delivery-card">
         <div class="card-header-row">
-          <span class="pr-chip">PR #402 &bull; SAN FRANCISCO HQ</span>
-          <span class="office-chip">~75s ROOFTOP SPRINT</span>
+          <span id="card-hq-chip" class="pr-chip">PR #402 &bull; SAN FRANCISCO HQ</span>
+          <span id="card-duration-chip" class="office-chip">~75s ROOFTOP SPRINT</span>
         </div>
         <h1 class="game-title">PARCEL PROTOCOL</h1>
         <p id="delivery-mission-text" class="mission-headline">Deliver Priya's PR before standup</p>
         <p class="mission-subtext">A Cognition engineer is waiting for their PR. Deliver the parcel before the bug catches the Devin otter.</p>
+
+        <div id="city-selector" class="city-selector" role="tablist" aria-label="Select city"></div>
 
         <div class="card-stats-row">
           <div class="stat-box">
@@ -135,7 +137,7 @@
     <section id="pause-ui" class="overlay card-overlay hidden" aria-modal="true" role="dialog">
       <div class="delivery-card compact-card">
         <h2 class="modal-title">PAUSED</h2>
-        <p class="mission-subtext">Deliver Priya's PR before standup</p>
+        <p id="pause-mission-text" class="mission-subtext">Deliver Priya's PR before standup</p>
         <div class="card-actions">
           <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
           <button id="btn-mute" class="btn btn-secondary" type="button" aria-label="Toggle sound">Sound: ON</button>
@@ -173,7 +175,7 @@
 
         <div class="card-actions">
           <button id="btn-retry" class="btn btn-primary" type="button">Retry Now (Space / Tap)</button>
-          <button id="btn-london-soon" class="btn btn-secondary" type="button" disabled title="Next office map">London (Coming Soon)</button>
+          <button id="btn-next-city" class="btn btn-secondary" type="button" disabled title="Next office map">London (Locked)</button>
           <button id="btn-back-card" class="btn btn-ghost" type="button">Mission Card</button>
         </div>
       </div>

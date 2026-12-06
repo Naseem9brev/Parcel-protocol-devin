@@ -1,0 +1,1810 @@
+{
+  "meta": {
+    "name": "london-rooftop-sprint-v1",
+    "units": "logical_px",
+    "logical_height": 720,
+    "y_axis": "down",
+    "coordinate_note": "x right, y down. Roof rects extend below the view (h reaches y=780). All y values are world pixels after the fixed WORLD_DY offset used at build time.",
+    "gravity_px_s2": 2400,
+    "run_speed_profile": [
+      {
+        "segment": "A",
+        "from_x": 0,
+        "to_x": 7000,
+        "speed_px_s": 350
+      },
+      {
+        "segment": "B",
+        "from_x": 7000,
+        "to_x": 15700,
+        "speed_px_s": 380
+      },
+      {
+        "segment": "C",
+        "from_x": 15700,
+        "to_x": 22800,
+        "speed_px_s": 400
+      },
+      {
+        "segment": "D",
+        "from_x": 22800,
+        "to_x": 27800,
+        "speed_px_s": 415
+      }
+    ],
+    "jump": {
+      "velocity_px_s": -980,
+      "hold_multiplier": 1.08,
+      "coyote_s": 0.1,
+      "buffer_s": 0.12
+    },
+    "bounce_powers": {
+      "standard": -1300,
+      "mega": -1350
+    },
+    "otter_hitbox": {
+      "w": 40,
+      "h": 30,
+      "note": "two character widths ~88px; no gap narrower than 220px (5 widths)"
+    },
+    "segments": [
+      {
+        "id": "A",
+        "name": "Terrace warm-up",
+        "x0": 0,
+        "x1": 7000
+      },
+      {
+        "id": "B",
+        "name": "Chimney hop climb",
+        "x0": 7000,
+        "x1": 15700
+      },
+      {
+        "id": "C",
+        "name": "Thames bus route",
+        "x0": 15700,
+        "x1": 22800
+      },
+      {
+        "id": "D",
+        "name": "Shard sprint",
+        "x0": 22800,
+        "x1": 27800
+      }
+    ],
+    "estimated_clean_run_s": 72.7,
+    "speed_tuning_note": "Auto-run speed is Obi-Wan's; these values give ~73s clean. Mastery lines (55-65s per design doc) come from cleaner optional routes, not slower obstacles.",
+    "london_signatures": {
+      "chimney_stacks": "tall narrow solid props (type chimney_stack, tagged vault_obstacle) rhythm-hopped on stage B roofs; shared vault mechanic, London dressing",
+      "double_decker_bus_roofs": "moving platforms (type moving_bus_roof) riding the moving-platform code path across wide Thames gaps on stages B/C; needs Obi-Wan platform driver + Dooku bus art"
+    }
+  },
+  "spawn": {
+    "id": "spawn",
+    "x": 80,
+    "feet_y": 627,
+    "tags": [
+      "A"
+    ]
+  },
+  "finish_marker": {
+    "id": "finish_runoff",
+    "x": 27720,
+    "y": 670,
+    "tags": [
+      "D"
+    ]
+  },
+  "delivery_zone": {
+    "id": "delivery_zone",
+    "type": "delivery_zone",
+    "x": 27460,
+    "y": 590,
+    "w": 240,
+    "h": 80,
+    "tags": [
+      "D",
+      "finish"
+    ],
+    "note": "hand over PR parcel; bug skids behind"
+  },
+  "camera": {
+    "logical_height": 720,
+    "player_screen_fraction_x": 0.32,
+    "bottom_margin_px": 50,
+    "lead_rule": "lookahead_px = max(view_width * (1 - 0.32), ceil(1.5 * current_speed_px_s) + 80)",
+    "min_view_width_px": 1000,
+    "portrait_rule": "if viewport aspect < 1.6, zoom out uniformly until view_width >= 1000 so the 1.5 s lookahead survives on phones",
+    "vertical_rule": "all interactables sit inside y 300..700 world px, inside any framed view of the course band",
+    "parallax_layers": {
+      "sky": 0.05,
+      "far_skyline": 0.18,
+      "mid_skyline": 0.38,
+      "fog": 0.5,
+      "roof_decor": 0.8,
+      "foreground": 1.15
+    }
+  },
+  "platforms": [
+    {
+      "id": "A0",
+      "type": "roof",
+      "x": -400,
+      "y": 627,
+      "w": 1380,
+      "h": 153.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A1",
+      "type": "roof",
+      "x": 1240,
+      "y": 627,
+      "w": 1060,
+      "h": 153.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A2",
+      "type": "roof",
+      "x": 2480,
+      "y": 655,
+      "w": 1140,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A3",
+      "type": "roof",
+      "x": 3780,
+      "y": 655,
+      "w": 1020,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A4",
+      "type": "roof",
+      "x": 5120,
+      "y": 655,
+      "w": 920,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A5",
+      "type": "roof",
+      "x": 6160,
+      "y": 655,
+      "w": 840,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A1_crate_1",
+      "type": "crate",
+      "x": 1500,
+      "y": 585,
+      "w": 48,
+      "h": 42,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A1_duct_1",
+      "type": "duct",
+      "x": 1860,
+      "y": 601,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A1_chimney_1",
+      "type": "chimney_stack",
+      "x": 2100,
+      "y": 532,
+      "w": 44,
+      "h": 95,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A",
+        "chimney",
+        "signature_london"
+      ]
+    },
+    {
+      "id": "A2_crate_2",
+      "type": "crate",
+      "x": 2900,
+      "y": 615,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A2_duct_2",
+      "type": "duct",
+      "x": 3250,
+      "y": 629,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A3_chimney_2",
+      "type": "chimney_stack",
+      "x": 4300,
+      "y": 550,
+      "w": 44,
+      "h": 105,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A",
+        "chimney",
+        "signature_london"
+      ]
+    },
+    {
+      "id": "A4_crate_3",
+      "type": "crate",
+      "x": 5550,
+      "y": 613,
+      "w": 48,
+      "h": 42,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A4_ac_1",
+      "type": "ac_unit",
+      "x": 5750,
+      "y": 605,
+      "w": 60,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "B0",
+      "type": "roof",
+      "x": 7000,
+      "y": 655,
+      "w": 1120,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B1",
+      "type": "roof",
+      "x": 8300,
+      "y": 635,
+      "w": 1150,
+      "h": 145.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B2",
+      "type": "roof",
+      "x": 9680,
+      "y": 665,
+      "w": 1120,
+      "h": 115.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B3",
+      "type": "roof",
+      "x": 11040,
+      "y": 615,
+      "w": 1010,
+      "h": 165.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B4",
+      "type": "roof",
+      "x": 12300,
+      "y": 655,
+      "w": 900,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B5",
+      "type": "roof",
+      "x": 13600,
+      "y": 645,
+      "w": 960,
+      "h": 135.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B6",
+      "type": "roof",
+      "x": 14820,
+      "y": 627,
+      "w": 880,
+      "h": 153.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B0_crate_1",
+      "type": "crate",
+      "x": 7300,
+      "y": 611,
+      "w": 50,
+      "h": 44,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B0_crate_2a",
+      "type": "crate",
+      "x": 7600,
+      "y": 611,
+      "w": 50,
+      "h": 44,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B0_crate_2b",
+      "type": "crate",
+      "x": 7600,
+      "y": 567,
+      "w": 50,
+      "h": 44,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B",
+        "stacked"
+      ]
+    },
+    {
+      "id": "B0_ac_1",
+      "type": "ac_unit",
+      "x": 7950,
+      "y": 605,
+      "w": 60,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B2_chimney_1",
+      "type": "chimney_stack",
+      "x": 9920,
+      "y": 555,
+      "w": 44,
+      "h": 110,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B",
+        "chimney",
+        "signature_london"
+      ]
+    },
+    {
+      "id": "B2_chimney_2",
+      "type": "chimney_stack",
+      "x": 10120,
+      "y": 543,
+      "w": 44,
+      "h": 122,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B",
+        "chimney",
+        "signature_london"
+      ]
+    },
+    {
+      "id": "B2_chimney_3",
+      "type": "chimney_stack",
+      "x": 10520,
+      "y": 560,
+      "w": 44,
+      "h": 105,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B",
+        "chimney",
+        "signature_london"
+      ]
+    },
+    {
+      "id": "B3_duct_1",
+      "type": "duct",
+      "x": 11400,
+      "y": 589,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B3_crate_1",
+      "type": "crate",
+      "x": 11700,
+      "y": 575,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B4_chimney_1",
+      "type": "chimney_stack",
+      "x": 12520,
+      "y": 540,
+      "w": 44,
+      "h": 115,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B",
+        "chimney",
+        "signature_london"
+      ]
+    },
+    {
+      "id": "B4_chimney_2",
+      "type": "chimney_stack",
+      "x": 12820,
+      "y": 527,
+      "w": 44,
+      "h": 128,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B",
+        "chimney",
+        "signature_london"
+      ]
+    },
+    {
+      "id": "B5_chimney_1",
+      "type": "chimney_stack",
+      "x": 13900,
+      "y": 537,
+      "w": 44,
+      "h": 108,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B",
+        "chimney",
+        "signature_london"
+      ]
+    },
+    {
+      "id": "B5_chimney_2",
+      "type": "chimney_stack",
+      "x": 14200,
+      "y": 525,
+      "w": 44,
+      "h": 120,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B",
+        "chimney",
+        "signature_london"
+      ]
+    },
+    {
+      "id": "C0",
+      "type": "roof",
+      "x": 15700,
+      "y": 627,
+      "w": 800,
+      "h": 153.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C1",
+      "type": "roof",
+      "x": 17000,
+      "y": 615,
+      "w": 900,
+      "h": 165.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C2",
+      "type": "roof",
+      "x": 18500,
+      "y": 670,
+      "w": 900,
+      "h": 110.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C3",
+      "type": "roof",
+      "x": 19680,
+      "y": 635,
+      "w": 820,
+      "h": 145.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C4",
+      "type": "roof",
+      "x": 20900,
+      "y": 655,
+      "w": 1100,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C5",
+      "type": "roof",
+      "x": 22280,
+      "y": 655,
+      "w": 520,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C0_crate_1",
+      "type": "crate",
+      "x": 15900,
+      "y": 587,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C0_duct_1",
+      "type": "duct",
+      "x": 16200,
+      "y": 601,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C1_chimney_1",
+      "type": "chimney_stack",
+      "x": 17400,
+      "y": 500,
+      "w": 44,
+      "h": 115,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C",
+        "chimney",
+        "signature_london"
+      ]
+    },
+    {
+      "id": "C2_crate_1",
+      "type": "crate",
+      "x": 19100,
+      "y": 630,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C2_duct_1",
+      "type": "duct",
+      "x": 19450,
+      "y": 644,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C3_chimney_1",
+      "type": "chimney_stack",
+      "x": 20000,
+      "y": 525,
+      "w": 44,
+      "h": 110,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C",
+        "chimney",
+        "signature_london"
+      ]
+    },
+    {
+      "id": "C3_crate_1",
+      "type": "crate",
+      "x": 20300,
+      "y": 595,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "D0",
+      "type": "roof",
+      "x": 22800,
+      "y": 655,
+      "w": 800,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D1",
+      "type": "roof",
+      "x": 23920,
+      "y": 655,
+      "w": 880,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D2",
+      "type": "roof",
+      "x": 25120,
+      "y": 670,
+      "w": 780,
+      "h": 110.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D3",
+      "type": "roof",
+      "x": 26380,
+      "y": 655,
+      "w": 720,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D4",
+      "type": "roof",
+      "x": 27420,
+      "y": 670,
+      "w": 380,
+      "h": 110.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D0_crate_1",
+      "type": "crate",
+      "x": 23000,
+      "y": 615,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D0_duct_1",
+      "type": "duct",
+      "x": 23300,
+      "y": 629,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D4_engineer_desk",
+      "type": "desk",
+      "x": 27600,
+      "y": 605,
+      "w": 110,
+      "h": 65,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D",
+        "delivery"
+      ]
+    }
+  ],
+  "bounce_pads": [
+    {
+      "id": "A1_awning_1",
+      "type": "bounce_pad",
+      "style": "awning",
+      "x": 3000,
+      "y": 645,
+      "w": 40,
+      "h": 10,
+      "power_px_s": -1300,
+      "tags": [
+        "interactable",
+        "A"
+      ]
+    },
+    {
+      "id": "A3_awning_2",
+      "type": "bounce_pad",
+      "style": "mega_awning",
+      "x": 4740,
+      "y": 645,
+      "w": 40,
+      "h": 10,
+      "power_px_s": -1350,
+      "tags": [
+        "interactable",
+        "A"
+      ]
+    },
+    {
+      "id": "D1_awning_3",
+      "type": "bounce_pad",
+      "style": "awning",
+      "x": 23560,
+      "y": 645,
+      "w": 40,
+      "h": 10,
+      "power_px_s": -1300,
+      "tags": [
+        "interactable",
+        "D"
+      ]
+    },
+    {
+      "id": "D2_mega_bounce",
+      "type": "bounce_pad",
+      "style": "mega_awning",
+      "x": 24740,
+      "y": 660,
+      "w": 40,
+      "h": 10,
+      "power_px_s": -1350,
+      "tags": [
+        "interactable",
+        "D"
+      ]
+    },
+    {
+      "id": "D4_mega_bounce",
+      "type": "bounce_pad",
+      "style": "mega_awning",
+      "x": 27060,
+      "y": 645,
+      "w": 40,
+      "h": 10,
+      "power_px_s": -1350,
+      "tags": [
+        "interactable",
+        "D"
+      ]
+    }
+  ],
+  "ledges": [
+    {
+      "id": "A1_practice_ledge",
+      "type": "ledge",
+      "x": 980,
+      "y": 655,
+      "w": 260,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "A"
+      ],
+      "note": "practice gap full-width catch ledge: spans the whole gap, a short jump lands on it and costs only Bug distance, never a death"
+    },
+    {
+      "id": "A3_gap3_catch_ledge",
+      "type": "ledge",
+      "x": 3620,
+      "y": 683,
+      "w": 160,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "A"
+      ],
+      "note": "gap3 full-width catch ledge: tap-clearable gap, a miss costs Bug distance only"
+    },
+    {
+      "id": "A4_gap4_catch_ledge",
+      "type": "ledge",
+      "x": 4800,
+      "y": 683,
+      "w": 320,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "A"
+      ],
+      "note": "gap4 full-width catch ledge under the mega-awning gap: a missed bounce costs Bug distance only"
+    },
+    {
+      "id": "D3_hanging_ledge",
+      "type": "ledge",
+      "x": 26150,
+      "y": 595,
+      "w": 50,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "D"
+      ],
+      "note": "mid-gap catch before D3 wall"
+    }
+  ],
+  "swing_hooks": [],
+  "fast_drop_zones": [],
+  "moving_platforms": [
+    {
+      "id": "B5_bus_roof",
+      "type": "moving_bus_roof",
+      "y": 645,
+      "w": 280,
+      "h": 16,
+      "motion": {
+        "axis": "x",
+        "from_x": 13240,
+        "to_x": 14040,
+        "period_s": 3.6,
+        "phase": 0.0
+      },
+      "tags": [
+        "solid",
+        "moving",
+        "bus",
+        "signature_london",
+        "B"
+      ],
+      "note": "first bus roof: slow ferry so the boarding rhythm is learnable"
+    },
+    {
+      "id": "C1_bus_roof",
+      "type": "moving_bus_roof",
+      "y": 625,
+      "w": 300,
+      "h": 16,
+      "motion": {
+        "axis": "x",
+        "from_x": 16540,
+        "to_x": 17500,
+        "period_s": 3.8,
+        "phase": 0.0
+      },
+      "tags": [
+        "solid",
+        "moving",
+        "bus",
+        "signature_london",
+        "C"
+      ],
+      "note": "double-decker bus roof ferry; deck top is the ride line"
+    },
+    {
+      "id": "C2_bus_roof",
+      "type": "moving_bus_roof",
+      "y": 620,
+      "w": 300,
+      "h": 16,
+      "motion": {
+        "axis": "x",
+        "from_x": 17940,
+        "to_x": 18960,
+        "period_s": 4.0,
+        "phase": 0.0
+      },
+      "tags": [
+        "solid",
+        "moving",
+        "bus",
+        "signature_london",
+        "C"
+      ],
+      "note": "double-decker bus roof ferry; deck top is the ride line"
+    },
+    {
+      "id": "C4_bus_roof",
+      "type": "moving_bus_roof",
+      "y": 630,
+      "w": 280,
+      "h": 16,
+      "motion": {
+        "axis": "x",
+        "from_x": 20540,
+        "to_x": 21400,
+        "period_s": 3.4,
+        "phase": 0.0
+      },
+      "tags": [
+        "solid",
+        "moving",
+        "bus",
+        "signature_london",
+        "C"
+      ],
+      "note": "double-decker bus roof ferry; deck top is the ride line"
+    }
+  ],
+  "pickups": [
+    {
+      "id": "P01",
+      "type": "commit",
+      "x": 1120,
+      "y": 441,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "practice gap arc from takeoff edge"
+    },
+    {
+      "id": "P02",
+      "type": "commit",
+      "x": 2403,
+      "y": 429,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "plain tap arc from deadly-gap takeoff edge"
+    },
+    {
+      "id": "P03",
+      "type": "commit",
+      "x": 3713,
+      "y": 469,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "id": "P04",
+      "type": "commit",
+      "x": 4973,
+      "y": 305,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "mega bounce arc from takeoff"
+    },
+    {
+      "id": "P05",
+      "type": "commit",
+      "x": 8274,
+      "y": 469,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "id": "P06",
+      "type": "commit",
+      "x": 9533,
+      "y": 449,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "id": "P07",
+      "type": "commit",
+      "x": 10763,
+      "y": 469,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "id": "P08",
+      "type": "commit",
+      "x": 12105,
+      "y": 314,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "id": "P09",
+      "type": "commit",
+      "x": 13410,
+      "y": 469,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "bus roof 1 path"
+    },
+    {
+      "id": "R01",
+      "type": "risky",
+      "x": 13960,
+      "y": 430,
+      "value": 250,
+      "tags": [
+        "B"
+      ],
+      "note": "chimney rhythm high line"
+    },
+    {
+      "id": "P10",
+      "type": "commit",
+      "x": 14760,
+      "y": 449,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "id": "P11",
+      "type": "commit",
+      "x": 16720,
+      "y": 430,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "bus roof 2 boarding arc"
+    },
+    {
+      "id": "R02",
+      "type": "risky",
+      "x": 18220,
+      "y": 400,
+      "value": 250,
+      "tags": [
+        "C"
+      ],
+      "note": "bus roof 3 high line over the Thames"
+    },
+    {
+      "id": "P12",
+      "type": "commit",
+      "x": 19788,
+      "y": 469,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "up-step gap arc"
+    },
+    {
+      "id": "P13",
+      "type": "commit",
+      "x": 20720,
+      "y": 469,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "bus roof 4 boarding arc"
+    },
+    {
+      "id": "P14",
+      "type": "commit",
+      "x": 22168,
+      "y": 449,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "id": "P15",
+      "type": "commit",
+      "x": 23760,
+      "y": 430,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "bounce arc from takeoff"
+    },
+    {
+      "id": "P16",
+      "type": "commit",
+      "x": 25060,
+      "y": 320,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "mega bounce arc from takeoff"
+    },
+    {
+      "id": "P17",
+      "type": "commit",
+      "x": 26130,
+      "y": 484,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "ledge catch arc from takeoff edge"
+    },
+    {
+      "id": "P18",
+      "type": "commit",
+      "x": 27340,
+      "y": 310,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "final bounce arc from takeoff"
+    }
+  ],
+  "decor": [
+    {
+      "id": "D4_engineer",
+      "kind": "engineer_npc",
+      "x": 27645,
+      "y": 600,
+      "w": 36,
+      "h": 70,
+      "layer": "actor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "waiting Cognition engineer"
+    },
+    {
+      "id": "D4_laptop",
+      "kind": "laptop_prop",
+      "x": 27615,
+      "y": 578,
+      "w": 44,
+      "h": 26,
+      "layer": "actor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "engineer laptop"
+    },
+    {
+      "id": "D4_ci_glow",
+      "kind": "ci_glow",
+      "x": 27640,
+      "y": 550,
+      "w": 60,
+      "h": 55,
+      "layer": "fx",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "green CI glow"
+    },
+    {
+      "id": "sky_shard",
+      "kind": "shard_london",
+      "x": 5200,
+      "y": 300,
+      "w": 130,
+      "h": 320,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "The Shard"
+    },
+    {
+      "id": "sky_gherkin",
+      "kind": "gherkin",
+      "x": 13500,
+      "y": 380,
+      "w": 150,
+      "h": 240,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "30 St Mary Axe (Gherkin)"
+    },
+    {
+      "id": "sky_st_pauls",
+      "kind": "st_pauls_dome",
+      "x": 19500,
+      "y": 420,
+      "w": 260,
+      "h": 200,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": "St Paul's dome"
+    },
+    {
+      "id": "sky_london_eye",
+      "kind": "london_eye",
+      "x": 20900,
+      "y": 470,
+      "w": 180,
+      "h": 170,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": "London Eye"
+    },
+    {
+      "id": "mid_block_00",
+      "kind": "skyline_block",
+      "x": -200,
+      "y": 550,
+      "w": 260,
+      "h": 90,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_01",
+      "kind": "skyline_block",
+      "x": 1267,
+      "y": 509,
+      "w": 260,
+      "h": 131,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_02",
+      "kind": "skyline_block",
+      "x": 2734,
+      "y": 468,
+      "w": 260,
+      "h": 172,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_03",
+      "kind": "skyline_block",
+      "x": 4201,
+      "y": 537,
+      "w": 260,
+      "h": 103,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_04",
+      "kind": "skyline_block",
+      "x": 5668,
+      "y": 496,
+      "w": 260,
+      "h": 144,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_05",
+      "kind": "skyline_block",
+      "x": 6835,
+      "y": 455,
+      "w": 260,
+      "h": 185,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_06",
+      "kind": "skyline_block",
+      "x": 8302,
+      "y": 524,
+      "w": 260,
+      "h": 116,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_07",
+      "kind": "skyline_block",
+      "x": 9769,
+      "y": 483,
+      "w": 260,
+      "h": 157,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_08",
+      "kind": "skyline_block",
+      "x": 11236,
+      "y": 442,
+      "w": 260,
+      "h": 198,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_09",
+      "kind": "skyline_block",
+      "x": 12403,
+      "y": 511,
+      "w": 260,
+      "h": 129,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_10",
+      "kind": "skyline_block",
+      "x": 13870,
+      "y": 470,
+      "w": 260,
+      "h": 170,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_11",
+      "kind": "skyline_block",
+      "x": 15337,
+      "y": 539,
+      "w": 260,
+      "h": 101,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_12",
+      "kind": "skyline_block",
+      "x": 16804,
+      "y": 498,
+      "w": 260,
+      "h": 142,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_13",
+      "kind": "skyline_block",
+      "x": 18271,
+      "y": 457,
+      "w": 260,
+      "h": 183,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_14",
+      "kind": "skyline_block",
+      "x": 19438,
+      "y": 526,
+      "w": 260,
+      "h": 114,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_15",
+      "kind": "skyline_block",
+      "x": 20905,
+      "y": 485,
+      "w": 260,
+      "h": 155,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_16",
+      "kind": "skyline_block",
+      "x": 22372,
+      "y": 444,
+      "w": 260,
+      "h": 196,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_17",
+      "kind": "skyline_block",
+      "x": 23839,
+      "y": 513,
+      "w": 260,
+      "h": 127,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_18",
+      "kind": "skyline_block",
+      "x": 25006,
+      "y": 472,
+      "w": 260,
+      "h": 168,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_19",
+      "kind": "skyline_block",
+      "x": 26473,
+      "y": 541,
+      "w": 260,
+      "h": 99,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_20",
+      "kind": "skyline_block",
+      "x": 27940,
+      "y": 500,
+      "w": 260,
+      "h": 140,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "fog_band",
+      "kind": "fog_layer",
+      "x": -400,
+      "y": 400,
+      "w": 28600,
+      "h": 130,
+      "layer": "fog",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "Thames-side haze"
+    },
+    {
+      "id": "crane_C",
+      "kind": "tower_crane",
+      "x": 16600,
+      "y": 160,
+      "w": 5600,
+      "h": 460,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": "Thames crane row backdrop"
+    },
+    {
+      "id": "bb_null",
+      "kind": "billboard",
+      "x": 5680,
+      "y": 540,
+      "w": 160,
+      "h": 115,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": "Null Pointer Plumbing"
+    },
+    {
+      "id": "bb_cache",
+      "kind": "billboard",
+      "x": 12650,
+      "y": 500,
+      "w": 150,
+      "h": 130,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "Cache Money Coffee"
+    },
+    {
+      "id": "bb_shipit",
+      "kind": "billboard",
+      "x": 23600,
+      "y": 528,
+      "w": 130,
+      "h": 115,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "Ship It Bakery"
+    },
+    {
+      "id": "ant_A5",
+      "kind": "antenna",
+      "x": 6650,
+      "y": 540,
+      "w": 16,
+      "h": 115,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": ""
+    },
+    {
+      "id": "ant_B3",
+      "kind": "antenna",
+      "x": 11500,
+      "y": 545,
+      "w": 16,
+      "h": 110,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": ""
+    },
+    {
+      "id": "ant_D4",
+      "kind": "antenna",
+      "x": 27560,
+      "y": 520,
+      "w": 16,
+      "h": 130,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": ""
+    },
+    {
+      "id": "start_banner",
+      "kind": "banner",
+      "x": 40,
+      "y": 500,
+      "w": 110,
+      "h": 127,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": "START"
+    }
+  ]
+}

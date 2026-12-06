@@ -1,9 +1,17 @@
 import { FIXED_DT, BUG_CONFIG, SCORING, SF_SEGMENTS } from './config.js';
-import { loadSave, markCinematicSeen, markJumpHintSeen, recordDeliveryResult, setSoundPreference } from './storage.js';
+import { CITIES, getCityById, getNextCity, isCityCompleted, isCityUnlocked } from './cities.js';
+import {
+  getCityStats,
+  loadSave,
+  markCinematicSeen,
+  markJumpHintSeen,
+  recordDeliveryResult,
+  setSoundPreference
+} from './storage.js';
 import { sound } from './audio.js';
 import { InputController } from './input.js';
 import { OpeningCinematic } from './cinematic.js';
-import { loadSanFranciscoLevel } from './levelLoader.js';
+import { loadCityLevel } from './levelLoader.js';
 import { OtterPlayer } from './otter.js';
 import { BugChaser } from './bug.js';
 import { GameRenderer } from './renderer.js';
@@ -11,12 +19,15 @@ import { GameRenderer } from './renderer.js';
 const params = new URLSearchParams(window.location.search);
 const FORCE_SKIP_CINEMATIC = params.get('skipCinematic') === '1';
 const INITIAL_DEBUG = params.get('debug') === '1';
+const UNLOCK_ALL_CITIES = params.get('unlockAll') === '1';
+const REQUESTED_CITY = (params.get('city') || '').trim().toLowerCase();
 const SLOWMO_SCALE = Math.max(0.25, Math.min(2, Number(params.get('slowmo') || 1)));
 
 const els = {
   canvas: document.getElementById('game-canvas'),
   dangerVignette: document.getElementById('danger-vignette'),
   hud: document.getElementById('hud'),
+  hudCity: document.getElementById('hud-city'),
   hudSegment: document.getElementById('hud-segment'),
   hudProgress: document.getElementById('hud-progress'),
   hudBugState: document.getElementById('hud-bug-state'),
@@ -31,6 +42,10 @@ const els = {
   cinematicProgress: document.getElementById('cinematic-progress-bar'),
   btnSkipCinematic: document.getElementById('btn-skip-cinematic'),
   deliveryCardUi: document.getElementById('delivery-card-ui'),
+  cardHqChip: document.getElementById('card-hq-chip'),
+  cardDurationChip: document.getElementById('card-duration-chip'),
+  deliveryMissionText: document.getElementById('delivery-mission-text'),
+  citySelector: document.getElementById('city-selector'),
   cardBestScore: document.getElementById('card-best-score'),
   cardBestTime: document.getElementById('card-best-time'),
   btnStartRun: document.getElementById('btn-start-run'),
@@ -44,6 +59,7 @@ const els = {
   stageBannerSub: document.getElementById('stage-banner-sub'),
   gameplayHint: document.getElementById('gameplay-hint'),
   pauseUi: document.getElementById('pause-ui'),
+  pauseMissionText: document.getElementById('pause-mission-text'),
   btnResume: document.getElementById('btn-resume'),
   btnRestartPause: document.getElementById('btn-restart-pause'),
   btnCardPause: document.getElementById('btn-card-pause'),
@@ -57,6 +73,7 @@ const els = {
   resBest: document.getElementById('res-best'),
   resBreakdown: document.getElementById('res-breakdown'),
   btnRetry: document.getElementById('btn-retry'),
+  btnNextCity: document.getElementById('btn-next-city'),
   btnBackCard: document.getElementById('btn-back-card'),
   touchControls: document.getElementById('touch-controls'),
   touchAction: document.getElementById('touch-action'),
@@ -73,6 +90,10 @@ const renderer = new GameRenderer();
 
 let level = null;
 let save = loadSave();
+let activeCity = getCityById(
+  REQUESTED_CITY && isCityUnlocked(REQUESTED_CITY, save, UNLOCK_ALL_CITIES) ? REQUESTED_CITY : 'sf'
+);
+let cityLoadPromise = null;
 let mode = 'loading'; // loading | cinematic | delivery_card | countdown | playing | paused | result
 let debugMode = INITIAL_DEBUG;
 
@@ -122,10 +143,76 @@ function formatTime(sec) {
   return sec === null || sec === undefined ? '--' : `${sec.toFixed(1)}s`;
 }
 
+function renderCitySelector() {
+  if (!els.citySelector) return;
+  els.citySelector.textContent = '';
+  for (const city of CITIES) {
+    const unlocked = isCityUnlocked(city.id, save, UNLOCK_ALL_CITIES);
+    const completed = isCityCompleted(city.id, save);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'city-pill';
+    if (city.id === activeCity.id) btn.classList.add('active');
+    if (completed) btn.classList.add('completed');
+    if (!unlocked) btn.classList.add('locked');
+    btn.disabled = !unlocked;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', city.id === activeCity.id ? 'true' : 'false');
+    btn.dataset.cityId = city.id;
+    const prefix = !unlocked ? '🔒 ' : completed ? '✓ ' : '';
+    btn.textContent = `${prefix}${city.shortName}`;
+    if (!unlocked && city.unlockAfter) {
+      const prev = getCityById(city.unlockAfter);
+      btn.title = `Deliver in ${prev.name} to unlock ${city.name}`;
+    } else {
+      btn.title = city.name;
+    }
+    btn.addEventListener('click', () => {
+      selectCity(city.id);
+    });
+    els.citySelector.appendChild(btn);
+  }
+}
+
+function syncCityCopy() {
+  if (els.hudCity) els.hudCity.textContent = activeCity.hudLabel || activeCity.name.toUpperCase();
+  if (els.cardHqChip) els.cardHqChip.textContent = activeCity.hqChip;
+  if (els.cardDurationChip) els.cardDurationChip.textContent = activeCity.durationChip;
+  if (els.deliveryMissionText) els.deliveryMissionText.textContent = activeCity.mission;
+  if (els.pauseMissionText) els.pauseMissionText.textContent = activeCity.mission;
+}
+
 function refreshCardStats() {
   save = loadSave();
-  els.cardBestScore.textContent = String(save.bestScore);
-  els.cardBestTime.textContent = formatTime(save.bestTime);
+  syncCityCopy();
+  renderCitySelector();
+  const stats = getCityStats(save, activeCity.id);
+  els.cardBestScore.textContent = String(stats.bestScore);
+  els.cardBestTime.textContent = formatTime(stats.bestTime);
+}
+
+async function selectCity(cityId, { force = false } = {}) {
+  const target = getCityById(cityId);
+  if (!target) return false;
+  save = loadSave();
+  if (!force && !isCityUnlocked(target.id, save, UNLOCK_ALL_CITIES)) return false;
+
+  activeCity = target;
+  refreshCardStats();
+
+  const loadJob = (async () => {
+    const nextLevel = await loadCityLevel(target);
+    await renderer.loadCityAssets(target);
+    if (activeCity.id !== target.id) return false;
+    level = nextLevel;
+    resetRunEntities();
+    return true;
+  })();
+
+  cityLoadPromise = loadJob;
+  const ok = await loadJob;
+  if (cityLoadPromise === loadJob) cityLoadPromise = null;
+  return ok;
 }
 
 function resizeCanvas() {
@@ -351,6 +438,13 @@ async function startRunWithCountdown(instant = false) {
     els.btnStartRun.textContent = 'Press Space / Tap to Start';
     startPending = false;
   }
+  if (cityLoadPromise) {
+    startPending = true;
+    els.btnStartRun.textContent = `Loading ${activeCity.name}...`;
+    await cityLoadPromise;
+    els.btnStartRun.textContent = 'Press Space / Tap to Start';
+    startPending = false;
+  }
   if (!assetsReady || !level) return;
   if (mode !== 'delivery_card' && mode !== 'result' && mode !== 'paused') return;
   resetRunEntities();
@@ -377,7 +471,8 @@ function computeCurrentScore(delivered = false) {
 function finishRun(delivered, reasonText, failKind = 'bug') {
   const finalScore = computeCurrentScore(delivered);
   const { save: updated, isNewBest } = recordDeliveryResult({
-    mapId: level.meta.name || 'sf-rooftop-sprint-v1',
+    mapId: level.meta.name || activeCity.mapId,
+    cityId: activeCity.id,
     score: finalScore,
     timeSec: runTime,
     delivered
@@ -398,8 +493,26 @@ function finishRun(delivered, reasonText, failKind = 'bug') {
   els.resultSubtitle.textContent = reasonText;
   els.resultNewBest.classList.toggle('hidden', !isNewBest);
 
+  const cityStats = getCityStats(save, activeCity.id);
   els.resTime.textContent = formatTime(runTime);
-  els.resBest.textContent = String(save.bestScore);
+  els.resBest.textContent = String(cityStats.bestScore);
+
+  if (els.btnNextCity) {
+    const nextCity = getNextCity(activeCity.id);
+    if (!nextCity) {
+      els.btnNextCity.classList.add('hidden');
+    } else {
+      els.btnNextCity.classList.remove('hidden');
+      const nextUnlocked = isCityUnlocked(nextCity.id, save, UNLOCK_ALL_CITIES);
+      els.btnNextCity.disabled = !nextUnlocked;
+      els.btnNextCity.textContent = nextUnlocked
+        ? `Next City: ${nextCity.name}`
+        : `${nextCity.name} (Deliver here to unlock)`;
+      els.btnNextCity.title = nextUnlocked
+        ? `Play ${nextCity.name}`
+        : `Complete a delivery in ${activeCity.name} to unlock ${nextCity.name}`;
+    }
+  }
 
   const progressPct = Math.round(level.getProgress(otter.x) * 100);
   const timeBonus = delivered ? Math.max(0, Math.round((95 - runTime) * 20)) : 0;
@@ -444,7 +557,8 @@ function stepSimulation(dt) {
     if (countdownTimer <= 0) {
       input.resetTransient();
       setMode('playing');
-      showBanner('SEGMENT A', 'Rooftop Warm-Up', 1.4);
+      const segA = level?.getSegmentAtX(level.spawn.x);
+      showBanner('SEGMENT A', segA?.name || 'Rooftop Warm-Up', 1.4);
     }
     return;
   }
@@ -464,7 +578,7 @@ function stepSimulation(dt) {
     handoffBeatTimer -= dt;
     renderer.updateEffects(dt);
     if (handoffBeatTimer <= 0) {
-      finishRun(true, "Priya merged the PR before standup — the bug skidded out behind you!");
+      finishRun(true, activeCity.deliveredText || 'PR merged before standup — the bug skidded out behind you!');
     }
     return;
   }
@@ -684,6 +798,12 @@ els.btnCardPause.addEventListener('click', () => {
 });
 
 els.btnRetry.addEventListener('click', () => startRunWithCountdown(true));
+els.btnNextCity?.addEventListener('click', async () => {
+  const nextCity = getNextCity(activeCity.id);
+  if (!nextCity) return;
+  const ok = await selectCity(nextCity.id);
+  if (ok) startRunWithCountdown(false);
+});
 els.btnBackCard.addEventListener('click', () => {
   resetRunEntities();
   setMode('delivery_card');
@@ -696,6 +816,14 @@ window.__PARCEL_PROTOCOL__ = {
   getState: () => ({
     mode,
     runTime,
+    activeCityId: activeCity.id,
+    activeMapId: level?.meta?.name || activeCity.mapId,
+    cities: CITIES.map((c) => ({
+      id: c.id,
+      name: c.name,
+      unlocked: isCityUnlocked(c.id, loadSave(), UNLOCK_ALL_CITIES),
+      completed: isCityCompleted(c.id, loadSave())
+    })),
     otterX: otter.x,
     otterY: otter.y,
     otterState: otter.state,
@@ -705,6 +833,7 @@ window.__PARCEL_PROTOCOL__ = {
     save: loadSave(),
     stageA: stageASnapshot
   }),
+  selectCity: (cityId, opts) => selectCity(cityId, opts),
   triggerDeliveryForTest: () => {
     if (!level) return;
     otter.x = level.deliveryZone.x + 40;
@@ -747,9 +876,11 @@ async function init() {
   assetsReadyPromise = (async () => {
     await panel1OrSkip;
     setRooftopLoadProgress(0.08);
-    level = await loadSanFranciscoLevel();
+    level = await loadCityLevel(activeCity);
     setRooftopLoadProgress(0.14);
-    await renderer.loadAssets((r) => setRooftopLoadProgress(0.14 + r * 0.86));
+    await renderer.loadAssets((r) => setRooftopLoadProgress(0.14 + r * 0.78));
+    await renderer.loadCityAssets(activeCity);
+    setRooftopLoadProgress(1);
     assetsReady = true;
     if (mode === 'cinematic' || mode === 'delivery_card') {
       resetRunEntities();

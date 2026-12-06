@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { CITIES, isCityUnlocked } from '../js/cities.js';
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 // 1. Validate Builder Luke's San Francisco level JSON
@@ -22,6 +24,37 @@ const bindingsPath = path.join(ROOT, 'levels/sf_rooftop_art_bindings_v1.json');
 const bindings = JSON.parse(fs.readFileSync(bindingsPath, 'utf8'));
 assert.equal(bindings.decals.chevron_stripes.length, 21);
 assert.equal(bindings.decals.up_arrows.length, 5);
+
+// 1b. Validate city registry, unlock progression, and all registered city maps
+assert.equal(CITIES[0].id, 'sf');
+assert.equal(CITIES[1].id, 'london');
+assert.equal(isCityUnlocked('sf', { completedMaps: {} }), true);
+assert.equal(isCityUnlocked('london', { completedMaps: {} }), false);
+assert.equal(isCityUnlocked('london', { completedMaps: { 'sf-rooftop-sprint-v1': true } }), true);
+
+for (const city of CITIES) {
+  const lvlPath = path.join(ROOT, city.levelUrl);
+  const bindPath = path.join(ROOT, city.bindingsUrl);
+  assert.ok(fs.existsSync(lvlPath), `Missing level JSON for ${city.id}: ${lvlPath}`);
+  assert.ok(fs.existsSync(bindPath), `Missing bindings JSON for ${city.id}: ${bindPath}`);
+  const lvl = JSON.parse(fs.readFileSync(lvlPath, 'utf8'));
+  assert.equal(lvl.meta.gravity_px_s2, 2400, `${city.id} gravity`);
+  assert.equal(lvl.meta.jump.velocity_px_s, -980, `${city.id} jump velocity`);
+  assert.ok(lvl.delivery_zone.x > 26000, `${city.id} delivery zone x`);
+  for (const propUrl of Object.values(city.assets?.props || {})) {
+    assert.ok(fs.existsSync(path.join(ROOT, propUrl)), `Missing prop asset for ${city.id}: ${propUrl}`);
+  }
+  if (city.assets?.skylineFar) {
+    assert.ok(fs.existsSync(path.join(ROOT, city.assets.skylineFar)), `Missing far skyline for ${city.id}`);
+  }
+  if (city.assets?.skylineMid) {
+    assert.ok(fs.existsSync(path.join(ROOT, city.assets.skylineMid)), `Missing mid skyline for ${city.id}`);
+  }
+}
+
+const london = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels/london_rooftop_greybox_v1.json'), 'utf8'));
+assert.equal(london.moving_platforms.filter((m) => m.type === 'moving_bus_roof').length, 4);
+assert.ok(london.platforms.some((p) => p.type === 'chimney_stack'));
 
 // 2. Validate Artist Dooku's 7-panel cinematic JSON + WebP files
 const cineDir = path.join(ROOT, 'assets/cinematic');

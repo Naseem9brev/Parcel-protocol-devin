@@ -16,6 +16,8 @@ export class GameRenderer {
     this.spritesAtlas = null;
     this.spriteImgs = new Map();
     this._deferredOtterEntries = [];
+    this.cityImgCache = new Map();
+    this.activeCity = null;
   }
 
   _loadImage(src) {
@@ -92,14 +94,39 @@ export class GameRenderer {
       })(),
       (async () => {
         this.skylineFarImg = await this._loadImage('assets/props/skyline_far_wide.webp');
+        if (this.skylineFarImg) this.cityImgCache.set('assets/props/skyline_far_wide.webp', this.skylineFarImg);
         tick();
       })(),
       (async () => {
         this.skylineMidImg = await this._loadImage('assets/props/skyline_mid.webp');
+        if (this.skylineMidImg) this.cityImgCache.set('assets/props/skyline_mid.webp', this.skylineMidImg);
         tick();
       })()
     ]);
     onProgress?.(1);
+  }
+
+  async loadCityAssets(city) {
+    this.activeCity = city;
+    const urls = [];
+    if (city?.assets?.skylineFar) urls.push(city.assets.skylineFar);
+    if (city?.assets?.skylineMid) urls.push(city.assets.skylineMid);
+    for (const url of Object.values(city?.assets?.props || {})) {
+      if (url) urls.push(url);
+    }
+    const pending = urls.filter((u) => !this.cityImgCache.has(u));
+    if (pending.length === 0) return;
+    await Promise.all(
+      pending.map(async (url) => {
+        const img = await this._loadImage(url);
+        this.cityImgCache.set(url, img);
+      })
+    );
+  }
+
+  _getCityProp(name) {
+    const url = this.activeCity?.assets?.props?.[name];
+    return url ? this.cityImgCache.get(url) || null : null;
   }
 
   loadDeferredAssets() {
@@ -305,46 +332,61 @@ export class GameRenderer {
   _drawSkyAndParallax(ctx, camX, camY, worldW, worldH, simTime, level) {
     const topY = Math.min(-360, camY - 120);
     const botY = Math.max(1080, camY + worldH + 160);
-    const grad = ctx.createLinearGradient(0, topY, 0, botY);
-    grad.addColorStop(0, '#58B6A5');
-    grad.addColorStop(0.55, '#8FD4C8');
-    grad.addColorStop(1, '#A8D8CE');
+    const skyStops = level?.bindings?.sky?.stops;
+    const grad = ctx.createLinearGradient(0, 0, 0, 720);
+    let bottomSkyColor = '#A8D8CE';
+    if (Array.isArray(skyStops) && skyStops.length >= 2) {
+      for (const st of skyStops) {
+        const t = Math.max(0, Math.min(1, (st.y ?? 0) / 720));
+        grad.addColorStop(t, st.color);
+      }
+      bottomSkyColor = skyStops[skyStops.length - 1].color;
+    } else {
+      grad.addColorStop(0, '#58B6A5');
+      grad.addColorStop(0.55, '#8FD4C8');
+      grad.addColorStop(1, '#A8D8CE');
+    }
     ctx.fillStyle = grad;
     ctx.fillRect(0, topY, worldW, botY - topY);
 
-    // Distant Golden Gate & Marin skyline (4096x320 strip matching Luke's preview scale at 0.18 parallax)
-    if (this.skylineFarImg) {
+    const farUrl = this.activeCity?.assets?.skylineFar;
+    const midUrl = this.activeCity?.assets?.skylineMid;
+    const farImg = (farUrl && this.cityImgCache.get(farUrl)) || this.skylineFarImg;
+    const midImg = (midUrl && this.cityImgCache.get(midUrl)) || this.skylineMidImg;
+
+    // Distant skyline strip (4096x320 at 0.18 parallax)
+    if (farImg) {
       const tileW = 4096;
       const tileH = 320;
       const offset = -(((camX + 400) * 0.18) % tileW);
       const y = 120;
       for (let x = offset - tileW; x < worldW + tileW; x += tileW) {
-        ctx.drawImage(this.skylineFarImg, x, y, tileW, tileH);
+        ctx.drawImage(farImg, x, y, tileW, tileH);
       }
     }
 
-    // Mid-ground San Francisco buildings parallax (two offset copies per Luke's bindings so zero sky slivers reach roofs)
-    if (this.skylineMidImg) {
+    // Mid-ground buildings parallax (two offset copies per Luke's bindings so zero sky slivers reach roofs)
+    if (midImg) {
       const tileW = 1024;
       const tileH = 360;
       const offsetA = -(((camX + 400) * 0.38) % tileW);
       const offsetB = -(((camX - 112) * 0.38) % tileW);
       const y = 300;
       for (let x = offsetB - tileW; x < worldW + tileW; x += tileW) {
-        ctx.drawImage(this.skylineMidImg, x, y, tileW, tileH);
+        ctx.drawImage(midImg, x, y, tileW, tileH);
       }
       for (let x = offsetA - tileW; x < worldW + tileW; x += tileW) {
-        ctx.drawImage(this.skylineMidImg, x, y, tileW, tileH);
+        ctx.drawImage(midImg, x, y, tileW, tileH);
       }
       if (botY > 660) {
-        ctx.fillStyle = '#A8D8CE';
+        ctx.fillStyle = bottomSkyColor;
         ctx.fillRect(0, 660, worldW, botY - 660);
       }
     }
 
-    // Painterly San Francisco fog ribbons
+    // Painterly fog / atmospheric ribbons
     const fogShift = -(camX * 0.42 + simTime * 14) % 520;
-    ctx.fillStyle = 'rgba(225, 248, 245, 0.24)';
+    ctx.fillStyle = this.activeCity?.id === 'london' ? 'rgba(225, 205, 225, 0.22)' : 'rgba(225, 248, 245, 0.24)';
     for (let x = fogShift - 520; x < worldW + 520; x += 520) {
       ctx.beginPath();
       ctx.ellipse(x + 260, 625, 310, 46, 0, 0, Math.PI * 2);
@@ -385,6 +427,36 @@ export class GameRenderer {
           ctx.fillStyle = 'rgba(120, 92, 74, 0.55)';
           ctx.fillRect(d.x, d.y, d.w, d.h);
         }
+      } else if (d.kind === 'shard_london') {
+        ctx.fillStyle = 'rgba(124, 98, 160, 0.52)';
+        ctx.beginPath();
+        ctx.moveTo(d.x + d.w * 0.5, d.y);
+        ctx.lineTo(d.x + d.w * 0.85, d.y + d.h);
+        ctx.lineTo(d.x + d.w * 0.15, d.y + d.h);
+        ctx.closePath();
+        ctx.fill();
+      } else if (d.kind === 'gherkin') {
+        ctx.fillStyle = 'rgba(118, 94, 156, 0.5)';
+        ctx.beginPath();
+        ctx.ellipse(d.x + d.w * 0.5, d.y + d.h * 0.55, d.w * 0.36, d.h * 0.52, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (d.kind === 'st_pauls_dome') {
+        ctx.fillStyle = 'rgba(116, 92, 152, 0.5)';
+        ctx.beginPath();
+        ctx.arc(d.x + d.w * 0.5, d.y + d.h * 0.55, Math.min(d.w, d.h) * 0.42, Math.PI, 0);
+        ctx.lineTo(d.x + d.w * 0.92, d.y + d.h);
+        ctx.lineTo(d.x + d.w * 0.08, d.y + d.h);
+        ctx.closePath();
+        ctx.fill();
+      } else if (d.kind === 'london_eye') {
+        const cx = d.x + d.w * 0.5;
+        const cy = d.y + d.h * 0.48;
+        const r = Math.min(d.w, d.h) * 0.44;
+        ctx.strokeStyle = 'rgba(160, 138, 200, 0.55)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
       }
       ctx.restore();
     }
@@ -430,6 +502,24 @@ export class GameRenderer {
         ctx.strokeStyle = SF_PALETTE.ink;
         ctx.lineWidth = 3;
         ctx.strokeRect(p.x, p.y, p.w, roofDrawH);
+      } else if (p.type === 'chimney_stack') {
+        ctx.save();
+        if (p.tripped) ctx.globalAlpha = 0.45;
+        const chimneyImg = this._getCityProp('chimney_stack');
+        if (chimneyImg) {
+          const extraTop = Math.round(p.h * 0.24);
+          ctx.drawImage(chimneyImg, p.x - 4, p.y - extraTop, p.w + 8, p.h + extraTop + 4);
+        } else {
+          ctx.fillStyle = '#9a4332';
+          ctx.fillRect(p.x, p.y, p.w, p.h);
+          ctx.fillStyle = '#d6b28a';
+          ctx.fillRect(p.x + 6, p.y - 12, 10, 12);
+          ctx.fillRect(p.x + p.w - 16, p.y - 12, 10, 12);
+          ctx.strokeStyle = SF_PALETTE.ink;
+          ctx.lineWidth = 3;
+          ctx.strokeRect(p.x, p.y, p.w, p.h);
+        }
+        ctx.restore();
       } else {
         ctx.save();
         if (p.tripped) ctx.globalAlpha = 0.45;
@@ -458,6 +548,27 @@ export class GameRenderer {
   _drawMovingPlatforms(ctx, movingPlatforms, camX, worldW) {
     for (const m of movingPlatforms) {
       if (m.x + m.w < camX - 120 || m.x > camX + worldW + 120) continue;
+
+      if (m.type === 'moving_bus_roof') {
+        const busImg = this._getCityProp('double_decker_bus_roof');
+        if (busImg) {
+          const drawW = m.w;
+          const drawH = Math.round(m.w * (228 / 400));
+          const drawY = m.y - Math.round(drawH * (33 / 228));
+          ctx.drawImage(busImg, m.x, drawY, drawW, drawH);
+        } else {
+          ctx.fillStyle = '#b91c1c';
+          ctx.fillRect(m.x, m.y, m.w, 120);
+          ctx.fillStyle = '#fef3c7';
+          ctx.fillRect(m.x + 8, m.y + 18, m.w - 16, 36);
+          ctx.strokeStyle = SF_PALETTE.ink;
+          ctx.lineWidth = 3;
+          ctx.strokeRect(m.x, m.y, m.w, 120);
+        }
+        ctx.fillStyle = SF_PALETTE.interactableGlow;
+        ctx.fillRect(m.x + 6, m.y, m.w - 12, 4);
+        continue;
+      }
 
       // Suspension cables
       ctx.strokeStyle = 'rgba(203, 213, 225, 0.5)';
