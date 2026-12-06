@@ -36,7 +36,7 @@ assert.deepEqual(
 );
 assert.equal(isCityUnlocked('unknown-city', { completedMaps: {} }), false);
 assert.equal(getNextCity('sf')?.id, 'london');
-assert.equal(getNextCity('london')?.id, 'ny');
+assert.equal(getNextCity('london')?.id, isCityBuilt('ny') ? 'ny' : 'austin');
 assert.equal(getNextCity('ny')?.id, 'austin');
 assert.equal(getNextCity('austin')?.id, 'dc');
 assert.equal(getNextCity('dc')?.id, 'singapore');

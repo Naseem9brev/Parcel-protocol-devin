@@ -3,7 +3,7 @@
 export const CITY_OPEN_SWITCH = {
   sf: true,
   london: true,
-  ny: true,
+  ny: false,
   austin: true,
   dc: true,
   singapore: true,
