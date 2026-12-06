@@ -311,7 +311,13 @@ export class OtterPlayer {
         this.squashY = 1.32;
         this.chainCount += 1;
         sound.boost();
-        callbacks.onCleanMove?.('BOUNCE!', 'bounce', pad.x + pad.w * 0.5, pad.y);
+        const isMegaSteam = pad.style === 'mega_steam_vent';
+        const isSteam = isMegaSteam || pad.style === 'steam_vent';
+        if (isSteam) {
+          callbacks.onSteamBurst?.(pad, isMegaSteam);
+        }
+        const label = isMegaSteam ? 'MEGA STEAM!' : isSteam ? 'STEAM LIFT!' : 'BOUNCE!';
+        callbacks.onCleanMove?.(label, 'bounce', pad.x + pad.w * 0.5, pad.y);
         callbacks.onSpark?.(pad.x + pad.w * 0.5, pad.y, '#5eead4');
         break;
       }

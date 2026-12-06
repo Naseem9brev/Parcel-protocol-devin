@@ -483,6 +483,11 @@ export class GameRenderer {
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.stroke();
+      } else {
+        const cityDecorImg = this._getCityProp(d.kind);
+        if (cityDecorImg) {
+          ctx.drawImage(cityDecorImg, d.x, d.y, d.w || cityDecorImg.width, d.h || cityDecorImg.height);
+        }
       }
       ctx.restore();
     }
@@ -602,6 +607,14 @@ export class GameRenderer {
     for (const m of movingPlatforms) {
       if (m.x + m.w < camX - 120 || m.x > camX + worldW + 120) continue;
 
+      if (m.type === 'moving_fire_escape') {
+        const feImg = this._getCityProp('moving_fire_escape');
+        if (feImg) {
+          ctx.drawImage(feImg, m.x - 6, m.y - 4, m.w + 12, m.h + 24);
+          continue;
+        }
+      }
+
       if (m.type === 'moving_bus_roof') {
         const busImg = this._getCityProp('double_decker_bus_roof');
         if (busImg) {
@@ -648,6 +661,25 @@ export class GameRenderer {
       if (b.x + b.w < camX - 100 || b.x > camX + worldW + 100) continue;
       const elapsed = simTime - (b.lastTriggeredAt ?? -10);
       const squashing = elapsed >= 0 && elapsed < 0.24;
+      const isSteam = b.style === 'steam_vent' || b.style === 'mega_steam_vent';
+      if (isSteam) {
+        const bursting = elapsed >= 0 && elapsed < 0.42;
+        const propKey =
+          b.style === 'mega_steam_vent'
+            ? bursting
+              ? 'mega_steam_vent_burst'
+              : 'mega_steam_vent'
+            : bursting
+              ? 'steam_vent_burst'
+              : 'steam_vent';
+        const ventImg = this._getCityProp(propKey);
+        if (ventImg) {
+          const drawW = Math.max(b.w + 24, 72);
+          const drawH = bursting ? (b.style === 'mega_steam_vent' ? 190 : 155) : 95;
+          ctx.drawImage(ventImg, b.x + b.w * 0.5 - drawW * 0.5, b.y + b.h - drawH + 8, drawW, drawH);
+          continue;
+        }
+      }
       const key = squashing ? 'awning_bounce_squash' : 'awning_bounce';
       const squashOffsetY = squashing ? Math.sin((elapsed / 0.24) * Math.PI) * 7 : 0;
       const drawH = b.h + 36 - squashOffsetY;

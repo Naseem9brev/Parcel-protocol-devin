@@ -611,6 +611,13 @@ function stepSimulation(dt) {
   otter.update(dt, simTime, input, level, {
     onDust: (x, y) => renderer.spawnDust(x, y),
     onSpark: (x, y, col) => renderer.spawnSpark(x, y, col),
+    onSteamBurst: (pad, isMega) => {
+      const cx = pad.x + pad.w * 0.5;
+      for (let i = 0; i < (isMega ? 5 : 3); i++) {
+        renderer.spawnSpark(cx + (i - 1) * 10, pad.y - 6 - i * 8, '#f8fafc');
+      }
+      renderer.addShake(isMega ? 6 : 3);
+    },
     onStumble: (x, y) => {
       const inOpeningGrace = runTime < BUG_CONFIG.openingGraceSec || otter.x < stageAThirdObstacleX;
       bug.onStumble(inOpeningGrace);

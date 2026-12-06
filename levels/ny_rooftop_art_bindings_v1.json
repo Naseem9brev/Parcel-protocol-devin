@@ -1,0 +1,6097 @@
+{
+  "meta": {
+    "name": "ny_rooftop_art_bindings_v1",
+    "source_level": "ny_rooftop_greybox_v1.json",
+    "source_atlas": "Artist Dooku parcel-props.zip pending NYC additions (out/manifest.json, out/2x/*.png)",
+    "art_scale_gameplay": 0.7,
+    "render_hint": "draw 2x sprites at 1.4x for crisp pixels at 1x logical size; parallax strips at 1.0x",
+    "authority": "level JSON geometry and collision win everywhere; art collision hints are visual guidance only, deltas listed in reconciliation_notes",
+    "counts": {
+      "bindings": 336,
+      "reconciliation_notes": 30
+    }
+  },
+  "camera_parallax_layers": {
+    "sky": 0.05,
+    "far_skyline": 0.18,
+    "mid_skyline": 0.38,
+    "fog": 0.5,
+    "roof_decor": 0.8,
+    "foreground": 1.15
+  },
+  "sky": {
+    "type": "vertical_gradient",
+    "parallax_layer": "sky",
+    "parallax": 0.05,
+    "stops": [
+      {
+        "y": 0,
+        "color": "#3B2A4E"
+      },
+      {
+        "y": 360,
+        "color": "#E2603F"
+      },
+      {
+        "y": 720,
+        "color": "#F7B267"
+      }
+    ],
+    "note": "NYC sunset sky gradient painted behind EVERY layer: violet top -> ember orange -> golden horizon, matching concept_preview_new_york.png and keeping gap undersides warm, not pale."
+  },
+  "bindings": [
+    {
+      "entity": "A0_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": -400,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 620"
+    },
+    {
+      "entity": "A0_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": -333,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A0_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": -199,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A0_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": -65,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A0_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 69,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A0_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 203,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A0_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 337,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A0_mid_7",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 471,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A0_mid_8",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 605,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A0_mid_9",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 739,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A0_mid_10",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 873,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A0_mid_11",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1007,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A0_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1141,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "A1_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1370,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 620"
+    },
+    {
+      "entity": "A1_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1437,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A1_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1571,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A1_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1705,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A1_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1839,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A1_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1973,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A1_mid_6",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 2107,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A1_mid_7",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 2241,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A1_mid_8",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 2375,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A1_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2509,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "A2_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2790,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 645"
+    },
+    {
+      "entity": "A2_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 2857,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A2_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 2991,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A2_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 3125,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A2_mid_4",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 3259,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A2_mid_5",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 3393,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A2_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 3527,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A2_mid_7",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 3661,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A2_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3795,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "A3_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4060,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 620"
+    },
+    {
+      "entity": "A3_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 4127,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A3_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 4261,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A3_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 4395,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A3_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 4529,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A3_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 4663,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A3_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 4797,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A3_mid_7",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 4931,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A3_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5065,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "A4_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5310,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 645"
+    },
+    {
+      "entity": "A4_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5377,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A4_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5511,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A4_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5645,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A4_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5779,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A4_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5913,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A4_mid_6",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6047,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A4_mid_7",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6181,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A4_mid_8",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6315,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A4_mid_9",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6449,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A4_mid_10",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6583,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A4_mid_11",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6717,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A4_mid_12",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6851,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A4_mid_13",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6985,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A4_mid_14",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7119,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A4_mid_15",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7253,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "A4_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7387,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "B0_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7640,
+        "y": 606.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 625"
+    },
+    {
+      "entity": "B0_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 7707,
+        "y": 606.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B0_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 7841,
+        "y": 606.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B0_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 7975,
+        "y": 606.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B0_mid_4",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 8109,
+        "y": 606.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B0_mid_5",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 8243,
+        "y": 606.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B0_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 8377,
+        "y": 606.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B0_mid_7",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 8511,
+        "y": 606.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B0_mid_8",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 8645,
+        "y": 606.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B0_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8779,
+        "y": 606.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "B1_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9070,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 630"
+    },
+    {
+      "entity": "B1_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 9137,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B1_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 9271,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B1_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 9405,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B1_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 9539,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B1_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 9673,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B1_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 9807,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B1_mid_7",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 9941,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B1_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 10075,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "B2_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 10500,
+        "y": 576.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 595"
+    },
+    {
+      "entity": "B2_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 10567,
+        "y": 576.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B2_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 10701,
+        "y": 576.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B2_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 10835,
+        "y": 576.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B2_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 10969,
+        "y": 576.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B2_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 11103,
+        "y": 576.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B2_mid_6",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 11237,
+        "y": 576.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B2_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 11371,
+        "y": 576.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "B3_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 11820,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "B3_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 11887,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B3_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 12021,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B3_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 12155,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B3_mid_4",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 12289,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B3_mid_5",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 12423,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B3_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 12557,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B3_mid_7",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 12691,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B3_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12825,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "B4_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 13350,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 630"
+    },
+    {
+      "entity": "B4_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 13417,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B4_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 13551,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B4_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 13685,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B4_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 13819,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B4_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 13953,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B4_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 14087,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B4_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14221,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "B5_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14730,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 645"
+    },
+    {
+      "entity": "B5_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 14797,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B5_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 14931,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B5_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15065,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B5_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15199,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B5_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15333,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B5_mid_6",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15467,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B5_mid_7",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15601,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B5_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 15735,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "B6_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16110,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 620"
+    },
+    {
+      "entity": "B6_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 16177,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B6_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 16311,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "B6_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16445,
+        "y": 601.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "C0_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16500,
+        "y": 586.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 605"
+    },
+    {
+      "entity": "C0_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 16567,
+        "y": 586.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C0_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 16701,
+        "y": 586.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C0_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 16835,
+        "y": 586.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C0_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 16969,
+        "y": 586.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C0_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 17103,
+        "y": 586.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C0_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 17237,
+        "y": 586.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C0_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17371,
+        "y": 586.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "C1_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17900,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 635"
+    },
+    {
+      "entity": "C1_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 17967,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C1_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 18101,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C1_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 18235,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C1_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 18369,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C1_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 18503,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C1_mid_6",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 18637,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C1_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18771,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "C2_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19350,
+        "y": 576.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 595"
+    },
+    {
+      "entity": "C2_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 19417,
+        "y": 576.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C2_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 19551,
+        "y": 576.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C2_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 19685,
+        "y": 576.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C2_mid_4",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 19819,
+        "y": 576.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C2_mid_5",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 19953,
+        "y": 576.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C2_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 20087,
+        "y": 576.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C2_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20221,
+        "y": 576.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "C3_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20720,
+        "y": 646.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 665"
+    },
+    {
+      "entity": "C3_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 20787,
+        "y": 646.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C3_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 20921,
+        "y": 646.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C3_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21055,
+        "y": 646.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C3_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21189,
+        "y": 646.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C3_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21323,
+        "y": 646.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C3_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21457,
+        "y": 646.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C3_mid_7",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21591,
+        "y": 646.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C3_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 21725,
+        "y": 646.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "C4_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 22180,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 635"
+    },
+    {
+      "entity": "C4_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22247,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C4_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22381,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C4_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22515,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C4_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22649,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C4_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22783,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C4_mid_6",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22917,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C4_mid_7",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 23051,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "C4_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23185,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "D0_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23500,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 645"
+    },
+    {
+      "entity": "D0_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 23567,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D0_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 23701,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D0_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 23835,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D0_mid_4",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 23969,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D0_mid_5",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 24103,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D0_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 24237,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D0_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24371,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "D1_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24800,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "D1_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 24867,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D1_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 25001,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D1_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 25135,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D1_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 25269,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D1_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 25403,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D1_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 25537,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D1_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25671,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "D2_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26250,
+        "y": 596.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 615"
+    },
+    {
+      "entity": "D2_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 26317,
+        "y": 596.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D2_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 26451,
+        "y": 596.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D2_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 26585,
+        "y": 596.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D2_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 26719,
+        "y": 596.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D2_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 26853,
+        "y": 596.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D2_mid_6",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 26987,
+        "y": 596.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D2_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27121,
+        "y": 596.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "D3_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27620,
+        "y": 646.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 665"
+    },
+    {
+      "entity": "D3_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 27687,
+        "y": 646.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D3_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 27821,
+        "y": 646.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D3_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 27955,
+        "y": 646.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D3_mid_4",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 28089,
+        "y": 646.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D3_mid_5",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 28223,
+        "y": 646.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D3_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window"
+      ],
+      "anchor": {
+        "x": 28357,
+        "y": 646.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D3_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 28491,
+        "y": 646.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "D4_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 29000,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 635"
+    },
+    {
+      "entity": "D4_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 29067,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D4_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 29201,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D4_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 29335,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D4_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 29469,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D4_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 29603,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D4_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 29737,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "NYC brick/stone roof tile palette variant requested"
+    },
+    {
+      "entity": "D4_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 29871,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "right cap follows art tiling width, not collision edge"
+    },
+    {
+      "entity": "A0_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 485.0,
+        "y": 620,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [450,594,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        2.8,
+        9.8,
+        89.6,
+        33.6
+      ]
+    },
+    {
+      "entity": "A0_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 784.0,
+        "y": 620,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [760,578,48,42] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "A1_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1724.0,
+        "y": 620,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [1700,580,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "A1_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2085.0,
+        "y": 620,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [2050,594,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        2.8,
+        9.8,
+        89.6,
+        33.6
+      ]
+    },
+    {
+      "entity": "A2_crate_2",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3324.0,
+        "y": 645,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [3300,605,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "A2_duct_2",
+      "sprite": "duct_low",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3635.0,
+        "y": 645,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [3600,619,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        2.8,
+        9.8,
+        89.6,
+        33.6
+      ]
+    },
+    {
+      "entity": "A3_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4335.0,
+        "y": 620,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [4300,594,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        2.8,
+        9.8,
+        89.6,
+        33.6
+      ]
+    },
+    {
+      "entity": "A3_crate_3",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4724.0,
+        "y": 620,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [4700,580,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "A4_crate_4",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5624.0,
+        "y": 645,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [5600,605,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "A4_ac_1",
+      "sprite": "ac_unit",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 6080.0,
+        "y": 645,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [6050,595,60,50] vs art collision [2.8, 7.0, 70.0, 49.0] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        2.8,
+        7.0,
+        70.0,
+        49.0
+      ]
+    },
+    {
+      "entity": "B0_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7925.0,
+        "y": 625,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [7900,581,50,44] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "B0_crate_2a",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8225.0,
+        "y": 625,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [8200,581,50,44] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "B0_crate_2b",
+      "sprite": "crate_small",
+      "alt_sprites": [
+        "crate_stack"
+      ],
+      "anchor": {
+        "x": 8225.0,
+        "y": 581,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [8200,537,50,44] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "B0_ac_1",
+      "sprite": "ac_unit",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8580.0,
+        "y": 625,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [8550,575,60,50] vs art collision [2.8, 7.0, 70.0, 49.0] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        2.8,
+        7.0,
+        70.0,
+        49.0
+      ]
+    },
+    {
+      "entity": "B1_water_tower",
+      "sprite": "water_tower",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9525.0,
+        "y": 630,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [9400,390,250,240] vs art collision [25.2, 54.6, 100.8, 91.0] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        25.2,
+        54.6,
+        100.8,
+        91.0
+      ]
+    },
+    {
+      "entity": "B2_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 10824.0,
+        "y": 595,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [10800,555,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "B2_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 11135.0,
+        "y": 595,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [11100,569,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        2.8,
+        9.8,
+        89.6,
+        33.6
+      ]
+    },
+    {
+      "entity": "B3_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12074.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [12050,615,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "B3_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12435.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [12400,629,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        2.8,
+        9.8,
+        89.6,
+        33.6
+      ]
+    },
+    {
+      "entity": "B4_ac_1",
+      "sprite": "ac_unit",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 13630.0,
+        "y": 630,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [13600,580,60,50] vs art collision [2.8, 7.0, 70.0, 49.0] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        2.8,
+        7.0,
+        70.0,
+        49.0
+      ]
+    },
+    {
+      "entity": "B4_crate_2",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14004.0,
+        "y": 630,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [13980,590,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "B5_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14985.0,
+        "y": 645,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [14950,619,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        2.8,
+        9.8,
+        89.6,
+        33.6
+      ]
+    },
+    {
+      "entity": "B5_crate_3",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 15274.0,
+        "y": 645,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [15250,605,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "B6_crate_4",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16224.0,
+        "y": 620,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [16200,580,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "C0_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16824.0,
+        "y": 605,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [16800,565,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "C0_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17185.0,
+        "y": 605,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [17150,579,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        2.8,
+        9.8,
+        89.6,
+        33.6
+      ]
+    },
+    {
+      "entity": "C1_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18324.0,
+        "y": 635,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [18300,595,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "C1_ac_1",
+      "sprite": "ac_unit",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18680.0,
+        "y": 635,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [18650,585,60,50] vs art collision [2.8, 7.0, 70.0, 49.0] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        2.8,
+        7.0,
+        70.0,
+        49.0
+      ]
+    },
+    {
+      "entity": "C2_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19685.0,
+        "y": 595,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [19650,569,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        2.8,
+        9.8,
+        89.6,
+        33.6
+      ]
+    },
+    {
+      "entity": "C2_crate_2",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20004.0,
+        "y": 595,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [19980,555,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "C3_crate_3",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 21074.0,
+        "y": 665,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [21050,625,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "C3_duct_2",
+      "sprite": "duct_low",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 21415.0,
+        "y": 665,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [21380,639,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        2.8,
+        9.8,
+        89.6,
+        33.6
+      ]
+    },
+    {
+      "entity": "C3_ac_2",
+      "sprite": "ac_unit",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 21650.0,
+        "y": 665,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [21620,615,60,50] vs art collision [2.8, 7.0, 70.0, 49.0] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        2.8,
+        7.0,
+        70.0,
+        49.0
+      ]
+    },
+    {
+      "entity": "C4_crate_4",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 22524.0,
+        "y": 635,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [22500,595,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "C4_duct_3",
+      "sprite": "duct_low",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 22795.0,
+        "y": 635,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [22760,609,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        2.8,
+        9.8,
+        89.6,
+        33.6
+      ]
+    },
+    {
+      "entity": "D0_duct_1",
+      "sprite": "duct_low",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23835.0,
+        "y": 645,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [23800,619,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        2.8,
+        9.8,
+        89.6,
+        33.6
+      ]
+    },
+    {
+      "entity": "D0_crate_1",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24124.0,
+        "y": 645,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [24100,605,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "D1_ac_1",
+      "sprite": "ac_unit",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25230.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [25200,605,60,50] vs art collision [2.8, 7.0, 70.0, 49.0] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        2.8,
+        7.0,
+        70.0,
+        49.0
+      ]
+    },
+    {
+      "entity": "D1_crate_2",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25574.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [25550,615,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "D2_crate_3",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26624.0,
+        "y": 615,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [26600,575,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "D2_duct_2",
+      "sprite": "duct_low",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26955.0,
+        "y": 615,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [26920,589,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        2.8,
+        9.8,
+        89.6,
+        33.6
+      ]
+    },
+    {
+      "entity": "D3_ac_2",
+      "sprite": "ac_unit",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27930.0,
+        "y": 665,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [27900,615,60,50] vs art collision [2.8, 7.0, 70.0, 49.0] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        2.8,
+        7.0,
+        70.0,
+        49.0
+      ]
+    },
+    {
+      "entity": "D3_crate_4",
+      "sprite": "crate_small",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 28274.0,
+        "y": 665,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [28250,625,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "collision": [
+        1.4,
+        8.4,
+        44.8,
+        46.2
+      ]
+    },
+    {
+      "entity": "D4_delivery_desk",
+      "sprite": "delivery_desk",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 29520.0,
+        "y": 635,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "level box [29460,565,120,70]"
+    },
+    {
+      "entity": "A2_first_steam_vent",
+      "sprite": "nyc_subway_steam_vent",
+      "alt_sprites": [
+        "nyc_subway_steam_vent_burst"
+      ],
+      "anchor": {
+        "x": 3854,
+        "y": 645,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "subway steam vent grate; Dooku art needed, JSON pad rect is collision authority",
+      "animation": {
+        "type": "steam_burst_on_bounce",
+        "frames": [
+          "nyc_subway_steam_vent",
+          "nyc_subway_steam_vent_burst"
+        ],
+        "note": "NYC signature: steam jet compresses/puffs on every bounce; pad rect and power_px_s stay level JSON"
+      }
+    },
+    {
+      "entity": "B1_tower_approach_vent",
+      "sprite": "nyc_subway_steam_vent",
+      "alt_sprites": [
+        "nyc_subway_steam_vent_burst"
+      ],
+      "anchor": {
+        "x": 9234,
+        "y": 630,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "subway steam vent grate; Dooku art needed, JSON pad rect is collision authority",
+      "animation": {
+        "type": "steam_burst_on_bounce",
+        "frames": [
+          "nyc_subway_steam_vent",
+          "nyc_subway_steam_vent_burst"
+        ],
+        "note": "NYC signature: steam jet compresses/puffs on every bounce; pad rect and power_px_s stay level JSON"
+      }
+    },
+    {
+      "entity": "B2_steam_vent_1",
+      "sprite": "nyc_subway_steam_vent",
+      "alt_sprites": [
+        "nyc_subway_steam_vent_burst"
+      ],
+      "anchor": {
+        "x": 11364,
+        "y": 595,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "subway steam vent grate; Dooku art needed, JSON pad rect is collision authority",
+      "animation": {
+        "type": "steam_burst_on_bounce",
+        "frames": [
+          "nyc_subway_steam_vent",
+          "nyc_subway_steam_vent_burst"
+        ],
+        "note": "NYC signature: steam jet compresses/puffs on every bounce; pad rect and power_px_s stay level JSON"
+      }
+    },
+    {
+      "entity": "B5_mega_steam_vent",
+      "sprite": "nyc_subway_steam_vent_mega",
+      "alt_sprites": [
+        "nyc_subway_steam_vent_mega_burst"
+      ],
+      "anchor": {
+        "x": 15684,
+        "y": 645,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "subway steam vent grate; Dooku art needed, JSON pad rect is collision authority",
+      "animation": {
+        "type": "steam_burst_on_bounce",
+        "frames": [
+          "nyc_subway_steam_vent_mega",
+          "nyc_subway_steam_vent_mega_burst"
+        ],
+        "note": "NYC signature: steam jet compresses/puffs on every bounce; pad rect and power_px_s stay level JSON"
+      }
+    },
+    {
+      "entity": "C2_steam_vent_2",
+      "sprite": "nyc_subway_steam_vent",
+      "alt_sprites": [
+        "nyc_subway_steam_vent_burst"
+      ],
+      "anchor": {
+        "x": 20254,
+        "y": 595,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "subway steam vent grate; Dooku art needed, JSON pad rect is collision authority",
+      "animation": {
+        "type": "steam_burst_on_bounce",
+        "frames": [
+          "nyc_subway_steam_vent",
+          "nyc_subway_steam_vent_burst"
+        ],
+        "note": "NYC signature: steam jet compresses/puffs on every bounce; pad rect and power_px_s stay level JSON"
+      }
+    },
+    {
+      "entity": "C3_mega_steam_vent",
+      "sprite": "nyc_subway_steam_vent_mega",
+      "alt_sprites": [
+        "nyc_subway_steam_vent_mega_burst"
+      ],
+      "anchor": {
+        "x": 21754,
+        "y": 635,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "subway steam vent grate; Dooku art needed, JSON pad rect is collision authority",
+      "animation": {
+        "type": "steam_burst_on_bounce",
+        "frames": [
+          "nyc_subway_steam_vent_mega",
+          "nyc_subway_steam_vent_mega_burst"
+        ],
+        "note": "NYC signature: steam jet compresses/puffs on every bounce; pad rect and power_px_s stay level JSON"
+      }
+    },
+    {
+      "entity": "D2_final_mega_steam_vent",
+      "sprite": "nyc_subway_steam_vent_mega",
+      "alt_sprites": [
+        "nyc_subway_steam_vent_mega_burst"
+      ],
+      "anchor": {
+        "x": 27154,
+        "y": 615,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "subway steam vent grate; Dooku art needed, JSON pad rect is collision authority",
+      "animation": {
+        "type": "steam_burst_on_bounce",
+        "frames": [
+          "nyc_subway_steam_vent_mega",
+          "nyc_subway_steam_vent_mega_burst"
+        ],
+        "note": "NYC signature: steam jet compresses/puffs on every bounce; pad rect and power_px_s stay level JSON"
+      }
+    },
+    {
+      "entity": "A0_practice_ledge",
+      "sprite": "nyc_fire_escape_tread",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 1200,
+        "y": 645,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "fire-escape tread variant requested; art grab window may overhang, JSON rect stays truth",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ]
+    },
+    {
+      "entity": "A4_transition_catch_ledge",
+      "sprite": "nyc_fire_escape_tread",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 7400,
+        "y": 650,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "fire-escape tread variant requested; art grab window may overhang, JSON rect stays truth",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ]
+    },
+    {
+      "entity": "B1_tower_ledge_low",
+      "sprite": "nyc_fire_escape_tread",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 9340,
+        "y": 550,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "fire-escape tread variant requested; art grab window may overhang, JSON rect stays truth",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ]
+    },
+    {
+      "entity": "B1_tower_ledge_high",
+      "sprite": "nyc_fire_escape_tread",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 9340,
+        "y": 470,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "fire-escape tread variant requested; art grab window may overhang, JSON rect stays truth",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ]
+    },
+    {
+      "entity": "B5_gap_catch_ledge",
+      "sprite": "nyc_fire_escape_tread",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 14630,
+        "y": 600,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "fire-escape tread variant requested; art grab window may overhang, JSON rect stays truth",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ]
+    },
+    {
+      "entity": "C1_setback_catch_ledge",
+      "sprite": "nyc_fire_escape_tread",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 17790,
+        "y": 590,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "fire-escape tread variant requested; art grab window may overhang, JSON rect stays truth",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ]
+    },
+    {
+      "entity": "D1_billboard_catch_ledge",
+      "sprite": "nyc_fire_escape_tread",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 24700,
+        "y": 610,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "fire-escape tread variant requested; art grab window may overhang, JSON rect stays truth",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ]
+    },
+    {
+      "entity": "D4_antenna_catch_ledge",
+      "sprite": "nyc_fire_escape_tread",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 28870,
+        "y": 590,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "fire-escape tread variant requested; art grab window may overhang, JSON rect stays truth",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ]
+    },
+    {
+      "entity": "B2_fire_escape_anchor_cable_1",
+      "sprite": "fire_escape_cable",
+      "alt_sprites": [
+        "crane_cable"
+      ],
+      "anchor": {
+        "x": 10300,
+        "y": 315.0,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical fire-escape cable tile; tiles vertically"
+    },
+    {
+      "entity": "B2_fire_escape_anchor_cable_2",
+      "sprite": "fire_escape_cable",
+      "alt_sprites": [
+        "crane_cable"
+      ],
+      "anchor": {
+        "x": 10300,
+        "y": 359.8,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical fire-escape cable tile; tiles vertically"
+    },
+    {
+      "entity": "B2_fire_escape_anchor_cable_3",
+      "sprite": "fire_escape_cable",
+      "alt_sprites": [
+        "crane_cable"
+      ],
+      "anchor": {
+        "x": 10300,
+        "y": 404.6,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical fire-escape cable tile; tiles vertically"
+    },
+    {
+      "entity": "B2_fire_escape_anchor_hook",
+      "sprite": "fire_escape_hook",
+      "alt_sprites": [
+        "crane_hook"
+      ],
+      "anchor": {
+        "x": 10300,
+        "y": 395.4,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "grab bowl lands on JSON attach_point (10300,485); release hint x=10680; trigger radius 85 stays JSON"
+    },
+    {
+      "entity": "C2_chimney_swing_hook_cable_1",
+      "sprite": "fire_escape_cable",
+      "alt_sprites": [
+        "crane_cable"
+      ],
+      "anchor": {
+        "x": 19100,
+        "y": 310.0,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical fire-escape cable tile; tiles vertically"
+    },
+    {
+      "entity": "C2_chimney_swing_hook_cable_2",
+      "sprite": "fire_escape_cable",
+      "alt_sprites": [
+        "crane_cable"
+      ],
+      "anchor": {
+        "x": 19100,
+        "y": 354.8,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical fire-escape cable tile; tiles vertically"
+    },
+    {
+      "entity": "C2_chimney_swing_hook_cable_3",
+      "sprite": "fire_escape_cable",
+      "alt_sprites": [
+        "crane_cable"
+      ],
+      "anchor": {
+        "x": 19100,
+        "y": 399.6,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical fire-escape cable tile; tiles vertically"
+    },
+    {
+      "entity": "C2_chimney_swing_hook_hook",
+      "sprite": "fire_escape_hook",
+      "alt_sprites": [
+        "crane_hook"
+      ],
+      "anchor": {
+        "x": 19100,
+        "y": 390.4,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "grab bowl lands on JSON attach_point (19100,480); release hint x=19500; trigger radius 85 stays JSON"
+    },
+    {
+      "entity": "D2_water_tower_swing_hook_cable_1",
+      "sprite": "fire_escape_cable",
+      "alt_sprites": [
+        "crane_cable"
+      ],
+      "anchor": {
+        "x": 26000,
+        "y": 305.0,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical fire-escape cable tile; tiles vertically"
+    },
+    {
+      "entity": "D2_water_tower_swing_hook_cable_2",
+      "sprite": "fire_escape_cable",
+      "alt_sprites": [
+        "crane_cable"
+      ],
+      "anchor": {
+        "x": 26000,
+        "y": 349.8,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical fire-escape cable tile; tiles vertically"
+    },
+    {
+      "entity": "D2_water_tower_swing_hook_cable_3",
+      "sprite": "fire_escape_cable",
+      "alt_sprites": [
+        "crane_cable"
+      ],
+      "anchor": {
+        "x": 26000,
+        "y": 394.6,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "vertical fire-escape cable tile; tiles vertically"
+    },
+    {
+      "entity": "D2_water_tower_swing_hook_hook",
+      "sprite": "fire_escape_hook",
+      "alt_sprites": [
+        "crane_hook"
+      ],
+      "anchor": {
+        "x": 26000,
+        "y": 385.4,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "grab bowl lands on JSON attach_point (26000,475); release hint x=26420; trigger radius 85 stays JSON"
+    },
+    {
+      "entity": "B4_moving_fire_escape",
+      "sprite": "nyc_fire_escape_platform",
+      "alt_sprites": [
+        "scaffold_platform"
+      ],
+      "anchor": {
+        "x": 12810,
+        "y": 621.6,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "moving fire-escape deck; motion JSON is authority, sprite is skin"
+    },
+    {
+      "entity": "B4_moving_fire_escape_rail",
+      "sprite": "nyc_fire_escape_railing",
+      "alt_sprites": [
+        "scaffold_frame"
+      ],
+      "anchor": {
+        "x": 12810,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "railing/legs tile with platform travel"
+    },
+    {
+      "entity": "P01",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1265,
+        "y": 441,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan gameplay constant, commit line"
+    },
+    {
+      "entity": "P02",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2725,
+        "y": 442,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan gameplay constant, commit line"
+    },
+    {
+      "entity": "P03",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4015,
+        "y": 438,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan gameplay constant, commit line"
+    },
+    {
+      "entity": "P04",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5235,
+        "y": 470,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan gameplay constant, commit line"
+    },
+    {
+      "entity": "R01",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9525,
+        "y": 345,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan gameplay constant, risky line"
+    },
+    {
+      "entity": "P05",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8965,
+        "y": 440,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan gameplay constant, commit line"
+    },
+    {
+      "entity": "P06",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 10220,
+        "y": 430,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan gameplay constant, commit line"
+    },
+    {
+      "entity": "P07",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 11700,
+        "y": 350,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan gameplay constant, commit line"
+    },
+    {
+      "entity": "P08",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 13180,
+        "y": 430,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan gameplay constant, commit line"
+    },
+    {
+      "entity": "P09",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14580,
+        "y": 430,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan gameplay constant, commit line"
+    },
+    {
+      "entity": "P10",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 15980,
+        "y": 360,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan gameplay constant, commit line"
+    },
+    {
+      "entity": "P11",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17795,
+        "y": 440,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan gameplay constant, commit line"
+    },
+    {
+      "entity": "R02",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19100,
+        "y": 420,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan gameplay constant, risky line"
+    },
+    {
+      "entity": "P12",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20560,
+        "y": 380,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan gameplay constant, commit line"
+    },
+    {
+      "entity": "P13",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 22020,
+        "y": 380,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan gameplay constant, commit line"
+    },
+    {
+      "entity": "P14",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23365,
+        "y": 440,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan gameplay constant, commit line"
+    },
+    {
+      "entity": "P15",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24700,
+        "y": 400,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan gameplay constant, commit line"
+    },
+    {
+      "entity": "R03",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26000,
+        "y": 420,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan gameplay constant, risky line"
+    },
+    {
+      "entity": "P16",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27520,
+        "y": 360,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan gameplay constant, commit line"
+    },
+    {
+      "entity": "P17",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 28820,
+        "y": 420,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "sprite 33.6px visual; pickup trigger radius is Obi-Wan gameplay constant, commit line"
+    },
+    {
+      "entity": "delivery_parcel",
+      "sprite": "parcel_box",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 29520,
+        "y": 565,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PR parcel at handover; delivery_desk sprite already paints a parcel stack -- Obi-Wan may skip or pulse",
+      "collision": [
+        1.4,
+        7.7,
+        43.4,
+        35.0
+      ]
+    },
+    {
+      "entity": "delivery_ci_gate",
+      "sprite": "ci_gate",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 29300,
+        "y": 635,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "optional green gate visual at zone entrance; Obi-Wan may skip"
+    },
+    {
+      "entity": "parallax_strip_far",
+      "sprite": "nyc_skyline_far_wide",
+      "alt_sprites": [],
+      "anchor": {
+        "x": -400,
+        "y": 110,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "NYC far skyline strip requested from Dooku; Empire State/Chrysler/bridge silhouettes baked in",
+      "parallax": 0.18
+    },
+    {
+      "entity": "parallax_strip_mid",
+      "sprite": "nyc_skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": -400,
+        "y": 290,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "NYC mid skyline strip requested from Dooku; lit-window Manhattan blocks",
+      "parallax": 0.38
+    },
+    {
+      "entity": "parallax_strip_mid_b",
+      "sprite": "nyc_skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 112,
+        "y": 290,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": true,
+      "layer": "mid_skyline",
+      "note": "half-tile offset fill under parallax_strip_mid",
+      "parallax": 0.38
+    },
+    {
+      "entity": "parallax_strip_fog_a",
+      "sprite": "nyc_harbor_haze_a",
+      "alt_sprites": [],
+      "anchor": {
+        "x": -400,
+        "y": 672,
+        "align": "bottom_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "fog",
+      "note": "harbor haze band bottom-aligned at roof line",
+      "parallax": 0.5
+    },
+    {
+      "entity": "parallax_strip_fog_b",
+      "sprite": "nyc_harbor_haze_b",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 112,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "fog",
+      "note": "second haze strip, half-tile x offset and 32px higher",
+      "parallax": 0.5
+    },
+    {
+      "entity": "sky_empire_state",
+      "sprite": "nyc_empire_state",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8560.0,
+        "y": 620,
+        "align": "bottom_center"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "Empire State silhouette",
+      "parallax": 0.18
+    },
+    {
+      "entity": "sky_chrysler",
+      "sprite": "nyc_chrysler_building",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17645.0,
+        "y": 620,
+        "align": "bottom_center"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "Chrysler crown silhouette",
+      "parallax": 0.18
+    },
+    {
+      "entity": "sky_brooklyn_bridge",
+      "sprite": "nyc_brooklyn_bridge",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25510.0,
+        "y": 620,
+        "align": "bottom_center"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "river bridge silhouette",
+      "parallax": 0.18
+    },
+    {
+      "entity": "sky_one_wtc",
+      "sprite": "nyc_one_wtc",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 30550.0,
+        "y": 620,
+        "align": "bottom_center"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "downtown tower silhouette",
+      "parallax": 0.18
+    },
+    {
+      "entity": "mid_block_00",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": -200,
+        "y": 560,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_01",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1211,
+        "y": 519,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_02",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2622,
+        "y": 478,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_03",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4033,
+        "y": 557,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_04",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5444,
+        "y": 516,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_05",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 6575,
+        "y": 475,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_06",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7986,
+        "y": 554,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_07",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9397,
+        "y": 513,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_08",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 10808,
+        "y": 472,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_09",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12219,
+        "y": 551,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_10",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 13350,
+        "y": 510,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_11",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14761,
+        "y": 469,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_12",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16172,
+        "y": 548,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_13",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17583,
+        "y": 507,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_14",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18714,
+        "y": 466,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_15",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20125,
+        "y": 545,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_16",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 21536,
+        "y": 504,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_17",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 22947,
+        "y": 463,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_18",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24358,
+        "y": 542,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_19",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25489,
+        "y": 501,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_20",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26900,
+        "y": 460,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_21",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 28311,
+        "y": 539,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "mid_block_22",
+      "sprite": "nyc_manhattan_block",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 29722,
+        "y": 498,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "lit-window block; strip may cover repeats, individual decor keeps landmark rhythm",
+      "parallax": 0.38
+    },
+    {
+      "entity": "harbor_haze",
+      "sprite": "fog_layer",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 15050.0,
+        "y": 530,
+        "align": "bottom_center"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "fog",
+      "note": "harbor haze band",
+      "parallax": 0.5
+    },
+    {
+      "entity": "wt_A3",
+      "sprite": "water_tower",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4595.0,
+        "y": 620,
+        "align": "bottom_center"
+      },
+      "scale": 0.451,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "decor-scale water tower (0.451x) to fit 155px box",
+      "parallax": 0.8
+    },
+    {
+      "entity": "wt_C1",
+      "sprite": "water_tower",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18495.0,
+        "y": 635,
+        "align": "bottom_center"
+      },
+      "scale": 0.451,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "decor-scale water tower (0.451x) to fit 155px box",
+      "parallax": 0.8
+    },
+    {
+      "entity": "wt_D3",
+      "sprite": "water_tower",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 28245.0,
+        "y": 665,
+        "align": "bottom_center"
+      },
+      "scale": 0.363,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "decor-scale water tower (0.363x) to fit 125px box",
+      "parallax": 0.8
+    },
+    {
+      "entity": "fire_escape_B2",
+      "sprite": "nyc_fire_escape",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 11070.0,
+        "y": 595,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "zigzag fire escape",
+      "parallax": 0.8
+    },
+    {
+      "entity": "fire_escape_D2",
+      "sprite": "nyc_fire_escape",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26540.0,
+        "y": 615,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "zigzag fire escape",
+      "parallax": 0.8
+    },
+    {
+      "entity": "ant_A4",
+      "sprite": "antenna_mast",
+      "alt_sprites": [
+        "antenna_tv",
+        "antenna_dish"
+      ],
+      "anchor": {
+        "x": 6908.0,
+        "y": 645,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "antenna",
+      "parallax": 0.8
+    },
+    {
+      "entity": "ant_C4",
+      "sprite": "antenna_mast",
+      "alt_sprites": [
+        "antenna_tv",
+        "antenna_dish"
+      ],
+      "anchor": {
+        "x": 22858.0,
+        "y": 635,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "antenna",
+      "parallax": 0.8
+    },
+    {
+      "entity": "ant_D4",
+      "sprite": "antenna_mast",
+      "alt_sprites": [
+        "antenna_tv",
+        "antenna_dish"
+      ],
+      "anchor": {
+        "x": 29658.0,
+        "y": 635,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "antenna",
+      "parallax": 0.8
+    },
+    {
+      "entity": "poster_B3",
+      "sprite": "nyc_roof_poster_panel",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12260.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "weathered poster panel",
+      "parallax": 0.8
+    },
+    {
+      "entity": "poster_D1",
+      "sprite": "nyc_roof_poster_panel",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25465.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "weathered poster panel",
+      "parallax": 0.8
+    },
+    {
+      "entity": "start_banner",
+      "sprite": "nyc_start_banner",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 95.0,
+        "y": 620,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "START",
+      "parallax": 0.8
+    }
+  ],
+  "decals": {
+    "chevron_stripes": [
+      {
+        "id": "chevron_1200",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 1108,
+        "y": 596,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "painted chevron stripe on the takeoff roof just before the edge, pointing into the gap"
+      },
+      {
+        "id": "chevron_2600",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 2508,
+        "y": 596,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "painted chevron stripe on the takeoff roof just before the edge, pointing into the gap"
+      },
+      {
+        "id": "chevron_3900",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 3808,
+        "y": 621,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "painted chevron stripe on the takeoff roof just before the edge, pointing into the gap"
+      },
+      {
+        "id": "chevron_5150",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 5058,
+        "y": 596,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "painted chevron stripe on the takeoff roof just before the edge, pointing into the gap"
+      },
+      {
+        "id": "chevron_7400",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 7308,
+        "y": 621,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "painted chevron stripe on the takeoff roof just before the edge, pointing into the gap"
+      },
+      {
+        "id": "chevron_8800",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 8708,
+        "y": 601,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "painted chevron stripe on the takeoff roof just before the edge, pointing into the gap"
+      },
+      {
+        "id": "chevron_10100",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 10008,
+        "y": 606,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "painted chevron stripe on the takeoff roof just before the edge, pointing into the gap"
+      },
+      {
+        "id": "chevron_11400",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 11308,
+        "y": 571,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "painted chevron stripe on the takeoff roof just before the edge, pointing into the gap"
+      },
+      {
+        "id": "chevron_12850",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 12758,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "painted chevron stripe on the takeoff roof just before the edge, pointing into the gap"
+      },
+      {
+        "id": "chevron_14350",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 14258,
+        "y": 606,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "painted chevron stripe on the takeoff roof just before the edge, pointing into the gap"
+      },
+      {
+        "id": "chevron_15750",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 15658,
+        "y": 621,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "painted chevron stripe on the takeoff roof just before the edge, pointing into the gap"
+      },
+      {
+        "id": "chevron_17500",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 17408,
+        "y": 581,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "painted chevron stripe on the takeoff roof just before the edge, pointing into the gap"
+      },
+      {
+        "id": "chevron_18900",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 18808,
+        "y": 611,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "painted chevron stripe on the takeoff roof just before the edge, pointing into the gap"
+      },
+      {
+        "id": "chevron_20300",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 20208,
+        "y": 571,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "painted chevron stripe on the takeoff roof just before the edge, pointing into the gap"
+      },
+      {
+        "id": "chevron_21800",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 21708,
+        "y": 641,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "painted chevron stripe on the takeoff roof just before the edge, pointing into the gap"
+      },
+      {
+        "id": "chevron_23200",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 23108,
+        "y": 611,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "painted chevron stripe on the takeoff roof just before the edge, pointing into the gap"
+      },
+      {
+        "id": "chevron_24400",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 24308,
+        "y": 621,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "painted chevron stripe on the takeoff roof just before the edge, pointing into the gap"
+      },
+      {
+        "id": "chevron_25800",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 25708,
+        "y": 631,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "painted chevron stripe on the takeoff roof just before the edge, pointing into the gap"
+      },
+      {
+        "id": "chevron_27200",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 27108,
+        "y": 591,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "painted chevron stripe on the takeoff roof just before the edge, pointing into the gap"
+      },
+      {
+        "id": "chevron_28600",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 28508,
+        "y": 641,
+        "w": 78,
+        "h": 24,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "painted chevron stripe on the takeoff roof just before the edge, pointing into the gap"
+      }
+    ],
+    "up_arrows": [
+      {
+        "id": "arrow_A2_first_steam_vent",
+        "shape": "up_arrow",
+        "x": 3866,
+        "y": 589,
+        "w": 28,
+        "h": 36,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "up arrow floating over the steam vent so the bounce reads as an invitation"
+      },
+      {
+        "id": "arrow_B1_tower_approach_vent",
+        "shape": "up_arrow",
+        "x": 9246,
+        "y": 574,
+        "w": 28,
+        "h": 36,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "up arrow floating over the steam vent so the bounce reads as an invitation"
+      },
+      {
+        "id": "arrow_B2_steam_vent_1",
+        "shape": "up_arrow",
+        "x": 11376,
+        "y": 539,
+        "w": 28,
+        "h": 36,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "up arrow floating over the steam vent so the bounce reads as an invitation"
+      },
+      {
+        "id": "arrow_B5_mega_steam_vent",
+        "shape": "up_arrow",
+        "x": 15696,
+        "y": 589,
+        "w": 28,
+        "h": 36,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "up arrow floating over the steam vent so the bounce reads as an invitation"
+      },
+      {
+        "id": "arrow_C2_steam_vent_2",
+        "shape": "up_arrow",
+        "x": 20266,
+        "y": 539,
+        "w": 28,
+        "h": 36,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "up arrow floating over the steam vent so the bounce reads as an invitation"
+      },
+      {
+        "id": "arrow_C3_mega_steam_vent",
+        "shape": "up_arrow",
+        "x": 21766,
+        "y": 579,
+        "w": 28,
+        "h": 36,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "up arrow floating over the steam vent so the bounce reads as an invitation"
+      },
+      {
+        "id": "arrow_D2_final_mega_steam_vent",
+        "shape": "up_arrow",
+        "x": 27166,
+        "y": 559,
+        "w": 28,
+        "h": 36,
+        "color": "#FFC24B",
+        "outline": "#3A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "up arrow floating over the steam vent so the bounce reads as an invitation"
+      }
+    ]
+  },
+  "reconciliation_notes": [
+    "A0: art tiling width 1608px vs level width 1600px (delta +8px, +0.5%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "A1: art tiling width 1206px vs level width 1230px (delta -24px, -2.0%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "A2: art tiling width 1072px vs level width 1110px (delta -38px, -3.4%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "A3: art tiling width 1072px vs level width 1090px (delta -18px, -1.7%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "A4: art tiling width 2144px vs level width 2090px (delta +54px, +2.6%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "B0: art tiling width 1206px vs level width 1160px (delta +46px, +4.0%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "B1: art tiling width 1072px vs level width 1030px (delta +42px, +4.1%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "B2: art tiling width 938px vs level width 900px (delta +38px, +4.2%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "B3: art tiling width 1072px vs level width 1030px (delta +42px, +4.1%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "B4: art tiling width 938px vs level width 1000px (delta -62px, -6.2%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "B5: art tiling width 1072px vs level width 1020px (delta +52px, +5.1%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "B6: art tiling width 402px vs level width 390px (delta +12px, +3.1%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "C0: art tiling width 938px vs level width 1000px (delta -62px, -6.2%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "C1: art tiling width 938px vs level width 1000px (delta -62px, -6.2%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "C2: art tiling width 938px vs level width 950px (delta -12px, -1.3%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "C3: art tiling width 1072px vs level width 1080px (delta -8px, -0.7%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "C4: art tiling width 1072px vs level width 1020px (delta +52px, +5.1%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "D0: art tiling width 938px vs level width 900px (delta +38px, +4.2%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "D1: art tiling width 938px vs level width 1000px (delta -62px, -6.2%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "D2: art tiling width 938px vs level width 950px (delta -12px, -1.3%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "D3: art tiling width 938px vs level width 980px (delta -42px, -4.3%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "D4: art tiling width 938px vs level width 900px (delta +38px, +4.2%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "A2_first_steam_vent / B1_tower_approach_vent / gap steam vents: nyc_subway_steam_vent(+mega) sprites are NEW Dooku requests; until delivered use vent_grate placeholder, never SF awning art",
+    "nyc_fire_escape_tread/platform/railing/hook/cable: NEW Dooku requests for the fire-escape family; ledge_hang/crane_* listed as alt_sprites only",
+    "nyc_skyline_far_wide / nyc_skyline_mid / nyc_harbor_haze_*: NEW Dooku strip requests matching the sunset concept; SF skyline strips are wrong-city placeholders",
+    "nyc_empire_state / nyc_chrysler_building / nyc_brooklyn_bridge / nyc_one_wtc / nyc_manhattan_block / nyc_roof_poster_panel / nyc_start_banner: NEW Dooku landmark and dressing requests",
+    "D4_engineer engineer NPC: NO sprite in atlas -- greybox silhouette stays",
+    "D4_laptop laptop: no sprite -- rides on the engineer silhouette",
+    "D4_ci_glow CI glow: engine-drawn green glow at delivery, no sprite needed",
+    "painted decals: 20 takeoff chevron stripes + 7 steam-vent up arrows, engine-drawn (no atlas sprite)"
+  ]
+}

@@ -1,0 +1,2089 @@
+{
+  "meta": {
+    "name": "ny-midtown-rooftop-sprint-v1",
+    "units": "logical_px",
+    "logical_height": 720,
+    "y_axis": "down",
+    "coordinate_note": "x right, y down. Roof rects extend below the view (h reaches y=780). All y values are world pixels after the fixed WORLD_DY offset used at build time.",
+    "gravity_px_s2": 2400,
+    "run_speed_profile": [
+      {
+        "segment": "A",
+        "from_x": 0,
+        "to_x": 7500,
+        "speed_px_s": 350
+      },
+      {
+        "segment": "B",
+        "from_x": 7500,
+        "to_x": 16500,
+        "speed_px_s": 380
+      },
+      {
+        "segment": "C",
+        "from_x": 16500,
+        "to_x": 23500,
+        "speed_px_s": 400
+      },
+      {
+        "segment": "D",
+        "from_x": 23500,
+        "to_x": 29900,
+        "speed_px_s": 415
+      }
+    ],
+    "jump": {
+      "velocity_px_s": -980,
+      "hold_multiplier": 1.08,
+      "coyote_s": 0.1,
+      "buffer_s": 0.12
+    },
+    "bounce_powers": {
+      "standard": -1300,
+      "mega": -1350,
+      "steam_vent": -1450,
+      "mega_steam_vent": -1520
+    },
+    "otter_hitbox": {
+      "w": 40,
+      "h": 30,
+      "note": "two character widths ~88px; no gap narrower than 220px (5 widths)"
+    },
+    "segments": [
+      {
+        "id": "A",
+        "name": "Village warm-up",
+        "x0": 0,
+        "x1": 7500
+      },
+      {
+        "id": "B",
+        "name": "Water tower climb",
+        "x0": 7500,
+        "x1": 16500
+      },
+      {
+        "id": "C",
+        "name": "Steam vent alley",
+        "x0": 16500,
+        "x1": 23500
+      },
+      {
+        "id": "D",
+        "name": "Fire escape sprint",
+        "x0": 23500,
+        "x1": 29900
+      }
+    ],
+    "estimated_clean_run_s": 78.0,
+    "speed_tuning_note": "Auto-run speed is Obi-Wan's; these values give ~78s clean. New York uses wider steam-vent gaps than San Francisco's awning gaps, offset by stronger vent launch powers."
+  },
+  "spawn": {
+    "id": "spawn",
+    "x": 80,
+    "feet_y": 620,
+    "tags": [
+      "A"
+    ]
+  },
+  "finish_marker": {
+    "id": "finish_runoff",
+    "x": 29720,
+    "y": 635,
+    "tags": [
+      "D"
+    ]
+  },
+  "delivery_zone": {
+    "id": "delivery_zone",
+    "type": "delivery_zone",
+    "x": 29280,
+    "y": 550,
+    "w": 320,
+    "h": 85,
+    "tags": [
+      "D",
+      "finish"
+    ],
+    "note": "hand over PR parcel; bug skids behind"
+  },
+  "camera": {
+    "logical_height": 720,
+    "player_screen_fraction_x": 0.32,
+    "bottom_margin_px": 50,
+    "lead_rule": "lookahead_px = max(view_width * (1 - 0.32), ceil(1.5 * current_speed_px_s) + 80)",
+    "min_view_width_px": 1000,
+    "portrait_rule": "if viewport aspect < 1.6, zoom out uniformly until view_width >= 1000 so the 1.5 s lookahead survives on phones",
+    "vertical_rule": "all interactables sit inside y 300..700 world px, inside any framed view of the course band",
+    "parallax_layers": {
+      "sky": 0.05,
+      "far_skyline": 0.18,
+      "mid_skyline": 0.38,
+      "fog": 0.5,
+      "roof_decor": 0.8,
+      "foreground": 1.15
+    }
+  },
+  "platforms": [
+    {
+      "id": "A0",
+      "type": "roof",
+      "x": -400,
+      "y": 620,
+      "w": 1600,
+      "h": 160.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A1",
+      "type": "roof",
+      "x": 1370,
+      "y": 620,
+      "w": 1230,
+      "h": 160.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A2",
+      "type": "roof",
+      "x": 2790,
+      "y": 645,
+      "w": 1110,
+      "h": 135.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A3",
+      "type": "roof",
+      "x": 4060,
+      "y": 620,
+      "w": 1090,
+      "h": 160.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A4",
+      "type": "roof",
+      "x": 5310,
+      "y": 645,
+      "w": 2090,
+      "h": 135.0,
+      "tags": [
+        "roof",
+        "A"
+      ]
+    },
+    {
+      "id": "A0_duct_1",
+      "type": "duct",
+      "x": 450,
+      "y": 594,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A0_crate_1",
+      "type": "crate",
+      "x": 760,
+      "y": 578,
+      "w": 48,
+      "h": 42,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A1_crate_1",
+      "type": "crate",
+      "x": 1700,
+      "y": 580,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A1_duct_1",
+      "type": "duct",
+      "x": 2050,
+      "y": 594,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A2_crate_2",
+      "type": "crate",
+      "x": 3300,
+      "y": 605,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A2_duct_2",
+      "type": "duct",
+      "x": 3600,
+      "y": 619,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A3_duct_1",
+      "type": "duct",
+      "x": 4300,
+      "y": 594,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A3_crate_3",
+      "type": "crate",
+      "x": 4700,
+      "y": 580,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A4_crate_4",
+      "type": "crate",
+      "x": 5600,
+      "y": 605,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "A4_ac_1",
+      "type": "ac_unit",
+      "x": 6050,
+      "y": 595,
+      "w": 60,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "A"
+      ]
+    },
+    {
+      "id": "B0",
+      "type": "roof",
+      "x": 7640,
+      "y": 625,
+      "w": 1160,
+      "h": 155.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B1",
+      "type": "roof",
+      "x": 9070,
+      "y": 630,
+      "w": 1030,
+      "h": 150.0,
+      "tags": [
+        "roof",
+        "B",
+        "water_tower_roof"
+      ]
+    },
+    {
+      "id": "B2",
+      "type": "roof",
+      "x": 10500,
+      "y": 595,
+      "w": 900,
+      "h": 185.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B3",
+      "type": "roof",
+      "x": 11820,
+      "y": 655,
+      "w": 1030,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B4",
+      "type": "roof",
+      "x": 13350,
+      "y": 630,
+      "w": 1000,
+      "h": 150.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B5",
+      "type": "roof",
+      "x": 14730,
+      "y": 645,
+      "w": 1020,
+      "h": 135.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B6",
+      "type": "roof",
+      "x": 16110,
+      "y": 620,
+      "w": 390,
+      "h": 160.0,
+      "tags": [
+        "roof",
+        "B"
+      ]
+    },
+    {
+      "id": "B0_crate_1",
+      "type": "crate",
+      "x": 7900,
+      "y": 581,
+      "w": 50,
+      "h": 44,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B0_crate_2a",
+      "type": "crate",
+      "x": 8200,
+      "y": 581,
+      "w": 50,
+      "h": 44,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B0_crate_2b",
+      "type": "crate",
+      "x": 8200,
+      "y": 537,
+      "w": 50,
+      "h": 44,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B",
+        "stacked"
+      ]
+    },
+    {
+      "id": "B0_ac_1",
+      "type": "ac_unit",
+      "x": 8550,
+      "y": 575,
+      "w": 60,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B1_water_tower",
+      "type": "water_tower",
+      "x": 9400,
+      "y": 390,
+      "w": 250,
+      "h": 240,
+      "tags": [
+        "solid",
+        "tower",
+        "B",
+        "signature_water_tower"
+      ]
+    },
+    {
+      "id": "B2_crate_1",
+      "type": "crate",
+      "x": 10800,
+      "y": 555,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B2_duct_1",
+      "type": "duct",
+      "x": 11100,
+      "y": 569,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B3_crate_1",
+      "type": "crate",
+      "x": 12050,
+      "y": 615,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B3_duct_1",
+      "type": "duct",
+      "x": 12400,
+      "y": 629,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B4_ac_1",
+      "type": "ac_unit",
+      "x": 13600,
+      "y": 580,
+      "w": 60,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B4_crate_2",
+      "type": "crate",
+      "x": 13980,
+      "y": 590,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B5_duct_1",
+      "type": "duct",
+      "x": 14950,
+      "y": 619,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B5_crate_3",
+      "type": "crate",
+      "x": 15250,
+      "y": 605,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "B6_crate_4",
+      "type": "crate",
+      "x": 16200,
+      "y": 580,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "B"
+      ]
+    },
+    {
+      "id": "C0",
+      "type": "roof",
+      "x": 16500,
+      "y": 605,
+      "w": 1000,
+      "h": 175.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C1",
+      "type": "roof",
+      "x": 17900,
+      "y": 635,
+      "w": 1000,
+      "h": 145.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C2",
+      "type": "roof",
+      "x": 19350,
+      "y": 595,
+      "w": 950,
+      "h": 185.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C3",
+      "type": "roof",
+      "x": 20720,
+      "y": 665,
+      "w": 1080,
+      "h": 115.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C4",
+      "type": "roof",
+      "x": 22180,
+      "y": 635,
+      "w": 1020,
+      "h": 145.0,
+      "tags": [
+        "roof",
+        "C"
+      ]
+    },
+    {
+      "id": "C0_crate_1",
+      "type": "crate",
+      "x": 16800,
+      "y": 565,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C0_duct_1",
+      "type": "duct",
+      "x": 17150,
+      "y": 579,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C1_crate_1",
+      "type": "crate",
+      "x": 18300,
+      "y": 595,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C1_ac_1",
+      "type": "ac_unit",
+      "x": 18650,
+      "y": 585,
+      "w": 60,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C2_duct_1",
+      "type": "duct",
+      "x": 19650,
+      "y": 569,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C2_crate_2",
+      "type": "crate",
+      "x": 19980,
+      "y": 555,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C3_crate_3",
+      "type": "crate",
+      "x": 21050,
+      "y": 625,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C3_duct_2",
+      "type": "duct",
+      "x": 21380,
+      "y": 639,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C3_ac_2",
+      "type": "ac_unit",
+      "x": 21620,
+      "y": 615,
+      "w": 60,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C4_crate_4",
+      "type": "crate",
+      "x": 22500,
+      "y": 595,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "C4_duct_3",
+      "type": "duct",
+      "x": 22760,
+      "y": 609,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "C"
+      ]
+    },
+    {
+      "id": "D0",
+      "type": "roof",
+      "x": 23500,
+      "y": 645,
+      "w": 900,
+      "h": 135.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D1",
+      "type": "roof",
+      "x": 24800,
+      "y": 655,
+      "w": 1000,
+      "h": 125.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D2",
+      "type": "roof",
+      "x": 26250,
+      "y": 615,
+      "w": 950,
+      "h": 165.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D3",
+      "type": "roof",
+      "x": 27620,
+      "y": 665,
+      "w": 980,
+      "h": 115.0,
+      "tags": [
+        "roof",
+        "D"
+      ]
+    },
+    {
+      "id": "D4",
+      "type": "roof",
+      "x": 29000,
+      "y": 635,
+      "w": 900,
+      "h": 145.0,
+      "tags": [
+        "roof",
+        "D",
+        "delivery_roof"
+      ]
+    },
+    {
+      "id": "D0_duct_1",
+      "type": "duct",
+      "x": 23800,
+      "y": 619,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D0_crate_1",
+      "type": "crate",
+      "x": 24100,
+      "y": 605,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D1_ac_1",
+      "type": "ac_unit",
+      "x": 25200,
+      "y": 605,
+      "w": 60,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D1_crate_2",
+      "type": "crate",
+      "x": 25550,
+      "y": 615,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D2_crate_3",
+      "type": "crate",
+      "x": 26600,
+      "y": 575,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D2_duct_2",
+      "type": "duct",
+      "x": 26920,
+      "y": 589,
+      "w": 70,
+      "h": 26,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D3_ac_2",
+      "type": "ac_unit",
+      "x": 27900,
+      "y": 615,
+      "w": 60,
+      "h": 50,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D3_crate_4",
+      "type": "crate",
+      "x": 28250,
+      "y": 625,
+      "w": 48,
+      "h": 40,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D"
+      ]
+    },
+    {
+      "id": "D4_delivery_desk",
+      "type": "desk",
+      "x": 29460,
+      "y": 565,
+      "w": 120,
+      "h": 70,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "D",
+        "delivery"
+      ]
+    }
+  ],
+  "bounce_pads": [
+    {
+      "id": "A2_first_steam_vent",
+      "type": "bounce_pad",
+      "style": "steam_vent",
+      "x": 3860,
+      "y": 635,
+      "w": 44,
+      "h": 10,
+      "power_px_s": -1450,
+      "tags": [
+        "interactable",
+        "A"
+      ],
+      "label": "first safe vent bounce, past the deadly gap"
+    },
+    {
+      "id": "B1_tower_approach_vent",
+      "type": "bounce_pad",
+      "style": "steam_vent",
+      "x": 9240,
+      "y": 620,
+      "w": 70,
+      "h": 10,
+      "power_px_s": -1450,
+      "tags": [
+        "interactable",
+        "B"
+      ],
+      "label": "risky steam line over the water tower"
+    },
+    {
+      "id": "B2_steam_vent_1",
+      "type": "bounce_pad",
+      "style": "steam_vent",
+      "x": 11370,
+      "y": 585,
+      "w": 30,
+      "h": 10,
+      "power_px_s": -1450,
+      "tags": [
+        "interactable",
+        "B"
+      ],
+      "label": "wide steam vent across the setback canyon"
+    },
+    {
+      "id": "B5_mega_steam_vent",
+      "type": "bounce_pad",
+      "style": "mega_steam_vent",
+      "x": 15690,
+      "y": 635,
+      "w": 30,
+      "h": 10,
+      "power_px_s": -1520,
+      "tags": [
+        "interactable",
+        "B"
+      ],
+      "label": "mega vent over the low roof step"
+    },
+    {
+      "id": "C2_steam_vent_2",
+      "type": "bounce_pad",
+      "style": "steam_vent",
+      "x": 20260,
+      "y": 585,
+      "w": 30,
+      "h": 10,
+      "power_px_s": -1450,
+      "tags": [
+        "interactable",
+        "C"
+      ],
+      "label": "long steam vent to the high roof"
+    },
+    {
+      "id": "C3_mega_steam_vent",
+      "type": "bounce_pad",
+      "style": "mega_steam_vent",
+      "x": 21760,
+      "y": 625,
+      "w": 30,
+      "h": 10,
+      "power_px_s": -1520,
+      "tags": [
+        "interactable",
+        "C"
+      ],
+      "label": "mega vent back down to the mid roof"
+    },
+    {
+      "id": "D2_final_mega_steam_vent",
+      "type": "bounce_pad",
+      "style": "mega_steam_vent",
+      "x": 27160,
+      "y": 605,
+      "w": 40,
+      "h": 10,
+      "power_px_s": -1520,
+      "tags": [
+        "interactable",
+        "D"
+      ],
+      "label": "final mega vent to the high roof"
+    }
+  ],
+  "ledges": [
+    {
+      "id": "A0_practice_ledge",
+      "type": "ledge",
+      "x": 1200,
+      "y": 645,
+      "w": 170,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "A"
+      ],
+      "note": "practice gap full-width catch ledge: a short jump lands on it and costs only Bug distance, never a death"
+    },
+    {
+      "id": "A4_transition_catch_ledge",
+      "type": "ledge",
+      "x": 7400,
+      "y": 650,
+      "w": 240,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "A"
+      ],
+      "note": "stage transition catch ledge under the A-to-B roof step"
+    },
+    {
+      "id": "B1_tower_ledge_low",
+      "type": "ledge",
+      "x": 9340,
+      "y": 550,
+      "w": 60,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "B"
+      ],
+      "note": "rise 80px from roof"
+    },
+    {
+      "id": "B1_tower_ledge_high",
+      "type": "ledge",
+      "x": 9340,
+      "y": 470,
+      "w": 60,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "B"
+      ],
+      "note": "rise 80px from low ledge"
+    },
+    {
+      "id": "B5_gap_catch_ledge",
+      "type": "ledge",
+      "x": 14630,
+      "y": 600,
+      "w": 90,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "B"
+      ],
+      "note": "catch ledge before the steam-vent roof"
+    },
+    {
+      "id": "C1_setback_catch_ledge",
+      "type": "ledge",
+      "x": 17790,
+      "y": 590,
+      "w": 80,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "C"
+      ],
+      "note": "catch ledge before the steam-alley roof"
+    },
+    {
+      "id": "D1_billboard_catch_ledge",
+      "type": "ledge",
+      "x": 24700,
+      "y": 610,
+      "w": 90,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "D"
+      ],
+      "note": "catch ledge under the billboard overhang"
+    },
+    {
+      "id": "D4_antenna_catch_ledge",
+      "type": "ledge",
+      "x": 28870,
+      "y": 590,
+      "w": 90,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "D"
+      ],
+      "note": "catch ledge before the delivery roof"
+    }
+  ],
+  "swing_hooks": [
+    {
+      "id": "B2_fire_escape_anchor",
+      "type": "swing_hook",
+      "anchor": {
+        "x": 10300,
+        "y": 315
+      },
+      "cable_length_px": 170,
+      "attach_point": {
+        "x": 10300,
+        "y": 485
+      },
+      "trigger_radius_px": 85,
+      "release_hint_x": 10680,
+      "tags": [
+        "interactable",
+        "B"
+      ],
+      "label": "fire-escape hook over the water-tower drop"
+    },
+    {
+      "id": "C2_chimney_swing_hook",
+      "type": "swing_hook",
+      "anchor": {
+        "x": 19100,
+        "y": 310
+      },
+      "cable_length_px": 170,
+      "attach_point": {
+        "x": 19100,
+        "y": 480
+      },
+      "trigger_radius_px": 85,
+      "release_hint_x": 19500,
+      "tags": [
+        "interactable",
+        "C"
+      ],
+      "label": "chimney-side swing over the vent alley"
+    },
+    {
+      "id": "D2_water_tower_swing_hook",
+      "type": "swing_hook",
+      "anchor": {
+        "x": 26000,
+        "y": 305
+      },
+      "cable_length_px": 170,
+      "attach_point": {
+        "x": 26000,
+        "y": 475
+      },
+      "trigger_radius_px": 85,
+      "release_hint_x": 26420,
+      "tags": [
+        "interactable",
+        "D"
+      ],
+      "label": "water-tower swing into the low roof"
+    }
+  ],
+  "fast_drop_zones": [],
+  "moving_platforms": [
+    {
+      "id": "B4_moving_fire_escape",
+      "type": "moving_fire_escape",
+      "y": 630,
+      "w": 180,
+      "h": 16,
+      "motion": {
+        "axis": "x",
+        "from_x": 12810,
+        "to_x": 13310,
+        "period_s": 3.4,
+        "phase": 0.25
+      },
+      "tags": [
+        "solid",
+        "moving",
+        "fire_escape",
+        "B"
+      ],
+      "label": "New York fire escape platform"
+    }
+  ],
+  "pickups": [
+    {
+      "id": "P01",
+      "type": "commit",
+      "x": 1265,
+      "y": 441,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "practice gap arc from takeoff edge"
+    },
+    {
+      "id": "P02",
+      "type": "commit",
+      "x": 2725,
+      "y": 442,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "deadly gap plain-tap arc from takeoff edge"
+    },
+    {
+      "id": "P03",
+      "type": "commit",
+      "x": 4015,
+      "y": 438,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "id": "P04",
+      "type": "commit",
+      "x": 5235,
+      "y": 470,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "id": "R01",
+      "type": "risky",
+      "x": 9525,
+      "y": 345,
+      "value": 250,
+      "tags": [
+        "B"
+      ],
+      "note": "water tower crown, fast steam line"
+    },
+    {
+      "id": "P05",
+      "type": "commit",
+      "x": 8965,
+      "y": 440,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "gap arc from takeoff edge"
+    },
+    {
+      "id": "P06",
+      "type": "commit",
+      "x": 10220,
+      "y": 430,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "swing arc over water-tower drop"
+    },
+    {
+      "id": "P07",
+      "type": "commit",
+      "x": 11700,
+      "y": 350,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "steam vent arc from takeoff"
+    },
+    {
+      "id": "P08",
+      "type": "commit",
+      "x": 13180,
+      "y": 430,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "fire-escape platform path"
+    },
+    {
+      "id": "P09",
+      "type": "commit",
+      "x": 14580,
+      "y": 430,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "ledge catch arc from takeoff edge"
+    },
+    {
+      "id": "P10",
+      "type": "commit",
+      "x": 15980,
+      "y": 360,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "mega steam arc from takeoff"
+    },
+    {
+      "id": "P11",
+      "type": "commit",
+      "x": 17795,
+      "y": 440,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "ledge catch arc from takeoff edge"
+    },
+    {
+      "id": "R02",
+      "type": "risky",
+      "x": 19100,
+      "y": 420,
+      "value": 250,
+      "tags": [
+        "C"
+      ],
+      "note": "chimney swing apex"
+    },
+    {
+      "id": "P12",
+      "type": "commit",
+      "x": 20560,
+      "y": 380,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "steam vent arc from takeoff"
+    },
+    {
+      "id": "P13",
+      "type": "commit",
+      "x": 22020,
+      "y": 380,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "mega steam arc from takeoff"
+    },
+    {
+      "id": "P14",
+      "type": "commit",
+      "x": 23365,
+      "y": 440,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "plain gap arc into the finale"
+    },
+    {
+      "id": "P15",
+      "type": "commit",
+      "x": 24700,
+      "y": 400,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "ledge catch arc from takeoff edge"
+    },
+    {
+      "id": "R03",
+      "type": "risky",
+      "x": 26000,
+      "y": 420,
+      "value": 250,
+      "tags": [
+        "D"
+      ],
+      "note": "water-tower swing apex"
+    },
+    {
+      "id": "P16",
+      "type": "commit",
+      "x": 27520,
+      "y": 360,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "final mega steam arc from takeoff"
+    },
+    {
+      "id": "P17",
+      "type": "commit",
+      "x": 28820,
+      "y": 420,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "ledge catch arc from takeoff edge"
+    }
+  ],
+  "decor": [
+    {
+      "id": "D4_engineer",
+      "kind": "engineer_npc",
+      "x": 29520,
+      "y": 565,
+      "w": 36,
+      "h": 70,
+      "layer": "actor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "waiting Cognition engineer"
+    },
+    {
+      "id": "D4_laptop",
+      "kind": "laptop_prop",
+      "x": 29475,
+      "y": 539,
+      "w": 44,
+      "h": 26,
+      "layer": "actor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "engineer laptop"
+    },
+    {
+      "id": "D4_ci_glow",
+      "kind": "ci_glow",
+      "x": 29510,
+      "y": 510,
+      "w": 60,
+      "h": 55,
+      "layer": "fx",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "green CI glow"
+    },
+    {
+      "id": "sky_empire_state",
+      "kind": "empire_state",
+      "x": 8500,
+      "y": 180,
+      "w": 120,
+      "h": 440,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "Empire State silhouette"
+    },
+    {
+      "id": "sky_chrysler",
+      "kind": "chrysler_building",
+      "x": 17600,
+      "y": 260,
+      "w": 90,
+      "h": 360,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": "Chrysler crown silhouette"
+    },
+    {
+      "id": "sky_brooklyn_bridge",
+      "kind": "brooklyn_bridge",
+      "x": 25300,
+      "y": 430,
+      "w": 420,
+      "h": 190,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "river bridge silhouette"
+    },
+    {
+      "id": "sky_one_wtc",
+      "kind": "one_wtc",
+      "x": 30500,
+      "y": 300,
+      "w": 100,
+      "h": 320,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "downtown tower silhouette"
+    },
+    {
+      "id": "mid_block_00",
+      "kind": "manhattan_block",
+      "x": -200,
+      "y": 560,
+      "w": 250,
+      "h": 85,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_01",
+      "kind": "manhattan_block",
+      "x": 1211,
+      "y": 519,
+      "w": 250,
+      "h": 126,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_02",
+      "kind": "manhattan_block",
+      "x": 2622,
+      "y": 478,
+      "w": 250,
+      "h": 167,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_03",
+      "kind": "manhattan_block",
+      "x": 4033,
+      "y": 557,
+      "w": 250,
+      "h": 88,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_04",
+      "kind": "manhattan_block",
+      "x": 5444,
+      "y": 516,
+      "w": 250,
+      "h": 129,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_05",
+      "kind": "manhattan_block",
+      "x": 6575,
+      "y": 475,
+      "w": 250,
+      "h": 170,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_06",
+      "kind": "manhattan_block",
+      "x": 7986,
+      "y": 554,
+      "w": 250,
+      "h": 91,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_07",
+      "kind": "manhattan_block",
+      "x": 9397,
+      "y": 513,
+      "w": 250,
+      "h": 132,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_08",
+      "kind": "manhattan_block",
+      "x": 10808,
+      "y": 472,
+      "w": 250,
+      "h": 173,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_09",
+      "kind": "manhattan_block",
+      "x": 12219,
+      "y": 551,
+      "w": 250,
+      "h": 94,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_10",
+      "kind": "manhattan_block",
+      "x": 13350,
+      "y": 510,
+      "w": 250,
+      "h": 135,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_11",
+      "kind": "manhattan_block",
+      "x": 14761,
+      "y": 469,
+      "w": 250,
+      "h": 176,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_12",
+      "kind": "manhattan_block",
+      "x": 16172,
+      "y": 548,
+      "w": 250,
+      "h": 97,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_13",
+      "kind": "manhattan_block",
+      "x": 17583,
+      "y": 507,
+      "w": 250,
+      "h": 138,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_14",
+      "kind": "manhattan_block",
+      "x": 18714,
+      "y": 466,
+      "w": 250,
+      "h": 179,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_15",
+      "kind": "manhattan_block",
+      "x": 20125,
+      "y": 545,
+      "w": 250,
+      "h": 100,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_16",
+      "kind": "manhattan_block",
+      "x": 21536,
+      "y": 504,
+      "w": 250,
+      "h": 141,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_17",
+      "kind": "manhattan_block",
+      "x": 22947,
+      "y": 463,
+      "w": 250,
+      "h": 182,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_18",
+      "kind": "manhattan_block",
+      "x": 24358,
+      "y": 542,
+      "w": 250,
+      "h": 103,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_19",
+      "kind": "manhattan_block",
+      "x": 25489,
+      "y": 501,
+      "w": 250,
+      "h": 144,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_20",
+      "kind": "manhattan_block",
+      "x": 26900,
+      "y": 460,
+      "w": 250,
+      "h": 185,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_21",
+      "kind": "manhattan_block",
+      "x": 28311,
+      "y": 539,
+      "w": 250,
+      "h": 106,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_22",
+      "kind": "manhattan_block",
+      "x": 29722,
+      "y": 498,
+      "w": 250,
+      "h": 147,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "harbor_haze",
+      "kind": "fog_layer",
+      "x": -400,
+      "y": 390,
+      "w": 30900,
+      "h": 140,
+      "layer": "fog",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "harbor haze band"
+    },
+    {
+      "id": "wt_A3",
+      "kind": "water_tower",
+      "x": 4550,
+      "y": 465,
+      "w": 90,
+      "h": 155,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": ""
+    },
+    {
+      "id": "wt_C1",
+      "kind": "water_tower",
+      "x": 18450,
+      "y": 480,
+      "w": 90,
+      "h": 155,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": ""
+    },
+    {
+      "id": "wt_D3",
+      "kind": "water_tower",
+      "x": 28200,
+      "y": 540,
+      "w": 90,
+      "h": 125,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": ""
+    },
+    {
+      "id": "fire_escape_B2",
+      "kind": "fire_escape",
+      "x": 10980,
+      "y": 485,
+      "w": 180,
+      "h": 110,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "zigzag fire escape"
+    },
+    {
+      "id": "fire_escape_D2",
+      "kind": "fire_escape",
+      "x": 26450,
+      "y": 505,
+      "w": 180,
+      "h": 110,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "zigzag fire escape"
+    },
+    {
+      "id": "ant_A4",
+      "kind": "antenna",
+      "x": 6900,
+      "y": 530,
+      "w": 16,
+      "h": 115,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": ""
+    },
+    {
+      "id": "ant_C4",
+      "kind": "antenna",
+      "x": 22850,
+      "y": 510,
+      "w": 16,
+      "h": 125,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": ""
+    },
+    {
+      "id": "ant_D4",
+      "kind": "antenna",
+      "x": 29650,
+      "y": 515,
+      "w": 16,
+      "h": 120,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": ""
+    },
+    {
+      "id": "poster_B3",
+      "kind": "roof_poster_panel",
+      "x": 12200,
+      "y": 560,
+      "w": 120,
+      "h": 95,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "weathered poster panel"
+    },
+    {
+      "id": "poster_D1",
+      "kind": "roof_poster_panel",
+      "x": 25400,
+      "y": 575,
+      "w": 130,
+      "h": 80,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "weathered poster panel"
+    },
+    {
+      "id": "start_banner",
+      "kind": "banner",
+      "x": 40,
+      "y": 493,
+      "w": 110,
+      "h": 127,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": "START"
+    }
+  ]
+}
