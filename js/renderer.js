@@ -37,6 +37,14 @@ export class GameRenderer {
       done += 1;
       onProgress?.(Math.min(1, done / Math.max(1, total)));
     };
+    const propsImgPromise = this._loadImage('assets/props/atlas.webp');
+    const openingSpritePreloads = new Map([
+      ['otter_idle.webp', this._loadImage('assets/sprites/otter_idle.webp')],
+      ['otter_run.webp', this._loadImage('assets/sprites/otter_run.webp')],
+      ['otter_jump.webp', this._loadImage('assets/sprites/otter_jump.webp')],
+      ['otter_fall.webp', this._loadImage('assets/sprites/otter_fall.webp')],
+      ['bug_run.webp', this._loadImage('assets/sprites/bug_run.webp')]
+    ]);
     await Promise.all([
       (async () => {
         try {
@@ -47,7 +55,10 @@ export class GameRenderer {
             return;
           }
           this.propsAtlas = await res.json();
-          this.propsImg = await this._loadImage(`assets/props/${this.propsAtlas.image || 'atlas.webp'}`);
+          const imgName = this.propsAtlas.image || 'atlas.webp';
+          this.propsImg = imgName === 'atlas.webp'
+            ? await propsImgPromise
+            : await this._loadImage(`assets/props/${imgName}`);
           tick();
         } catch {
           tick();
@@ -78,10 +89,12 @@ export class GameRenderer {
           }
           total += criticalOtter.length + criticalBug.length;
           onProgress?.(Math.min(1, done / Math.max(1, total)));
+          const loadOpeningSprite = (file) =>
+            openingSpritePreloads.get(file) || this._loadImage(`assets/sprites/${file}`);
           const jobs = [];
           for (const [k, def] of criticalOtter) {
             jobs.push(
-              this._loadImage(`assets/sprites/${def.file}`).then((img) => {
+              loadOpeningSprite(def.file).then((img) => {
                 if (img) this.spriteImgs.set(`otter:${k}`, img);
                 tick();
               })
@@ -89,7 +102,7 @@ export class GameRenderer {
           }
           for (const [k, def] of criticalBug) {
             jobs.push(
-              this._loadImage(`assets/sprites/${def.file}`).then((img) => {
+              loadOpeningSprite(def.file).then((img) => {
                 if (img) this.spriteImgs.set(`bug:${k}`, img);
                 tick();
               })

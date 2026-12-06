@@ -402,8 +402,10 @@ async function selectCity(cityId, { persist = true } = {}) {
 
   const loadJob = (async () => {
     try {
-      const nextLevel = await loadCityLevel(target);
-      await renderer.loadCityAssets(target);
+      const [nextLevel] = await Promise.all([
+        loadCityLevel(target),
+        renderer.loadCityAssets(target)
+      ]);
       if (activeCity.id !== target.id) return false;
       level = nextLevel;
       cityLoadFailed = false;
@@ -1176,10 +1178,12 @@ export async function bootGame({ cinematic: handedCinematic = null, panel1Promis
   assetsReadyPromise = (async () => {
     await panel1OrSkip;
     setRooftopLoadProgress(0.08);
-    level = await loadCityLevel(activeCity);
-    setRooftopLoadProgress(0.14);
-    await renderer.loadAssets((r) => setRooftopLoadProgress(0.14 + r * 0.78));
-    await renderer.loadCityAssets(activeCity);
+    const [loadedLevel] = await Promise.all([
+      loadCityLevel(activeCity),
+      renderer.loadAssets((r) => setRooftopLoadProgress(0.14 + r * 0.78)),
+      renderer.loadCityAssets(activeCity)
+    ]);
+    level = loadedLevel;
     setRooftopLoadProgress(1);
     gateAssetsReady = true;
     syncSpriteReadyFlags();
