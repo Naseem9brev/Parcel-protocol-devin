@@ -158,9 +158,9 @@ let lastDprAdjustTs = 0;
 
 function initAdaptiveDpr() {
   const tiers = getAvailableDprTiers();
-  // On high-DPR phones, start at <=1.5x DPR (still crisp on small screens, 44% less fillrate)
-  if (isCoarseMobileViewport() && tiers[0] > 1.5) {
-    const idx = tiers.findIndex((t) => t <= 1.5);
+  // On high-DPR phones, start at <=1.25x DPR so weak phones settle above 55 FPS immediately
+  if (isCoarseMobileViewport() && tiers[0] > 1.25) {
+    const idx = tiers.findIndex((t) => t <= 1.25);
     dprTierIndex = idx >= 0 ? idx : 0;
   } else {
     dprTierIndex = 0;
@@ -179,12 +179,18 @@ function updateAdaptiveDpr(rawFrameMs, nowTs) {
   }
 
   const tiers = getAvailableDprTiers();
-  if (dprTierIndex >= tiers.length) dprTierIndex = tiers.length - 1;
+  if (dprTierIndex >= tiers.length || effectiveDpr < tiers[tiers.length - 1] - 0.001) {
+    dprTierIndex = Math.min(dprTierIndex, tiers.length - 1);
+    effectiveDpr = tiers[dprTierIndex];
+    lastDprAdjustTs = nowTs;
+    resizeCanvas();
+    return;
+  }
   const elapsed = nowTs - lastDprAdjustTs;
 
   // Drop resolution quickly on slow frames so FPS stays above Maul's 55 avg / >=45 floor
-  if ((emaFrameMs > 19.5 || slowFrameStreak >= 5) && dprTierIndex < tiers.length - 1 && elapsed >= 200) {
-    const step = emaFrameMs > 28 ? 2 : 1;
+  if ((emaFrameMs > 19.5 || slowFrameStreak >= 4) && dprTierIndex < tiers.length - 1 && elapsed >= 140) {
+    const step = emaFrameMs > 23 ? 2 : 1;
     dprTierIndex = Math.min(tiers.length - 1, dprTierIndex + step);
     effectiveDpr = tiers[dprTierIndex];
     slowFrameStreak = 0;
@@ -535,8 +541,14 @@ async function selectCity(cityId, { persist = true } = {}) {
 }
 
 function resizeCanvas() {
+  const tiers = getAvailableDprTiers();
+  const minTier = tiers[tiers.length - 1] ?? 1;
   const cap = getNativeDpr();
-  const dpr = Math.max(0.5, Math.min(cap, effectiveDpr || cap));
+  if (dprTierIndex >= tiers.length || effectiveDpr < minTier - 0.001) {
+    dprTierIndex = Math.min(dprTierIndex, tiers.length - 1);
+    effectiveDpr = tiers[dprTierIndex] ?? cap;
+  }
+  const dpr = Math.max(minTier, Math.min(cap, effectiveDpr || cap));
   viewW = window.innerWidth;
   viewH = window.innerHeight;
   const targetW = Math.max(1, Math.floor(viewW * dpr));
