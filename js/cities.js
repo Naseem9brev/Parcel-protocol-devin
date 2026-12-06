@@ -7,7 +7,7 @@ export const CITY_OPEN_SWITCH = {
   austin: true,
   dc: true,
   singapore: true,
-  tokyo: false
+  tokyo: true
 };
 
 export const CITIES = [

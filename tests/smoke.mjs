@@ -40,7 +40,9 @@ assert.equal(getNextCity('london')?.id, isCityBuilt('ny') ? 'ny' : 'austin');
 assert.equal(getNextCity('ny')?.id, 'austin');
 assert.equal(getNextCity('austin')?.id, 'dc');
 assert.equal(getNextCity('dc')?.id, 'singapore');
-assert.equal(getNextCity('singapore')?.id ?? null, isCityBuilt('tokyo') ? 'tokyo' : null);
+assert.equal(getNextCity('singapore')?.id, 'tokyo');
+assert.equal(isCityBuilt('tokyo'), true, 'Tokyo must be open in the Tokyo release');
+assert.equal(isCityBuilt('ny'), false, 'New York must remain coming soon in the Tokyo release');
 assert.equal(getNextCity('tokyo'), null);
 
 for (const city of CITIES) {
