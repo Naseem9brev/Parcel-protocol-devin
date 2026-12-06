@@ -85,8 +85,8 @@ export class InputController {
       if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
         if (!e.repeat) {
           if (e.code === 'Space') {
-            this.callbacks.onSkip?.();
-            this.callbacks.onStartOrRetry?.();
+            if (this.callbacks.onSkip?.()) return;
+            if (this.callbacks.onStartOrRetry?.()) return;
           }
           this._pressAction();
         }

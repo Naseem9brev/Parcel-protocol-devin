@@ -308,6 +308,7 @@ function stepSimulation(dt) {
     else els.countdownText.textContent = 'GO!';
 
     if (countdownTimer <= 0) {
+      input.resetTransient();
       setMode('playing');
       showBanner('SEGMENT A', 'Rooftop Warm-Up', 1.4);
     }
@@ -441,16 +442,24 @@ input.setCallbacks({
     if (mode === 'cinematic') {
       cinematic.skip();
       save = markCinematicSeen();
+      input.resetTransient();
       setMode('delivery_card');
       startAssetsNow?.();
+      return true;
     }
+    return false;
   },
   onStartOrRetry: () => {
     if (mode === 'delivery_card') {
+      input.resetTransient();
       startRunWithCountdown(false);
+      return true;
     } else if (mode === 'result') {
+      input.resetTransient();
       startRunWithCountdown(true);
+      return true;
     }
+    return false;
   },
   onPause: () => {
     if (mode === 'playing') setMode('paused');
