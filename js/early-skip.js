@@ -52,6 +52,24 @@
       } else {
         triggerEarlySkip();
       }
+    } else if (e.code === 'Enter') {
+      if (e.repeat) return;
+      var focused = document.activeElement;
+      if (
+        focused &&
+        focused.tagName === 'BUTTON' &&
+        focused.id !== 'btn-skip-cinematic' &&
+        focused.id !== 'btn-start-run' &&
+        !focused.classList.contains('city-card')
+      ) {
+        return;
+      }
+      e.preventDefault();
+      if (window.__EARLY_SKIP_REQUESTED__) {
+        triggerEarlyStart();
+      } else {
+        triggerEarlySkip();
+      }
     } else if (e.code === 'Escape') {
       if (e.repeat) return;
       e.preventDefault();
