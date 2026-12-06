@@ -245,7 +245,7 @@ body {
   background-image: url('../assets/sprites/otter_idle.webp');
   background-repeat: no-repeat;
   background-position: 0 0;
-  background-size: 400% 100%;
+  background-size: 448px 112px;
   image-rendering: auto;
   animation: rotateOtterIdle 0.8s steps(4) infinite;
   flex-shrink: 0;
@@ -253,10 +253,10 @@ body {
 
 @keyframes rotateOtterIdle {
   from {
-    background-position-x: 0%;
+    background-position-x: 0px;
   }
   to {
-    background-position-x: -400%;
+    background-position-x: -448px;
   }
 }
 

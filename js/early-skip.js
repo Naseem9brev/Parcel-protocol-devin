@@ -32,14 +32,16 @@
     if (typeof window.__ON_EARLY_SKIP__ === 'function') window.__ON_EARLY_SKIP__();
   }
 
-  var btn = document.getElementById('btn-skip-cinematic');
-  if (btn) {
-    btn.addEventListener('click', triggerEarlySkip);
-  }
-  var startBtn = document.getElementById('btn-start-run');
-  if (startBtn) {
-    startBtn.addEventListener('click', triggerEarlyStart);
-  }
+  document.addEventListener('click', function (e) {
+    if (window.__GAME_BOOTED__) return;
+    var target = e.target;
+    if (!target || typeof target.closest !== 'function') return;
+    if (target.closest('#btn-skip-cinematic')) {
+      triggerEarlySkip();
+    } else if (target.closest('#btn-start-run')) {
+      triggerEarlyStart();
+    }
+  });
   window.addEventListener('keydown', function (e) {
     if (window.__GAME_BOOTED__) return;
     if (e.code === 'Space') {
