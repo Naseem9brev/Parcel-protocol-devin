@@ -1137,14 +1137,73 @@ export class GameRenderer {
   _drawFastDropZones(ctx, zones, camX, worldW) {
     for (const z of zones) {
       if (z.x + z.w < camX - 150 || z.x > camX + worldW + 150) continue;
-      ctx.fillStyle = 'rgba(249, 115, 22, 0.25)';
-      ctx.fillRect(z.x, z.y, z.w, z.h);
-      ctx.strokeStyle = '#fb923c';
-      ctx.lineWidth = 2.5;
-      ctx.strokeRect(z.x, z.y, z.w, z.h);
-      ctx.fillStyle = '#fed7aa';
-      ctx.font = 'bold 12px monospace';
-      ctx.fillText('DROP v', z.x - 4, z.y - 8);
+      const cx = z.x + z.w * 0.5;
+      const plateW = Math.max(z.w, 64);
+      const plateX = cx - plateW * 0.5;
+      const plateH = 14;
+      const plateY = z.y + z.h - plateH;
+
+      ctx.save();
+
+      // Painted crane-yard diagonal hazard-stripe curb plate on the roof edge
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(plateX, plateY, plateW, plateH);
+      ctx.clip();
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(plateX, plateY, plateW, plateH);
+      ctx.fillStyle = '#1e1b2e';
+      const stripeW = 11;
+      for (let sx = plateX - plateH; sx < plateX + plateW + plateH; sx += stripeW * 2) {
+        ctx.beginPath();
+        ctx.moveTo(sx, plateY + plateH);
+        ctx.lineTo(sx + plateH, plateY);
+        ctx.lineTo(sx + plateH + stripeW, plateY);
+        ctx.lineTo(sx + stripeW, plateY + plateH);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+      ctx.strokeStyle = SF_PALETTE.ink;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(plateX, plateY, plateW, plateH);
+
+      // Large comic-inked down arrow centered cleanly above the hazard plate (no small text)
+      const arrowW = 46;
+      const arrowH = 52;
+      const shaftW = 18;
+      const headH = 26;
+      const botY = plateY - 6;
+      const midY = botY - headH;
+      const topY = botY - arrowH;
+
+      ctx.beginPath();
+      ctx.moveTo(cx - shaftW * 0.5, topY);
+      ctx.lineTo(cx + shaftW * 0.5, topY);
+      ctx.lineTo(cx + shaftW * 0.5, midY);
+      ctx.lineTo(cx + arrowW * 0.5, midY);
+      ctx.lineTo(cx, botY);
+      ctx.lineTo(cx - arrowW * 0.5, midY);
+      ctx.lineTo(cx - shaftW * 0.5, midY);
+      ctx.closePath();
+      ctx.fillStyle = '#fbbf24';
+      ctx.fill();
+      ctx.lineWidth = 3.5;
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = SF_PALETTE.ink;
+      ctx.stroke();
+
+      // Inner highlight chevron on the arrow head for crisp readability at 844x390
+      ctx.beginPath();
+      ctx.moveTo(cx - 11, midY + 5);
+      ctx.lineTo(cx, botY - 8);
+      ctx.lineTo(cx + 11, midY + 5);
+      ctx.strokeStyle = '#fef3c7';
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      ctx.restore();
     }
   }
 
