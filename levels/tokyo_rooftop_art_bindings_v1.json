@@ -7,7 +7,7 @@
     "render_hint": "draw 2x sprites at 1.4x for crisp pixels at 1x logical size; parallax strips at 1.0x",
     "authority": "level JSON geometry and collision win everywhere; art collision hints are visual guidance only",
     "counts": {
-      "bindings": 283,
+      "bindings": 281,
       "reconciliation_notes": 29
     }
   },
@@ -2974,7 +2974,7 @@
         "roof_cap_left"
       ],
       "anchor": {
-        "x": 27820,
+        "x": 27760,
         "y": 642.0,
         "align": "top_left"
       },
@@ -3008,7 +3008,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 27887.2,
+        "x": 27827.2,
         "y": 642.0,
         "align": "top_left"
       },
@@ -3025,7 +3025,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 28021.6,
+        "x": 27961.6,
         "y": 642.0,
         "align": "top_left"
       },
@@ -3042,7 +3042,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 28156.0,
+        "x": 28096.0,
         "y": 642.0,
         "align": "top_left"
       },
@@ -3059,7 +3059,24 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 28290.4,
+        "x": 28230.4,
+        "y": 642.0,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D4_delivery_terrace_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 28364.8,
         "y": 642.0,
         "align": "top_left"
       },
@@ -3074,7 +3091,7 @@
         "crate_stack"
       ],
       "anchor": {
-        "x": 285.0,
+        "x": 555.0,
         "y": 595,
         "align": "bottom_center"
       },
@@ -3084,39 +3101,11 @@
       "note": "crate obstacle on roof; JSON solid rect stays authoritative"
     },
     {
-      "entity": "A0_duct",
-      "sprite": "duct_low",
-      "alt_sprites": [],
-      "anchor": {
-        "x": 565.0,
-        "y": 595,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "duct obstacle on roof; JSON solid rect stays authoritative"
-    },
-    {
-      "entity": "A0_ac",
-      "sprite": "ac_unit",
-      "alt_sprites": [],
-      "anchor": {
-        "x": 800.0,
-        "y": 595,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "ac_unit obstacle on roof; JSON solid rect stays authoritative"
-    },
-    {
       "entity": "A1_duct",
       "sprite": "duct_low",
       "alt_sprites": [],
       "anchor": {
-        "x": 1550.0,
+        "x": 1450.0,
         "y": 595,
         "align": "bottom_center"
       },
@@ -3132,7 +3121,7 @@
         "crate_stack"
       ],
       "anchor": {
-        "x": 1890.0,
+        "x": 1690.0,
         "y": 595,
         "align": "bottom_center"
       },
@@ -3146,7 +3135,7 @@
       "sprite": "ac_unit",
       "alt_sprites": [],
       "anchor": {
-        "x": 2135.0,
+        "x": 1925.0,
         "y": 595,
         "align": "bottom_center"
       },
@@ -3190,7 +3179,7 @@
       "sprite": "ac_unit",
       "alt_sprites": [],
       "anchor": {
-        "x": 3345.0,
+        "x": 3285.0,
         "y": 615,
         "align": "bottom_center"
       },
@@ -3206,7 +3195,7 @@
         "crate_stack"
       ],
       "anchor": {
-        "x": 4145.0,
+        "x": 4045.0,
         "y": 605,
         "align": "bottom_center"
       },
@@ -3220,7 +3209,7 @@
       "sprite": "duct_low",
       "alt_sprites": [],
       "anchor": {
-        "x": 4550.0,
+        "x": 4350.0,
         "y": 605,
         "align": "bottom_center"
       },
@@ -3234,7 +3223,7 @@
       "sprite": "ac_unit",
       "alt_sprites": [],
       "anchor": {
-        "x": 4845.0,
+        "x": 4595.0,
         "y": 605,
         "align": "bottom_center"
       },
@@ -3264,7 +3253,7 @@
         "crate_stack"
       ],
       "anchor": {
-        "x": 5840.0,
+        "x": 5690.0,
         "y": 630,
         "align": "bottom_center"
       },
@@ -3278,7 +3267,7 @@
       "sprite": "duct_low",
       "alt_sprites": [],
       "anchor": {
-        "x": 6150.0,
+        "x": 5930.0,
         "y": 630,
         "align": "bottom_center"
       },
@@ -3352,7 +3341,7 @@
       "sprite": "water_tower",
       "alt_sprites": [],
       "anchor": {
-        "x": 9070.0,
+        "x": 8910.0,
         "y": 615,
         "align": "bottom_center"
       },
@@ -3366,7 +3355,7 @@
       "sprite": "duct_low",
       "alt_sprites": [],
       "anchor": {
-        "x": 9850.0,
+        "x": 9750.0,
         "y": 605,
         "align": "bottom_center"
       },
@@ -3382,7 +3371,7 @@
         "crate_stack"
       ],
       "anchor": {
-        "x": 10245.0,
+        "x": 9995.0,
         "y": 605,
         "align": "bottom_center"
       },
@@ -3396,7 +3385,7 @@
       "sprite": "ac_unit",
       "alt_sprites": [],
       "anchor": {
-        "x": 10545.0,
+        "x": 10235.0,
         "y": 605,
         "align": "bottom_center"
       },
@@ -3412,7 +3401,7 @@
         "crate_stack"
       ],
       "anchor": {
-        "x": 11190.0,
+        "x": 11140.0,
         "y": 645,
         "align": "bottom_center"
       },
@@ -3426,7 +3415,7 @@
       "sprite": "duct_low",
       "alt_sprites": [],
       "anchor": {
-        "x": 11500.0,
+        "x": 11380.0,
         "y": 645,
         "align": "bottom_center"
       },
@@ -3440,7 +3429,7 @@
       "sprite": "ac_unit",
       "alt_sprites": [],
       "anchor": {
-        "x": 11795.0,
+        "x": 11625.0,
         "y": 645,
         "align": "bottom_center"
       },
@@ -3470,7 +3459,7 @@
       "sprite": "duct_low",
       "alt_sprites": [],
       "anchor": {
-        "x": 13950.0,
+        "x": 13880.0,
         "y": 645,
         "align": "bottom_center"
       },
@@ -3484,7 +3473,7 @@
       "sprite": "ac_unit",
       "alt_sprites": [],
       "anchor": {
-        "x": 14245.0,
+        "x": 14125.0,
         "y": 645,
         "align": "bottom_center"
       },
@@ -3514,7 +3503,7 @@
         "crate_stack"
       ],
       "anchor": {
-        "x": 15140.0,
+        "x": 15130.0,
         "y": 625,
         "align": "bottom_center"
       },
@@ -3530,7 +3519,7 @@
         "crate_stack"
       ],
       "anchor": {
-        "x": 15940.0,
+        "x": 15920.0,
         "y": 605,
         "align": "bottom_center"
       },
@@ -3544,7 +3533,7 @@
       "sprite": "duct_low",
       "alt_sprites": [],
       "anchor": {
-        "x": 16250.0,
+        "x": 16160.0,
         "y": 605,
         "align": "bottom_center"
       },
@@ -3614,20 +3603,6 @@
       "note": "crate obstacle on roof; JSON solid rect stays authoritative"
     },
     {
-      "entity": "C2_ac",
-      "sprite": "ac_unit",
-      "alt_sprites": [],
-      "anchor": {
-        "x": 19345.0,
-        "y": 645,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "ac_unit obstacle on roof; JSON solid rect stays authoritative"
-    },
-    {
       "entity": "C3_crate",
       "sprite": "crate_large",
       "alt_sprites": [
@@ -3662,7 +3637,7 @@
       "sprite": "ac_unit",
       "alt_sprites": [],
       "anchor": {
-        "x": 20895.0,
+        "x": 20845.0,
         "y": 605,
         "align": "bottom_center"
       },
@@ -3796,7 +3771,7 @@
         "crate_stack"
       ],
       "anchor": {
-        "x": 27190.0,
+        "x": 27130.0,
         "y": 635,
         "align": "bottom_center"
       },
@@ -3812,7 +3787,7 @@
         "crate_stack"
       ],
       "anchor": {
-        "x": 27940.0,
+        "x": 28000.0,
         "y": 660,
         "align": "bottom_center"
       },
@@ -3950,7 +3925,7 @@
       "sprite": "ledge_hang",
       "alt_sprites": [],
       "anchor": {
-        "x": 8850,
+        "x": 8690,
         "y": 520,
         "align": "left"
       },
@@ -3964,7 +3939,7 @@
       "sprite": "ledge_hang",
       "alt_sprites": [],
       "anchor": {
-        "x": 8900,
+        "x": 8740,
         "y": 450,
         "align": "left"
       },
@@ -5033,7 +5008,7 @@
     "D1_neon_billboards: art tiling width 941px vs level width 1020px (delta -79px, -7.8%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "D2_awning_street: art tiling width 941px vs level width 1060px (delta -119px, -11.2%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "D3_before_train: art tiling width 806px vs level width 880px (delta -74px, -8.4%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
-    "D4_delivery_terrace: art tiling width 672px vs level width 780px (delta -108px, -13.8%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "D4_delivery_terrace: art tiling width 806px vs level width 840px (delta -34px, -4.0%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "canonical otter remains the only otter: canonical orange Devin otter, no Tokyo mascot replacement",
     "neon_sign_platform is collision: Obi-Wan must make it solid only during duty_ms phase, then non-solid; blink frame/glow art from Dooku",
     "bullet_train_roof collision should reuse moving_platforms; Dooku supplies train roof/speed-line art",

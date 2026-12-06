@@ -80,18 +80,62 @@ export class LevelRuntime {
       awarded: false
     }));
 
-    this.movingPlatforms = (this.data.moving_platforms || []).map((m) => ({
-      ...m,
-      x: m.motion.from_x,
-      prevX: m.motion.from_x
-    }));
+    const roofs = this.platforms.filter((p) => p.type === 'roof');
+    this.movingPlatforms = (this.data.moving_platforms || []).map((m) => {
+      const fromX = m.motion.from_x;
+      const prevRoof = roofs
+        .filter((p) => p.x + p.w <= fromX + 200)
+        .sort((a, b) => (b.x + b.w) - (a.x + a.w))[0];
+      const nextRoof = roofs
+        .filter((p) => p.x >= fromX + 100)
+        .sort((a, b) => a.x - b.x)[0];
+      const takeoffX = prevRoof ? prevRoof.x + prevRoof.w : fromX - 40;
+      const landX = nextRoof ? nextRoof.x : fromX + 400;
+      // Yoda London Ruling 7: bus roof sits at or above next roof height so running off front lands cleanly
+      const alignedY =
+        m.type === 'moving_bus_roof' && nextRoof && m.y > nextRoof.y ? nextRoof.y : m.y;
+
+      // Yoda London Ruling 6: every bus pit gets a forgiving catch ledge so no arrival time is fatal
+      if (m.type === 'moving_bus_roof' && landX > takeoffX + 40) {
+        const hasExistingCatch = this.ledges.some(
+          (l) => /catch_ledge|practice/i.test(l.id || '') && l.x <= takeoffX + 20 && l.x + l.w >= landX - 20
+        );
+        if (!hasExistingCatch) {
+          const ledgeY = Math.max(prevRoof ? prevRoof.y : alignedY, nextRoof ? nextRoof.y : alignedY) + 52;
+          this.ledges.push({
+            id: `${m.id}_catch_ledge`,
+            x: takeoffX - 8,
+            y: ledgeY,
+            w: landX - takeoffX + 16,
+            h: 18,
+            tags: ['practice', 'bus_catch_ledge', 'A'],
+            usedAt: -10
+          });
+        }
+      }
+
+      return {
+        ...m,
+        y: alignedY,
+        x: fromX,
+        prevX: fromX,
+        takeoffX,
+        landX,
+        triggerX: takeoffX - 520,
+        triggeredAt: null
+      };
+    });
 
     this.batSwarmGates = (this.data.bat_swarm_gates || []).map((g) => ({
       ...g,
       isOpen: true,
       cycleT: 0,
       lastHitAt: -10,
-      cleared: false
+      cleared: false,
+      crossing: false,
+      hitDuringCrossing: false,
+      triggerX: g.x - 520,
+      triggeredAt: null
     }));
 
     this.windGustZones = (this.data.wind_gust_zones || []).map((z) => ({
@@ -101,7 +145,9 @@ export class LevelRuntime {
     this.neonSigns = (this.data.signature_mechanics?.neon_signs || []).map((s) => ({
       ...s,
       isOn: true,
-      cycleMs: 0
+      cycleMs: 0,
+      triggerX: s.x - 520,
+      triggeredAt: null
     }));
 
     this.pickups = (this.data.pickups || []).map((p) => ({
@@ -110,29 +156,77 @@ export class LevelRuntime {
     }));
   }
 
-  updateMovingPlatforms(simTime) {
+  updateMovingPlatforms(simTime, playerX = null) {
     for (const m of this.movingPlatforms) {
       m.prevX = m.x;
       const { from_x: fromX, to_x: toX, period_s: period, phase = 0 } = m.motion;
-      const wave = 0.5 - 0.5 * Math.cos(((simTime / period) * Math.PI * 2) + phase);
-      m.x = fromX + (toX - fromX) * wave;
+      // Yoda Ruling 5 & London Ruling 6: sync timed moving platforms (buses, trains, lifts) to player approach
+      if (playerX !== null) {
+        if (m.triggeredAt === null) {
+          if (playerX >= m.triggerX) {
+            m.triggeredAt = simTime;
+          } else {
+            m.x = fromX;
+            continue;
+          }
+        }
+        const localT = Math.max(0, simTime - m.triggeredAt);
+        const wave = 0.5 - 0.5 * Math.cos((localT / period) * Math.PI * 2);
+        m.x = fromX + (toX - fromX) * wave;
+      } else {
+        const wave = 0.5 - 0.5 * Math.cos(((simTime / period) * Math.PI * 2) + phase);
+        m.x = fromX + (toX - fromX) * wave;
+      }
     }
 
     for (const g of this.batSwarmGates) {
       const period = g.period_s || 4.0;
-      const phase = g.phase_s || 0;
-      const t = (((simTime + phase) % period) + period) % period;
-      g.cycleT = t;
-      g.isOpen = t < (g.open_s || 2.0);
+      const openS = g.open_s || 2.0;
+      // Yoda Austin Ruling 1 & Rule 5: start bat gate cycle when player nears so steady pace arrives open
+      if (playerX !== null) {
+        if (g.triggeredAt === null) {
+          if (playerX >= g.triggerX) {
+            g.triggeredAt = simTime;
+          } else {
+            g.cycleT = 0;
+            g.isOpen = true;
+            continue;
+          }
+        }
+        const t = (((simTime - g.triggeredAt) % period) + period) % period;
+        g.cycleT = t;
+        g.isOpen = t < openS;
+      } else {
+        const phase = g.phase_s || 0;
+        const t = (((simTime + phase) % period) + period) % period;
+        g.cycleT = t;
+        g.isOpen = t < openS;
+      }
     }
 
     for (const s of this.neonSigns) {
       const periodMs = s.period_ms || 2400;
-      const phaseMs = s.phase_ms || 0;
       const dutyMs = s.duty_ms || 1400;
-      const tMs = (((simTime * 1000) + phaseMs) % periodMs + periodMs) % periodMs;
-      s.cycleMs = tMs;
-      s.isOn = tMs < dutyMs;
+      // Yoda Rule 5: sync blinking neon sign platforms to player approach so steady pace arrives solid
+      if (playerX !== null) {
+        if (s.triggeredAt === null) {
+          if (playerX >= s.triggerX) {
+            s.triggeredAt = simTime;
+          } else {
+            s.cycleMs = 0;
+            s.isOn = true;
+            continue;
+          }
+        }
+        const tMs = (((simTime - s.triggeredAt) * 1000) % periodMs + periodMs) % periodMs;
+        s.cycleMs = tMs;
+        s.isOn = tMs < dutyMs;
+      } else {
+        const phaseMs = s.phase_ms || 0;
+        const tMs = (((simTime * 1000) + phaseMs) % periodMs + periodMs) % periodMs;
+        s.cycleMs = tMs;
+        s.isOn = tMs < dutyMs;
+      }
     }
   }
 

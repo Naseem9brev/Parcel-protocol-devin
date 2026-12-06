@@ -96,13 +96,23 @@ export class InputController {
       }
 
       if (e.code === 'Enter' && !e.repeat) {
-        if (this.callbacks.onSkip?.()) {
-          e.preventDefault();
-          return;
-        }
-        if (this.callbacks.onStartOrRetry?.()) {
-          e.preventDefault();
-          return;
+        const focused = document.activeElement;
+        const isSecondaryMenuBtn =
+          focused &&
+          focused.tagName === 'BUTTON' &&
+          !focused.classList.contains('city-card') &&
+          focused.id !== 'btn-start-run' &&
+          focused.id !== 'btn-retry' &&
+          focused.id !== 'btn-next-city';
+        if (!isSecondaryMenuBtn) {
+          if (this.callbacks.onSkip?.()) {
+            e.preventDefault();
+            return;
+          }
+          if (this.callbacks.onStartOrRetry?.()) {
+            e.preventDefault();
+            return;
+          }
         }
       }
 

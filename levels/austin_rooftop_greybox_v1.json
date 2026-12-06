@@ -254,7 +254,7 @@
     {
       "id": "A4_crate_1",
       "type": "crate",
-      "x": 5400,
+      "x": 5250,
       "y": 613,
       "w": 48,
       "h": 42,
@@ -267,7 +267,7 @@
     {
       "id": "A4_duct_1",
       "type": "duct",
-      "x": 5700,
+      "x": 5450,
       "y": 629,
       "w": 70,
       "h": 26,
@@ -402,7 +402,7 @@
     {
       "id": "B0_crate_1",
       "type": "crate",
-      "x": 7300,
+      "x": 7200,
       "y": 611,
       "w": 50,
       "h": 44,
@@ -415,7 +415,7 @@
     {
       "id": "B0_crate_2a",
       "type": "crate",
-      "x": 7600,
+      "x": 7660,
       "y": 611,
       "w": 50,
       "h": 44,
@@ -428,7 +428,7 @@
     {
       "id": "B0_crate_2b",
       "type": "crate",
-      "x": 7600,
+      "x": 7660,
       "y": 567,
       "w": 50,
       "h": 44,
@@ -442,7 +442,7 @@
     {
       "id": "B0_ac_1",
       "type": "ac_unit",
-      "x": 7900,
+      "x": 7450,
       "y": 605,
       "w": 60,
       "h": 50,
@@ -455,7 +455,7 @@
     {
       "id": "B1_water_tower",
       "type": "water_tower",
-      "x": 8780,
+      "x": 8740,
       "y": 425,
       "w": 260,
       "h": 230,
@@ -479,22 +479,9 @@
       ]
     },
     {
-      "id": "B2_duct_1",
-      "type": "duct",
-      "x": 9950,
-      "y": 629,
-      "w": 70,
-      "h": 26,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "B"
-      ]
-    },
-    {
       "id": "B3_crate_1",
       "type": "crate",
-      "x": 10850,
+      "x": 10700,
       "y": 615,
       "w": 48,
       "h": 40,
@@ -507,7 +494,7 @@
     {
       "id": "B3_duct_1",
       "type": "duct",
-      "x": 11100,
+      "x": 10900,
       "y": 629,
       "w": 70,
       "h": 26,
@@ -521,19 +508,6 @@
       "id": "B4_ac_1",
       "type": "ac_unit",
       "x": 11700,
-      "y": 585,
-      "w": 60,
-      "h": 50,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "B"
-      ]
-    },
-    {
-      "id": "B4_ac_2",
-      "type": "ac_unit",
-      "x": 11950,
       "y": 585,
       "w": 60,
       "h": 50,
@@ -559,7 +533,7 @@
     {
       "id": "B6_crate_2",
       "type": "crate",
-      "x": 14250,
+      "x": 14200,
       "y": 615,
       "w": 48,
       "h": 40,
@@ -670,23 +644,10 @@
     {
       "id": "C3_crate_1",
       "type": "crate",
-      "x": 19800,
+      "x": 19760,
       "y": 615,
       "w": 48,
       "h": 40,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "C"
-      ]
-    },
-    {
-      "id": "C3_duct_1",
-      "type": "duct",
-      "x": 20260,
-      "y": 629,
-      "w": 70,
-      "h": 26,
       "tags": [
         "solid",
         "vault_obstacle",
@@ -709,7 +670,7 @@
     {
       "id": "C4_duct_1",
       "type": "duct",
-      "x": 21500,
+      "x": 21400,
       "y": 605,
       "w": 70,
       "h": 26,
@@ -808,7 +769,7 @@
     {
       "id": "D0_crate_1",
       "type": "crate",
-      "x": 23100,
+      "x": 23000,
       "y": 591,
       "w": 48,
       "h": 40,
@@ -821,7 +782,7 @@
     {
       "id": "D0_duct_1",
       "type": "duct",
-      "x": 23350,
+      "x": 23200,
       "y": 605,
       "w": 70,
       "h": 26,
@@ -838,19 +799,6 @@
       "y": 630,
       "w": 48,
       "h": 40,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "D"
-      ]
-    },
-    {
-      "id": "D2_ac_1",
-      "type": "ac_unit",
-      "x": 25700,
-      "y": 620,
-      "w": 60,
-      "h": 50,
       "tags": [
         "solid",
         "vault_obstacle",
@@ -904,7 +852,7 @@
       "id": "B1_truck_approach",
       "type": "bounce_pad",
       "style": "food_truck",
-      "x": 8660,
+      "x": 8620,
       "y": 645,
       "w": 70,
       "h": 10,
@@ -987,6 +935,20 @@
       "note": "practice gap full-width catch ledge: spans the whole gap, a short jump lands on it and costs only Bug distance, never a death (Yoda ruling)"
     },
     {
+      "id": "A1_gap2_catch_ledge",
+      "type": "ledge",
+      "x": 2240,
+      "y": 683,
+      "w": 180,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "A"
+      ],
+      "note": "gap2 full-width catch ledge: deadly first-15s gap gets the same never-death net as gaps 1/3/4 after the London playtest failure"
+    },
+    {
       "id": "A2_gap3_catch_ledge",
       "type": "ledge",
       "x": 3520,
@@ -1015,9 +977,37 @@
       "note": "gap4 full-width catch ledge under the food-truck gap: a missed bounce costs Bug distance only (Yoda first-15s ruling 2)"
     },
     {
+      "id": "A5_gap5_catch_ledge",
+      "type": "ledge",
+      "x": 5920,
+      "y": 683,
+      "w": 220,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "A"
+      ],
+      "note": "gap5 full-width catch ledge (Yoda Austin item 2): a cold-player vault-hop miss costs Bug distance, never a death"
+    },
+    {
+      "id": "B1_gapB0_catch_ledge",
+      "type": "ledge",
+      "x": 8060,
+      "y": 683,
+      "w": 270,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "B"
+      ],
+      "note": "B0 gap full-width catch ledge (Yoda Austin item 2): a cold-player vault-hop miss costs Bug distance, never a death"
+    },
+    {
       "id": "B1_branch_low",
       "type": "ledge",
-      "x": 8720,
+      "x": 8550,
       "y": 565,
       "w": 60,
       "side": "right",
@@ -1031,7 +1021,7 @@
     {
       "id": "B1_branch_high",
       "type": "ledge",
-      "x": 8720,
+      "x": 8550,
       "y": 485,
       "w": 60,
       "side": "right",
@@ -1045,30 +1035,30 @@
     {
       "id": "B2_hanging_branch",
       "type": "ledge",
-      "x": 10380,
+      "x": 10340,
       "y": 595,
-      "w": 50,
+      "w": 100,
       "side": "right",
       "grabbable": true,
       "tags": [
         "interactable",
         "B"
       ],
-      "note": "mid-gap oak branch catch before B3 wall"
+      "note": "mid-gap oak branch catch before B3 wall, widened to 100px: Vader measured a 67ms (4-frame) grab window here"
     },
     {
       "id": "D2_hanging_branch",
       "type": "ledge",
-      "x": 26300,
+      "x": 26250,
       "y": 603,
-      "w": 50,
+      "w": 100,
       "side": "right",
       "grabbable": true,
       "tags": [
         "interactable",
         "D"
       ],
-      "note": "mid-gap oak branch catch before D3 wall"
+      "note": "mid-gap oak branch catch before D3 wall, widened to 100px"
     }
   ],
   "swing_hooks": [
@@ -1141,7 +1131,7 @@
       "motion": {
         "axis": "x",
         "from_x": 20400,
-        "to_x": 20800,
+        "to_x": 20600,
         "period_s": 3.4,
         "phase": 0.0
       },
@@ -1150,7 +1140,7 @@
         "moving",
         "C"
       ],
-      "note": "moving vine pergola: same motion mechanic as the SF moving scaffold, Austin skin"
+      "note": "moving vine pergola: same motion mechanic as the SF moving scaffold, Austin skin. Rule 5 level side: to_x capped at 20600 so the platform's left edge (20600..20800 travel) is always inside plain-tap range (reach ~20677) at any arrival time"
     }
   ],
   "bat_swarm_gates": [
@@ -1271,7 +1261,7 @@
     {
       "id": "R01",
       "type": "risky",
-      "x": 8900,
+      "x": 8870,
       "y": 380,
       "value": 250,
       "tags": [

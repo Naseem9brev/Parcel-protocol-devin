@@ -7,7 +7,7 @@
     "render_hint": "draw 2x sprites at 1.4x for crisp pixels at 1x logical size; parallax strips at 1.0x",
     "authority": "level JSON geometry and collision win everywhere; art collision hints are visual guidance only",
     "counts": {
-      "bindings": 278,
+      "bindings": 261,
       "reconciliation_notes": 25
     }
   },
@@ -247,7 +247,7 @@
         "dc_marble_roof_cap_left_plain"
       ],
       "anchor": {
-        "x": 1250.0,
+        "x": 1170.0,
         "y": 602,
         "align": "top_left"
       },
@@ -264,7 +264,7 @@
         "dc_marble_roof_tile_window"
       ],
       "anchor": {
-        "x": 1407.1,
+        "x": 1338.6,
         "y": 602,
         "align": "top_left"
       },
@@ -281,7 +281,7 @@
         "dc_marble_roof_tile_window"
       ],
       "anchor": {
-        "x": 1564.3,
+        "x": 1507.1,
         "y": 602,
         "align": "top_left"
       },
@@ -298,7 +298,7 @@
         "dc_marble_roof_tile_window"
       ],
       "anchor": {
-        "x": 1721.4,
+        "x": 1675.7,
         "y": 602,
         "align": "top_left"
       },
@@ -315,7 +315,7 @@
         "dc_marble_roof_tile_window"
       ],
       "anchor": {
-        "x": 1878.6,
+        "x": 1844.3,
         "y": 602,
         "align": "top_left"
       },
@@ -332,7 +332,7 @@
         "dc_marble_roof_tile_window"
       ],
       "anchor": {
-        "x": 2035.7,
+        "x": 2012.9,
         "y": 602,
         "align": "top_left"
       },
@@ -348,7 +348,7 @@
         "dc_marble_roof_cap_right_plain"
       ],
       "anchor": {
-        "x": 2192.9,
+        "x": 2181.4,
         "y": 602,
         "align": "top_left"
       },
@@ -2329,14 +2329,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 1468.0,
+        "x": 1488.0,
         "y": 620,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "A1_column_2",
@@ -2346,14 +2346,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 1708.0,
+        "x": 1728.0,
         "y": 620,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "A1_column_3",
@@ -2363,14 +2363,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 1948.0,
+        "x": 1968.0,
         "y": 620,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "A2_column_1",
@@ -2380,14 +2380,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 2818.0,
+        "x": 2768.0,
         "y": 648,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "A2_column_2",
@@ -2397,14 +2397,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 3058.0,
+        "x": 3008.0,
         "y": 648,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "A2_column_3",
@@ -2414,31 +2414,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 3298.0,
+        "x": 3248.0,
         "y": 648,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
-    },
-    {
-      "entity": "A2_column_4",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 3538.0,
-        "y": 648,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "A3_column_1",
@@ -2448,14 +2431,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 3968.0,
+        "x": 4048.0,
         "y": 648,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "A3_column_2",
@@ -2465,48 +2448,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 4208.0,
+        "x": 4288.0,
         "y": 648,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
-    },
-    {
-      "entity": "A3_column_3",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 4448.0,
-        "y": 648,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
-    },
-    {
-      "entity": "A3_column_4",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 4688.0,
-        "y": 648,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "A4_column_1",
@@ -2516,14 +2465,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 5218.0,
+        "x": 5318.0,
         "y": 648,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "A4_column_2",
@@ -2533,31 +2482,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 5458.0,
+        "x": 5558.0,
         "y": 648,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
-    },
-    {
-      "entity": "A4_column_3",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 5698.0,
-        "y": 648,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "A5_column_1",
@@ -2567,14 +2499,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 6318.0,
+        "x": 6418.0,
         "y": 640,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "A5_column_2",
@@ -2584,14 +2516,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 6558.0,
+        "x": 6658.0,
         "y": 640,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "B0_column_1",
@@ -2601,14 +2533,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 7118.0,
+        "x": 7058.0,
         "y": 640,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "B0_column_2",
@@ -2618,31 +2550,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 7358.0,
+        "x": 7298.0,
         "y": 640,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
-    },
-    {
-      "entity": "B0_column_3",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 7598.0,
-        "y": 640,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "B1_column_1",
@@ -2652,14 +2567,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 8268.0,
+        "x": 8298.0,
         "y": 640,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "B1_column_2",
@@ -2669,48 +2584,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 8508.0,
+        "x": 8538.0,
         "y": 640,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
-    },
-    {
-      "entity": "B1_column_3",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 8748.0,
-        "y": 640,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
-    },
-    {
-      "entity": "B1_column_4",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 8988.0,
-        "y": 640,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "B2_column_1",
@@ -2720,14 +2601,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 9518.0,
+        "x": 9548.0,
         "y": 632,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "B2_column_2",
@@ -2737,31 +2618,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 9758.0,
+        "x": 9788.0,
         "y": 632,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
-    },
-    {
-      "entity": "B2_column_3",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 9998.0,
-        "y": 632,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "B3_column_1",
@@ -2771,14 +2635,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 10768.0,
+        "x": 10838.0,
         "y": 648,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "B3_column_2",
@@ -2788,14 +2652,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 11028.0,
+        "x": 11078.0,
         "y": 648,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "B3_column_3",
@@ -2805,48 +2669,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 11288.0,
+        "x": 11318.0,
         "y": 648,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
-    },
-    {
-      "entity": "B3_column_4",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 11498.0,
-        "y": 648,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
-    },
-    {
-      "entity": "B3_column_5",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 11698.0,
-        "y": 648,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "B4_column_1",
@@ -2856,14 +2686,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 12368.0,
+        "x": 12388.0,
         "y": 656,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "B4_column_2",
@@ -2873,14 +2703,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 12608.0,
+        "x": 12628.0,
         "y": 656,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "B4_column_3",
@@ -2890,31 +2720,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 12848.0,
+        "x": 12868.0,
         "y": 656,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
-    },
-    {
-      "entity": "B4_column_4",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 13088.0,
-        "y": 656,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "B5_column_1",
@@ -2924,14 +2737,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 13668.0,
+        "x": 13758.0,
         "y": 632,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "B5_column_2",
@@ -2941,14 +2754,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 13908.0,
+        "x": 13998.0,
         "y": 632,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "B6_column_1",
@@ -2965,7 +2778,7 @@
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "B6_column_2",
@@ -2982,24 +2795,7 @@
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
-    },
-    {
-      "entity": "B6_column_3",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 15498.0,
-        "y": 664,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "C1_column_1",
@@ -3009,14 +2805,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 17218.0,
+        "x": 17238.0,
         "y": 680,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "C1_column_2",
@@ -3026,31 +2822,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 17458.0,
+        "x": 17478.0,
         "y": 680,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
-    },
-    {
-      "entity": "C1_column_3",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 17698.0,
-        "y": 680,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "C2_column_1",
@@ -3067,7 +2846,7 @@
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "C2_column_2",
@@ -3084,24 +2863,7 @@
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
-    },
-    {
-      "entity": "C2_column_3",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 18948.0,
-        "y": 652,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "C3_column_1",
@@ -3111,14 +2873,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 19718.0,
+        "x": 19758.0,
         "y": 664,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "C3_column_2",
@@ -3128,31 +2890,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 19958.0,
+        "x": 19998.0,
         "y": 664,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
-    },
-    {
-      "entity": "C3_column_3",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 20198.0,
-        "y": 664,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "C4_column_1",
@@ -3169,7 +2914,7 @@
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "C4_column_2",
@@ -3186,7 +2931,7 @@
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "C4_column_3",
@@ -3203,7 +2948,7 @@
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "C4_column_4",
@@ -3220,7 +2965,7 @@
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "D0_column_1",
@@ -3230,14 +2975,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 22418.0,
+        "x": 22438.0,
         "y": 640,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "D0_column_2",
@@ -3247,14 +2992,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 22698.0,
+        "x": 22678.0,
         "y": 640,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "D1_column_1",
@@ -3264,14 +3009,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 23598.0,
+        "x": 23638.0,
         "y": 660,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "D1_column_2",
@@ -3281,31 +3026,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 23838.0,
+        "x": 23878.0,
         "y": 660,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
-    },
-    {
-      "entity": "D1_column_3",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 24078.0,
-        "y": 660,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "D2_column_1",
@@ -3315,14 +3043,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 24798.0,
+        "x": 24838.0,
         "y": 640,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "D2_column_2",
@@ -3332,31 +3060,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 25038.0,
+        "x": 25078.0,
         "y": 640,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
-    },
-    {
-      "entity": "D2_column_3",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 25318.0,
-        "y": 640,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "D3_column_1",
@@ -3366,31 +3077,14 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 25918.0,
+        "x": 25978.0,
         "y": 664,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
-    },
-    {
-      "entity": "D3_column_2",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 26158.0,
-        "y": 664,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
       "entity": "D4_delivery_desk",
@@ -3457,6 +3151,22 @@
       "note": "marble step / low balustrade launch; no awning launch may pass its landing roof"
     },
     {
+      "entity": "A_gap4_catch_ledge",
+      "sprite": "dc_balustrade_catch",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 4800,
+        "y": 696,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "catch ledge / stone rail; first-15 s safety net"
+    },
+    {
       "entity": "A_practice_gap_catch_ledge",
       "sprite": "dc_balustrade_catch",
       "alt_sprites": [
@@ -3470,14 +3180,14 @@
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "catch ledge / stone rail; practice gap only"
+      "note": "catch ledge / stone rail; first-15 s safety net"
     },
     {
       "entity": "P01",
       "sprite": "commit_pickup",
       "alt_sprites": [],
       "anchor": {
-        "x": 1125,
+        "x": 1085,
         "y": 450,
         "align": "center"
       },
@@ -4568,7 +4278,7 @@
         "outline": "#5B3A12",
         "gap": [
           1000,
-          1250
+          1170
         ]
       },
       {
@@ -4826,7 +4536,24 @@
         "direction": "+x",
         "color": "#BAE6FD",
         "outline": "#0369A1",
-        "gust": "C_wind_gust_1"
+        "gust": "C_wind_gust_1",
+        "kind": "lane"
+      },
+      {
+        "x": 16240,
+        "y": 592,
+        "w": 180,
+        "h": 34,
+        "direction": "+x",
+        "color": "#E0F2FE",
+        "outline": "#075985",
+        "gust": "C_wind_gust_1",
+        "kind": "approach",
+        "gap": [
+          16500,
+          16900
+        ],
+        "note": "hazard state before edge: gust lane open, plain tap enters boosted arc"
       },
       {
         "x": 17720,
@@ -4836,7 +4563,24 @@
         "direction": "+x",
         "color": "#BAE6FD",
         "outline": "#0369A1",
-        "gust": "C_wind_gust_2"
+        "gust": "C_wind_gust_2",
+        "kind": "lane"
+      },
+      {
+        "x": 17590,
+        "y": 608,
+        "w": 180,
+        "h": 34,
+        "direction": "+x",
+        "color": "#E0F2FE",
+        "outline": "#075985",
+        "gust": "C_wind_gust_2",
+        "kind": "approach",
+        "gap": [
+          17850,
+          18230
+        ],
+        "note": "hazard state before edge: gust lane open, plain tap enters boosted arc"
       },
       {
         "x": 20270,
@@ -4846,7 +4590,24 @@
         "direction": "+x",
         "color": "#BAE6FD",
         "outline": "#0369A1",
-        "gust": "C_wind_gust_3"
+        "gust": "C_wind_gust_3",
+        "kind": "lane"
+      },
+      {
+        "x": 20140,
+        "y": 592,
+        "w": 180,
+        "h": 34,
+        "direction": "+x",
+        "color": "#E0F2FE",
+        "outline": "#075985",
+        "gust": "C_wind_gust_3",
+        "kind": "approach",
+        "gap": [
+          20400,
+          20800
+        ],
+        "note": "hazard state before edge: gust lane open, plain tap enters boosted arc"
       },
       {
         "x": 22870,
@@ -4856,7 +4617,24 @@
         "direction": "+x",
         "color": "#BAE6FD",
         "outline": "#0369A1",
-        "gust": "D_wind_gust_1"
+        "gust": "D_wind_gust_1",
+        "kind": "lane"
+      },
+      {
+        "x": 22740,
+        "y": 568,
+        "w": 180,
+        "h": 34,
+        "direction": "+x",
+        "color": "#E0F2FE",
+        "outline": "#075985",
+        "gust": "D_wind_gust_1",
+        "kind": "approach",
+        "gap": [
+          23000,
+          23360
+        ],
+        "note": "hazard state before edge: gust lane open, plain tap enters boosted arc"
       },
       {
         "x": 26170,
@@ -4866,13 +4644,30 @@
         "direction": "+x",
         "color": "#BAE6FD",
         "outline": "#0369A1",
-        "gust": "D_wind_gust_2"
+        "gust": "D_wind_gust_2",
+        "kind": "lane"
+      },
+      {
+        "x": 26040,
+        "y": 592,
+        "w": 180,
+        "h": 34,
+        "direction": "+x",
+        "color": "#E0F2FE",
+        "outline": "#075985",
+        "gust": "D_wind_gust_2",
+        "kind": "approach",
+        "gap": [
+          26300,
+          26700
+        ],
+        "note": "hazard state before edge: gust lane open, plain tap enters boosted arc"
       }
     ]
   },
   "reconciliation_notes": [
     "A0: art tiles 8 x ~175px vs level width 1400px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
-    "A1: art tiles 7 x ~157px vs level width 1100px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "A1: art tiles 7 x ~169px vs level width 1180px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
     "A2: art tiles 7 x ~160px vs level width 1120px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
     "A3: art tiles 6 x ~165px vs level width 990px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
     "A4: art tiles 5 x ~170px vs level width 850px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",

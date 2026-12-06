@@ -7,7 +7,7 @@
     "render_hint": "existing engine props stay at 0.7 scale; Singapore-specific silhouettes are 1.0x parallax/world decor until Dooku supplies final frames",
     "authority": "level JSON geometry and collision win everywhere; art collision hints are visual guidance only",
     "counts": {
-      "bindings": 304,
+      "bindings": 300,
       "reconciliation_notes": 19
     }
   },
@@ -243,7 +243,7 @@
       "sprite": "roof_cap_left",
       "alt_sprites": [],
       "anchor": {
-        "x": 1300,
+        "x": 1250,
         "y": 626.8,
         "align": "top_left"
       },
@@ -261,7 +261,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 1367,
+        "x": 1317,
         "y": 626.8,
         "align": "top_left"
       },
@@ -278,7 +278,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 1501,
+        "x": 1451,
         "y": 626.8,
         "align": "top_left"
       },
@@ -295,7 +295,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 1635,
+        "x": 1585,
         "y": 626.8,
         "align": "top_left"
       },
@@ -312,7 +312,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 1769,
+        "x": 1719,
         "y": 626.8,
         "align": "top_left"
       },
@@ -329,7 +329,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 1903,
+        "x": 1853,
         "y": 626.8,
         "align": "top_left"
       },
@@ -346,7 +346,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 2037,
+        "x": 1987,
         "y": 626.8,
         "align": "top_left"
       },
@@ -363,7 +363,24 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 2171,
+        "x": 2121,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_depot_roof_mid_8",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 2255,
         "y": 626.8,
         "align": "top_left"
       },
@@ -1266,7 +1283,7 @@
       "sprite": "roof_cap_left",
       "alt_sprites": [],
       "anchor": {
-        "x": 11360,
+        "x": 11300,
         "y": 616.8,
         "align": "top_left"
       },
@@ -1284,7 +1301,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 11427,
+        "x": 11367,
         "y": 616.8,
         "align": "top_left"
       },
@@ -1301,7 +1318,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 11561,
+        "x": 11501,
         "y": 616.8,
         "align": "top_left"
       },
@@ -1318,7 +1335,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 11695,
+        "x": 11635,
         "y": 616.8,
         "align": "top_left"
       },
@@ -1335,7 +1352,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 11829,
+        "x": 11769,
         "y": 616.8,
         "align": "top_left"
       },
@@ -1352,7 +1369,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 11963,
+        "x": 11903,
         "y": 616.8,
         "align": "top_left"
       },
@@ -1369,7 +1386,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 12097,
+        "x": 12037,
         "y": 616.8,
         "align": "top_left"
       },
@@ -1386,7 +1403,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 12231,
+        "x": 12171,
         "y": 616.8,
         "align": "top_left"
       },
@@ -1403,7 +1420,24 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 12365,
+        "x": 12305,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_service_canopy_roof_mid_9",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 12439,
         "y": 616.8,
         "align": "top_left"
       },
@@ -1916,7 +1950,7 @@
       "sprite": "roof_cap_left",
       "alt_sprites": [],
       "anchor": {
-        "x": 17720,
+        "x": 17650,
         "y": 636.8,
         "align": "top_left"
       },
@@ -1934,7 +1968,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 17787,
+        "x": 17717,
         "y": 636.8,
         "align": "top_left"
       },
@@ -1951,7 +1985,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 17921,
+        "x": 17851,
         "y": 636.8,
         "align": "top_left"
       },
@@ -1968,7 +2002,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 18055,
+        "x": 17985,
         "y": 636.8,
         "align": "top_left"
       },
@@ -1985,7 +2019,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 18189,
+        "x": 18119,
         "y": 636.8,
         "align": "top_left"
       },
@@ -2002,7 +2036,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 18323,
+        "x": 18253,
         "y": 636.8,
         "align": "top_left"
       },
@@ -2019,7 +2053,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 18457,
+        "x": 18387,
         "y": 636.8,
         "align": "top_left"
       },
@@ -2778,7 +2812,7 @@
       "sprite": "supertree_canopy",
       "alt_sprites": [],
       "anchor": {
-        "x": 26050.0,
+        "x": 26020.0,
         "y": 622,
         "align": "bottom_center"
       },
@@ -2976,7 +3010,7 @@
       "sprite": "planter_box",
       "alt_sprites": [],
       "anchor": {
-        "x": 2086.0,
+        "x": 1976.0,
         "y": 645,
         "align": "bottom_center"
       },
@@ -2988,26 +3022,6 @@
         4.0,
         68,
         44
-      ],
-      "note": "collision hint only; level platform rect and vault tags remain authoritative"
-    },
-    {
-      "entity": "A1_ac_unit_1",
-      "sprite": "ac_unit",
-      "alt_sprites": [],
-      "anchor": {
-        "x": 2300,
-        "y": 645,
-        "align": "bottom_left"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "collision": [
-        2.0,
-        4.0,
-        56,
-        38
       ],
       "note": "collision hint only; level platform rect and vault tags remain authoritative"
     },
@@ -3048,26 +3062,6 @@
         4.0,
         56,
         42
-      ],
-      "note": "collision hint only; level platform rect and vault tags remain authoritative"
-    },
-    {
-      "entity": "A2_parcel_stack_1",
-      "sprite": "crate_stack",
-      "alt_sprites": [],
-      "anchor": {
-        "x": 3400,
-        "y": 663,
-        "align": "bottom_left"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "collision": [
-        2.0,
-        4.0,
-        48,
-        38
       ],
       "note": "collision hint only; level platform rect and vault tags remain authoritative"
     },
@@ -3176,7 +3170,7 @@
       "sprite": "solar_panel_array",
       "alt_sprites": [],
       "anchor": {
-        "x": 7942.0,
+        "x": 7852.0,
         "y": 650,
         "align": "bottom_center"
       },
@@ -3312,31 +3306,11 @@
       "note": "collision hint only; level platform rect and vault tags remain authoritative"
     },
     {
-      "entity": "B4_ac_unit_1",
-      "sprite": "ac_unit",
-      "alt_sprites": [],
-      "anchor": {
-        "x": 13850,
-        "y": 655,
-        "align": "bottom_left"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "collision": [
-        2.0,
-        4.0,
-        56,
-        40
-      ],
-      "note": "collision hint only; level platform rect and vault tags remain authoritative"
-    },
-    {
       "entity": "C0_planter_box_1",
       "sprite": "planter_box",
       "alt_sprites": [],
       "anchor": {
-        "x": 15386.0,
+        "x": 15216.0,
         "y": 655,
         "align": "bottom_center"
       },
@@ -3356,7 +3330,7 @@
       "sprite": "solar_panel_array",
       "alt_sprites": [],
       "anchor": {
-        "x": 15692.0,
+        "x": 15444.0,
         "y": 655,
         "align": "bottom_center"
       },
@@ -3388,26 +3362,6 @@
         4.0,
         86,
         30
-      ],
-      "note": "collision hint only; level platform rect and vault tags remain authoritative"
-    },
-    {
-      "entity": "C1_planter_box_1",
-      "sprite": "planter_box",
-      "alt_sprites": [],
-      "anchor": {
-        "x": 17216.0,
-        "y": 625,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "collision": [
-        2.0,
-        4.0,
-        68,
-        42
       ],
       "note": "collision hint only; level platform rect and vault tags remain authoritative"
     },
@@ -3512,26 +3466,6 @@
       "note": "collision hint only; level platform rect and vault tags remain authoritative"
     },
     {
-      "entity": "D0_planter_box_1",
-      "sprite": "planter_box",
-      "alt_sprites": [],
-      "anchor": {
-        "x": 22436.0,
-        "y": 640,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "collision": [
-        2.0,
-        4.0,
-        68,
-        44
-      ],
-      "note": "collision hint only; level platform rect and vault tags remain authoritative"
-    },
-    {
       "entity": "D1_planter_box_1",
       "sprite": "planter_box",
       "alt_sprites": [],
@@ -3556,7 +3490,7 @@
       "sprite": "ac_unit",
       "alt_sprites": [],
       "anchor": {
-        "x": 23600,
+        "x": 23530,
         "y": 655,
         "align": "bottom_left"
       },
@@ -3596,7 +3530,7 @@
       "sprite": "planter_box",
       "alt_sprites": [],
       "anchor": {
-        "x": 24886.0,
+        "x": 24856.0,
         "y": 630,
         "align": "bottom_center"
       },
@@ -3608,26 +3542,6 @@
         4.0,
         68,
         42
-      ],
-      "note": "collision hint only; level platform rect and vault tags remain authoritative"
-    },
-    {
-      "entity": "D3b_planter_box_1",
-      "sprite": "planter_box",
-      "alt_sprites": [],
-      "anchor": {
-        "x": 26030.0,
-        "y": 630,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "collision": [
-        2.0,
-        4.0,
-        56,
-        36
       ],
       "note": "collision hint only; level platform rect and vault tags remain authoritative"
     },
@@ -3771,7 +3685,7 @@
       "sprite": "ledge_hang",
       "alt_sprites": [],
       "anchor": {
-        "x": 1096,
+        "x": 1086,
         "y": 681,
         "align": "left"
       },
@@ -5360,18 +5274,18 @@
   },
   "reconciliation_notes": [
     "A0_start_roof: art tiling width 1507px vs level width 1480px (delta +27px, +1.8%) -- edge tiles stretch/shrink; JSON geometry wins",
-    "A1_depot_roof: art tiling width 1107px vs level width 1080px (delta +27px, +2.5%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "A1_depot_roof: art tiling width 1157px vs level width 1130px (delta +27px, +2.4%) -- edge tiles stretch/shrink; JSON geometry wins",
     "A2_supertree_base: art tiling width 1097px vs level width 1070px (delta +27px, +2.5%) -- edge tiles stretch/shrink; JSON geometry wins",
     "A7_skypark_approach: art tiling width 1607px vs level width 1580px (delta +27px, +1.7%) -- edge tiles stretch/shrink; JSON geometry wins",
     "B0_mrt_depot_roof: art tiling width 1427px vs level width 1400px (delta +27px, +1.9%) -- edge tiles stretch/shrink; JSON geometry wins",
     "B1_mrt_platform_roof: art tiling width 1147px vs level width 1120px (delta +27px, +2.4%) -- edge tiles stretch/shrink; JSON geometry wins",
     "B2_train_yard_roof: art tiling width 827px vs level width 800px (delta +27px, +3.4%) -- edge tiles stretch/shrink; JSON geometry wins",
-    "B3_service_canopy_roof: art tiling width 1267px vs level width 1240px (delta +27px, +2.2%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "B3_service_canopy_roof: art tiling width 1327px vs level width 1300px (delta +27px, +2.1%) -- edge tiles stretch/shrink; JSON geometry wins",
     "B4_solar_bounce_roof: art tiling width 1077px vs level width 1050px (delta +27px, +2.6%) -- edge tiles stretch/shrink; JSON geometry wins",
     "B5_express_transfer_roof: art tiling width 607px vs level width 580px (delta +27px, +4.7%) -- edge tiles stretch/shrink; JSON geometry wins",
     "C0_marina_roof: art tiling width 927px vs level width 900px (delta +27px, +3.0%) -- edge tiles stretch/shrink; JSON geometry wins",
     "C1_sky_lotus_landing: art tiling width 947px vs level width 920px (delta +27px, +2.9%) -- edge tiles stretch/shrink; JSON geometry wins",
-    "C2_art_science_roof: art tiling width 907px vs level width 880px (delta +27px, +3.1%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "C2_art_science_roof: art tiling width 977px vs level width 950px (delta +27px, +2.8%) -- edge tiles stretch/shrink; JSON geometry wins",
     "C3_flower_dome_roof: art tiling width 1037px vs level width 1010px (delta +27px, +2.7%) -- edge tiles stretch/shrink; JSON geometry wins",
     "C4_skybridge_roof: art tiling width 1427px vs level width 1400px (delta +27px, +1.9%) -- edge tiles stretch/shrink; JSON geometry wins",
     "D0_garden_roof: art tiling width 827px vs level width 800px (delta +27px, +3.4%) -- edge tiles stretch/shrink; JSON geometry wins",

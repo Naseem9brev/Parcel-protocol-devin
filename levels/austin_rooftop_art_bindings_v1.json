@@ -7,7 +7,7 @@
     "render_hint": "draw 2x sprites at 1.4x for crisp pixels at 1x logical size; parallax strips at 1.0x",
     "authority": "level JSON geometry and collision win everywhere; art collision hints are visual guidance only, deltas listed in reconciliation_notes",
     "counts": {
-      "bindings": 336,
+      "bindings": 335,
       "reconciliation_notes": 0
     }
   },
@@ -3157,7 +3157,7 @@
         "crate_small"
       ],
       "anchor": {
-        "x": 5400,
+        "x": 5250,
         "y": 655,
         "align": "bottom_left"
       },
@@ -3173,7 +3173,7 @@
         "duct_low"
       ],
       "anchor": {
-        "x": 5700,
+        "x": 5450,
         "y": 655,
         "align": "bottom_left"
       },
@@ -3221,7 +3221,7 @@
         "crate_small"
       ],
       "anchor": {
-        "x": 7300,
+        "x": 7200,
         "y": 655,
         "align": "bottom_left"
       },
@@ -3237,7 +3237,7 @@
         "crate_small"
       ],
       "anchor": {
-        "x": 7600,
+        "x": 7660,
         "y": 655,
         "align": "bottom_left"
       },
@@ -3253,7 +3253,7 @@
         "crate_small"
       ],
       "anchor": {
-        "x": 7600,
+        "x": 7660,
         "y": 611,
         "align": "bottom_left"
       },
@@ -3269,7 +3269,7 @@
         "ac_unit"
       ],
       "anchor": {
-        "x": 7900,
+        "x": 7450,
         "y": 655,
         "align": "bottom_left"
       },
@@ -3295,29 +3295,13 @@
       "note": "crate on roof; level rect 48x40 is authority"
     },
     {
-      "entity": "B2_duct_1",
-      "sprite": "duct_low",
-      "alt_sprites": [
-        "duct_low"
-      ],
-      "anchor": {
-        "x": 9950,
-        "y": 655,
-        "align": "bottom_left"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "duct on roof; level rect 70x26 is authority"
-    },
-    {
       "entity": "B3_crate_1",
       "sprite": "crate_small",
       "alt_sprites": [
         "crate_small"
       ],
       "anchor": {
-        "x": 10850,
+        "x": 10700,
         "y": 655,
         "align": "bottom_left"
       },
@@ -3333,7 +3317,7 @@
         "duct_low"
       ],
       "anchor": {
-        "x": 11100,
+        "x": 10900,
         "y": 655,
         "align": "bottom_left"
       },
@@ -3350,22 +3334,6 @@
       ],
       "anchor": {
         "x": 11700,
-        "y": 635,
-        "align": "bottom_left"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "ac_unit on roof; level rect 60x50 is authority"
-    },
-    {
-      "entity": "B4_ac_2",
-      "sprite": "ac_unit",
-      "alt_sprites": [
-        "ac_unit"
-      ],
-      "anchor": {
-        "x": 11950,
         "y": 635,
         "align": "bottom_left"
       },
@@ -3397,7 +3365,7 @@
         "crate_small"
       ],
       "anchor": {
-        "x": 14250,
+        "x": 14200,
         "y": 655,
         "align": "bottom_left"
       },
@@ -3445,7 +3413,7 @@
         "crate_small"
       ],
       "anchor": {
-        "x": 19800,
+        "x": 19760,
         "y": 655,
         "align": "bottom_left"
       },
@@ -3453,22 +3421,6 @@
       "flip": false,
       "layer": "world",
       "note": "crate on roof; level rect 48x40 is authority"
-    },
-    {
-      "entity": "C3_duct_1",
-      "sprite": "duct_low",
-      "alt_sprites": [
-        "duct_low"
-      ],
-      "anchor": {
-        "x": 20260,
-        "y": 655,
-        "align": "bottom_left"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "duct on roof; level rect 70x26 is authority"
     },
     {
       "entity": "C4_crate_1",
@@ -3493,7 +3445,7 @@
         "duct_low"
       ],
       "anchor": {
-        "x": 21500,
+        "x": 21400,
         "y": 631,
         "align": "bottom_left"
       },
@@ -3541,7 +3493,7 @@
         "crate_small"
       ],
       "anchor": {
-        "x": 23100,
+        "x": 23000,
         "y": 631,
         "align": "bottom_left"
       },
@@ -3557,7 +3509,7 @@
         "duct_low"
       ],
       "anchor": {
-        "x": 23350,
+        "x": 23200,
         "y": 631,
         "align": "bottom_left"
       },
@@ -3581,22 +3533,6 @@
       "flip": false,
       "layer": "world",
       "note": "crate on roof; level rect 48x40 is authority"
-    },
-    {
-      "entity": "D2_ac_1",
-      "sprite": "ac_unit",
-      "alt_sprites": [
-        "ac_unit"
-      ],
-      "anchor": {
-        "x": 25700,
-        "y": 670,
-        "align": "bottom_left"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "ac_unit on roof; level rect 60x50 is authority"
     },
     {
       "entity": "D4_engineer_desk",
@@ -3667,7 +3603,7 @@
         "awning_bounce"
       ],
       "anchor": {
-        "x": 8635,
+        "x": 8595,
         "y": 655,
         "align": "bottom_left"
       },
@@ -3833,6 +3769,28 @@
       "note": "practice catch net: full-width branch under the practice gap"
     },
     {
+      "entity": "A1_gap2_catch_ledge",
+      "sprite": "oak_branch_ledge",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 2240,
+        "y": 683,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ],
+      "note": "first-15s catch net: full-width branch under the gap"
+    },
+    {
       "entity": "A2_gap3_catch_ledge",
       "sprite": "oak_branch_ledge",
       "alt_sprites": [
@@ -3877,13 +3835,57 @@
       "note": "first-15s catch net: full-width branch under the gap"
     },
     {
+      "entity": "A5_gap5_catch_ledge",
+      "sprite": "oak_branch_ledge",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 5920,
+        "y": 683,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ],
+      "note": "first-15s catch net: full-width branch under the gap"
+    },
+    {
+      "entity": "B1_gapB0_catch_ledge",
+      "sprite": "oak_branch_ledge",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 8060,
+        "y": 683,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ],
+      "note": "first-15s catch net: full-width branch under the gap"
+    },
+    {
       "entity": "B1_branch_low",
       "sprite": "oak_branch_ledge",
       "alt_sprites": [
         "ledge_hang"
       ],
       "anchor": {
-        "x": 8720,
+        "x": 8550,
         "y": 565,
         "align": "left"
       },
@@ -3905,7 +3907,7 @@
         "ledge_hang"
       ],
       "anchor": {
-        "x": 8720,
+        "x": 8550,
         "y": 485,
         "align": "left"
       },
@@ -3927,7 +3929,7 @@
         "ledge_hang"
       ],
       "anchor": {
-        "x": 10380,
+        "x": 10340,
         "y": 595,
         "align": "left"
       },
@@ -3949,7 +3951,7 @@
         "ledge_hang"
       ],
       "anchor": {
-        "x": 26300,
+        "x": 26250,
         "y": 603,
         "align": "left"
       },
@@ -4345,7 +4347,7 @@
         "commit_pickup"
       ],
       "anchor": {
-        "x": 8900,
+        "x": 8870,
         "y": 380,
         "align": "center"
       },
@@ -5707,7 +5709,7 @@
       {
         "id": "uparrow_B1_truck_approach",
         "shape": "up_arrow",
-        "x": 8650,
+        "x": 8610,
         "y": 599,
         "w": 60,
         "h": 40,

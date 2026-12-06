@@ -132,9 +132,9 @@
     {
       "id": "A1_depot_roof",
       "type": "roof",
-      "x": 1300,
+      "x": 1250,
       "y": 645,
-      "w": 1080,
+      "w": 1130,
       "h": 135.0,
       "tags": [
         "roof",
@@ -233,23 +233,10 @@
     {
       "id": "A1_planter_box_1",
       "type": "planter_box",
-      "x": 2050,
+      "x": 1940,
       "y": 597,
       "w": 72,
       "h": 48,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "A"
-      ]
-    },
-    {
-      "id": "A1_ac_unit_1",
-      "type": "ac_unit",
-      "x": 2300,
-      "y": 603,
-      "w": 60,
-      "h": 42,
       "tags": [
         "solid",
         "vault_obstacle",
@@ -276,19 +263,6 @@
       "y": 617,
       "w": 60,
       "h": 46,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "A"
-      ]
-    },
-    {
-      "id": "A2_parcel_stack_1",
-      "type": "crate",
-      "x": 3400,
-      "y": 621,
-      "w": 52,
-      "h": 42,
       "tags": [
         "solid",
         "vault_obstacle",
@@ -373,9 +347,9 @@
     {
       "id": "B3_service_canopy_roof",
       "type": "roof",
-      "x": 11360,
+      "x": 11300,
       "y": 635,
-      "w": 1240,
+      "w": 1300,
       "h": 145.0,
       "tags": [
         "roof",
@@ -435,7 +409,7 @@
     {
       "id": "B0_solar_array_1",
       "type": "solar_array",
-      "x": 7900,
+      "x": 7810,
       "y": 616,
       "w": 84,
       "h": 34,
@@ -524,19 +498,6 @@
       ]
     },
     {
-      "id": "B4_ac_unit_1",
-      "type": "ac_unit",
-      "x": 13850,
-      "y": 611,
-      "w": 60,
-      "h": 44,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "B"
-      ]
-    },
-    {
       "id": "C0_marina_roof",
       "type": "roof",
       "x": 15000,
@@ -563,9 +524,9 @@
     {
       "id": "C2_art_science_roof",
       "type": "roof",
-      "x": 17720,
+      "x": 17650,
       "y": 655,
-      "w": 880,
+      "w": 950,
       "h": 125.0,
       "tags": [
         "roof",
@@ -599,7 +560,7 @@
     {
       "id": "C0_planter_box_1",
       "type": "planter_box",
-      "x": 15350,
+      "x": 15180,
       "y": 607,
       "w": 72,
       "h": 48,
@@ -612,7 +573,7 @@
     {
       "id": "C0_solar_array_1",
       "type": "solar_array",
-      "x": 15650,
+      "x": 15402,
       "y": 621,
       "w": 84,
       "h": 34,
@@ -629,19 +590,6 @@
       "y": 591,
       "w": 90,
       "h": 34,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "C"
-      ]
-    },
-    {
-      "id": "C1_planter_box_1",
-      "type": "planter_box",
-      "x": 17180,
-      "y": 579,
-      "w": 72,
-      "h": 46,
       "tags": [
         "solid",
         "vault_obstacle",
@@ -752,9 +700,9 @@
     {
       "id": "D3b_canopy_step_02",
       "type": "roof",
-      "x": 25900,
+      "x": 25840,
       "y": 630,
-      "w": 300,
+      "w": 360,
       "h": 150.0,
       "tags": [
         "roof",
@@ -788,19 +736,6 @@
       ]
     },
     {
-      "id": "D0_planter_box_1",
-      "type": "planter_box",
-      "x": 22400,
-      "y": 592,
-      "w": 72,
-      "h": 48,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "D"
-      ]
-    },
-    {
       "id": "D1_planter_box_1",
       "type": "planter_box",
       "x": 23300,
@@ -816,7 +751,7 @@
     {
       "id": "D1_ac_unit_1",
       "type": "ac_unit",
-      "x": 23600,
+      "x": 23530,
       "y": 611,
       "w": 60,
       "h": 44,
@@ -842,23 +777,10 @@
     {
       "id": "D2_planter_box_1",
       "type": "planter_box",
-      "x": 24850,
+      "x": 24820,
       "y": 584,
       "w": 72,
       "h": 46,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "D"
-      ]
-    },
-    {
-      "id": "D3b_planter_box_1",
-      "type": "planter_box",
-      "x": 26000,
-      "y": 590,
-      "w": 60,
-      "h": 40,
       "tags": [
         "solid",
         "vault_obstacle",
@@ -956,9 +878,9 @@
     {
       "id": "A1_practice_ledge",
       "type": "ledge",
-      "x": 1100,
+      "x": 1090,
       "y": 685,
-      "w": 170,
+      "w": 150,
       "side": "right",
       "grabbable": true,
       "tags": [

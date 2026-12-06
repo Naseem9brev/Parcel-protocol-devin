@@ -815,7 +815,7 @@ function stepSimulation(dt) {
 
   simTime += dt;
   runTime += dt;
-  level.updateMovingPlatforms(simTime);
+  level.updateMovingPlatforms(simTime, otter.x);
 
   const seg = level.getSegmentAtX(otter.x);
   if (seg.id !== lastSegmentId) {

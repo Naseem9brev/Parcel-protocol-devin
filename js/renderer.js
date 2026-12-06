@@ -683,6 +683,31 @@ export class GameRenderer {
         }
       }
 
+      // Yoda London Ruling 8 & Rule 7: pre-edge state marker before every timed moving platform
+      if (
+        m.type === 'moving_bus_roof' ||
+        m.type === 'mrt_train_roof' ||
+        m.type === 'bullet_train' ||
+        m.type === 'moving_fire_escape'
+      ) {
+        const fromX = m.motion?.from_x ?? m.x;
+        const toX = m.motion?.to_x ?? m.x + 400;
+        const span = Math.max(1, toX - fromX);
+        const progress = Math.max(0, Math.min(1, (m.x - fromX) / span));
+        const markerX = (m.takeoffX ?? fromX - 40) - 160;
+        const markerY = m.y - 68;
+        const noun =
+          m.type === 'moving_bus_roof'
+            ? 'BUS'
+            : m.type === 'moving_fire_escape'
+              ? 'LIFT'
+              : 'TRAIN';
+        const stateText =
+          progress < 0.25 ? `${noun} READY` : progress < 0.55 ? `${noun} BOARD` : `${noun} AWAY`;
+        const accent = progress < 0.25 ? '#22c55e' : progress < 0.55 ? '#2dd4bf' : '#fbbf24';
+        this._drawPreEdgeMarker(ctx, markerX, markerY, stateText, accent, progress);
+      }
+
       if (m.type === 'moving_bus_roof') {
         const busImg = this._getCityProp('double_decker_bus_roof');
         if (busImg) {
@@ -762,8 +787,52 @@ export class GameRenderer {
         ctx.lineTo(s.x + s.w - 4, s.y);
         ctx.stroke();
       }
+      ctx.globalAlpha = 1;
+      this._drawPreEdgeMarker(
+        ctx,
+        s.x - 140,
+        s.y - 64,
+        s.isOn ? 'NEON ON' : 'NEON OFF',
+        s.isOn ? '#31e6ff' : '#fbbf24',
+        null
+      );
       ctx.restore();
     }
+  }
+
+  _drawPreEdgeMarker(ctx, x, y, label, accent, progress = null) {
+    ctx.save();
+    const w = 118;
+    const h = progress !== null ? 30 : 22;
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(x - w * 0.5, y, w, h, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = accent;
+    ctx.beginPath();
+    ctx.arc(x - w * 0.5 + 11, y + 11, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.font = '800 10px "Nunito", system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillText(label, x - w * 0.5 + 20, y + 11);
+
+    if (progress !== null) {
+      const barX = x - w * 0.5 + 8;
+      const barY = y + 21;
+      const barW = w - 16;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
+      ctx.fillRect(barX, barY, barW, 4);
+      ctx.fillStyle = accent;
+      ctx.fillRect(barX, barY, Math.max(6, barW * (1 - progress)), 4);
+    }
+    ctx.restore();
   }
 
   _drawBouncePads(ctx, pads, camX, worldW, simTime) {
@@ -863,19 +932,28 @@ export class GameRenderer {
           ? 'bat_swarm_gate_closed_b'
           : 'bat_swarm_gate';
       const gateImg = this._getCityProp(spriteKey);
+      // High-contrast open vs closed frame against Austin's purple dusk skyline (Yoda Rule 7)
+      ctx.fillStyle = g.isOpen ? 'rgba(45, 212, 191, 0.18)' : 'rgba(239, 68, 68, 0.3)';
+      ctx.fillRect(g.x, g.y, g.w, g.h);
+      ctx.strokeStyle = g.isOpen ? '#5eead4' : '#fbbf24';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(g.x, g.y, g.w, g.h);
+
       if (gateImg) {
         ctx.drawImage(gateImg, g.x - 10, g.y - 8, g.w + 20, g.h + 16);
-      } else {
-        ctx.fillStyle = g.isOpen ? 'rgba(94, 234, 212, 0.18)' : 'rgba(88, 28, 135, 0.78)';
-        ctx.fillRect(g.x, g.y, g.w, g.h);
-        ctx.strokeStyle = g.isOpen ? '#5eead4' : '#f43f5e';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(g.x, g.y, g.w, g.h);
       }
       const telImg = this._getCityProp(g.isOpen ? 'bat_swarm_telegraph_open' : 'bat_swarm_telegraph');
       if (telImg) {
         ctx.drawImage(telImg, g.x - 8, g.y - 34, g.w + 16, 22);
       }
+      this._drawPreEdgeMarker(
+        ctx,
+        g.x - 150,
+        g.y - 26,
+        g.isOpen ? 'BATS OPEN' : 'BATS • TAP',
+        g.isOpen ? '#22c55e' : '#fbbf24',
+        null
+      );
       ctx.restore();
     }
   }

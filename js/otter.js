@@ -41,6 +41,8 @@ export class OtterPlayer {
     this.squashX = 1;
     this.squashY = 1;
     this.ridingPlatform = null;
+    this.pendingCleanVault = null;
+    this.bufferedHoldBoost = false;
   }
 
   triggerStumble() {
@@ -202,13 +204,75 @@ export class OtterPlayer {
       }
     }
 
-    // 5. JUMP EXECUTION (edge early-press buffer + coyote + landing buffer)
+    // 5. JUMP EXECUTION (edge early-press buffer — works both on ground and in air — + coyote + landing buffer)
+    const findAheadDeadlyEdge = () => {
+      const cx = this.x + this.w * 0.5;
+      const feetY = this.y + this.h;
+      const roof = level.platforms.find(
+        (p) =>
+          p.type === 'roof' &&
+          p.x <= cx + 265 &&
+          p.x + p.w >= cx + 32 &&
+          (this.onGround ? Math.abs(feetY - p.y) <= 14 : feetY <= p.y + 24 && p.y - feetY <= 220)
+      );
+      if (!roof) return null;
+      const edgeX = roof.x + roof.w;
+      const distToEdge = edgeX - cx;
+      if (distToEdge < 32 || distToEdge > 265) return null;
+      const hasNextFlushRoof = level.platforms.some(
+        (p) =>
+          p !== roof &&
+          p.type === 'roof' &&
+          p.x <= edgeX + 40 &&
+          p.x + p.w > edgeX + 40
+      );
+      const hasObstacleBeforeEdge = level.platforms.some(
+        (p) =>
+          p.isVaultObstacle &&
+          p.x + p.w >= this.x - 4 &&
+          p.x <= edgeX + 10
+      );
+      const hasBounceBeforeEdge = level.bouncePads.some(
+        (bp) => bp.x + bp.w >= this.x && bp.x <= edgeX + 10
+      );
+      const hasBatGateBeforeEdge = (level.batSwarmGates || []).some(
+        (g) => g.x + g.w >= this.x && g.x <= edgeX + 10
+      );
+      if (
+        hasNextFlushRoof ||
+        hasObstacleBeforeEdge ||
+        hasBounceBeforeEdge ||
+        hasBatGateBeforeEdge
+      ) {
+        return null;
+      }
+      return edgeX;
+    };
+
+    // Catch early presses made while still airborne before a deadly edge (Vader 5994b6d finding)
+    if (actionPressed && !this.onGround && this.coyoteTimer <= 0 && !this.edgeJumpBuffer) {
+      const aheadEdgeX = findAheadDeadlyEdge();
+      if (aheadEdgeX !== null) {
+        this.edgeJumpBuffer = {
+          edgeX: aheadEdgeX,
+          held: input.actionHeld,
+          airborne: true,
+          timer: 0.9
+        };
+      }
+    }
+
+    let edgeBufferHeldLaunch = false;
     if (this.edgeJumpBuffer) {
       this.edgeJumpBuffer.timer -= dt;
       if (input.actionHeld) this.edgeJumpBuffer.held = true;
-      if (this.edgeJumpBuffer.timer <= 0 || (!this.onGround && this.coyoteTimer <= 0)) {
+      if (this.onGround) this.edgeJumpBuffer.airborne = false;
+      const expired = this.edgeJumpBuffer.timer <= 0;
+      const leftGroundWithoutAirArm = !this.edgeJumpBuffer.airborne && !this.onGround && this.coyoteTimer <= 0;
+      if (expired || leftGroundWithoutAirArm) {
         this.edgeJumpBuffer = null;
-      } else if (this.x + this.w * 0.5 >= this.edgeJumpBuffer.edgeX - 24) {
+      } else if (this.coyoteTimer > 0 && this.x + this.w * 0.5 >= this.edgeJumpBuffer.edgeX - 24) {
+        edgeBufferHeldLaunch = Boolean(this.edgeJumpBuffer.held);
         this.jumpBufferTimer = Math.max(this.jumpBufferTimer, bufferMax);
         this.edgeJumpBuffer = null;
       }
@@ -216,56 +280,16 @@ export class OtterPlayer {
 
     if (this.jumpBufferTimer > 0 && this.coyoteTimer > 0) {
       let deferToEdgeX = null;
-      if (this.onGround && !this.edgeJumpBuffer) {
-        const cx = this.x + this.w * 0.5;
-        const feetY = this.y + this.h;
-        const curRoof = level.platforms.find(
-          (p) =>
-            p.type === 'roof' &&
-            cx >= p.x &&
-            cx <= p.x + p.w &&
-            Math.abs(feetY - p.y) <= 14
-        );
-        if (curRoof) {
-          const edgeX = curRoof.x + curRoof.w;
-          const distToEdge = edgeX - cx;
-          if (distToEdge >= 32 && distToEdge <= 230) {
-            const hasNextFlushRoof = level.platforms.some(
-              (p) =>
-                p !== curRoof &&
-                p.type === 'roof' &&
-                p.x <= edgeX + 40 &&
-                p.x + p.w > edgeX + 40
-            );
-            const hasObstacleBeforeEdge = level.platforms.some(
-              (p) =>
-                p.isVaultObstacle &&
-                p.x + p.w >= this.x - 4 &&
-                p.x <= edgeX + 10
-            );
-            const hasBounceBeforeEdge = level.bouncePads.some(
-              (bp) => bp.x + bp.w >= this.x && bp.x <= edgeX + 10
-            );
-            const hasBatGateBeforeEdge = (level.batSwarmGates || []).some(
-              (g) => g.x + g.w >= this.x && g.x <= edgeX + 10
-            );
-            if (
-              !hasNextFlushRoof &&
-              !hasObstacleBeforeEdge &&
-              !hasBounceBeforeEdge &&
-              !hasBatGateBeforeEdge
-            ) {
-              deferToEdgeX = edgeX;
-            }
-          }
-        }
+      if (this.onGround && !this.edgeJumpBuffer && !edgeBufferHeldLaunch) {
+        deferToEdgeX = findAheadDeadlyEdge();
       }
 
       if (deferToEdgeX !== null) {
         this.edgeJumpBuffer = {
           edgeX: deferToEdgeX,
           held: input.actionHeld,
-          timer: 0.85
+          airborne: false,
+          timer: 0.9
         };
         this.jumpBufferTimer = 0;
       } else {
@@ -274,6 +298,7 @@ export class OtterPlayer {
         this.coyoteTimer = 0;
         this.jumpBufferTimer = 0;
         this.jumpHoldTimer = 0.16;
+        this.bufferedHoldBoost = edgeBufferHeldLaunch;
         this.state = 'jump';
         this.squashX = 0.82;
         this.squashY = 1.24;
@@ -285,12 +310,16 @@ export class OtterPlayer {
     // Hold-jump boost (up to hold_multiplier 1.08) or early release cut
     if (this.jumpHoldTimer > 0) {
       this.jumpHoldTimer -= dt;
-      if (input.actionHeld && this.vy < 0) {
+      const holding = input.actionHeld || this.bufferedHoldBoost;
+      if (holding && this.vy < 0) {
         // Slightly sustain upward lift so hold jump matches Luke's 1.08x envelope
         this.vy -= gravity * (holdMult - 1) * 1.45 * dt;
-      } else if (!input.actionHeld && this.vy < -280) {
+      } else if (!holding && this.vy < -280) {
         this.vy *= Math.pow(PHYSICS.jumpCutMultiplier, dt * 16);
         this.jumpHoldTimer = 0;
+      }
+      if (this.jumpHoldTimer <= 0) {
+        this.bufferedHoldBoost = false;
       }
     }
 
@@ -448,12 +477,11 @@ export class OtterPlayer {
         }
       }
 
-      // Clean vault bonus when jumping directly over a vault obstacle without touching it
+      // Clean vault bonus is queued mid-air and awarded ONLY once the landing holds (Yoda Austin Ruling 3 / Rule 8)
       if (p.isVaultObstacle && !p.tripped && !p.vaultAwarded) {
         if (prevX <= p.x + p.w && this.x > p.x + p.w && this.y + this.h <= p.y + 8) {
           p.vaultAwarded = true;
-          this.chainCount += 1;
-          callbacks.onCleanMove?.('CLEAN VAULT!', 'vault', p.x + p.w * 0.5, p.y - 16);
+          this.pendingCleanVault = { x: p.x + p.w * 0.5, y: p.y - 16 };
         }
       }
     }
@@ -503,14 +531,15 @@ export class OtterPlayer {
       }
     }
 
-    // 9b. TIMED BAT SWARM GATES (Austin): pass unharmed only while open
+    // 9b. TIMED BAT SWARM GATES (Austin): pass unharmed while open; closed gate is clearable by a plain tap (Yoda Austin Ruling 1)
     if (level.batSwarmGates && level.batSwarmGates.length) {
       for (const gate of level.batSwarmGates) {
         const overlapX = this.x + this.w > gate.x + 8 && this.x < gate.x + gate.w - 8;
-        const overlapY = this.y + this.h > gate.y + 6 && this.y < gate.y + gate.h - 6;
-        if (overlapX && overlapY) {
+        const effectiveTopY = Math.max(gate.y + 6, gate.y + gate.h - 72);
+        const overlapY = this.y + this.h > effectiveTopY && this.y < gate.y + gate.h - 6;
+        if (overlapX) {
           gate.crossing = true;
-          if (!gate.isOpen) {
+          if (!gate.isOpen && overlapY) {
             gate.hitDuringCrossing = true;
             if (simTime - gate.lastHitAt > 0.75) {
               gate.lastHitAt = simTime;
@@ -547,6 +576,18 @@ export class OtterPlayer {
       }
     }
 
+    // Award queued CLEAN VAULT only when the player has landed cleanly without stumbling
+    if (this.pendingCleanVault) {
+      if (this.stumbleTimer > 0) {
+        this.pendingCleanVault = null;
+      } else if (this.onGround) {
+        const v = this.pendingCleanVault;
+        this.pendingCleanVault = null;
+        this.chainCount += 1;
+        callbacks.onCleanMove?.('CLEAN VAULT!', 'vault', v.x, v.y);
+      }
+    }
+
     // Airborne state updates
     if (!this.onGround) {
       if (this.state !== 'bounce' && this.state !== 'fast_drop') {
@@ -558,6 +599,7 @@ export class OtterPlayer {
 
     // Pit fall check
     if (this.y > 785) {
+      this.pendingCleanVault = null;
       this.state = 'caught';
       callbacks.onPitFall?.();
       return;

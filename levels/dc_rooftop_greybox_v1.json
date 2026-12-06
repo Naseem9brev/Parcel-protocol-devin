@@ -241,9 +241,9 @@
     {
       "id": "A1",
       "type": "roof",
-      "x": 1250,
+      "x": 1170,
       "y": 620,
-      "w": 1100,
+      "w": 1180,
       "h": 160.0,
       "tags": [
         "roof",
@@ -306,7 +306,7 @@
     {
       "id": "A1_column_1",
       "type": "marble_column",
-      "x": 1450,
+      "x": 1470,
       "y": 534,
       "w": 36,
       "h": 86,
@@ -321,7 +321,7 @@
     {
       "id": "A1_column_2",
       "type": "marble_column",
-      "x": 1690,
+      "x": 1710,
       "y": 534,
       "w": 36,
       "h": 86,
@@ -336,7 +336,7 @@
     {
       "id": "A1_column_3",
       "type": "marble_column",
-      "x": 1930,
+      "x": 1950,
       "y": 534,
       "w": 36,
       "h": 86,
@@ -351,7 +351,7 @@
     {
       "id": "A2_column_1",
       "type": "marble_column",
-      "x": 2800,
+      "x": 2750,
       "y": 562,
       "w": 36,
       "h": 86,
@@ -366,7 +366,7 @@
     {
       "id": "A2_column_2",
       "type": "marble_column",
-      "x": 3040,
+      "x": 2990,
       "y": 562,
       "w": 36,
       "h": 86,
@@ -381,22 +381,7 @@
     {
       "id": "A2_column_3",
       "type": "marble_column",
-      "x": 3280,
-      "y": 562,
-      "w": 36,
-      "h": 86,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "dc",
-        "A",
-        "column_rhythm"
-      ]
-    },
-    {
-      "id": "A2_column_4",
-      "type": "marble_column",
-      "x": 3520,
+      "x": 3230,
       "y": 562,
       "w": 36,
       "h": 86,
@@ -411,7 +396,7 @@
     {
       "id": "A3_column_1",
       "type": "marble_column",
-      "x": 3950,
+      "x": 4030,
       "y": 562,
       "w": 36,
       "h": 86,
@@ -426,37 +411,7 @@
     {
       "id": "A3_column_2",
       "type": "marble_column",
-      "x": 4190,
-      "y": 562,
-      "w": 36,
-      "h": 86,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "dc",
-        "A",
-        "column_rhythm"
-      ]
-    },
-    {
-      "id": "A3_column_3",
-      "type": "marble_column",
-      "x": 4430,
-      "y": 562,
-      "w": 36,
-      "h": 86,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "dc",
-        "A",
-        "column_rhythm"
-      ]
-    },
-    {
-      "id": "A3_column_4",
-      "type": "marble_column",
-      "x": 4670,
+      "x": 4270,
       "y": 562,
       "w": 36,
       "h": 86,
@@ -471,7 +426,7 @@
     {
       "id": "A4_column_1",
       "type": "marble_column",
-      "x": 5200,
+      "x": 5300,
       "y": 562,
       "w": 36,
       "h": 86,
@@ -486,22 +441,7 @@
     {
       "id": "A4_column_2",
       "type": "marble_column",
-      "x": 5440,
-      "y": 562,
-      "w": 36,
-      "h": 86,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "dc",
-        "A",
-        "column_rhythm"
-      ]
-    },
-    {
-      "id": "A4_column_3",
-      "type": "marble_column",
-      "x": 5680,
+      "x": 5540,
       "y": 562,
       "w": 36,
       "h": 86,
@@ -516,7 +456,7 @@
     {
       "id": "A5_column_1",
       "type": "marble_column",
-      "x": 6300,
+      "x": 6400,
       "y": 554,
       "w": 36,
       "h": 86,
@@ -531,7 +471,7 @@
     {
       "id": "A5_column_2",
       "type": "marble_column",
-      "x": 6540,
+      "x": 6640,
       "y": 554,
       "w": 36,
       "h": 86,
@@ -637,7 +577,7 @@
     {
       "id": "B0_column_1",
       "type": "marble_column",
-      "x": 7100,
+      "x": 7040,
       "y": 554,
       "w": 36,
       "h": 86,
@@ -652,22 +592,7 @@
     {
       "id": "B0_column_2",
       "type": "marble_column",
-      "x": 7340,
-      "y": 554,
-      "w": 36,
-      "h": 86,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "dc",
-        "B",
-        "column_rhythm"
-      ]
-    },
-    {
-      "id": "B0_column_3",
-      "type": "marble_column",
-      "x": 7580,
+      "x": 7280,
       "y": 554,
       "w": 36,
       "h": 86,
@@ -682,7 +607,7 @@
     {
       "id": "B1_column_1",
       "type": "marble_column",
-      "x": 8250,
+      "x": 8280,
       "y": 554,
       "w": 36,
       "h": 86,
@@ -697,37 +622,7 @@
     {
       "id": "B1_column_2",
       "type": "marble_column",
-      "x": 8490,
-      "y": 554,
-      "w": 36,
-      "h": 86,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "dc",
-        "B",
-        "column_rhythm"
-      ]
-    },
-    {
-      "id": "B1_column_3",
-      "type": "marble_column",
-      "x": 8730,
-      "y": 554,
-      "w": 36,
-      "h": 86,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "dc",
-        "B",
-        "column_rhythm"
-      ]
-    },
-    {
-      "id": "B1_column_4",
-      "type": "marble_column",
-      "x": 8970,
+      "x": 8520,
       "y": 554,
       "w": 36,
       "h": 86,
@@ -742,7 +637,7 @@
     {
       "id": "B2_column_1",
       "type": "marble_column",
-      "x": 9500,
+      "x": 9530,
       "y": 546,
       "w": 36,
       "h": 86,
@@ -757,22 +652,7 @@
     {
       "id": "B2_column_2",
       "type": "marble_column",
-      "x": 9740,
-      "y": 546,
-      "w": 36,
-      "h": 86,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "dc",
-        "B",
-        "column_rhythm"
-      ]
-    },
-    {
-      "id": "B2_column_3",
-      "type": "marble_column",
-      "x": 9980,
+      "x": 9770,
       "y": 546,
       "w": 36,
       "h": 86,
@@ -787,7 +667,7 @@
     {
       "id": "B3_column_1",
       "type": "marble_column",
-      "x": 10750,
+      "x": 10820,
       "y": 562,
       "w": 36,
       "h": 86,
@@ -802,7 +682,7 @@
     {
       "id": "B3_column_2",
       "type": "marble_column",
-      "x": 11010,
+      "x": 11060,
       "y": 562,
       "w": 36,
       "h": 86,
@@ -817,37 +697,7 @@
     {
       "id": "B3_column_3",
       "type": "marble_column",
-      "x": 11270,
-      "y": 562,
-      "w": 36,
-      "h": 86,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "dc",
-        "B",
-        "column_rhythm"
-      ]
-    },
-    {
-      "id": "B3_column_4",
-      "type": "marble_column",
-      "x": 11480,
-      "y": 562,
-      "w": 36,
-      "h": 86,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "dc",
-        "B",
-        "column_rhythm"
-      ]
-    },
-    {
-      "id": "B3_column_5",
-      "type": "marble_column",
-      "x": 11680,
+      "x": 11300,
       "y": 562,
       "w": 36,
       "h": 86,
@@ -862,7 +712,7 @@
     {
       "id": "B4_column_1",
       "type": "marble_column",
-      "x": 12350,
+      "x": 12370,
       "y": 570,
       "w": 36,
       "h": 86,
@@ -877,7 +727,7 @@
     {
       "id": "B4_column_2",
       "type": "marble_column",
-      "x": 12590,
+      "x": 12610,
       "y": 570,
       "w": 36,
       "h": 86,
@@ -892,22 +742,7 @@
     {
       "id": "B4_column_3",
       "type": "marble_column",
-      "x": 12830,
-      "y": 570,
-      "w": 36,
-      "h": 86,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "dc",
-        "B",
-        "column_rhythm"
-      ]
-    },
-    {
-      "id": "B4_column_4",
-      "type": "marble_column",
-      "x": 13070,
+      "x": 12850,
       "y": 570,
       "w": 36,
       "h": 86,
@@ -922,7 +757,7 @@
     {
       "id": "B5_column_1",
       "type": "marble_column",
-      "x": 13650,
+      "x": 13740,
       "y": 546,
       "w": 36,
       "h": 86,
@@ -937,7 +772,7 @@
     {
       "id": "B5_column_2",
       "type": "marble_column",
-      "x": 13890,
+      "x": 13980,
       "y": 546,
       "w": 36,
       "h": 86,
@@ -968,21 +803,6 @@
       "id": "B6_column_2",
       "type": "marble_column",
       "x": 15240,
-      "y": 578,
-      "w": 36,
-      "h": 86,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "dc",
-        "B",
-        "column_rhythm"
-      ]
-    },
-    {
-      "id": "B6_column_3",
-      "type": "marble_column",
-      "x": 15480,
       "y": 578,
       "w": 36,
       "h": 86,
@@ -1062,7 +882,7 @@
     {
       "id": "C1_column_1",
       "type": "marble_column",
-      "x": 17200,
+      "x": 17220,
       "y": 594,
       "w": 36,
       "h": 86,
@@ -1077,22 +897,7 @@
     {
       "id": "C1_column_2",
       "type": "marble_column",
-      "x": 17440,
-      "y": 594,
-      "w": 36,
-      "h": 86,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "dc",
-        "C",
-        "column_rhythm"
-      ]
-    },
-    {
-      "id": "C1_column_3",
-      "type": "marble_column",
-      "x": 17680,
+      "x": 17460,
       "y": 594,
       "w": 36,
       "h": 86,
@@ -1135,24 +940,9 @@
       ]
     },
     {
-      "id": "C2_column_3",
-      "type": "marble_column",
-      "x": 18930,
-      "y": 566,
-      "w": 36,
-      "h": 86,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "dc",
-        "C",
-        "column_rhythm"
-      ]
-    },
-    {
       "id": "C3_column_1",
       "type": "marble_column",
-      "x": 19700,
+      "x": 19740,
       "y": 578,
       "w": 36,
       "h": 86,
@@ -1167,22 +957,7 @@
     {
       "id": "C3_column_2",
       "type": "marble_column",
-      "x": 19940,
-      "y": 578,
-      "w": 36,
-      "h": 86,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "dc",
-        "C",
-        "column_rhythm"
-      ]
-    },
-    {
-      "id": "C3_column_3",
-      "type": "marble_column",
-      "x": 20180,
+      "x": 19980,
       "y": 578,
       "w": 36,
       "h": 86,
@@ -1322,7 +1097,7 @@
     {
       "id": "D0_column_1",
       "type": "marble_column",
-      "x": 22400,
+      "x": 22420,
       "y": 554,
       "w": 36,
       "h": 86,
@@ -1337,7 +1112,7 @@
     {
       "id": "D0_column_2",
       "type": "marble_column",
-      "x": 22680,
+      "x": 22660,
       "y": 554,
       "w": 36,
       "h": 86,
@@ -1352,7 +1127,7 @@
     {
       "id": "D1_column_1",
       "type": "marble_column",
-      "x": 23580,
+      "x": 23620,
       "y": 574,
       "w": 36,
       "h": 86,
@@ -1367,22 +1142,7 @@
     {
       "id": "D1_column_2",
       "type": "marble_column",
-      "x": 23820,
-      "y": 574,
-      "w": 36,
-      "h": 86,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "dc",
-        "D",
-        "column_rhythm"
-      ]
-    },
-    {
-      "id": "D1_column_3",
-      "type": "marble_column",
-      "x": 24060,
+      "x": 23860,
       "y": 574,
       "w": 36,
       "h": 86,
@@ -1397,7 +1157,7 @@
     {
       "id": "D2_column_1",
       "type": "marble_column",
-      "x": 24780,
+      "x": 24820,
       "y": 554,
       "w": 36,
       "h": 86,
@@ -1412,22 +1172,7 @@
     {
       "id": "D2_column_2",
       "type": "marble_column",
-      "x": 25020,
-      "y": 554,
-      "w": 36,
-      "h": 86,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "dc",
-        "D",
-        "column_rhythm"
-      ]
-    },
-    {
-      "id": "D2_column_3",
-      "type": "marble_column",
-      "x": 25300,
+      "x": 25060,
       "y": 554,
       "w": 36,
       "h": 86,
@@ -1442,22 +1187,7 @@
     {
       "id": "D3_column_1",
       "type": "marble_column",
-      "x": 25900,
-      "y": 578,
-      "w": 36,
-      "h": 86,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "dc",
-        "D",
-        "column_rhythm"
-      ]
-    },
-    {
-      "id": "D3_column_2",
-      "type": "marble_column",
-      "x": 26140,
+      "x": 25960,
       "y": 578,
       "w": 36,
       "h": 86,
@@ -1534,10 +1264,10 @@
   ],
   "ledges": [
     {
-      "id": "A_practice_gap_catch_ledge",
+      "id": "A_gap4_catch_ledge",
       "type": "ledge",
-      "x": 1000,
-      "y": 650,
+      "x": 4800,
+      "y": 678,
       "w": 250,
       "side": "right",
       "grabbable": true,
@@ -1546,7 +1276,22 @@
         "balustrade",
         "A"
       ],
-      "note": "practice gap full-width catch ledge: spans 1000-1250, a short jump lands on it and costs Bug distance only"
+      "note": "first-15s gap 4800-5050 catch ledge: full-width safety net for the tight plain-tap window"
+    },
+    {
+      "id": "A_practice_gap_catch_ledge",
+      "type": "ledge",
+      "x": 1000,
+      "y": 650,
+      "w": 170,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "balustrade",
+        "A"
+      ],
+      "note": "practice gap catch ledge: spans 1000-1170, a short jump lands on it and costs Bug distance only"
     }
   ],
   "swing_hooks": [],
@@ -1556,7 +1301,7 @@
     {
       "id": "P01",
       "type": "commit",
-      "x": 1125,
+      "x": 1085,
       "y": 450,
       "value": 100,
       "tags": [

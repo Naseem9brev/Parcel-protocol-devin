@@ -142,9 +142,9 @@
     {
       "id": "A1",
       "type": "roof",
-      "x": 1240,
+      "x": 1130,
       "y": 627,
-      "w": 1060,
+      "w": 1170,
       "h": 153.0,
       "tags": [
         "roof",
@@ -213,22 +213,9 @@
       ]
     },
     {
-      "id": "A1_duct_1",
-      "type": "duct",
-      "x": 1860,
-      "y": 601,
-      "w": 70,
-      "h": 26,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "A"
-      ]
-    },
-    {
       "id": "A1_chimney_1",
       "type": "chimney_stack",
-      "x": 2100,
+      "x": 1800,
       "y": 532,
       "w": 44,
       "h": 95,
@@ -284,7 +271,7 @@
     {
       "id": "A4_crate_3",
       "type": "crate",
-      "x": 5550,
+      "x": 5470,
       "y": 613,
       "w": 48,
       "h": 42,
@@ -297,7 +284,7 @@
     {
       "id": "A4_ac_1",
       "type": "ac_unit",
-      "x": 5750,
+      "x": 5670,
       "y": 605,
       "w": 60,
       "h": 50,
@@ -407,7 +394,7 @@
     {
       "id": "B0_crate_2a",
       "type": "crate",
-      "x": 7600,
+      "x": 7550,
       "y": 611,
       "w": 50,
       "h": 44,
@@ -420,7 +407,7 @@
     {
       "id": "B0_crate_2b",
       "type": "crate",
-      "x": 7600,
+      "x": 7550,
       "y": 567,
       "w": 50,
       "h": 44,
@@ -434,7 +421,7 @@
     {
       "id": "B0_ac_1",
       "type": "ac_unit",
-      "x": 7950,
+      "x": 7750,
       "y": 605,
       "w": 60,
       "h": 50,
@@ -462,25 +449,10 @@
     {
       "id": "B2_chimney_2",
       "type": "chimney_stack",
-      "x": 10120,
+      "x": 10300,
       "y": 543,
       "w": 44,
       "h": 122,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "B",
-        "chimney",
-        "signature_london"
-      ]
-    },
-    {
-      "id": "B2_chimney_3",
-      "type": "chimney_stack",
-      "x": 10520,
-      "y": 560,
-      "w": 44,
-      "h": 105,
       "tags": [
         "solid",
         "vault_obstacle",
@@ -590,9 +562,9 @@
     {
       "id": "C1",
       "type": "roof",
-      "x": 17000,
+      "x": 16940,
       "y": 615,
-      "w": 900,
+      "w": 960,
       "h": 165.0,
       "tags": [
         "roof",
@@ -602,9 +574,9 @@
     {
       "id": "C2",
       "type": "roof",
-      "x": 18500,
+      "x": 18420,
       "y": 670,
-      "w": 900,
+      "w": 980,
       "h": 110.0,
       "tags": [
         "roof",
@@ -663,7 +635,7 @@
     {
       "id": "C0_duct_1",
       "type": "duct",
-      "x": 16200,
+      "x": 16100,
       "y": 601,
       "w": 70,
       "h": 26,
@@ -691,7 +663,7 @@
     {
       "id": "C2_crate_1",
       "type": "crate",
-      "x": 19100,
+      "x": 19040,
       "y": 630,
       "w": 48,
       "h": 40,
@@ -704,7 +676,7 @@
     {
       "id": "C2_duct_1",
       "type": "duct",
-      "x": 19450,
+      "x": 18600,
       "y": 644,
       "w": 70,
       "h": 26,
@@ -732,7 +704,7 @@
     {
       "id": "C3_crate_1",
       "type": "crate",
-      "x": 20300,
+      "x": 20200,
       "y": 595,
       "w": 48,
       "h": 40,
@@ -818,7 +790,7 @@
     {
       "id": "D0_duct_1",
       "type": "duct",
-      "x": 23300,
+      "x": 23200,
       "y": 629,
       "w": 70,
       "h": 26,
@@ -921,7 +893,7 @@
       "type": "ledge",
       "x": 980,
       "y": 655,
-      "w": 260,
+      "w": 150,
       "side": "right",
       "grabbable": true,
       "tags": [
@@ -929,6 +901,20 @@
         "A"
       ],
       "note": "practice gap full-width catch ledge: spans the whole gap, a short jump lands on it and costs only Bug distance, never a death"
+    },
+    {
+      "id": "A2_gap2_catch_ledge",
+      "type": "ledge",
+      "x": 2300,
+      "y": 683,
+      "w": 180,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "A"
+      ],
+      "note": "deadly-gap full-width catch ledge (Vader playtest fix): the vault chain (chimney/crate/duct) feeds this pit, so a miss costs Bug distance only, never a death"
     },
     {
       "id": "A3_gap3_catch_ledge",
@@ -959,6 +945,62 @@
       "note": "gap4 full-width catch ledge under the mega-awning gap: a missed bounce costs Bug distance only"
     },
     {
+      "id": "B5_bus_catch_ledge",
+      "type": "ledge",
+      "x": 13200,
+      "y": 690,
+      "w": 400,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "B"
+      ],
+      "note": "bus pit catch ledge (Yoda ruling 6): a missed bus costs Bug distance, never death"
+    },
+    {
+      "id": "C1_bus_catch_ledge",
+      "type": "ledge",
+      "x": 16500,
+      "y": 690,
+      "w": 440,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "C"
+      ],
+      "note": "bus pit catch ledge (Yoda ruling 6)"
+    },
+    {
+      "id": "C2_bus_catch_ledge",
+      "type": "ledge",
+      "x": 17900,
+      "y": 690,
+      "w": 520,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "C"
+      ],
+      "note": "bus pit catch ledge (Yoda ruling 6)"
+    },
+    {
+      "id": "C4_bus_catch_ledge",
+      "type": "ledge",
+      "x": 20500,
+      "y": 690,
+      "w": 400,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "C"
+      ],
+      "note": "bus pit catch ledge (Yoda ruling 6)"
+    },
+    {
       "id": "D3_hanging_ledge",
       "type": "ledge",
       "x": 26150,
@@ -984,9 +1026,9 @@
       "h": 16,
       "motion": {
         "axis": "x",
-        "from_x": 13240,
-        "to_x": 14040,
-        "period_s": 3.6,
+        "from_x": 13230,
+        "to_x": 13340,
+        "period_s": 6.0,
         "phase": 0.0
       },
       "tags": [
@@ -1001,14 +1043,14 @@
     {
       "id": "C1_bus_roof",
       "type": "moving_bus_roof",
-      "y": 625,
+      "y": 615,
       "w": 300,
       "h": 16,
       "motion": {
         "axis": "x",
-        "from_x": 16540,
-        "to_x": 17500,
-        "period_s": 3.8,
+        "from_x": 16530,
+        "to_x": 16660,
+        "period_s": 6.0,
         "phase": 0.0
       },
       "tags": [
@@ -1023,14 +1065,14 @@
     {
       "id": "C2_bus_roof",
       "type": "moving_bus_roof",
-      "y": 620,
+      "y": 670,
       "w": 300,
       "h": 16,
       "motion": {
         "axis": "x",
-        "from_x": 17940,
-        "to_x": 18960,
-        "period_s": 4.0,
+        "from_x": 17930,
+        "to_x": 18140,
+        "period_s": 6.0,
         "phase": 0.0
       },
       "tags": [
@@ -1045,14 +1087,14 @@
     {
       "id": "C4_bus_roof",
       "type": "moving_bus_roof",
-      "y": 630,
+      "y": 655,
       "w": 280,
       "h": 16,
       "motion": {
         "axis": "x",
-        "from_x": 20540,
-        "to_x": 21400,
-        "period_s": 3.4,
+        "from_x": 20530,
+        "to_x": 20640,
+        "period_s": 6.0,
         "phase": 0.0
       },
       "tags": [
@@ -1069,7 +1111,7 @@
     {
       "id": "P01",
       "type": "commit",
-      "x": 1120,
+      "x": 1055,
       "y": 441,
       "value": 100,
       "tags": [
@@ -1157,13 +1199,13 @@
     {
       "id": "P09",
       "type": "commit",
-      "x": 13410,
-      "y": 469,
+      "x": 13300,
+      "y": 605,
       "value": 100,
       "tags": [
         "B"
       ],
-      "note": "bus roof 1 path"
+      "note": "bus roof 1 deck path"
     },
     {
       "id": "R01",
@@ -1190,19 +1232,19 @@
     {
       "id": "P11",
       "type": "commit",
-      "x": 16720,
-      "y": 430,
+      "x": 16600,
+      "y": 575,
       "value": 100,
       "tags": [
         "C"
       ],
-      "note": "bus roof 2 boarding arc"
+      "note": "bus roof 2 deck path"
     },
     {
       "id": "R02",
       "type": "risky",
       "x": 18220,
-      "y": 400,
+      "y": 500,
       "value": 250,
       "tags": [
         "C"
@@ -1223,13 +1265,13 @@
     {
       "id": "P13",
       "type": "commit",
-      "x": 20720,
-      "y": 469,
+      "x": 20600,
+      "y": 615,
       "value": 100,
       "tags": [
         "C"
       ],
-      "note": "bus roof 4 boarding arc"
+      "note": "bus roof 4 deck path"
     },
     {
       "id": "P14",

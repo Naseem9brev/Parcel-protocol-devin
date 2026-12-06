@@ -8,7 +8,7 @@
     "authority": "level JSON geometry and collision win everywhere; art collision hints are visual guidance only, deltas listed in reconciliation_notes",
     "counts": {
       "bindings": 336,
-      "reconciliation_notes": 30
+      "reconciliation_notes": 32
     }
   },
   "camera_parallax_layers": {
@@ -3262,14 +3262,14 @@
       "sprite": "duct_low",
       "alt_sprites": [],
       "anchor": {
-        "x": 485.0,
+        "x": 555.0,
         "y": 620,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "level box [450,594,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
+      "note": "level box [520,594,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
       "collision": [
         2.8,
         9.8,
@@ -3362,14 +3362,14 @@
       "sprite": "duct_low",
       "alt_sprites": [],
       "anchor": {
-        "x": 3635.0,
+        "x": 3555.0,
         "y": 645,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "level box [3600,619,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
+      "note": "level box [3520,619,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
       "collision": [
         2.8,
         9.8,
@@ -3524,14 +3524,14 @@
       "sprite": "ac_unit",
       "alt_sprites": [],
       "anchor": {
-        "x": 8580.0,
+        "x": 8460.0,
         "y": 625,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "level box [8550,575,60,50] vs art collision [2.8, 7.0, 70.0, 49.0] (scaled). Bottoms flush so vault height stays truthful.",
+      "note": "level box [8430,575,60,50] vs art collision [2.8, 7.0, 70.0, 49.0] (scaled). Bottoms flush so vault height stays truthful.",
       "collision": [
         2.8,
         7.0,
@@ -3584,14 +3584,14 @@
       "sprite": "duct_low",
       "alt_sprites": [],
       "anchor": {
-        "x": 11135.0,
+        "x": 11055.0,
         "y": 595,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "level box [11100,569,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
+      "note": "level box [11020,569,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
       "collision": [
         2.8,
         9.8,
@@ -3764,14 +3764,14 @@
       "sprite": "duct_low",
       "alt_sprites": [],
       "anchor": {
-        "x": 17185.0,
+        "x": 17155.0,
         "y": 605,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "level box [17150,579,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
+      "note": "level box [17120,579,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
       "collision": [
         2.8,
         9.8,
@@ -3804,14 +3804,14 @@
       "sprite": "ac_unit",
       "alt_sprites": [],
       "anchor": {
-        "x": 18680.0,
+        "x": 18560.0,
         "y": 635,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "level box [18650,585,60,50] vs art collision [2.8, 7.0, 70.0, 49.0] (scaled). Bottoms flush so vault height stays truthful.",
+      "note": "level box [18530,585,60,50] vs art collision [2.8, 7.0, 70.0, 49.0] (scaled). Bottoms flush so vault height stays truthful.",
       "collision": [
         2.8,
         7.0,
@@ -3844,14 +3844,14 @@
       "sprite": "crate_small",
       "alt_sprites": [],
       "anchor": {
-        "x": 20004.0,
+        "x": 19964.0,
         "y": 595,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "level box [19980,555,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "note": "level box [19940,555,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
       "collision": [
         1.4,
         8.4,
@@ -3864,14 +3864,14 @@
       "sprite": "crate_small",
       "alt_sprites": [],
       "anchor": {
-        "x": 21074.0,
+        "x": 21004.0,
         "y": 665,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "level box [21050,625,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "note": "level box [20980,625,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
       "collision": [
         1.4,
         8.4,
@@ -3884,14 +3884,14 @@
       "sprite": "duct_low",
       "alt_sprites": [],
       "anchor": {
-        "x": 21415.0,
+        "x": 21215.0,
         "y": 665,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "level box [21380,639,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
+      "note": "level box [21180,639,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
       "collision": [
         2.8,
         9.8,
@@ -3904,14 +3904,14 @@
       "sprite": "ac_unit",
       "alt_sprites": [],
       "anchor": {
-        "x": 21650.0,
+        "x": 21430.0,
         "y": 665,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "level box [21620,615,60,50] vs art collision [2.8, 7.0, 70.0, 49.0] (scaled). Bottoms flush so vault height stays truthful.",
+      "note": "level box [21400,615,60,50] vs art collision [2.8, 7.0, 70.0, 49.0] (scaled). Bottoms flush so vault height stays truthful.",
       "collision": [
         2.8,
         7.0,
@@ -3984,14 +3984,14 @@
       "sprite": "crate_small",
       "alt_sprites": [],
       "anchor": {
-        "x": 24124.0,
+        "x": 24054.0,
         "y": 645,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "level box [24100,605,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "note": "level box [24030,605,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
       "collision": [
         1.4,
         8.4,
@@ -4024,14 +4024,14 @@
       "sprite": "crate_small",
       "alt_sprites": [],
       "anchor": {
-        "x": 25574.0,
+        "x": 25464.0,
         "y": 655,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "level box [25550,615,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
+      "note": "level box [25440,615,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
       "collision": [
         1.4,
         8.4,
@@ -4064,14 +4064,14 @@
       "sprite": "duct_low",
       "alt_sprites": [],
       "anchor": {
-        "x": 26955.0,
+        "x": 26855.0,
         "y": 615,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "level box [26920,589,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
+      "note": "level box [26820,589,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
       "collision": [
         2.8,
         9.8,
@@ -6092,6 +6092,8 @@
     "D4_engineer engineer NPC: NO sprite in atlas -- greybox silhouette stays",
     "D4_laptop laptop: no sprite -- rides on the engineer silhouette",
     "D4_ci_glow CI glow: engine-drawn green glow at delivery, no sprite needed",
-    "painted decals: 20 takeoff chevron stripes + 7 steam-vent up arrows, engine-drawn (no atlas sprite)"
+    "painted decals: 20 takeoff chevron stripes + 7 steam-vent up arrows, engine-drawn (no atlas sprite)",
+    "standing rule 7: vault_obstacle props (crate/duct/ac_unit/delivery desk) bind to saturated gameplay sprites with dark outlines and collision hints so solids read against the roof palette; skyline/haze strips stay desaturated background",
+    "standing rule 5 level side: steam vents are static bounce pads, not timed gates; B4_moving_fire_escape is the only timed hazard and is flagged for Obi-Wan arrival-phase sync plus motion telegraph"
   ]
 }

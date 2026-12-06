@@ -1,3 +1,15 @@
+// Simple per-city release switch: set any city to `false` to show it as "Coming soon" in the picker
+// without changing any other code.
+export const CITY_OPEN_SWITCH = {
+  sf: true,
+  london: true,
+  ny: true,
+  austin: true,
+  dc: true,
+  singapore: true,
+  tokyo: true
+};
+
 export const CITIES = [
   {
     id: 'sf',
@@ -278,12 +290,16 @@ export function getCityById(cityId) {
 }
 
 export function getBuiltCities() {
-  return CITIES.filter((c) => Boolean(c.built && c.levelUrl));
+  return CITIES.filter((c) => isCityBuilt(c.id));
 }
 
 export function isCityBuilt(cityId) {
   const city = CITIES.find((c) => c.id === cityId);
-  return Boolean(city && city.built && city.levelUrl);
+  return Boolean(city && city.built && city.levelUrl && CITY_OPEN_SWITCH[city.id] !== false);
+}
+
+export function isCityOpen(cityId) {
+  return isCityBuilt(cityId);
 }
 
 export function getNextCity(cityId) {
