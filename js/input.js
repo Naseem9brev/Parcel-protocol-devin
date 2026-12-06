@@ -82,10 +82,21 @@ export class InputController {
 
   _bindKeyboard() {
     window.addEventListener('keydown', (e) => {
+      this.callbacks.onAnyGesture?.();
+
+      const focused = document.activeElement;
+      if (
+        e.code === 'Space' &&
+        focused &&
+        focused.tagName === 'BUTTON' &&
+        focused.closest('#rotate-overlay:not(.hidden)')
+      ) {
+        return;
+      }
+
       if (['Space', 'ArrowUp', 'ArrowDown', 'KeyW', 'KeyS'].includes(e.code)) {
         e.preventDefault();
       }
-      this.callbacks.onAnyGesture?.();
 
       if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
         const alreadyHeld = e.code === 'Space' && window.__SPACE_HELD__;
