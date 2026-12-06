@@ -7,8 +7,8 @@
     "render_hint": "draw 2x sprites at 1.4x for crisp pixels at 1x logical size; parallax strips at 1.0x",
     "authority": "level JSON geometry and collision win everywhere; art collision hints are visual guidance only",
     "counts": {
-      "bindings": 281,
-      "reconciliation_notes": 29
+      "bindings": 283,
+      "reconciliation_notes": 30
     }
   },
   "camera_parallax_layers": {
@@ -726,7 +726,7 @@
       "layer": "world"
     },
     {
-      "entity": "A4_mega_landing_left_cap",
+      "entity": "A4_bounce_approach_left_cap",
       "sprite": "roof_cap_left",
       "alt_sprites": [
         "roof_cap_left"
@@ -739,10 +739,10 @@
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "A4_mega_landing segment A; cap tile"
+      "note": "A4_bounce_approach segment A; cap tile"
     },
     {
-      "entity": "A4_mega_landing_right_cap",
+      "entity": "A4_bounce_approach_right_cap",
       "sprite": "roof_cap_right",
       "alt_sprites": [
         "roof_cap_right"
@@ -755,10 +755,10 @@
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "A4_mega_landing segment A; cap tile"
+      "note": "A4_bounce_approach segment A; cap tile"
     },
     {
-      "entity": "A4_mega_landing_mid_1",
+      "entity": "A4_bounce_approach_mid_1",
       "sprite": "roof_mid",
       "alt_sprites": [
         "roof_mid",
@@ -775,7 +775,7 @@
       "layer": "world"
     },
     {
-      "entity": "A4_mega_landing_mid_2",
+      "entity": "A4_bounce_approach_mid_2",
       "sprite": "roof_mid",
       "alt_sprites": [
         "roof_mid",
@@ -792,7 +792,7 @@
       "layer": "world"
     },
     {
-      "entity": "A4_mega_landing_mid_3",
+      "entity": "A4_bounce_approach_mid_3",
       "sprite": "roof_mid",
       "alt_sprites": [
         "roof_mid",
@@ -809,7 +809,7 @@
       "layer": "world"
     },
     {
-      "entity": "A4_mega_landing_mid_4",
+      "entity": "A4_bounce_approach_mid_4",
       "sprite": "roof_mid",
       "alt_sprites": [
         "roof_mid",
@@ -826,7 +826,7 @@
       "layer": "world"
     },
     {
-      "entity": "A4_mega_landing_mid_5",
+      "entity": "A4_bounce_approach_mid_5",
       "sprite": "roof_mid",
       "alt_sprites": [
         "roof_mid",
@@ -843,7 +843,7 @@
       "layer": "world"
     },
     {
-      "entity": "A4_mega_landing_mid_6",
+      "entity": "A4_bounce_approach_mid_6",
       "sprite": "roof_mid",
       "alt_sprites": [
         "roof_mid",
@@ -860,7 +860,7 @@
       "layer": "world"
     },
     {
-      "entity": "A4_mega_landing_mid_7",
+      "entity": "A4_bounce_approach_mid_7",
       "sprite": "roof_mid",
       "alt_sprites": [
         "roof_mid",
@@ -877,7 +877,7 @@
       "layer": "world"
     },
     {
-      "entity": "A5_stage_join_left_cap",
+      "entity": "A5_mega_landing_left_cap",
       "sprite": "roof_cap_left",
       "alt_sprites": [
         "roof_cap_left"
@@ -890,10 +890,10 @@
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "A5_stage_join segment A; cap tile"
+      "note": "A5_mega_landing segment A; cap tile"
     },
     {
-      "entity": "A5_stage_join_right_cap",
+      "entity": "A5_mega_landing_right_cap",
       "sprite": "roof_cap_right",
       "alt_sprites": [
         "roof_cap_right"
@@ -906,7 +906,7 @@
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "A5_stage_join segment A; cap tile"
+      "note": "A5_mega_landing segment A; cap tile"
     },
     {
       "entity": "B0_join_roof_left_cap",
@@ -3151,7 +3151,7 @@
         "crate_stack"
       ],
       "anchor": {
-        "x": 2640.0,
+        "x": 2820.0,
         "y": 615,
         "align": "bottom_center"
       },
@@ -3165,7 +3165,7 @@
       "sprite": "duct_low",
       "alt_sprites": [],
       "anchor": {
-        "x": 2950.0,
+        "x": 3060.0,
         "y": 615,
         "align": "bottom_center"
       },
@@ -3179,7 +3179,7 @@
       "sprite": "ac_unit",
       "alt_sprites": [],
       "anchor": {
-        "x": 3285.0,
+        "x": 3305.0,
         "y": 615,
         "align": "bottom_center"
       },
@@ -3811,14 +3811,14 @@
       "note": "desk obstacle on roof; JSON solid rect stays authoritative"
     },
     {
-      "entity": "A3_mega_bounce",
+      "entity": "A4_mega_bounce",
       "sprite": "awning_bounce",
       "alt_sprites": [
         "awning_bounce_squash"
       ],
       "anchor": {
-        "x": 5030.0,
-        "y": 605,
+        "x": 6390.0,
+        "y": 630,
         "align": "bottom_center"
       },
       "scale": 0.7,
@@ -3919,6 +3919,34 @@
       "flip": false,
       "layer": "world",
       "note": "full-width catch net; missed jump drops here, never death"
+    },
+    {
+      "entity": "A3_catch_ledge",
+      "sprite": "ledge_hang",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5000,
+        "y": 640,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "hanging ledge grab"
+    },
+    {
+      "entity": "A4_catch_ledge",
+      "sprite": "ledge_hang",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 6360,
+        "y": 640,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "hanging ledge grab"
     },
     {
       "entity": "B1_tank_low",
@@ -4159,8 +4187,8 @@
       "sprite": "commit_pickup",
       "alt_sprites": [],
       "anchor": {
-        "x": 5550,
-        "y": 470,
+        "x": 6450,
+        "y": 430,
         "align": "center"
       },
       "scale": 0.7,
@@ -4872,10 +4900,10 @@
     ],
     "up_arrows": [
       {
-        "id": "arrow_A3_mega_bounce",
+        "id": "arrow_A4_mega_bounce",
         "shape": "up_arrow",
-        "x": 5016.0,
-        "y": 557,
+        "x": 6376.0,
+        "y": 582,
         "w": 28,
         "h": 36,
         "color": "#FF3DF2",
@@ -4990,8 +5018,8 @@
     "A1_practice_roof: art tiling width 1075px vs level width 1100px (delta -25px, -2.3%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "A2_first_deadly: art tiling width 1075px vs level width 1200px (delta -125px, -10.4%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "A3_neon_approach: art tiling width 1075px vs level width 1190px (delta -115px, -9.6%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
-    "A4_mega_landing: art tiling width 1075px vs level width 1090px (delta -15px, -1.4%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
-    "A5_stage_join: art tiling width 134px vs level width 220px (delta -86px, -38.9%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "A4_bounce_approach: art tiling width 1075px vs level width 1090px (delta -15px, -1.4%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "A5_mega_landing: art tiling width 134px vs level width 220px (delta -86px, -38.9%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "B0_join_roof: art tiling width 1210px vs level width 1260px (delta -50px, -4.0%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "B1_water_tank: art tiling width 941px vs level width 1040px (delta -99px, -9.5%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "B2_ac_alleys: art tiling width 1075px vs level width 1080px (delta -5px, -0.4%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
@@ -5011,6 +5039,7 @@
     "D4_delivery_terrace: art tiling width 806px vs level width 840px (delta -34px, -4.0%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "canonical otter remains the only otter: canonical orange Devin otter, no Tokyo mascot replacement",
     "neon_sign_platform is collision: Obi-Wan must make it solid only during duty_ms phase, then non-solid; blink frame/glow art from Dooku",
+    "arrival_sync in level JSON is authoritative for neon_kabuki_left/right and C2_scaffold_hoist: Obi-Wan phases timed state to otter arrival using approach_x and late_window_s",
     "bullet_train_roof collision should reuse moving_platforms; Dooku supplies train roof/speed-line art",
     "tokyo_skyline_far/mid, tokyo_fog_band, neon_billboard_frame, tokyo_tower_lattice, cognition_engineer, delivery_laptop, start_banner_tokyo, neon_sign_platform, bullet_train_roof are not in the current 34-frame props atlas",
     "existing SF skyline_far_wide/skyline_mid, billboard_* and text sprites are not reused for Tokyo",

@@ -140,7 +140,16 @@
           "neon_sign",
           "C"
         ],
-        "note": "blink platform over the neon canyon gap"
+        "note": "blink platform over the neon canyon gap",
+        "arrival_sync": {
+          "policy": "otter_arrival",
+          "approach_x": 18100,
+          "late_window_s": [
+            0.2,
+            0.8
+          ],
+          "note": "Obi-Wan: phase blink duty to the otter's arrival; Vader found no plain tap survives 0.2-0.8s late"
+        }
       },
       {
         "id": "neon_kabuki_right",
@@ -158,7 +167,16 @@
           "neon_sign",
           "C"
         ],
-        "note": "second blink platform; lights as the first fades"
+        "note": "second blink platform; lights as the first fades",
+        "arrival_sync": {
+          "policy": "otter_arrival",
+          "approach_x": 18100,
+          "late_window_s": [
+            0.2,
+            0.8
+          ],
+          "note": "Obi-Wan: phase blink duty to the otter's arrival; Vader found no plain tap survives 0.2-0.8s late"
+        }
       }
     ],
     "bullet_train_roof": {
@@ -170,6 +188,7 @@
     },
     "requires_engine_code": [
       "neon_sign blink collision: signs are solid only during duty_ms phase, then non-solid",
+      "neon_sign and C2 scaffold arrival sync: use arrival_sync policy/approach_x/late_window_s so timed state matches the otter's arrival",
       "bullet_train roof cosmetic speed lines / train silhouette (collision already moving_platforms)"
     ],
     "requires_art": [
@@ -230,7 +249,7 @@
       ]
     },
     {
-      "id": "A4_mega_landing",
+      "id": "A4_bounce_approach",
       "type": "roof",
       "x": 5270,
       "y": 630,
@@ -242,7 +261,7 @@
       ]
     },
     {
-      "id": "A5_stage_join",
+      "id": "A5_mega_landing",
       "type": "roof",
       "x": 6580,
       "y": 605,
@@ -250,7 +269,8 @@
       "h": 175.0,
       "tags": [
         "roof",
-        "A"
+        "A",
+        "mega_landing"
       ]
     },
     {
@@ -308,7 +328,7 @@
     {
       "id": "A2_crate",
       "type": "crate",
-      "x": 2600,
+      "x": 2780,
       "y": 567,
       "w": 80,
       "h": 48,
@@ -321,7 +341,7 @@
     {
       "id": "A2_duct",
       "type": "duct",
-      "x": 2900,
+      "x": 3010,
       "y": 575,
       "w": 100,
       "h": 40,
@@ -334,7 +354,7 @@
     {
       "id": "A2_ac",
       "type": "ac_unit",
-      "x": 3240,
+      "x": 3260,
       "y": 565,
       "w": 90,
       "h": 50,
@@ -1098,11 +1118,11 @@
   ],
   "bounce_pads": [
     {
-      "id": "A3_mega_bounce",
+      "id": "A4_mega_bounce",
       "type": "bounce_pad",
       "style": "mega_awning",
-      "x": 5000,
-      "y": 595,
+      "x": 6360,
+      "y": 620,
       "w": 60,
       "h": 10,
       "power_px_s": -1350,
@@ -1168,6 +1188,34 @@
         "A"
       ],
       "note": "full-width catch net for the first practice gap"
+    },
+    {
+      "id": "A3_catch_ledge",
+      "type": "ledge",
+      "x": 5000,
+      "y": 640,
+      "w": 270,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "A"
+      ],
+      "note": "catch net under the former opening mega gap"
+    },
+    {
+      "id": "A4_catch_ledge",
+      "type": "ledge",
+      "x": 6360,
+      "y": 640,
+      "w": 220,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "A"
+      ],
+      "note": "catch net under the relocated post-18s mega gap"
     },
     {
       "id": "B1_tank_low",
@@ -1303,7 +1351,16 @@
       "tags": [
         "interactable",
         "C"
-      ]
+      ],
+      "arrival_sync": {
+        "policy": "otter_arrival",
+        "approach_x": 19480,
+        "late_window_s": [
+          0.2,
+          1.4
+        ],
+        "note": "Obi-Wan: phase the hoist to the otter's arrival so 0.2-1.4s late arrivals still board; declared because plain tap cannot survive every arrival"
+      }
     },
     {
       "id": "D3_bullet_train_roof",
@@ -1374,13 +1431,13 @@
     {
       "id": "P05",
       "type": "commit",
-      "x": 5550,
-      "y": 470,
+      "x": 6450,
+      "y": 430,
       "value": 100,
       "tags": [
         "A"
       ],
-      "note": "mega bounce arc"
+      "note": "post-18s mega bounce arc"
     },
     {
       "id": "P06",

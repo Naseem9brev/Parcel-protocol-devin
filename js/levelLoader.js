@@ -115,6 +115,10 @@ export class LevelRuntime {
       }
 
       const startsAheadOfEdge = fromX > takeoffX;
+      const syncApproachX =
+        m.arrival_sync?.policy === 'otter_arrival' && Number.isFinite(m.arrival_sync.approach_x)
+          ? m.arrival_sync.approach_x
+          : null;
       return {
         ...m,
         y: alignedY,
@@ -122,8 +126,8 @@ export class LevelRuntime {
         prevX: fromX,
         takeoffX,
         landX,
-        triggerX: startsAheadOfEdge ? takeoffX - 40 : takeoffX - 180,
-        boardHoldS: startsAheadOfEdge ? 0.25 : 0.20,
+        triggerX: syncApproachX !== null ? syncApproachX : (startsAheadOfEdge ? takeoffX - 40 : takeoffX - 180),
+        boardHoldS: syncApproachX !== null ? 0.30 : (startsAheadOfEdge ? 0.25 : 0.20),
         triggeredAt: null
       };
     });
@@ -156,13 +160,19 @@ export class LevelRuntime {
       ...z
     }));
 
-    this.neonSigns = (this.data.signature_mechanics?.neon_signs || []).map((s) => ({
-      ...s,
-      isOn: true,
-      cycleMs: 0,
-      triggerX: s.x - 520,
-      triggeredAt: null
-    }));
+    this.neonSigns = (this.data.signature_mechanics?.neon_signs || []).map((s) => {
+      const syncTriggerX =
+        s.arrival_sync?.policy === 'otter_arrival' && Number.isFinite(s.arrival_sync.approach_x)
+          ? Math.max(s.arrival_sync.approach_x, s.x - 160)
+          : s.x - 520;
+      return {
+        ...s,
+        isOn: true,
+        cycleMs: 0,
+        triggerX: syncTriggerX,
+        triggeredAt: null
+      };
+    });
 
     this.pickups = (this.data.pickups || []).map((p) => ({
       ...p,
