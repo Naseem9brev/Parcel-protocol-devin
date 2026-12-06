@@ -212,6 +212,36 @@ export const CITIES = [
         mrt_viaduct: 'assets/cities/singapore/mrt_viaduct.png'
       }
     }
+  },
+  {
+    id: 'tokyo',
+    mapId: 'tokyo-rooftop-sprint-v1',
+    name: 'Tokyo',
+    shortName: 'TOKYO',
+    hqLabel: 'SHIBUYA HQ',
+    durationLabel: '74s SPRINT',
+    brief: 'Time blinking neon sign platforms and ride the full-speed Shinkansen bullet train roof across Tokyo!',
+    pauseMission: 'Deliver the hotfix across Tokyo before the bug reaches Shibuya HQ!',
+    deliveredText: 'Kenji merged the PR in Shibuya — the bug missed the Shinkansen!',
+    levelUrl: 'levels/tokyo_rooftop_greybox_v1.json',
+    bindingsUrl: 'levels/tokyo_rooftop_art_bindings_v1.json',
+    unlockAfter: 'singapore',
+    assets: {
+      skylineFar: 'assets/cities/tokyo/tokyo_skyline_far.png',
+      skylineMid: 'assets/cities/tokyo/tokyo_skyline_mid.png',
+      props: {
+        neon_sign_platform: 'assets/cities/tokyo/neon_sign_platform.png',
+        neon_sign_platform_off: 'assets/cities/tokyo/neon_sign_platform_off.png',
+        neon_sign_frame_cyan_on: 'assets/cities/tokyo/neon_sign_frame_cyan_on.png',
+        neon_sign_frame_cyan_off: 'assets/cities/tokyo/neon_sign_frame_cyan_off.png',
+        neon_sign_frame_magenta_on: 'assets/cities/tokyo/neon_sign_frame_magenta_on.png',
+        neon_sign_frame_magenta_off: 'assets/cities/tokyo/neon_sign_frame_magenta_off.png',
+        bullet_train_roof: 'assets/cities/tokyo/bullet_train_roof.png',
+        bullet_train_speed_lines: 'assets/cities/tokyo/bullet_train_speed_lines.png',
+        tokyo_tower: 'assets/cities/tokyo/tokyo_tower_lattice.png',
+        neon_billboard: 'assets/cities/tokyo/neon_billboard_frame.png'
+      }
+    }
   }
 ];
 
