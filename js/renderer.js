@@ -469,7 +469,34 @@ export class GameRenderer {
 
       if (p.type === 'roof') {
         const roofDrawH = p.h + 520;
-        if (this.propsImg && this.propsAtlas?.frames?.roof_mid) {
+        const cityRoofMid = this._getCityProp('roof_mid');
+        if (cityRoofMid) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(p.x, p.y, p.w, roofDrawH);
+          ctx.clip();
+          const tileW = 144;
+          const tileH = 216;
+          const variants = ['roof_mid', 'roof_mid_window', 'roof_mid_window_lit', 'roof_mid_poster'].filter((k) =>
+            this._getCityProp(k)
+          );
+          const capL = this._getCityProp('roof_cap_left') || cityRoofMid;
+          const capR = this._getCityProp('roof_cap_right') || cityRoofMid;
+          const wallImg = this._getCityProp('wall_fill') || cityRoofMid;
+          for (let tx = p.x; tx < p.x + p.w; tx += tileW) {
+            const tileIdx = Math.floor((tx - p.x) / tileW);
+            const img =
+              tx === p.x
+                ? capL
+                : tx + tileW >= p.x + p.w
+                  ? capR
+                  : this._getCityProp(variants[(i + tileIdx) % variants.length]) || cityRoofMid;
+            ctx.drawImage(img, tx, p.y, tileW, tileH);
+            ctx.drawImage(wallImg, tx, p.y + tileH - 12, tileW, tileH);
+            ctx.drawImage(wallImg, tx, p.y + tileH * 2 - 24, tileW, tileH);
+          }
+          ctx.restore();
+        } else if (this.propsImg && this.propsAtlas?.frames?.roof_mid) {
           ctx.save();
           ctx.beginPath();
           ctx.rect(p.x, p.y, p.w, roofDrawH);

@@ -36,7 +36,14 @@ export const CITIES = [
       skylineMid: 'assets/cities/london/london_skyline_mid.png',
       props: {
         chimney_stack: 'assets/cities/london/chimney_stack.png',
-        double_decker_bus_roof: 'assets/cities/london/double_decker_bus_roof.png'
+        double_decker_bus_roof: 'assets/cities/london/double_decker_bus_roof.png',
+        roof_cap_left: 'assets/cities/london/london_roof_cap_left.png',
+        roof_cap_right: 'assets/cities/london/london_roof_cap_right.png',
+        roof_mid: 'assets/cities/london/london_roof_mid.png',
+        roof_mid_window: 'assets/cities/london/london_roof_mid_window.png',
+        roof_mid_window_lit: 'assets/cities/london/london_roof_mid_window_lit.png',
+        roof_mid_poster: 'assets/cities/london/london_roof_mid_poster.png',
+        wall_fill: 'assets/cities/london/london_wall_fill.png'
       }
     }
   }
