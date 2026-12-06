@@ -108,14 +108,15 @@ export class OpeningCinematic {
         if (!this._panelAbort || this._panelAbort.signal.aborted) {
           this._panelAbort = typeof AbortController !== 'undefined' ? new AbortController() : null;
         }
-        const signal = this._panelAbort ? this._panelAbort.signal : null;
+        const abortCtrl = this._panelAbort;
+        const signal = abortCtrl ? abortCtrl.signal : null;
         this._panelFetchCount += 1;
         return this._loadImageDecoded(p.src, priority, signal).then((img) => {
           if (img) {
             this.images.set(p.id, img);
           } else if (!signal?.aborted) {
             this.failedIds.add(p.id);
-          } else {
+          } else if (this._panelAbort === abortCtrl) {
             this._requestedIds.delete(p.id);
           }
         }).finally(() => {
@@ -174,6 +175,12 @@ export class OpeningCinematic {
     this.lateWaitTimer = 0;
     this.waitingForNextPanel = false;
     this.loadingAnimTime = 0;
+    if (this._requestedIds) {
+      for (const id of [...this._requestedIds]) {
+        if (!this.images.has(id)) this._requestedIds.delete(id);
+      }
+    }
+    this.failedIds.clear();
   }
 
   _resolvePanelIdleWaiters() {
@@ -196,6 +203,11 @@ export class OpeningCinematic {
     this.waitingForNextPanel = false;
     this._panelAbort?.abort();
     this._panelAbort = null;
+    if (this._requestedIds) {
+      for (const id of [...this._requestedIds]) {
+        if (!this.images.has(id)) this._requestedIds.delete(id);
+      }
+    }
     this._resolvePanelIdleWaiters();
   }
 
