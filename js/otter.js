@@ -258,30 +258,50 @@ export class OtterPlayer {
       }
     }
 
-    // 7. LEDGE CATCHES
-    if (!this.onGround && this.state !== 'bounce') {
-      for (const l of level.ledges) {
-        if (simTime - l.usedAt < 0.7) continue;
-        const nearX = this.x + this.w >= l.x - 16 && this.x <= l.x + l.w + 14;
-        const nearY = this.y + this.h >= l.y - 16 && this.y <= l.y + 34;
-        if (nearX && nearY && this.vy >= -160) {
-          l.usedAt = simTime;
-          this.activeLedge = l;
-          this.state = 'ledge_hang';
-          this.ledgeHangTimer = 0;
-          this.x = l.x - 6;
-          this.y = l.y - 6;
+    // 7. LEDGE CATCHES (practice catch ledge spans the whole practice gap as a forgiving solid ledge)
+    for (const l of level.ledges) {
+      const isPracticeLedge = l.id === 'A1_practice_ledge' || /practice/i.test(l.id || '');
+      if (isPracticeLedge) {
+        const horizOverlap = this.x + this.w > l.x - 10 && this.x < l.x + l.w + 10;
+        const landedCatch =
+          horizOverlap &&
+          this.vy >= 0 &&
+          prevBottom <= l.y + 40 &&
+          this.y + this.h >= l.y;
+        if (landedCatch) {
+          this.y = l.y - this.h;
           this.vy = 0;
-          sound.climb();
-          if (l.id === 'A1_practice_ledge') {
+          this.onGround = true;
+          if (simTime - l.usedAt > 1.5) {
+            l.usedAt = simTime;
             this.chainCount = 0;
             this.hitsTaken += 1;
-            callbacks.onStumble?.(l.x + l.w * 0.5, l.y);
-          } else {
-            callbacks.onSpark?.(l.x + l.w * 0.5, l.y, '#2dd4bf');
+            this.stumbleTimer = Math.max(this.stumbleTimer, 0.28);
+            this.state = 'stumble';
+            sound.climb();
+            callbacks.onStumble?.(this.x + this.w * 0.5, l.y);
+          } else if (this.state !== 'stumble') {
+            this.state = 'run';
           }
-          return;
         }
+        continue;
+      }
+
+      if (this.onGround || this.state === 'bounce') continue;
+      if (simTime - l.usedAt < 0.7) continue;
+      const nearX = this.x + this.w >= l.x - 16 && this.x <= l.x + l.w + 14;
+      const nearY = this.y + this.h >= l.y - 16 && this.y <= l.y + 34;
+      if (nearX && nearY && this.vy >= -160) {
+        l.usedAt = simTime;
+        this.activeLedge = l;
+        this.state = 'ledge_hang';
+        this.ledgeHangTimer = 0;
+        this.x = l.x - 6;
+        this.y = l.y - 6;
+        this.vy = 0;
+        sound.climb();
+        callbacks.onSpark?.(l.x + l.w * 0.5, l.y, '#2dd4bf');
+        return;
       }
     }
 

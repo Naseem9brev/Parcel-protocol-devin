@@ -19,8 +19,10 @@ export class BugChaser {
     this.skidding = false;
   }
 
-  onStumble() {
-    this.targetGap = Math.max(BUG_CONFIG.minGap, this.targetGap - BUG_CONFIG.stumbleSurge);
+  onStumble(inOpeningGrace = false) {
+    const surge = inOpeningGrace ? BUG_CONFIG.openingStumbleSurge : BUG_CONFIG.stumbleSurge;
+    const floor = inOpeningGrace ? BUG_CONFIG.openingFloorGap : BUG_CONFIG.minGap;
+    this.targetGap = Math.max(floor, this.targetGap - surge);
     this.snapTimer = 0.6;
   }
 
@@ -44,7 +46,7 @@ export class BugChaser {
     return 'distant';
   }
 
-  update(dt, otter, segCreepMult = 1.0) {
+  update(dt, otter, segCreepMult = 1.0, { runTime = 999, minCatchX = 0 } = {}) {
     this.animTime += dt;
     this.snapTimer = Math.max(0, this.snapTimer - dt);
 
@@ -53,16 +55,22 @@ export class BugChaser {
       return false;
     }
 
+    const inOpeningGrace = runTime < BUG_CONFIG.openingGraceSec || otter.x < minCatchX;
     const creep = BUG_CONFIG.baseCreepRate * segCreepMult;
-    this.targetGap = Math.max(BUG_CONFIG.minGap, this.targetGap - creep * dt);
+    const floorGap = inOpeningGrace ? BUG_CONFIG.openingFloorGap : BUG_CONFIG.minGap;
+    this.targetGap = Math.max(floorGap, this.targetGap - creep * dt);
 
     // Rubber-band smoothing so one mistake is dramatic, not hopeless
     this.gap += (this.targetGap - this.gap) * Math.min(1, dt * 4.8);
+    if (inOpeningGrace && this.gap < BUG_CONFIG.openingFloorGap) {
+      this.gap = BUG_CONFIG.openingFloorGap;
+    }
     this.x = otter.x - this.gap;
 
     const desiredY = Math.min(640, otter.y + otter.h - 46);
     this.y += (desiredY - this.y) * Math.min(1, dt * 7.5);
 
+    if (inOpeningGrace) return false;
     return this.gap <= BUG_CONFIG.catchThreshold;
   }
 }

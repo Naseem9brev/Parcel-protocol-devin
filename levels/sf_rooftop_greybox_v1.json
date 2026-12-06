@@ -704,8 +704,8 @@
       "id": "A1_awning_1",
       "type": "bounce_pad",
       "style": "awning",
-      "x": 2220,
-      "y": 617,
+      "x": 2700,
+      "y": 645,
       "w": 40,
       "h": 10,
       "power_px_s": -1300,
@@ -789,16 +789,16 @@
     {
       "id": "A1_practice_ledge",
       "type": "ledge",
-      "x": 1030,
-      "y": 690,
-      "w": 120,
+      "x": 980,
+      "y": 655,
+      "w": 230,
       "side": "right",
       "grabbable": true,
       "tags": [
         "interactable",
         "A"
       ],
-      "note": "practice gap safety net: a miss drops here, costs Bug distance, never death (Yoda ruling 1)"
+      "note": "practice gap full-width catch ledge: spans the whole gap, a short jump lands on it and costs only Bug distance, never a death (Yoda ruling)"
     },
     {
       "id": "B1_ledge_low",
@@ -953,13 +953,13 @@
     {
       "id": "P02",
       "type": "commit",
-      "x": 2373,
-      "y": 296,
+      "x": 2383,
+      "y": 431,
       "value": 100,
       "tags": [
         "A"
       ],
-      "note": "bounce arc from awning takeoff (Yoda ruling 3)"
+      "note": "plain tap arc from deadly-gap takeoff edge (Yoda ruling 3)"
     },
     {
       "id": "P03",

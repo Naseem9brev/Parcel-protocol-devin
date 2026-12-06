@@ -29,11 +29,14 @@ export const PHYSICS = {
 };
 
 export const BUG_CONFIG = {
-  startGap: 205,
+  startGap: 245,
   minGap: 16,
   maxGap: 290,
   baseCreepRate: 3.2,
   stumbleSurge: 72,
+  openingStumbleSurge: 42,
+  openingGraceSec: 15.0,
+  openingFloorGap: 44,
   slowZoneSurge: 38,
   cleanPushback: 20,
   bouncePushback: 26,
@@ -52,7 +55,7 @@ export const SCORING = {
 };
 
 export const SF_SEGMENTS = [
-  { id: 'A', name: 'Rooftop Warm-Up', startPct: 0.0, speedAdd: 0, bugCreepMult: 0.85 },
+  { id: 'A', name: 'Rooftop Warm-Up', startPct: 0.0, speedAdd: 0, bugCreepMult: 0.55 },
   { id: 'B', name: 'Clutter Chain', startPct: 0.25, speedAdd: 30, bugCreepMult: 1.05 },
   { id: 'C', name: 'Crane Yard', startPct: 0.55, speedAdd: 62, bugCreepMult: 1.3 },
   { id: 'D', name: 'Delivery Sprint', startPct: 0.80, speedAdd: 92, bugCreepMult: 1.55 }

@@ -1,5 +1,5 @@
-import { FIXED_DT, SCORING, SF_SEGMENTS } from './config.js';
-import { loadSave, markCinematicSeen, recordDeliveryResult, setSoundPreference } from './storage.js';
+import { FIXED_DT, BUG_CONFIG, SCORING, SF_SEGMENTS } from './config.js';
+import { loadSave, markCinematicSeen, markJumpHintSeen, recordDeliveryResult, setSoundPreference } from './storage.js';
 import { sound } from './audio.js';
 import { InputController } from './input.js';
 import { OpeningCinematic } from './cinematic.js';
@@ -83,8 +83,10 @@ let tackleBeatTimer = 0;
 let handoffBeatTimer = 0;
 let bannerTimer = 0;
 let hintTimer = 0;
-let wideGapHintShown = false;
+let wideGapHintShown = Boolean(save.jumpHintSeen);
 let firstWideGapTakeoffX = null;
+let stageAThirdObstacleX = 0;
+let stageASnapshot = null;
 let scoreAnimRaf = null;
 let lastSegmentId = 'A';
 let pickupScore = 0;
@@ -147,6 +149,46 @@ function showGameplayHint(text, duration = 2.4) {
   els.gameplayHint.textContent = text;
   els.gameplayHint.classList.remove('hidden');
   hintTimer = duration;
+}
+
+function buildStageASnapshot(lvl) {
+  if (!lvl || !Array.isArray(lvl.platforms)) return null;
+  const segA = (lvl.meta?.segments || []).find((s) => s.id === 'A') || { x0: 0, x1: 7000 };
+  const inA = (item) => (Array.isArray(item.tags) && item.tags.includes('A')) || (item.x >= segA.x0 - 500 && item.x < segA.x1);
+  const roofs = lvl.platforms.filter((p) => p.type === 'roof' && inA(p)).sort((a, b) => a.x - b.x);
+  const obstacles = lvl.platforms
+    .filter((p) => p.isVaultObstacle && inA(p))
+    .sort((a, b) => a.x - b.x)
+    .map((p) => ({ id: p.id, type: p.type, x: p.x, y: p.y, w: p.w, h: p.h }));
+  const bouncePads = (lvl.bouncePads || [])
+    .filter((bp) => inA(bp))
+    .sort((a, b) => a.x - b.x)
+    .map((bp) => ({ id: bp.id, x: bp.x, y: bp.y, w: bp.w, h: bp.h, power: bp.power_px_s }));
+  const ledges = (lvl.ledges || [])
+    .filter((l) => inA(l))
+    .sort((a, b) => a.x - b.x)
+    .map((l) => ({ id: l.id, x: l.x, y: l.y, w: l.w, isPractice: l.id === 'A1_practice_ledge' || /practice/i.test(l.id || '') }));
+  const gaps = [];
+  for (let i = 0; i < roofs.length - 1; i += 1) {
+    const takeoffX = roofs[i].x + roofs[i].w;
+    const landX = roofs[i + 1].x;
+    const width = landX - takeoffX;
+    if (width <= 0) continue;
+    const hasBouncePad = bouncePads.some((bp) => bp.x + bp.w >= takeoffX - 80 && bp.x <= takeoffX + 40);
+    const hasPracticeLedge = ledges.some((l) => l.x >= takeoffX - 20 && l.x <= landX + 20);
+    gaps.push({
+      fromId: roofs[i].id,
+      toId: roofs[i + 1].id,
+      takeoffX,
+      landX,
+      width,
+      takeoffY: roofs[i].y,
+      landY: roofs[i + 1].y,
+      hasPracticeLedge,
+      hasBouncePad
+    });
+  }
+  return { x0: segA.x0, x1: segA.x1, gaps, obstacles, bouncePads, ledges };
 }
 
 function findFirstWideGapTakeoffX(lvl) {
@@ -264,6 +306,8 @@ function resetRunEntities() {
   els.gameplayHint?.classList.add('hidden');
   hintTimer = 0;
   firstWideGapTakeoffX = findFirstWideGapTakeoffX(level);
+  stageASnapshot = buildStageASnapshot(level);
+  stageAThirdObstacleX = stageASnapshot?.obstacles?.[2]?.x ?? 2900;
   input.resetTransient();
   syncHud();
 }
@@ -431,7 +475,8 @@ function stepSimulation(dt) {
     onDust: (x, y) => renderer.spawnDust(x, y),
     onSpark: (x, y, col) => renderer.spawnSpark(x, y, col),
     onStumble: (x, y) => {
-      bug.onStumble();
+      const inOpeningGrace = runTime < BUG_CONFIG.openingGraceSec || otter.x < stageAThirdObstacleX;
+      bug.onStumble(inOpeningGrace);
       renderer.addShake(10);
       renderer.spawnSpark(x, y, '#f43f5e', 12);
       renderer.spawnPopup('STUMBLE!', x, y - 24, '#fb7185');
@@ -485,7 +530,10 @@ function stepSimulation(dt) {
   }
 
   // Bug pursuit update
-  const caught = bug.update(dt, otter, segConf.bugCreepMult);
+  const caught = bug.update(dt, otter, segConf.bugCreepMult, {
+    runTime,
+    minCatchX: stageAThirdObstacleX
+  });
   if (caught) {
     otter.state = 'caught';
     bug.snapTimer = 0.65;
@@ -506,6 +554,7 @@ function stepSimulation(dt) {
     otter.x <= firstWideGapTakeoffX - 20
   ) {
     wideGapHintShown = true;
+    save = markJumpHintSeen();
     showGameplayHint('Hold to jump further', 2.4);
   }
 
@@ -641,7 +690,8 @@ window.__PARCEL_PROTOCOL__ = {
     bugGap: bug.gap,
     bugProximity: bug.getProximityState(),
     score: level ? computeCurrentScore(false) : 0,
-    save: loadSave()
+    save: loadSave(),
+    stageA: stageASnapshot
   }),
   triggerDeliveryForTest: () => {
     if (!level) return;

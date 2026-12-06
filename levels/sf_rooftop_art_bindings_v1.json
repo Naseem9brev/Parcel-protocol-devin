@@ -3480,8 +3480,8 @@
         "awning_bounce_squash"
       ],
       "anchor": {
-        "x": 2186.3,
-        "y": 627,
+        "x": 2666.3,
+        "y": 655,
         "align": "bottom_left"
       },
       "scale": 0.7,
@@ -3493,7 +3493,7 @@
         123.2,
         23.8
       ],
-      "note": "standard pad: art collision 123x24 hangs below the roof line over the gap; the JSON pad rect (2220..2260 at y 617) stays the bounce trigger. Squash frame on bounce.",
+      "note": "standard pad: art collision 123x24 hangs below the roof line over the gap; the JSON pad rect (2700..2740 at y 645) stays the bounce trigger. Squash frame on bounce.",
       "animation": {
         "type": "squash_on_bounce",
         "frames": [
@@ -3650,8 +3650,8 @@
       "sprite": "ledge_hang",
       "alt_sprites": [],
       "anchor": {
-        "x": 1030,
-        "y": 690,
+        "x": 980,
+        "y": 655,
         "align": "left"
       },
       "scale": 0.7,
@@ -3663,7 +3663,7 @@
         98.0,
         12.6
       ],
-      "note": "art grab window [4.2, 5.6, 98.0, 12.6] is wider than the 120px level ledge; visual overhang only, JSON rect stays the trigger"
+      "note": "art grab window [4.2, 5.6, 98.0, 12.6] is wider than the 230px level ledge; visual overhang only, JSON rect stays the trigger"
     },
     {
       "entity": "B1_ledge_low",
@@ -3987,8 +3987,8 @@
       "sprite": "commit_pickup",
       "alt_sprites": [],
       "anchor": {
-        "x": 2373,
-        "y": 296,
+        "x": 2383,
+        "y": 431,
         "align": "center"
       },
       "scale": 0.7,
@@ -4878,8 +4878,8 @@
       {
         "id": "arrow_A1_awning_1",
         "shape": "up_arrow",
-        "x": 2226.0,
-        "y": 571,
+        "x": 2706.0,
+        "y": 599,
         "w": 28,
         "h": 36,
         "color": "#FFC24B",
