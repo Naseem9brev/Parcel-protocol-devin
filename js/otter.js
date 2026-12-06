@@ -452,13 +452,16 @@ export class OtterPlayer {
           p.vaultAwarded = true;
           this.vaultTimer = 0.24;
           this.state = 'vault';
-          this.chainCount += 1;
-          callbacks.onCleanMove?.('VAULT!', 'vault', p.x + p.w * 0.5, p.y);
+          // Queue vault text so it fires only after the landing on a roof holds (Yoda Rule 8)
+          this.pendingCleanVaults.push({ x: p.x + p.w * 0.5, y: p.y - 16, label: 'VAULT!' });
         } else if (this.state === 'jump' || this.state === 'fall' || this.state === 'bounce' || this.state === 'fast_drop') {
           this.squashX = 1.2;
           this.squashY = 0.82;
           this.state = this.stumbleTimer > 0 ? 'stumble' : 'run';
           callbacks.onDust?.(this.x + this.w * 0.5, p.y);
+        }
+        if (p.isVaultObstacle) {
+          this._onVaultObstacle = true;
         }
         continue;
       }
@@ -577,18 +580,19 @@ export class OtterPlayer {
       }
     }
 
-    // Award queued CLEAN VAULTs only when the player has landed cleanly without stumbling
+    // Award queued CLEAN VAULTs only when the player has landed cleanly on a roof/platform without stumbling
     if (this.pendingCleanVaults.length > 0) {
       if (this.stumbleTimer > 0) {
         this.pendingCleanVaults.length = 0;
-      } else if (this.onGround) {
+      } else if (this.onGround && !this._onVaultObstacle) {
         const vaults = this.pendingCleanVaults.splice(0);
         for (const v of vaults) {
           this.chainCount += 1;
-          callbacks.onCleanMove?.('CLEAN VAULT!', 'vault', v.x, v.y);
+          callbacks.onCleanMove?.(v.label || 'CLEAN VAULT!', 'vault', v.x, v.y);
         }
       }
     }
+    this._onVaultObstacle = false;
 
     // Airborne state updates
     if (!this.onGround) {

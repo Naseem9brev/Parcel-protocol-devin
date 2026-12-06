@@ -7,7 +7,7 @@
     "render_hint": "draw 2x sprites at 1.4x for crisp pixels at 1x logical size; parallax strips at 1.0x",
     "authority": "level JSON geometry and collision win everywhere; art collision hints are visual guidance only",
     "counts": {
-      "bindings": 261,
+      "bindings": 254,
       "reconciliation_notes": 25
     }
   },
@@ -2329,7 +2329,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 1488.0,
+        "x": 1388.0,
         "y": 620,
         "align": "bottom_center"
       },
@@ -2346,7 +2346,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 1728.0,
+        "x": 1708.0,
         "y": 620,
         "align": "bottom_center"
       },
@@ -2363,7 +2363,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 1968.0,
+        "x": 2028.0,
         "y": 620,
         "align": "bottom_center"
       },
@@ -2380,7 +2380,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 2768.0,
+        "x": 2868.0,
         "y": 648,
         "align": "bottom_center"
       },
@@ -2397,24 +2397,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 3008.0,
-        "y": 648,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
-    },
-    {
-      "entity": "A2_column_3",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 3248.0,
+        "x": 3188.0,
         "y": 648,
         "align": "bottom_center"
       },
@@ -2431,7 +2414,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 4048.0,
+        "x": 4148.0,
         "y": 648,
         "align": "bottom_center"
       },
@@ -2448,7 +2431,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 4288.0,
+        "x": 4468.0,
         "y": 648,
         "align": "bottom_center"
       },
@@ -2465,24 +2448,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 5318.0,
-        "y": 648,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
-    },
-    {
-      "entity": "A4_column_2",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 5558.0,
+        "x": 5418.0,
         "y": 648,
         "align": "bottom_center"
       },
@@ -2509,23 +2475,6 @@
       "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
     },
     {
-      "entity": "A5_column_2",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 6658.0,
-        "y": 640,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
-    },
-    {
       "entity": "B0_column_1",
       "sprite": "dc_marble_column",
       "alt_sprites": [
@@ -2533,7 +2482,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 7058.0,
+        "x": 7098.0,
         "y": 640,
         "align": "bottom_center"
       },
@@ -2550,7 +2499,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 7298.0,
+        "x": 7418.0,
         "y": 640,
         "align": "bottom_center"
       },
@@ -2567,7 +2516,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 8298.0,
+        "x": 8398.0,
         "y": 640,
         "align": "bottom_center"
       },
@@ -2584,7 +2533,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 8538.0,
+        "x": 8718.0,
         "y": 640,
         "align": "bottom_center"
       },
@@ -2618,7 +2567,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 9788.0,
+        "x": 9868.0,
         "y": 632,
         "align": "bottom_center"
       },
@@ -2635,7 +2584,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 10838.0,
+        "x": 10818.0,
         "y": 648,
         "align": "bottom_center"
       },
@@ -2652,7 +2601,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 11078.0,
+        "x": 11138.0,
         "y": 648,
         "align": "bottom_center"
       },
@@ -2669,7 +2618,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 11318.0,
+        "x": 11458.0,
         "y": 648,
         "align": "bottom_center"
       },
@@ -2686,7 +2635,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 12388.0,
+        "x": 12438.0,
         "y": 656,
         "align": "bottom_center"
       },
@@ -2703,24 +2652,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 12628.0,
-        "y": 656,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
-    },
-    {
-      "entity": "B4_column_3",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 12868.0,
+        "x": 12758.0,
         "y": 656,
         "align": "bottom_center"
       },
@@ -2737,7 +2669,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 13758.0,
+        "x": 13748.0,
         "y": 632,
         "align": "bottom_center"
       },
@@ -2754,7 +2686,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 13998.0,
+        "x": 14068.0,
         "y": 632,
         "align": "bottom_center"
       },
@@ -2771,7 +2703,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 15018.0,
+        "x": 14998.0,
         "y": 664,
         "align": "bottom_center"
       },
@@ -2788,7 +2720,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 15258.0,
+        "x": 15318.0,
         "y": 664,
         "align": "bottom_center"
       },
@@ -2805,7 +2737,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 17238.0,
+        "x": 17198.0,
         "y": 680,
         "align": "bottom_center"
       },
@@ -2822,7 +2754,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 17478.0,
+        "x": 17518.0,
         "y": 680,
         "align": "bottom_center"
       },
@@ -2839,7 +2771,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 18468.0,
+        "x": 18548.0,
         "y": 652,
         "align": "bottom_center"
       },
@@ -2856,7 +2788,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 18708.0,
+        "x": 18868.0,
         "y": 652,
         "align": "bottom_center"
       },
@@ -2873,7 +2805,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 19758.0,
+        "x": 19748.0,
         "y": 664,
         "align": "bottom_center"
       },
@@ -2890,7 +2822,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 19998.0,
+        "x": 20068.0,
         "y": 664,
         "align": "bottom_center"
       },
@@ -2907,7 +2839,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 21118.0,
+        "x": 21338.0,
         "y": 640,
         "align": "bottom_center"
       },
@@ -2924,7 +2856,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 21358.0,
+        "x": 21658.0,
         "y": 640,
         "align": "bottom_center"
       },
@@ -2941,24 +2873,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 21598.0,
-        "y": 640,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
-    },
-    {
-      "entity": "C4_column_4",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 21838.0,
+        "x": 21978.0,
         "y": 640,
         "align": "bottom_center"
       },
@@ -2975,24 +2890,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 22438.0,
-        "y": 640,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
-    },
-    {
-      "entity": "D0_column_2",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 22678.0,
+        "x": 22518.0,
         "y": 640,
         "align": "bottom_center"
       },
@@ -3009,24 +2907,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 23638.0,
-        "y": 660,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "solid column rhythm obstacle; level box wins; capital/base and dark outline must stand out against marble roof and background (rule 7)"
-    },
-    {
-      "entity": "D1_column_2",
-      "sprite": "dc_marble_column",
-      "alt_sprites": [
-        "dc_marble_column_tall",
-        "dc_marble_column_broken"
-      ],
-      "anchor": {
-        "x": 23878.0,
+        "x": 23718.0,
         "y": 660,
         "align": "bottom_center"
       },
@@ -3043,7 +2924,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 24838.0,
+        "x": 24758.0,
         "y": 640,
         "align": "bottom_center"
       },
@@ -3077,7 +2958,7 @@
         "dc_marble_column_broken"
       ],
       "anchor": {
-        "x": 25978.0,
+        "x": 25918.0,
         "y": 664,
         "align": "bottom_center"
       },

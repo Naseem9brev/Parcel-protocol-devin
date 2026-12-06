@@ -358,6 +358,9 @@ export class GameRenderer {
     this._drawBug(ctx, bug, otter, simTime);
     this._drawOtter(ctx, otter, simTime);
 
+    // Pre-edge hazard markers drawn in front of actors so BUS READY / LIFT / TRAIN / NEON / BATS are always readable
+    this._drawAllPreEdgeMarkers(ctx, level, camX, worldW);
+
     // Particles & floating score popups
     this._drawParticles(ctx);
     this._drawPopups(ctx);
@@ -458,9 +461,7 @@ export class GameRenderer {
         ctx.lineTo(d.x + d.w * 0.8, d.y + d.h);
         ctx.stroke();
       } else if (d.kind === 'tower_crane') {
-        ctx.strokeStyle = 'rgba(217, 119, 6, 0.5)';
-        ctx.lineWidth = 5;
-        ctx.strokeRect(d.x, d.y, Math.max(16, d.w), d.h);
+        // Skipped raw strokeRect fallback so no stray orange debug box draws across bus scenes.
       } else if (d.kind === 'banner') {
         // Dropped per Yoda ruling so no start banner clips at the left edge.
       } else if (d.kind === 'water_tower') {
@@ -683,31 +684,6 @@ export class GameRenderer {
         }
       }
 
-      // Yoda London Ruling 8 & Rule 7: pre-edge state marker before every timed moving platform
-      if (
-        m.type === 'moving_bus_roof' ||
-        m.type === 'mrt_train_roof' ||
-        m.type === 'bullet_train' ||
-        m.type === 'moving_fire_escape'
-      ) {
-        const fromX = m.motion?.from_x ?? m.x;
-        const toX = m.motion?.to_x ?? m.x + 400;
-        const span = Math.max(1, toX - fromX);
-        const progress = Math.max(0, Math.min(1, (m.x - fromX) / span));
-        const markerX = (m.takeoffX ?? fromX - 40) - 160;
-        const markerY = m.y - 68;
-        const noun =
-          m.type === 'moving_bus_roof'
-            ? 'BUS'
-            : m.type === 'moving_fire_escape'
-              ? 'LIFT'
-              : 'TRAIN';
-        const stateText =
-          progress < 0.25 ? `${noun} READY` : progress < 0.55 ? `${noun} BOARD` : `${noun} AWAY`;
-        const accent = progress < 0.25 ? '#22c55e' : progress < 0.55 ? '#2dd4bf' : '#fbbf24';
-        this._drawPreEdgeMarker(ctx, markerX, markerY, stateText, accent, progress);
-      }
-
       if (m.type === 'moving_bus_roof') {
         const busImg = this._getCityProp('double_decker_bus_roof');
         if (busImg) {
@@ -788,25 +764,63 @@ export class GameRenderer {
         ctx.stroke();
       }
       ctx.globalAlpha = 1;
+      ctx.restore();
+    }
+  }
+
+  _drawAllPreEdgeMarkers(ctx, level, camX, worldW) {
+    for (const m of level.movingPlatforms || []) {
+      const fromX = m.motion?.from_x ?? m.x;
+      const toX = m.motion?.to_x ?? m.x + 400;
+      const markerX = (m.takeoffX ?? fromX - 40) - 110;
+      if (markerX < camX - 160 || markerX > camX + worldW + 160) continue;
+      const span = Math.max(1, toX - fromX);
+      const progress = Math.max(0, Math.min(1, (m.x - fromX) / span));
+      const markerY = Math.max(118, m.y - 132);
+      const idStr = `${m.type || ''} ${m.id || ''}`.toLowerCase();
+      const noun = idStr.includes('bus')
+        ? 'BUS'
+        : idStr.includes('train') || idStr.includes('mrt')
+          ? 'TRAIN'
+          : 'LIFT';
+      const stateText =
+        progress < 0.25 ? `${noun} READY` : progress < 0.55 ? `${noun} BOARD` : `${noun} AWAY`;
+      const accent = progress < 0.25 ? '#22c55e' : progress < 0.55 ? '#2dd4bf' : '#fbbf24';
+      this._drawPreEdgeMarker(ctx, markerX, markerY, stateText, accent, progress);
+    }
+    for (const s of level.neonSigns || []) {
+      const markerX = s.x - 110;
+      if (markerX < camX - 160 || markerX > camX + worldW + 160) continue;
       this._drawPreEdgeMarker(
         ctx,
-        s.x - 140,
-        s.y - 64,
+        markerX,
+        Math.max(118, s.y - 124),
         s.isOn ? 'NEON ON' : 'NEON OFF',
         s.isOn ? '#31e6ff' : '#fbbf24',
         null
       );
-      ctx.restore();
+    }
+    for (const g of level.batGates || []) {
+      const markerX = g.x - 150;
+      if (markerX < camX - 180 || markerX > camX + worldW + 180) continue;
+      this._drawPreEdgeMarker(
+        ctx,
+        markerX,
+        Math.max(118, g.y - 44),
+        g.isOpen ? 'BATS OPEN' : 'BATS • TAP',
+        g.isOpen ? '#22c55e' : '#fbbf24',
+        null
+      );
     }
   }
 
   _drawPreEdgeMarker(ctx, x, y, label, accent, progress = null) {
     ctx.save();
-    const w = 118;
-    const h = progress !== null ? 30 : 22;
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+    const w = 138;
+    const h = progress !== null ? 36 : 26;
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
     ctx.strokeStyle = accent;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.roundRect(x - w * 0.5, y, w, h, 8);
     ctx.fill();
@@ -814,23 +828,23 @@ export class GameRenderer {
 
     ctx.fillStyle = accent;
     ctx.beginPath();
-    ctx.arc(x - w * 0.5 + 11, y + 11, 4, 0, Math.PI * 2);
+    ctx.arc(x - w * 0.5 + 13, y + 13, 4.5, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.font = '800 10px "Nunito", system-ui, sans-serif';
+    ctx.font = '800 12.5px "Nunito", system-ui, sans-serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#f8fafc';
-    ctx.fillText(label, x - w * 0.5 + 20, y + 11);
+    ctx.fillText(label, x - w * 0.5 + 23, y + 13);
 
     if (progress !== null) {
-      const barX = x - w * 0.5 + 8;
-      const barY = y + 21;
-      const barW = w - 16;
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
-      ctx.fillRect(barX, barY, barW, 4);
+      const barX = x - w * 0.5 + 9;
+      const barY = y + 25;
+      const barW = w - 18;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+      ctx.fillRect(barX, barY, barW, 5);
       ctx.fillStyle = accent;
-      ctx.fillRect(barX, barY, Math.max(6, barW * (1 - progress)), 4);
+      ctx.fillRect(barX, barY, Math.max(6, barW * (1 - progress)), 5);
     }
     ctx.restore();
   }
@@ -946,14 +960,6 @@ export class GameRenderer {
       if (telImg) {
         ctx.drawImage(telImg, g.x - 8, g.y - 34, g.w + 16, 22);
       }
-      this._drawPreEdgeMarker(
-        ctx,
-        g.x - 150,
-        g.y - 26,
-        g.isOpen ? 'BATS OPEN' : 'BATS • TAP',
-        g.isOpen ? '#22c55e' : '#fbbf24',
-        null
-      );
       ctx.restore();
     }
   }

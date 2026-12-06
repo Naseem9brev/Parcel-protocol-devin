@@ -384,11 +384,14 @@ function refreshCardStats() {
   els.cardBestTime.textContent = formatTime(stats.bestTime);
 }
 
+let cityLoadFailed = false;
+
 async function selectCity(cityId, { persist = true } = {}) {
   const target = getCityById(cityId);
   if (!target || !isCityBuilt(target.id)) return false;
 
   activeCity = target;
+  cityLoadFailed = false;
   syncSpriteReadyFlags();
   if (persist) {
     save = setLastCityId(target.id);
@@ -398,15 +401,29 @@ async function selectCity(cityId, { persist = true } = {}) {
   refreshCardStats();
 
   const loadJob = (async () => {
-    const nextLevel = await loadCityLevel(target);
-    await renderer.loadCityAssets(target);
-    if (activeCity.id !== target.id) return false;
-    level = nextLevel;
-    syncSpriteReadyFlags();
-    if (mode === 'delivery_card' || mode === 'cinematic' || mode === 'result') {
-      resetRunEntities();
+    try {
+      const nextLevel = await loadCityLevel(target);
+      await renderer.loadCityAssets(target);
+      if (activeCity.id !== target.id) return false;
+      level = nextLevel;
+      cityLoadFailed = false;
+      if (els.btnStartRun && !startPending) {
+        els.btnStartRun.textContent = 'Press Space / Tap to Start';
+      }
+      syncSpriteReadyFlags();
+      if (mode === 'delivery_card' || mode === 'cinematic' || mode === 'result') {
+        resetRunEntities();
+      }
+      return true;
+    } catch {
+      if (activeCity.id === target.id) {
+        cityLoadFailed = true;
+        if (els.btnStartRun) {
+          els.btnStartRun.textContent = 'Could not load — tap or press Space to retry';
+        }
+      }
+      return false;
     }
-    return true;
   })();
 
   cityLoadPromise = loadJob;
@@ -656,6 +673,13 @@ async function startRunWithCountdown(instant = false) {
     els.btnStartRun.textContent = 'Press Space / Tap to Start';
     startPending = false;
   }
+  if (cityLoadFailed || (!level && !cityLoadPromise)) {
+    startPending = true;
+    els.btnStartRun.textContent = `Loading ${activeCity.name}...`;
+    const retried = await selectCity(activeCity.id, { persist: false });
+    startPending = false;
+    if (!retried) return;
+  }
   if (cityLoadPromise) {
     startPending = true;
     try {
@@ -669,7 +693,9 @@ async function startRunWithCountdown(instant = false) {
     } catch {
       return;
     } finally {
-      els.btnStartRun.textContent = 'Press Space / Tap to Start';
+      if (!cityLoadFailed) {
+        els.btnStartRun.textContent = 'Press Space / Tap to Start';
+      }
       startPending = false;
     }
   }
@@ -738,8 +764,8 @@ function finishRun(delivered, reasonText, failKind = 'bug') {
       els.btnNextCity.title = `Play ${nextCity.name}`;
     }
   }
-  if (els.btnMenu) {
-    els.btnMenu.textContent = delivered ? 'Mission Card' : 'Change City';
+  if (els.btnBackCard) {
+    els.btnBackCard.textContent = delivered ? 'Mission Card' : 'Change City';
   }
 
   const progressPct = Math.round(level.getProgress(otter.x) * 100);

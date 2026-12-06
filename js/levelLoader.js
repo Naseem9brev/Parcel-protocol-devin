@@ -91,9 +91,9 @@ export class LevelRuntime {
         .sort((a, b) => a.x - b.x)[0];
       const takeoffX = prevRoof ? prevRoof.x + prevRoof.w : fromX - 40;
       const landX = nextRoof ? nextRoof.x : fromX + 400;
-      // Yoda London Ruling 7: bus roof sits at or above next roof height so running off front lands cleanly
+      // Yoda London Ruling 7: bus roof sits above next roof height so stepping off front lands on top cleanly without stumbling
       const alignedY =
-        m.type === 'moving_bus_roof' && nextRoof && m.y > nextRoof.y ? nextRoof.y : m.y;
+        m.type === 'moving_bus_roof' && nextRoof ? Math.min(m.y, nextRoof.y) - 18 : m.y;
 
       // Yoda London Ruling 6: every bus pit gets a forgiving catch ledge so no arrival time is fatal
       if (m.type === 'moving_bus_roof' && landX > takeoffX + 40) {
@@ -128,14 +128,15 @@ export class LevelRuntime {
       };
     });
 
-    // Ensure every bus catch ledge sits within step-up range of its landing roof so running off never drops under the roof
+    // Ensure every bus catch ledge overlaps its landing roof and sits within step-up range so running off or late taps survive cleanly
     for (const l of this.ledges) {
       if (!/bus_catch_ledge/i.test(l.id || '')) continue;
       const nextRoof = roofs
         .filter((p) => p.x >= l.x + l.w - 40)
         .sort((a, b) => a.x - b.x)[0];
-      if (nextRoof && l.y > nextRoof.y + 16) {
-        l.y = nextRoof.y + 16;
+      if (nextRoof) {
+        if (l.y > nextRoof.y + 12) l.y = nextRoof.y + 12;
+        l.w = Math.max(l.w, nextRoof.x - l.x + 28);
       }
     }
 
