@@ -7,7 +7,7 @@
     "render_hint": "draw 2x sprites at 1.4x for crisp pixels at 1x logical size; parallax strips at 1.0x",
     "authority": "level JSON geometry and collision win everywhere; art collision hints are visual guidance only, deltas listed in reconciliation_notes",
     "counts": {
-      "bindings": 277,
+      "bindings": 280,
       "reconciliation_notes": 30
     }
   },
@@ -513,7 +513,7 @@
       "sprite": "roof_cap_left",
       "alt_sprites": [],
       "anchor": {
-        "x": 3810,
+        "x": 3700,
         "y": 636.8,
         "align": "top_left"
       },
@@ -531,7 +531,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 3877,
+        "x": 3767,
         "y": 636.8,
         "align": "top_left"
       },
@@ -548,7 +548,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 4011,
+        "x": 3901,
         "y": 636.8,
         "align": "top_left"
       },
@@ -565,7 +565,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 4145,
+        "x": 4035,
         "y": 636.8,
         "align": "top_left"
       },
@@ -582,7 +582,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 4279,
+        "x": 4169,
         "y": 636.8,
         "align": "top_left"
       },
@@ -599,7 +599,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 4413,
+        "x": 4303,
         "y": 636.8,
         "align": "top_left"
       },
@@ -616,7 +616,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 4547,
+        "x": 4437,
         "y": 636.8,
         "align": "top_left"
       },
@@ -629,7 +629,7 @@
       "sprite": "roof_cap_right",
       "alt_sprites": [],
       "anchor": {
-        "x": 4681,
+        "x": 4571,
         "y": 636.8,
         "align": "top_left"
       },
@@ -642,7 +642,7 @@
       "sprite": "roof_cap_left",
       "alt_sprites": [],
       "anchor": {
-        "x": 5040,
+        "x": 5000,
         "y": 636.8,
         "align": "top_left"
       },
@@ -660,7 +660,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 5107,
+        "x": 5067,
         "y": 636.8,
         "align": "top_left"
       },
@@ -677,7 +677,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 5241,
+        "x": 5201,
         "y": 636.8,
         "align": "top_left"
       },
@@ -694,7 +694,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 5375,
+        "x": 5335,
         "y": 636.8,
         "align": "top_left"
       },
@@ -711,7 +711,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 5509,
+        "x": 5469,
         "y": 636.8,
         "align": "top_left"
       },
@@ -728,7 +728,24 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 5643,
+        "x": 5603,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A4_mid_6",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5737,
         "y": 636.8,
         "align": "top_left"
       },
@@ -741,7 +758,7 @@
       "sprite": "roof_cap_right",
       "alt_sprites": [],
       "anchor": {
-        "x": 5777,
+        "x": 5871,
         "y": 636.8,
         "align": "top_left"
       },
@@ -3666,6 +3683,46 @@
       "note": "art grab window [4.2, 5.6, 98.0, 12.6] is wider than the 230px level ledge; visual overhang only, JSON rect stays the trigger"
     },
     {
+      "entity": "A2_gap3_catch_ledge",
+      "sprite": "ledge_hang",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3560,
+        "y": 683,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ],
+      "note": "art grab window [4.2, 5.6, 98.0, 12.6] is wider than the 140px level ledge; visual overhang only, JSON rect stays the trigger"
+    },
+    {
+      "entity": "A3_gap4_catch_ledge",
+      "sprite": "ledge_hang",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4700,
+        "y": 683,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ],
+      "note": "art grab window [4.2, 5.6, 98.0, 12.6] is wider than the 300px level ledge; visual overhang only, JSON rect stays the trigger"
+    },
+    {
       "entity": "B1_ledge_low",
       "sprite": "ledge_hang",
       "alt_sprites": [],
@@ -4946,8 +5003,8 @@
     "A0: art tiling width 1340px vs level width 1380px (delta -40px, -2.9%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "A1: art tiling width 1072px vs level width 1050px (delta +22px, +2.1%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "A2: art tiling width 1072px vs level width 1120px (delta -48px, -4.3%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
-    "A3: art tiling width 938px vs level width 890px (delta +48px, +5.4%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
-    "A4: art tiling width 804px vs level width 860px (delta -56px, -6.5%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "A3: art tiling width 938px vs level width 1000px (delta -62px, -6.2%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "A4: art tiling width 938px vs level width 900px (delta +38px, +4.2%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "A5: art tiling width 804px vs level width 860px (delta -56px, -6.5%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "B0: art tiling width 1072px vs level width 1060px (delta +12px, +1.1%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "B1: art tiling width 938px vs level width 970px (delta -32px, -3.3%) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",

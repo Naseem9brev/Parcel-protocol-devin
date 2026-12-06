@@ -12,7 +12,7 @@ assert.equal(level.meta.gravity_px_s2, 2400);
 assert.equal(level.meta.jump.velocity_px_s, -980);
 assert.equal(level.platforms.length, 46);
 assert.equal(level.bounce_pads.length, 6);
-assert.equal(level.ledges.length, 5);
+assert.equal(level.ledges.length, 7);
 assert.equal(level.swing_hooks.length, 2);
 assert.equal(level.fast_drop_zones.length, 1);
 assert.equal(level.moving_platforms.length, 1);

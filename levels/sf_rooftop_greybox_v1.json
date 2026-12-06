@@ -162,9 +162,9 @@
     {
       "id": "A3",
       "type": "roof",
-      "x": 3810,
+      "x": 3700,
       "y": 655,
-      "w": 890,
+      "w": 1000,
       "h": 125.0,
       "tags": [
         "roof",
@@ -174,9 +174,9 @@
     {
       "id": "A4",
       "type": "roof",
-      "x": 5040,
+      "x": 5000,
       "y": 655,
-      "w": 860,
+      "w": 900,
       "h": 125.0,
       "tags": [
         "roof",
@@ -799,6 +799,34 @@
         "A"
       ],
       "note": "practice gap full-width catch ledge: spans the whole gap, a short jump lands on it and costs only Bug distance, never a death (Yoda ruling)"
+    },
+    {
+      "id": "A2_gap3_catch_ledge",
+      "type": "ledge",
+      "x": 3560,
+      "y": 683,
+      "w": 140,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "A"
+      ],
+      "note": "gap3 full-width catch ledge: tap-clearable gap, a miss costs Bug distance only (Yoda first-15s ruling 1)"
+    },
+    {
+      "id": "A3_gap4_catch_ledge",
+      "type": "ledge",
+      "x": 4700,
+      "y": 683,
+      "w": 300,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "A"
+      ],
+      "note": "gap4 full-width catch ledge under the mega-awning gap: a missed bounce costs Bug distance only (Yoda first-15s ruling 2)"
     },
     {
       "id": "B1_ledge_low",

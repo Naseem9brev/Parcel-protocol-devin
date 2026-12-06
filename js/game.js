@@ -167,7 +167,17 @@ function buildStageASnapshot(lvl) {
   const ledges = (lvl.ledges || [])
     .filter((l) => inA(l))
     .sort((a, b) => a.x - b.x)
-    .map((l) => ({ id: l.id, x: l.x, y: l.y, w: l.w, isPractice: l.id === 'A1_practice_ledge' || /practice/i.test(l.id || '') }));
+    .map((l) => {
+      const isCatchLedge = /practice|catch_ledge/i.test(l.id || '');
+      return {
+        id: l.id,
+        x: l.x,
+        y: l.y,
+        w: l.w,
+        isPractice: /practice/i.test(l.id || ''),
+        isCatchLedge
+      };
+    });
   const gaps = [];
   for (let i = 0; i < roofs.length - 1; i += 1) {
     const takeoffX = roofs[i].x + roofs[i].w;
@@ -175,7 +185,8 @@ function buildStageASnapshot(lvl) {
     const width = landX - takeoffX;
     if (width <= 0) continue;
     const hasBouncePad = bouncePads.some((bp) => bp.x + bp.w >= takeoffX - 80 && bp.x <= takeoffX + 40);
-    const hasPracticeLedge = ledges.some((l) => l.x >= takeoffX - 20 && l.x <= landX + 20);
+    const hasPracticeLedge = ledges.some((l) => l.isPractice && l.x >= takeoffX - 20 && l.x <= landX + 20);
+    const hasCatchLedge = ledges.some((l) => l.isCatchLedge && l.x >= takeoffX - 20 && l.x <= landX + 20);
     gaps.push({
       fromId: roofs[i].id,
       toId: roofs[i + 1].id,
@@ -185,6 +196,7 @@ function buildStageASnapshot(lvl) {
       takeoffY: roofs[i].y,
       landY: roofs[i + 1].y,
       hasPracticeLedge,
+      hasCatchLedge,
       hasBouncePad
     });
   }

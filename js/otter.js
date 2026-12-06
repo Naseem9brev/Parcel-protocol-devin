@@ -21,6 +21,7 @@ export class OtterPlayer {
     this.coyoteTimer = 0;
     this.jumpBufferTimer = 0;
     this.jumpHoldTimer = 0;
+    this.edgeJumpBuffer = null;
     this.stumbleTimer = 0;
     this.speedBoostTimer = 0;
     this.vaultTimer = 0;
@@ -62,8 +63,8 @@ export class OtterPlayer {
     const gravity = meta.gravity_px_s2 || 2400;
     const jumpVel = meta.jump?.velocity_px_s || -980;
     const holdMult = meta.jump?.hold_multiplier || 1.08;
-    const coyoteMax = meta.jump?.coyote_s || 0.1;
-    const bufferMax = meta.jump?.buffer_s || 0.12;
+    const coyoteMax = Math.max(0.13, meta.jump?.coyote_s || 0.13);
+    const bufferMax = Math.max(0.16, meta.jump?.buffer_s || 0.16);
 
     const actionPressed = input.consumeActionPress();
     const dropPressed = input.consumeDropPress();
@@ -201,18 +202,76 @@ export class OtterPlayer {
       }
     }
 
-    // 5. JUMP EXECUTION (coyote + buffer)
+    // 5. JUMP EXECUTION (edge early-press buffer + coyote + landing buffer)
+    if (this.edgeJumpBuffer) {
+      this.edgeJumpBuffer.timer -= dt;
+      if (input.actionHeld) this.edgeJumpBuffer.held = true;
+      if (this.edgeJumpBuffer.timer <= 0 || (!this.onGround && this.coyoteTimer <= 0)) {
+        this.edgeJumpBuffer = null;
+      } else if (this.x + this.w * 0.5 >= this.edgeJumpBuffer.edgeX - 24) {
+        this.jumpBufferTimer = Math.max(this.jumpBufferTimer, bufferMax);
+        this.edgeJumpBuffer = null;
+      }
+    }
+
     if (this.jumpBufferTimer > 0 && this.coyoteTimer > 0) {
-      this.vy = jumpVel;
-      this.onGround = false;
-      this.coyoteTimer = 0;
-      this.jumpBufferTimer = 0;
-      this.jumpHoldTimer = 0.16;
-      this.state = 'jump';
-      this.squashX = 0.82;
-      this.squashY = 1.24;
-      sound.jump();
-      callbacks.onDust?.(this.x + this.w * 0.5, this.y + this.h);
+      let deferToEdgeX = null;
+      if (this.onGround && !this.edgeJumpBuffer) {
+        const cx = this.x + this.w * 0.5;
+        const feetY = this.y + this.h;
+        const curRoof = level.platforms.find(
+          (p) =>
+            p.type === 'roof' &&
+            cx >= p.x &&
+            cx <= p.x + p.w &&
+            Math.abs(feetY - p.y) <= 14
+        );
+        if (curRoof) {
+          const edgeX = curRoof.x + curRoof.w;
+          const distToEdge = edgeX - cx;
+          if (distToEdge >= 32 && distToEdge <= 115) {
+            const hasNextFlushRoof = level.platforms.some(
+              (p) =>
+                p !== curRoof &&
+                p.type === 'roof' &&
+                p.x <= edgeX + 40 &&
+                p.x + p.w > edgeX + 40
+            );
+            const hasObstacleBeforeEdge = level.platforms.some(
+              (p) =>
+                p.isVaultObstacle &&
+                p.x + p.w >= this.x - 4 &&
+                p.x <= edgeX + 10
+            );
+            const hasBounceBeforeEdge = level.bouncePads.some(
+              (bp) => bp.x + bp.w >= this.x && bp.x <= edgeX + 10
+            );
+            if (!hasNextFlushRoof && !hasObstacleBeforeEdge && !hasBounceBeforeEdge) {
+              deferToEdgeX = edgeX;
+            }
+          }
+        }
+      }
+
+      if (deferToEdgeX !== null) {
+        this.edgeJumpBuffer = {
+          edgeX: deferToEdgeX,
+          held: input.actionHeld,
+          timer: 0.42
+        };
+        this.jumpBufferTimer = 0;
+      } else {
+        this.vy = jumpVel;
+        this.onGround = false;
+        this.coyoteTimer = 0;
+        this.jumpBufferTimer = 0;
+        this.jumpHoldTimer = 0.16;
+        this.state = 'jump';
+        this.squashX = 0.82;
+        this.squashY = 1.24;
+        sound.jump();
+        callbacks.onDust?.(this.x + this.w * 0.5, this.y + this.h);
+      }
     }
 
     // Hold-jump boost (up to hold_multiplier 1.08) or early release cut
@@ -258,10 +317,10 @@ export class OtterPlayer {
       }
     }
 
-    // 7. LEDGE CATCHES (practice catch ledge spans the whole practice gap as a forgiving solid ledge)
+    // 7. LEDGE CATCHES (full-width Stage A catch ledges span the gap as forgiving solid ledges)
     for (const l of level.ledges) {
-      const isPracticeLedge = l.id === 'A1_practice_ledge' || /practice/i.test(l.id || '');
-      if (isPracticeLedge) {
+      const isCatchLedge = /practice|catch_ledge/i.test(l.id || '');
+      if (isCatchLedge) {
         const horizOverlap = this.x + this.w > l.x - 10 && this.x < l.x + l.w + 10;
         const landedCatch =
           horizOverlap &&
