@@ -390,7 +390,9 @@ async function selectCity(cityId, { persist = true } = {}) {
     if (activeCity.id !== target.id) return false;
     level = nextLevel;
     syncSpriteReadyFlags();
-    resetRunEntities();
+    if (mode === 'delivery_card' || mode === 'cinematic' || mode === 'result') {
+      resetRunEntities();
+    }
     return true;
   })();
 
@@ -643,9 +645,14 @@ async function startRunWithCountdown(instant = false) {
   }
   if (cityLoadPromise) {
     startPending = true;
-    els.btnStartRun.textContent = `Loading ${activeCity.name}...`;
     try {
-      await cityLoadPromise;
+      while (cityLoadPromise) {
+        const pendingJob = cityLoadPromise;
+        els.btnStartRun.textContent = `Loading ${activeCity.name}...`;
+        const ok = await pendingJob;
+        if (cityLoadPromise && cityLoadPromise !== pendingJob) continue;
+        if (!ok) return;
+      }
     } catch {
       return;
     } finally {
