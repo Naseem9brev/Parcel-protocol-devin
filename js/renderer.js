@@ -295,6 +295,9 @@ export class GameRenderer {
     // Bounce pads (mint/cyan interactable rim)
     this._drawBouncePads(ctx, level.bouncePads, camX, worldW, simTime);
 
+    // Timed bat swarm gates (Austin)
+    this._drawBatSwarmGates(ctx, level.batSwarmGates, camX, worldW, simTime);
+
     // Engine-drawn painted decals (takeoff chevron stripes & awning up arrows)
     this._drawDecals(ctx, level.decals, camX, worldW, simTime);
 
@@ -654,6 +657,24 @@ export class GameRenderer {
           continue;
         }
       }
+      const isFoodTruck = b.style === 'food_truck' || b.style === 'mega_food_truck';
+      if (isFoodTruck) {
+        const propKey =
+          b.style === 'mega_food_truck'
+            ? squashing
+              ? 'mega_food_truck_squash'
+              : 'mega_food_truck_bounce'
+            : squashing
+              ? 'food_truck_squash'
+              : 'food_truck_bounce';
+        const truckImg = this._getCityProp(propKey);
+        if (truckImg) {
+          const drawW = Math.max(b.w + 76, 130);
+          const drawH = Math.round(drawW * 0.56);
+          ctx.drawImage(truckImg, b.x + b.w * 0.5 - drawW * 0.5, b.y - 6, drawW, drawH);
+          continue;
+        }
+      }
       const key = squashing ? 'awning_bounce_squash' : 'awning_bounce';
       const squashOffsetY = squashing ? Math.sin((elapsed / 0.24) * Math.PI) * 7 : 0;
       const drawH = b.h + 36 - squashOffsetY;
@@ -674,6 +695,37 @@ export class GameRenderer {
         ctx.lineTo(b.x + b.w + 2, b.y - 5 + squashOffsetY);
         ctx.stroke();
       }
+    }
+  }
+
+  _drawBatSwarmGates(ctx, gates, camX, worldW, simTime) {
+    if (!gates || !gates.length) return;
+    const altFrame = Math.floor(simTime * 8) % 2 === 1;
+    for (const g of gates) {
+      if (g.x + g.w < camX - 140 || g.x > camX + worldW + 140) continue;
+      ctx.save();
+      const spriteKey = g.isOpen
+        ? altFrame
+          ? 'bat_swarm_gate_open_b'
+          : 'bat_swarm_gate_open'
+        : altFrame
+          ? 'bat_swarm_gate_closed_b'
+          : 'bat_swarm_gate';
+      const gateImg = this._getCityProp(spriteKey);
+      if (gateImg) {
+        ctx.drawImage(gateImg, g.x - 10, g.y - 8, g.w + 20, g.h + 16);
+      } else {
+        ctx.fillStyle = g.isOpen ? 'rgba(94, 234, 212, 0.18)' : 'rgba(88, 28, 135, 0.78)';
+        ctx.fillRect(g.x, g.y, g.w, g.h);
+        ctx.strokeStyle = g.isOpen ? '#5eead4' : '#f43f5e';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(g.x, g.y, g.w, g.h);
+      }
+      const telImg = this._getCityProp(g.isOpen ? 'bat_swarm_telegraph_open' : 'bat_swarm_telegraph');
+      if (telImg) {
+        ctx.drawImage(telImg, g.x - 8, g.y - 34, g.w + 16, 22);
+      }
+      ctx.restore();
     }
   }
 

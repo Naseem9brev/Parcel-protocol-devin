@@ -84,6 +84,53 @@ export const CITIES = [
         manhattan_block: 'assets/cities/ny/nyc_manhattan_block.png'
       }
     }
+  },
+  {
+    id: 'austin',
+    mapId: 'austin-rooftop-sprint-v1',
+    name: 'Austin',
+    shortName: 'AUSTIN',
+    hqLabel: 'CONGRESS AVE HQ',
+    durationLabel: '73s SPRINT',
+    brief: 'Bounce off food truck roofs, leap through live oak courtyards, and time the Congress Avenue bat swarm gates!',
+    pauseMission: 'Deliver the hotfix across Austin before the bug reaches Congress Ave HQ!',
+    deliveredText: 'Devon merged the PR on Congress Ave — the bug got stuck in bat traffic!',
+    levelUrl: 'levels/austin_rooftop_greybox_v1.json',
+    bindingsUrl: 'levels/austin_rooftop_art_bindings_v1.json',
+    unlockAfter: 'ny',
+    assets: {
+      skylineFar: 'assets/cities/austin/skyline_far_wide_austin.png',
+      skylineMid: 'assets/cities/austin/skyline_mid_austin.png',
+      props: {
+        roof_cap_left: 'assets/cities/austin/roof_cap_left_limestone.png',
+        roof_cap_right: 'assets/cities/austin/roof_cap_right_limestone.png',
+        roof_mid: 'assets/cities/austin/roof_mid_limestone.png',
+        roof_mid_window: 'assets/cities/austin/roof_mid_window_limestone.png',
+        roof_mid_poster: 'assets/cities/austin/roof_mid_poster_limestone.png',
+        wall_fill: 'assets/cities/austin/wall_fill_limestone.png',
+        food_truck_bounce: 'assets/cities/austin/food_truck_bounce.png',
+        food_truck_squash: 'assets/cities/austin/food_truck_squash.png',
+        mega_food_truck_bounce: 'assets/cities/austin/mega_food_truck_bounce.png',
+        mega_food_truck_squash: 'assets/cities/austin/mega_food_truck_squash.png',
+        bat_swarm_gate: 'assets/cities/austin/bat_swarm_gate.png',
+        bat_swarm_gate_closed_b: 'assets/cities/austin/bat_swarm_gate_closed_b.png',
+        bat_swarm_gate_open: 'assets/cities/austin/bat_swarm_gate_open.png',
+        bat_swarm_gate_open_b: 'assets/cities/austin/bat_swarm_gate_open_b.png',
+        bat_swarm_telegraph: 'assets/cities/austin/bat_swarm_telegraph.png',
+        bat_swarm_telegraph_open: 'assets/cities/austin/bat_swarm_telegraph_open.png',
+        bat_swarm_ambient: 'assets/cities/austin/bat_swarm_ambient.png',
+        live_oak: 'assets/cities/austin/live_oak.png',
+        frost_bank_tower: 'assets/cities/austin/frost_bank_tower.png',
+        jenga_tower: 'assets/cities/austin/jenga_tower.png',
+        texas_capitol_dome: 'assets/cities/austin/texas_capitol_dome.png',
+        cactus_cluster: 'assets/cities/austin/cactus_cluster.png',
+        solar_panel_array: 'assets/cities/austin/solar_panel_array.png',
+        string_lights: 'assets/cities/austin/string_lights.png',
+        pergola_vines: 'assets/cities/austin/pergola_vines.png',
+        food_truck: 'assets/cities/austin/food_truck.png',
+        billboard: 'assets/cities/austin/billboard_keep_it_weird.png'
+      }
+    }
   }
 ];
 

@@ -64,6 +64,13 @@ assert.ok(ny.bounce_pads.some((b) => b.style === 'steam_vent'));
 assert.ok(ny.bounce_pads.some((b) => b.style === 'mega_steam_vent'));
 assert.ok(ny.moving_platforms.some((m) => m.type === 'moving_fire_escape'));
 
+assert.equal(CITIES[3].id, 'austin');
+assert.equal(isCityUnlocked('austin', { completedMaps: { 'london-rooftop-sprint-v1': true } }), false);
+assert.equal(isCityUnlocked('austin', { completedMaps: { 'ny-rooftop-sprint-v1': true } }), true);
+const austin = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels/austin_rooftop_greybox_v1.json'), 'utf8'));
+assert.equal(austin.bat_swarm_gates.length, 3);
+assert.ok(austin.bounce_pads.some((b) => b.style === 'food_truck'));
+
 // 2. Validate Artist Dooku's 7-panel cinematic JSON + WebP files
 const cineDir = path.join(ROOT, 'assets/cinematic');
 const cine = JSON.parse(fs.readFileSync(path.join(cineDir, 'cinematic_panels.json'), 'utf8'));
