@@ -1,0 +1,5386 @@
+{
+  "meta": {
+    "name": "singapore_rooftop_art_bindings_v1",
+    "source_level": "singapore_rooftop_greybox_v1.json",
+    "source_atlas": "Parcel-protocol-devin assets/props/atlas.json + assets/sprites",
+    "art_scale_gameplay": 0.7,
+    "render_hint": "existing engine props stay at 0.7 scale; Singapore-specific silhouettes are 1.0x parallax/world decor until Dooku supplies final frames",
+    "authority": "level JSON geometry and collision win everywhere; art collision hints are visual guidance only",
+    "counts": {
+      "bindings": 304,
+      "reconciliation_notes": 19
+    }
+  },
+  "camera_parallax_layers": {
+    "sky": 0.05,
+    "far_skyline": 0.18,
+    "mid_skyline": 0.38,
+    "fog": 0.5,
+    "roof_decor": 0.8,
+    "foreground": 1.15
+  },
+  "sky": {
+    "type": "vertical_gradient",
+    "parallax_layer": "sky",
+    "parallax": 0.05,
+    "stops": [
+      {
+        "y": 0,
+        "color": "#F2A65A"
+      },
+      {
+        "y": 430,
+        "color": "#F7C873"
+      },
+      {
+        "y": 720,
+        "color": "#F9E7B8"
+      }
+    ],
+    "note": "Singapore golden-hour haze: warm sunset top transitioning to luminous garden-floor glow; engine can keep this as a binding palette override."
+  },
+  "bindings": [
+    {
+      "entity": "A0_start_roof_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": -400,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 645"
+    },
+    {
+      "entity": "A0_start_roof_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": -333,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_start_roof_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": -199,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_start_roof_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": -65,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_start_roof_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 69,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_start_roof_mid_5",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 203,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_start_roof_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 337,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_start_roof_mid_7",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 471,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_start_roof_mid_8",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 605,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_start_roof_mid_9",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 739,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_start_roof_mid_10",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 873,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A0_start_roof_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 973,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "art edge may stretch 0px into the gap; level edge remains collision"
+    },
+    {
+      "entity": "A1_depot_roof_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1300,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 645"
+    },
+    {
+      "entity": "A1_depot_roof_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1367,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_depot_roof_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1501,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_depot_roof_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1635,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_depot_roof_mid_4",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1769,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_depot_roof_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 1903,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_depot_roof_mid_6",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 2037,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_depot_roof_mid_7",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 2171,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A1_depot_roof_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2273,
+        "y": 626.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "art edge may stretch 0px into the gap; level edge remains collision"
+    },
+    {
+      "entity": "A2_supertree_base_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2530,
+        "y": 644.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 663"
+    },
+    {
+      "entity": "A2_supertree_base_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 2597,
+        "y": 644.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_supertree_base_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 2731,
+        "y": 644.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_supertree_base_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 2865,
+        "y": 644.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_supertree_base_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 2999,
+        "y": 644.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_supertree_base_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 3133,
+        "y": 644.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_supertree_base_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 3267,
+        "y": 644.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_supertree_base_mid_7",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 3401,
+        "y": 644.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A2_supertree_base_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3493,
+        "y": 644.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "art edge may stretch 0px into the gap; level edge remains collision"
+    },
+    {
+      "entity": "A3_supertree_canopy_01_canopy",
+      "sprite": "supertree_canopy",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3870.0,
+        "y": 644,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "Singapore signature: stepped Supertree canopy. New Dooku art requested; the JSON roof rect remains the walkable surface."
+    },
+    {
+      "entity": "A4_supertree_canopy_02_canopy",
+      "sprite": "supertree_canopy",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4230.0,
+        "y": 657,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "Singapore signature: stepped Supertree canopy. New Dooku art requested; the JSON roof rect remains the walkable surface."
+    },
+    {
+      "entity": "A5_supertree_canopy_03_canopy",
+      "sprite": "supertree_canopy",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4590.0,
+        "y": 642,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "Singapore signature: stepped Supertree canopy. New Dooku art requested; the JSON roof rect remains the walkable surface."
+    },
+    {
+      "entity": "A6_supertree_canopy_04_canopy",
+      "sprite": "supertree_canopy",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4950.0,
+        "y": 652,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "Singapore signature: stepped Supertree canopy. New Dooku art requested; the JSON roof rect remains the walkable surface."
+    },
+    {
+      "entity": "A7_skypark_approach_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5220,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 650"
+    },
+    {
+      "entity": "A7_skypark_approach_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5287,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A7_skypark_approach_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5421,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A7_skypark_approach_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5555,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A7_skypark_approach_mid_4",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5689,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A7_skypark_approach_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5823,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A7_skypark_approach_mid_6",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 5957,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A7_skypark_approach_mid_7",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6091,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A7_skypark_approach_mid_8",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6225,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A7_skypark_approach_mid_9",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6359,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A7_skypark_approach_mid_10",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6493,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A7_skypark_approach_mid_11",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6627,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "A7_skypark_approach_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 6693,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "art edge may stretch 0px into the gap; level edge remains collision"
+    },
+    {
+      "entity": "B0_mrt_depot_roof_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 6800,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 650"
+    },
+    {
+      "entity": "B0_mrt_depot_roof_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 6867,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mrt_depot_roof_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7001,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mrt_depot_roof_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7135,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mrt_depot_roof_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7269,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mrt_depot_roof_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7403,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mrt_depot_roof_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7537,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mrt_depot_roof_mid_7",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7671,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mrt_depot_roof_mid_8",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7805,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mrt_depot_roof_mid_9",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 7939,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mrt_depot_roof_mid_10",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 8073,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B0_mrt_depot_roof_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8093,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "art edge may stretch 0px into the gap; level edge remains collision"
+    },
+    {
+      "entity": "B1_mrt_platform_roof_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8680,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 650"
+    },
+    {
+      "entity": "B1_mrt_platform_roof_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 8747,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B1_mrt_platform_roof_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 8881,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B1_mrt_platform_roof_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 9015,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B1_mrt_platform_roof_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 9149,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B1_mrt_platform_roof_mid_5",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 9283,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B1_mrt_platform_roof_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 9417,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B1_mrt_platform_roof_mid_7",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 9551,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B1_mrt_platform_roof_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9693,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "art edge may stretch 0px into the gap; level edge remains collision"
+    },
+    {
+      "entity": "B2_train_yard_roof_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 10300,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 650"
+    },
+    {
+      "entity": "B2_train_yard_roof_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 10367,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B2_train_yard_roof_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 10501,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B2_train_yard_roof_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 10635,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B2_train_yard_roof_mid_4",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 10769,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B2_train_yard_roof_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 10903,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B2_train_yard_roof_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 10993,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "art edge may stretch 0px into the gap; level edge remains collision"
+    },
+    {
+      "entity": "B3_service_canopy_roof_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 11360,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 635"
+    },
+    {
+      "entity": "B3_service_canopy_roof_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 11427,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_service_canopy_roof_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 11561,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_service_canopy_roof_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 11695,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_service_canopy_roof_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 11829,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_service_canopy_roof_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 11963,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_service_canopy_roof_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 12097,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_service_canopy_roof_mid_7",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 12231,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_service_canopy_roof_mid_8",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 12365,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B3_service_canopy_roof_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12493,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "art edge may stretch 0px into the gap; level edge remains collision"
+    },
+    {
+      "entity": "B4_solar_bounce_roof_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12950,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "B4_solar_bounce_roof_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 13017,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B4_solar_bounce_roof_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 13151,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B4_solar_bounce_roof_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 13285,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B4_solar_bounce_roof_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 13419,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B4_solar_bounce_roof_mid_5",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 13553,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B4_solar_bounce_roof_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 13687,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B4_solar_bounce_roof_mid_7",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 13821,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B4_solar_bounce_roof_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 13893,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "art edge may stretch 0px into the gap; level edge remains collision"
+    },
+    {
+      "entity": "B5_express_transfer_roof_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14420,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "B5_express_transfer_roof_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 14487,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B5_express_transfer_roof_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 14621,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B5_express_transfer_roof_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 14755,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "B5_express_transfer_roof_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14893,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "art edge may stretch 0px into the gap; level edge remains collision"
+    },
+    {
+      "entity": "C0_marina_roof_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 15000,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "C0_marina_roof_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15067,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C0_marina_roof_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15201,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C0_marina_roof_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15335,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C0_marina_roof_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15469,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C0_marina_roof_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15603,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C0_marina_roof_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 15737,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C0_marina_roof_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 15793,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "art edge may stretch 0px into the gap; level edge remains collision"
+    },
+    {
+      "entity": "C1_sky_lotus_landing_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16480,
+        "y": 606.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 625"
+    },
+    {
+      "entity": "C1_sky_lotus_landing_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 16547,
+        "y": 606.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C1_sky_lotus_landing_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 16681,
+        "y": 606.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C1_sky_lotus_landing_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 16815,
+        "y": 606.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C1_sky_lotus_landing_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 16949,
+        "y": 606.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C1_sky_lotus_landing_mid_5",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 17083,
+        "y": 606.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C1_sky_lotus_landing_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 17217,
+        "y": 606.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C1_sky_lotus_landing_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17293,
+        "y": 606.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "art edge may stretch 0px into the gap; level edge remains collision"
+    },
+    {
+      "entity": "C2_art_science_roof_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17720,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "C2_art_science_roof_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 17787,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C2_art_science_roof_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 17921,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C2_art_science_roof_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 18055,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C2_art_science_roof_mid_4",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 18189,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C2_art_science_roof_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 18323,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C2_art_science_roof_mid_6",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 18457,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C2_art_science_roof_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18493,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "art edge may stretch 0px into the gap; level edge remains collision"
+    },
+    {
+      "entity": "C3_flower_dome_roof_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18990,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 635"
+    },
+    {
+      "entity": "C3_flower_dome_roof_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 19057,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C3_flower_dome_roof_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 19191,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C3_flower_dome_roof_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 19325,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C3_flower_dome_roof_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 19459,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C3_flower_dome_roof_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 19593,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C3_flower_dome_roof_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 19727,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C3_flower_dome_roof_mid_7",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 19861,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C3_flower_dome_roof_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19893,
+        "y": 616.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "art edge may stretch 0px into the gap; level edge remains collision"
+    },
+    {
+      "entity": "C4_skybridge_roof_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20400,
+        "y": 621.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 640"
+    },
+    {
+      "entity": "C4_skybridge_roof_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 20467,
+        "y": 621.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_skybridge_roof_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 20601,
+        "y": 621.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_skybridge_roof_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 20735,
+        "y": 621.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_skybridge_roof_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 20869,
+        "y": 621.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_skybridge_roof_mid_5",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21003,
+        "y": 621.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_skybridge_roof_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21137,
+        "y": 621.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_skybridge_roof_mid_7",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21271,
+        "y": 621.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_skybridge_roof_mid_8",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21405,
+        "y": 621.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_skybridge_roof_mid_9",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21539,
+        "y": 621.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_skybridge_roof_mid_10",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21673,
+        "y": 621.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "C4_skybridge_roof_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 21693,
+        "y": 621.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "art edge may stretch 0px into the gap; level edge remains collision"
+    },
+    {
+      "entity": "D0_garden_roof_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 21800,
+        "y": 621.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 640"
+    },
+    {
+      "entity": "D0_garden_roof_mid_1",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 21867,
+        "y": 621.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D0_garden_roof_mid_2",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22001,
+        "y": 621.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D0_garden_roof_mid_3",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22135,
+        "y": 621.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D0_garden_roof_mid_4",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22269,
+        "y": 621.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D0_garden_roof_mid_5",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 22403,
+        "y": 621.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D0_garden_roof_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 22493,
+        "y": 621.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "art edge may stretch 0px into the gap; level edge remains collision"
+    },
+    {
+      "entity": "D1_orchard_roof_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23000,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 655"
+    },
+    {
+      "entity": "D1_orchard_roof_mid_1",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 23067,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D1_orchard_roof_mid_2",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 23201,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D1_orchard_roof_mid_3",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 23335,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D1_orchard_roof_mid_4",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 23469,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D1_orchard_roof_mid_5",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 23603,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D1_orchard_roof_mid_6",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 23737,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D1_orchard_roof_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23793,
+        "y": 636.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "art edge may stretch 0px into the gap; level edge remains collision"
+    },
+    {
+      "entity": "D2_cloud_forest_roof_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24320,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 630"
+    },
+    {
+      "entity": "D2_cloud_forest_roof_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 24387,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D2_cloud_forest_roof_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 24521,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D2_cloud_forest_roof_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 24655,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D2_cloud_forest_roof_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 24789,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D2_cloud_forest_roof_mid_5",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 24923,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D2_cloud_forest_roof_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 25057,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D2_cloud_forest_roof_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25093,
+        "y": 611.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "art edge may stretch 0px into the gap; level edge remains collision"
+    },
+    {
+      "entity": "D3a_canopy_step_01_canopy",
+      "sprite": "supertree_canopy",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25510.0,
+        "y": 632,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "Singapore signature: stepped Supertree canopy. New Dooku art requested; the JSON roof rect remains the walkable surface."
+    },
+    {
+      "entity": "D3b_canopy_step_02_canopy",
+      "sprite": "supertree_canopy",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26050.0,
+        "y": 622,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "Singapore signature: stepped Supertree canopy. New Dooku art requested; the JSON roof rect remains the walkable surface."
+    },
+    {
+      "entity": "D4_delivery_garden_left_cap",
+      "sprite": "roof_cap_left",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26600,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "walk line 18.2px above roof top 650"
+    },
+    {
+      "entity": "D4_delivery_garden_mid_1",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 26667,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D4_delivery_garden_mid_2",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 26801,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D4_delivery_garden_mid_3",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 26935,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D4_delivery_garden_mid_4",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 27069,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D4_delivery_garden_mid_5",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 27203,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D4_delivery_garden_mid_6",
+      "sprite": "roof_mid",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 27337,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D4_delivery_garden_mid_7",
+      "sprite": "roof_mid_window",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 27471,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D4_delivery_garden_mid_8",
+      "sprite": "roof_mid_poster",
+      "alt_sprites": [
+        "roof_mid",
+        "roof_mid_window",
+        "roof_mid_poster"
+      ],
+      "anchor": {
+        "x": 27605,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world"
+    },
+    {
+      "entity": "D4_delivery_garden_right_cap",
+      "sprite": "roof_cap_right",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27693,
+        "y": 631.8,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "art edge may stretch 0px into the gap; level edge remains collision"
+    },
+    {
+      "entity": "A1_solar_array_1",
+      "sprite": "solar_panel_array",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1745.0,
+        "y": 645,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        86,
+        30
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "A1_planter_box_1",
+      "sprite": "planter_box",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2086.0,
+        "y": 645,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        68,
+        44
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "A1_ac_unit_1",
+      "sprite": "ac_unit",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2300,
+        "y": 645,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        56,
+        38
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "A2_solar_array_1",
+      "sprite": "solar_panel_array",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2945.0,
+        "y": 663,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        86,
+        30
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "A2_ac_unit_1",
+      "sprite": "ac_unit",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3150,
+        "y": 663,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        56,
+        42
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "A2_parcel_stack_1",
+      "sprite": "crate_stack",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3400,
+        "y": 663,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        48,
+        38
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "A7_planter_box_1",
+      "sprite": "planter_box",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5636.0,
+        "y": 650,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        68,
+        44
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "A7_ac_unit_1",
+      "sprite": "ac_unit",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5900,
+        "y": 650,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        56,
+        40
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "A7_solar_array_1",
+      "sprite": "solar_panel_array",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 6245.0,
+        "y": 650,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        86,
+        30
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "B0_planter_box_1",
+      "sprite": "planter_box",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7332.0,
+        "y": 650,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        60,
+        42
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "B0_parcel_stack_1",
+      "sprite": "crate_stack",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7600,
+        "y": 650,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        52,
+        38
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "B0_solar_array_1",
+      "sprite": "solar_panel_array",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7942.0,
+        "y": 650,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        80,
+        30
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "B1_mrt_signal_1",
+      "sprite": "mrt_signal",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9028.0,
+        "y": 650,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        52,
+        56
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "B1_planter_box_1",
+      "sprite": "planter_box",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9386.0,
+        "y": 650,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        68,
+        44
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "B3_mrt_signal_1",
+      "sprite": "mrt_signal",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 11828.0,
+        "y": 635,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        52,
+        56
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "B3_planter_box_1",
+      "sprite": "planter_box",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12186.0,
+        "y": 635,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        68,
+        42
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "B4_solar_array_1",
+      "sprite": "solar_panel_array",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 13295.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        86,
+        30
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "B4_planter_box_1",
+      "sprite": "planter_box",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 13616.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        68,
+        44
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "B4_ac_unit_1",
+      "sprite": "ac_unit",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 13850,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        56,
+        40
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "C0_planter_box_1",
+      "sprite": "planter_box",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 15386.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        68,
+        44
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "C0_solar_array_1",
+      "sprite": "solar_panel_array",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 15692.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        80,
+        30
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "C1_solar_array_1",
+      "sprite": "solar_panel_array",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16895.0,
+        "y": 625,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        86,
+        30
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "C1_planter_box_1",
+      "sprite": "planter_box",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17216.0,
+        "y": 625,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        68,
+        42
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "C3_solar_array_1",
+      "sprite": "solar_panel_array",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19295.0,
+        "y": 635,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        86,
+        30
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "C3_ac_unit_1",
+      "sprite": "ac_unit",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19580,
+        "y": 635,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        56,
+        38
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "C4_planter_box_1",
+      "sprite": "planter_box",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20786.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        68,
+        44
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "C4_solar_array_1",
+      "sprite": "solar_panel_array",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 21122.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        80,
+        30
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "D0_solar_array_1",
+      "sprite": "solar_panel_array",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 22145.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        86,
+        30
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "D0_planter_box_1",
+      "sprite": "planter_box",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 22436.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        68,
+        44
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "D1_planter_box_1",
+      "sprite": "planter_box",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23336.0,
+        "y": 655,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        68,
+        44
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "D1_ac_unit_1",
+      "sprite": "ac_unit",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23600,
+        "y": 655,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        56,
+        40
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "D2_solar_array_1",
+      "sprite": "solar_panel_array",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24545.0,
+        "y": 630,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        86,
+        30
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "D2_planter_box_1",
+      "sprite": "planter_box",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24886.0,
+        "y": 630,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        68,
+        42
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "D3b_planter_box_1",
+      "sprite": "planter_box",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26030.0,
+        "y": 630,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        56,
+        36
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "D4_delivery_desk",
+      "sprite": "delivery_desk",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27480,
+        "y": 650,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        2.0,
+        4.0,
+        106,
+        66
+      ],
+      "note": "collision hint only; level platform rect and vault tags remain authoritative"
+    },
+    {
+      "entity": "B3_solar_canopy_bounce",
+      "sprite": "awning_bounce",
+      "alt_sprites": [
+        "awning_bounce_squash"
+      ],
+      "anchor": {
+        "x": 12550,
+        "y": 619,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "animation": {
+        "type": "squash_on_bounce",
+        "frames": [
+          "awning_bounce",
+          "awning_bounce_squash"
+        ]
+      },
+      "note": "solar_canopy pad at power -1350px/s; JSON rect remains the bounce trigger"
+    },
+    {
+      "entity": "C2_flower_dome_bounce",
+      "sprite": "awning_bounce",
+      "alt_sprites": [
+        "awning_bounce_squash"
+      ],
+      "anchor": {
+        "x": 18550,
+        "y": 639,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "animation": {
+        "type": "squash_on_bounce",
+        "frames": [
+          "awning_bounce",
+          "awning_bounce_squash"
+        ]
+      },
+      "note": "lotus_canopy pad at power -1350px/s; JSON rect remains the bounce trigger"
+    },
+    {
+      "entity": "C3_skybridge_bounce",
+      "sprite": "awning_bounce",
+      "alt_sprites": [
+        "awning_bounce_squash"
+      ],
+      "anchor": {
+        "x": 19950,
+        "y": 619,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "animation": {
+        "type": "squash_on_bounce",
+        "frames": [
+          "awning_bounce",
+          "awning_bounce_squash"
+        ]
+      },
+      "note": "solar_canopy pad at power -1350px/s; JSON rect remains the bounce trigger"
+    },
+    {
+      "entity": "D0_orchard_bounce",
+      "sprite": "awning_bounce",
+      "alt_sprites": [
+        "awning_bounce_squash"
+      ],
+      "anchor": {
+        "x": 22550,
+        "y": 624,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "animation": {
+        "type": "squash_on_bounce",
+        "frames": [
+          "awning_bounce",
+          "awning_bounce_squash"
+        ]
+      },
+      "note": "orchard_canopy pad at power -1350px/s; JSON rect remains the bounce trigger"
+    },
+    {
+      "entity": "D3b_delivery_bounce",
+      "sprite": "awning_bounce",
+      "alt_sprites": [
+        "awning_bounce_squash"
+      ],
+      "anchor": {
+        "x": 26150,
+        "y": 614,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "animation": {
+        "type": "squash_on_bounce",
+        "frames": [
+          "awning_bounce",
+          "awning_bounce_squash"
+        ]
+      },
+      "note": "solar_canopy pad at power -1350px/s; JSON rect remains the bounce trigger"
+    },
+    {
+      "entity": "A1_practice_ledge",
+      "sprite": "ledge_hang",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1096,
+        "y": 681,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ],
+      "note": "art grab window may overhang the JSON ledge; JSON rect remains the trigger"
+    },
+    {
+      "entity": "D1_cloud_forest_ledge",
+      "sprite": "ledge_hang",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24116,
+        "y": 571,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ],
+      "note": "art grab window may overhang the JSON ledge; JSON rect remains the trigger"
+    },
+    {
+      "entity": "C1_supertree_swing_cable",
+      "sprite": "supertree_cable",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16150,
+        "y": 335,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "requested replacement for crane cable: slim Supertree support cable"
+    },
+    {
+      "entity": "C1_supertree_swing_hook",
+      "sprite": "supertree_hook",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16150,
+        "y": 505,
+        "align": "top_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "requested Supertree grapple hook; JSON anchor/cable/attach values remain authoritative"
+    },
+    {
+      "entity": "B1_mrt_train_roof_01",
+      "sprite": "mrt_train_roof",
+      "alt_sprites": [
+        "scaffold_frame"
+      ],
+      "anchor": {
+        "x": 8240,
+        "y": 616,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "local MRT mrt_train_roof over gap; motion span 8240..8720 and period 3.0s stay JSON"
+    },
+    {
+      "entity": "B1_mrt_train_roof_01_frame",
+      "sprite": "scaffold_frame",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8240,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "underframe fallback until MRT train-roof art lands"
+    },
+    {
+      "entity": "B2_mrt_train_roof_02",
+      "sprite": "mrt_train_roof",
+      "alt_sprites": [
+        "scaffold_frame"
+      ],
+      "anchor": {
+        "x": 9880,
+        "y": 616,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "local MRT mrt_train_roof over gap; motion span 9880..10300 and period 2.8s stay JSON"
+    },
+    {
+      "entity": "B2_mrt_train_roof_02_frame",
+      "sprite": "scaffold_frame",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9880,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "underframe fallback until MRT train-roof art lands"
+    },
+    {
+      "entity": "B5_mrt_express_roof",
+      "sprite": "mrt_train_roof",
+      "alt_sprites": [
+        "scaffold_frame"
+      ],
+      "anchor": {
+        "x": 14060,
+        "y": 621,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "express MRT mrt_express_roof over gap; motion span 14060..14540 and period 2.6s stay JSON"
+    },
+    {
+      "entity": "B5_mrt_express_roof_frame",
+      "sprite": "scaffold_frame",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14060,
+        "y": 651,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "underframe fallback until MRT train-roof art lands"
+    },
+    {
+      "entity": "P01",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1500,
+        "y": 520,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P02",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2100,
+        "y": 510,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P03",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2600,
+        "y": 535,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P04",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3150,
+        "y": 505,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "R01",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3500,
+        "y": 510,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "risky pickup value 250; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P05",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3850,
+        "y": 500,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P06",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4210,
+        "y": 495,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P07",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4570,
+        "y": 500,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P08",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4930,
+        "y": 505,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P09",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5600,
+        "y": 510,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "R02",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 6300,
+        "y": 500,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "risky pickup value 250; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P10",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7000,
+        "y": 510,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P11",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7600,
+        "y": 505,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P12",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8400,
+        "y": 500,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P13",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9200,
+        "y": 505,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P14",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9900,
+        "y": 500,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P15",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 10800,
+        "y": 500,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P16",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12000,
+        "y": 500,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P17",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 13300,
+        "y": 505,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P18",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14600,
+        "y": 505,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P19",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 15550,
+        "y": 510,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P20",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16650,
+        "y": 480,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "R03",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17050,
+        "y": 470,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "risky pickup value 250; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P21",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18100,
+        "y": 520,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P22",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19200,
+        "y": 500,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P23",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20700,
+        "y": 510,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P24",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 22200,
+        "y": 510,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P25",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23400,
+        "y": 510,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P26",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24650,
+        "y": 500,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P27",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25500,
+        "y": 490,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P28",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26050,
+        "y": 480,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P29",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26800,
+        "y": 480,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "P30",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27300,
+        "y": 520,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "commit pickup value 100; trigger radius remains Obi-Wan gameplay constant"
+    },
+    {
+      "entity": "sky_mbs_skypark",
+      "sprite": "marina_bay_sands_skypark",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5150,
+        "y": 270,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "sky_mbs_tower_a",
+      "sprite": "marina_bay_sands_tower",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5360,
+        "y": 328,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "sky_mbs_tower_b",
+      "sprite": "marina_bay_sands_tower",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5450,
+        "y": 352,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "sky_mbs_tower_c",
+      "sprite": "marina_bay_sands_tower",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5540,
+        "y": 328,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "sky_supertree_far_01",
+      "sprite": "supertree_far",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2800,
+        "y": 350,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "sky_supertree_far_02",
+      "sprite": "supertree_far",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 11200,
+        "y": 360,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "sky_supertree_far_03",
+      "sprite": "supertree_far",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20500,
+        "y": 350,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "mid_supertree_01",
+      "sprite": "supertree_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3900,
+        "y": 420,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "mid_supertree_02",
+      "sprite": "supertree_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16800,
+        "y": 430,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "mid_supertree_03",
+      "sprite": "supertree_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24600,
+        "y": 420,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "sky_lotus_dome",
+      "sprite": "artscience_lotus",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14900,
+        "y": 420,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "sky_flower_dome",
+      "sprite": "flower_dome",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19000,
+        "y": 430,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "sky_cloud_forest",
+      "sprite": "cloud_forest",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24300,
+        "y": 440,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "mrt_viaduct_00",
+      "sprite": "mrt_viaduct",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7000,
+        "y": 520,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "mrt_viaduct_01",
+      "sprite": "mrt_viaduct",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8800,
+        "y": 520,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "mrt_viaduct_02",
+      "sprite": "mrt_viaduct",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 10600,
+        "y": 520,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "mrt_viaduct_03",
+      "sprite": "mrt_viaduct",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12500,
+        "y": 520,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "mrt_viaduct_04",
+      "sprite": "mrt_viaduct",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14300,
+        "y": 520,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "mrt_viaduct_05",
+      "sprite": "mrt_viaduct",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16000,
+        "y": 520,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "mrt_viaduct_06",
+      "sprite": "mrt_viaduct",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19600,
+        "y": 520,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "mrt_viaduct_07",
+      "sprite": "mrt_viaduct",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 22400,
+        "y": 520,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "mrt_viaduct_08",
+      "sprite": "mrt_viaduct",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25400,
+        "y": 520,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "roof_dress_00",
+      "sprite": "garden_bed",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1450,
+        "y": 610,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "roof_dress_01",
+      "sprite": "garden_bed",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2850,
+        "y": 628,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "roof_dress_02",
+      "sprite": "solar_panel_array",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5900,
+        "y": 616,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "roof_dress_03",
+      "sprite": "garden_bed",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7100,
+        "y": 616,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "roof_dress_04",
+      "sprite": "solar_panel_array",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9700,
+        "y": 616,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "roof_dress_05",
+      "sprite": "garden_bed",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 11700,
+        "y": 600,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "roof_dress_06",
+      "sprite": "garden_bed",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 15200,
+        "y": 620,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "roof_dress_07",
+      "sprite": "solar_panel_array",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16600,
+        "y": 590,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "roof_dress_08",
+      "sprite": "garden_bed",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18800,
+        "y": 600,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "roof_dress_09",
+      "sprite": "solar_panel_array",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20900,
+        "y": 606,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "roof_dress_10",
+      "sprite": "garden_bed",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 22000,
+        "y": 606,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "roof_dress_11",
+      "sprite": "garden_bed",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24600,
+        "y": 596,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "roof_dress_12",
+      "sprite": "solar_panel_array",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26900,
+        "y": 616,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "connector_bridge_b",
+      "sprite": "garden_bridge",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8200,
+        "y": 590,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "connector_bridge_c",
+      "sprite": "garden_bridge",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 15900,
+        "y": 590,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "connector_gate_d",
+      "sprite": "mrt_gate",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 21800,
+        "y": 575,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "world",
+      "note": "requested Singapore art; parallax decor, no collision in level JSON"
+    },
+    {
+      "entity": "parallax_strip_far",
+      "sprite": "skyline_far_wide",
+      "alt_sprites": [],
+      "anchor": {
+        "x": -400,
+        "y": 210,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "Singapore skyline silhouette strip; Marina Bay composition supplied by decor bindings"
+    },
+    {
+      "entity": "parallax_strip_mid",
+      "sprite": "skyline_mid",
+      "alt_sprites": [],
+      "anchor": {
+        "x": -144,
+        "y": 330,
+        "align": "top_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "midground Supertree/MRT rhythm strip"
+    },
+    {
+      "entity": "parallax_strip_fog_a",
+      "sprite": "fog_layer_a",
+      "alt_sprites": [],
+      "anchor": {
+        "x": -400,
+        "y": 620,
+        "align": "bottom_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "fog"
+    },
+    {
+      "entity": "parallax_strip_fog_b",
+      "sprite": "fog_layer_b",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 112,
+        "y": 585,
+        "align": "bottom_left"
+      },
+      "scale": 1.0,
+      "flip": false,
+      "layer": "fog"
+    }
+  ],
+  "decals": {
+    "chevron_stripes": [
+      {
+        "id": "chevron_1080",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 988,
+        "y": 603,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      },
+      {
+        "id": "chevron_2380",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 2288,
+        "y": 603,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      },
+      {
+        "id": "chevron_3600",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 3508,
+        "y": 621,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      },
+      {
+        "id": "chevron_3960",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 3868,
+        "y": 610,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      },
+      {
+        "id": "chevron_4320",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 4228,
+        "y": 623,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      },
+      {
+        "id": "chevron_4680",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 4588,
+        "y": 608,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      },
+      {
+        "id": "chevron_5040",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 4948,
+        "y": 618,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      },
+      {
+        "id": "chevron_8200",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 8108,
+        "y": 608,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      },
+      {
+        "id": "chevron_9800",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 9708,
+        "y": 608,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      },
+      {
+        "id": "chevron_11100",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 11008,
+        "y": 608,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      },
+      {
+        "id": "chevron_12600",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 12508,
+        "y": 593,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      },
+      {
+        "id": "chevron_14000",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 13908,
+        "y": 613,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      },
+      {
+        "id": "chevron_15900",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 15808,
+        "y": 613,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      },
+      {
+        "id": "chevron_17400",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 17308,
+        "y": 583,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      },
+      {
+        "id": "chevron_18600",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 18508,
+        "y": 613,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      },
+      {
+        "id": "chevron_20000",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 19908,
+        "y": 593,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      },
+      {
+        "id": "chevron_22600",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 22508,
+        "y": 598,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      },
+      {
+        "id": "chevron_23900",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 23808,
+        "y": 613,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      },
+      {
+        "id": "chevron_25200",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 25108,
+        "y": 588,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      },
+      {
+        "id": "chevron_25600",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 25508,
+        "y": 598,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      },
+      {
+        "id": "chevron_26200",
+        "shape": "chevron_stripe",
+        "direction": "right",
+        "x": 26108,
+        "y": 588,
+        "w": 78,
+        "h": 24,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "takeoff edge stripe pointing into the gap"
+      }
+    ],
+    "up_arrows": [
+      {
+        "id": "arrow_B3_solar_canopy_bounce",
+        "shape": "up_arrow",
+        "x": 12566,
+        "y": 579,
+        "w": 28,
+        "h": 36,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "bounce invitation over solar/lotus/orchard canopy"
+      },
+      {
+        "id": "arrow_C2_flower_dome_bounce",
+        "shape": "up_arrow",
+        "x": 18566,
+        "y": 599,
+        "w": 28,
+        "h": 36,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "bounce invitation over solar/lotus/orchard canopy"
+      },
+      {
+        "id": "arrow_C3_skybridge_bounce",
+        "shape": "up_arrow",
+        "x": 19966,
+        "y": 579,
+        "w": 28,
+        "h": 36,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "bounce invitation over solar/lotus/orchard canopy"
+      },
+      {
+        "id": "arrow_D0_orchard_bounce",
+        "shape": "up_arrow",
+        "x": 22566,
+        "y": 584,
+        "w": 28,
+        "h": 36,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "bounce invitation over solar/lotus/orchard canopy"
+      },
+      {
+        "id": "arrow_D3b_delivery_bounce",
+        "shape": "up_arrow",
+        "x": 26166,
+        "y": 574,
+        "w": 28,
+        "h": 36,
+        "color": "#FFD166",
+        "outline": "#4A2E12",
+        "layer": "world",
+        "parallax": 1.0,
+        "note": "bounce invitation over solar/lotus/orchard canopy"
+      }
+    ]
+  },
+  "needed_art": {
+    "solar_panel_array": "angled rooftop solar canopy with slim teal frame",
+    "planter_box": "lush tropical planter with rain-chain edge",
+    "mrt_signal": "compact MRT signal box with ivory/red lenses",
+    "mrt_train_roof": "silver MRT train roof car with window band and roof ribs",
+    "supertree_canopy": "wide orange Supertree canopy step with leaf-lattice edge",
+    "artscience_lotus": "white lotus museum silhouette with petal ribs",
+    "flower_dome": "gridded glass Flower Dome silhouette",
+    "cloud_forest": "misty Cloud Forest silhouette with vertical garden ribs",
+    "supertree_far": "distant Supertree silhouette with purple-orange crown",
+    "supertree_mid": "midground Supertree with visible trunk and canopy crown",
+    "marina_bay_sands_skypark": "horizontal Marina Bay Sands skypark silhouette",
+    "marina_bay_sands_tower": "tapered Marina Bay Sands tower silhouette",
+    "mrt_viaduct": "elevated MRT viaduct segment with columns",
+    "garden_bed": "low tropical garden bed with broad leaves",
+    "garden_bridge": "lattice garden footbridge",
+    "mrt_gate": "delivery garden security gate",
+    "supertree_cable": "slim Supertree support cable",
+    "supertree_hook": "Supertree grapple hook"
+  },
+  "reconciliation_notes": [
+    "A0_start_roof: art tiling width 1507px vs level width 1480px (delta +27px, +1.8%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "A1_depot_roof: art tiling width 1107px vs level width 1080px (delta +27px, +2.5%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "A2_supertree_base: art tiling width 1097px vs level width 1070px (delta +27px, +2.5%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "A7_skypark_approach: art tiling width 1607px vs level width 1580px (delta +27px, +1.7%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "B0_mrt_depot_roof: art tiling width 1427px vs level width 1400px (delta +27px, +1.9%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "B1_mrt_platform_roof: art tiling width 1147px vs level width 1120px (delta +27px, +2.4%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "B2_train_yard_roof: art tiling width 827px vs level width 800px (delta +27px, +3.4%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "B3_service_canopy_roof: art tiling width 1267px vs level width 1240px (delta +27px, +2.2%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "B4_solar_bounce_roof: art tiling width 1077px vs level width 1050px (delta +27px, +2.6%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "B5_express_transfer_roof: art tiling width 607px vs level width 580px (delta +27px, +4.7%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "C0_marina_roof: art tiling width 927px vs level width 900px (delta +27px, +3.0%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "C1_sky_lotus_landing: art tiling width 947px vs level width 920px (delta +27px, +2.9%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "C2_art_science_roof: art tiling width 907px vs level width 880px (delta +27px, +3.1%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "C3_flower_dome_roof: art tiling width 1037px vs level width 1010px (delta +27px, +2.7%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "C4_skybridge_roof: art tiling width 1427px vs level width 1400px (delta +27px, +1.9%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "D0_garden_roof: art tiling width 827px vs level width 800px (delta +27px, +3.4%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "D1_orchard_roof: art tiling width 927px vs level width 900px (delta +27px, +3.0%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "D2_cloud_forest_roof: art tiling width 907px vs level width 880px (delta +27px, +3.1%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "D4_delivery_garden: art tiling width 1227px vs level width 1200px (delta +27px, +2.2%) -- edge tiles stretch/shrink; JSON geometry wins",
+    "Supertree canopy roofs use roof collision but request a dedicated canopy sprite; current roof_mid tiling would read too San Francisco.",
+    "MRT train roofs reuse existing moving_platforms motion; request train-roof art and keep scaffold_frame as fallback.",
+    "Cables/hooks for the C1 swing request Supertree support art instead of crane art.",
+    "Solar arrays, planter boxes and MRT signals request city-specific prop art; collision remains prop dimensions in level JSON."
+  ]
+}

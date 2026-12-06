@@ -555,6 +555,20 @@ export class GameRenderer {
           ctx.strokeRect(p.x, p.y, p.w, p.h);
         }
         ctx.restore();
+      } else if (p.type === 'planter_box' || p.type === 'mrt_signal' || p.type === 'solar_array') {
+        ctx.save();
+        if (p.tripped) ctx.globalAlpha = 0.45;
+        const propImg = this._getCityProp(p.type);
+        if (propImg) {
+          ctx.drawImage(propImg, p.x - 4, p.y - 4, p.w + 8, p.h + 8);
+        } else {
+          ctx.fillStyle = '#0f766e';
+          ctx.fillRect(p.x, p.y, p.w, p.h);
+          ctx.strokeStyle = SF_PALETTE.ink;
+          ctx.lineWidth = 3;
+          ctx.strokeRect(p.x, p.y, p.w, p.h);
+        }
+        ctx.restore();
       } else if (p.type === 'chimney_stack') {
         ctx.save();
         if (p.tripped) ctx.globalAlpha = 0.45;
@@ -601,6 +615,15 @@ export class GameRenderer {
   _drawMovingPlatforms(ctx, movingPlatforms, camX, worldW) {
     for (const m of movingPlatforms) {
       if (m.x + m.w < camX - 120 || m.x > camX + worldW + 120) continue;
+
+      if (m.type === 'mrt_train_roof' || m.type === 'mrt_express_roof') {
+        const mrtImg = this._getCityProp('mrt_train_roof');
+        if (mrtImg) {
+          const drawH = Math.max(m.h + 54, 72);
+          ctx.drawImage(mrtImg, m.x - 4, m.y - 6, m.w + 8, drawH);
+          continue;
+        }
+      }
 
       if (m.type === 'moving_fire_escape') {
         const feImg = this._getCityProp('moving_fire_escape');

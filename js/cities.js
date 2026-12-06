@@ -175,6 +175,43 @@ export const CITIES = [
         balustrade: 'assets/cities/dc/dc_balustrade_run.png'
       }
     }
+  },
+  {
+    id: 'singapore',
+    mapId: 'singapore-rooftop-sprint-v1',
+    name: 'Singapore',
+    shortName: 'SINGAPORE',
+    hqLabel: 'MARINA BAY HQ',
+    durationLabel: '73s SPRINT',
+    brief: 'Hop across Supertree canopy steps and ride moving MRT train roofs above Marina Bay!',
+    pauseMission: 'Deliver the hotfix across Singapore before the bug reaches Marina Bay HQ!',
+    deliveredText: 'Wei merged the PR at Marina Bay — the bug missed the MRT express!',
+    levelUrl: 'levels/singapore_rooftop_greybox_v1.json',
+    bindingsUrl: 'levels/singapore_rooftop_art_bindings_v1.json',
+    unlockAfter: 'dc',
+    assets: {
+      skylineFar: 'assets/cities/singapore/skyline_far_wide.png',
+      skylineMid: 'assets/cities/singapore/skyline_mid.png',
+      props: {
+        mrt_train_roof: 'assets/cities/singapore/mrt_train_roof.png',
+        mrt_signal: 'assets/cities/singapore/mrt_signal.png',
+        planter_box: 'assets/cities/singapore/planter_box.png',
+        solar_array: 'assets/cities/singapore/solar_panel_array.png',
+        solar_panel_array: 'assets/cities/singapore/solar_panel_array.png',
+        supertree_canopy: 'assets/cities/singapore/supertree_canopy.png',
+        supertree_far: 'assets/cities/singapore/supertree_far.png',
+        supertree_mid: 'assets/cities/singapore/supertree_mid.png',
+        artscience_lotus: 'assets/cities/singapore/artscience_lotus.png',
+        cloud_forest: 'assets/cities/singapore/cloud_forest.png',
+        flower_dome: 'assets/cities/singapore/flower_dome.png',
+        garden_bed: 'assets/cities/singapore/garden_bed.png',
+        garden_bridge: 'assets/cities/singapore/garden_bridge.png',
+        marina_bay_sands_skypark: 'assets/cities/singapore/marina_bay_sands_skypark.png',
+        marina_bay_sands_tower: 'assets/cities/singapore/marina_bay_sands_tower.png',
+        mrt_gate: 'assets/cities/singapore/mrt_gate.png',
+        mrt_viaduct: 'assets/cities/singapore/mrt_viaduct.png'
+      }
+    }
   }
 ];
 
