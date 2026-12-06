@@ -117,12 +117,16 @@ export function recordDeliveryResult({ mapId, cityId = 'sf', score, timeSec, del
     }
   }
 
-  const nextCityStats = {
-    ...prev.cityStats,
-    [cityId]: {
-      bestScore: nextCityBestScore,
-      bestTime: nextCityBestTime
-    }
+  const nextCityStats = { ...prev.cityStats };
+  if (cityId !== 'sf' && !nextCityStats.sf && (prev.bestScore > 0 || prev.bestTime !== null)) {
+    nextCityStats.sf = {
+      bestScore: prev.bestScore,
+      bestTime: prev.bestTime
+    };
+  }
+  nextCityStats[cityId] = {
+    bestScore: nextCityBestScore,
+    bestTime: nextCityBestTime
   };
 
   const nextBestScore = Math.max(prev.bestScore, roundedScore);

@@ -1,6 +1,7 @@
 (function () {
   window.__EARLY_SKIP_REQUESTED__ = false;
   window.__EARLY_START_REQUESTED__ = false;
+  window.__SPACE_HELD__ = false;
 
   function triggerEarlySkip() {
     if (window.__GAME_BOOTED__) return;
@@ -37,8 +38,12 @@
   }
   window.addEventListener('keydown', function (e) {
     if (window.__GAME_BOOTED__) return;
-    if (e.repeat) return;
     if (e.code === 'Space') {
+      if (e.repeat || window.__SPACE_HELD__) {
+        e.preventDefault();
+        return;
+      }
+      window.__SPACE_HELD__ = true;
       e.preventDefault();
       if (window.__EARLY_SKIP_REQUESTED__) {
         triggerEarlyStart();
@@ -46,8 +51,15 @@
         triggerEarlySkip();
       }
     } else if (e.code === 'Escape') {
+      if (e.repeat) return;
       e.preventDefault();
       triggerEarlySkip();
     }
+  });
+  window.addEventListener('keyup', function (e) {
+    if (e.code === 'Space') window.__SPACE_HELD__ = false;
+  });
+  window.addEventListener('blur', function () {
+    window.__SPACE_HELD__ = false;
   });
 })();
