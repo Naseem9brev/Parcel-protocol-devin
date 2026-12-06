@@ -193,8 +193,8 @@ function updateAdaptiveDpr(rawFrameMs, nowTs) {
     return;
   }
 
-  // Step back up gradually only with sustained headroom
-  if (emaFrameMs < 15.6 && slowFrameStreak === 0 && dprTierIndex > 0 && elapsed >= 3000) {
+  // Step back up gradually only with sustained 60 Hz headroom (~16.67ms/frame)
+  if (emaFrameMs <= 17.2 && slowFrameStreak === 0 && dprTierIndex > 0 && elapsed >= 3500) {
     dprTierIndex -= 1;
     effectiveDpr = tiers[dprTierIndex];
     lastDprAdjustTs = nowTs;
