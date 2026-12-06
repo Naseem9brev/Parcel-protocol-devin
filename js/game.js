@@ -293,6 +293,13 @@ function buildCitySkylineSvg(cityId) {
 
 function renderCitySelector() {
   if (!els.citySelector) return;
+  const focusedCityId =
+    document.activeElement &&
+    els.citySelector.contains(document.activeElement) &&
+    document.activeElement.dataset?.cityId
+      ? document.activeElement.dataset.cityId
+      : null;
+  let btnToFocus = null;
   els.citySelector.textContent = '';
   for (const city of CITIES) {
     const built = isCityBuilt(city.id);
@@ -351,6 +358,12 @@ function renderCitySelector() {
       });
     }
     els.citySelector.appendChild(btn);
+    if (focusedCityId && city.id === focusedCityId && !btn.disabled) {
+      btnToFocus = btn;
+    }
+  }
+  if (btnToFocus) {
+    btnToFocus.focus({ preventScroll: true });
   }
 }
 
