@@ -139,6 +139,54 @@ export const CITIES = [
         billboard: 'assets/cities/austin/billboard_keep_it_weird.png'
       }
     }
+  },
+  {
+    id: 'dc',
+    mapId: 'dc-rooftop-sprint-v1',
+    name: 'Washington D.C.',
+    shortName: 'WASHINGTON D.C.',
+    hudLabel: 'WASHINGTON D.C.',
+    hqChip: 'CAPITOL HQ',
+    durationChip: '74s SPRINT',
+    mission: 'Sprint across neoclassical marble colonnades and ride autumn tailwind gusts across wide National Mall gaps!',
+    hqLabel: 'CAPITOL HQ',
+    durationLabel: '74s SPRINT',
+    brief: 'Sprint across neoclassical marble colonnades and ride autumn tailwind gusts across wide National Mall gaps!',
+    pauseMission: 'Deliver the hotfix across Washington D.C. before the bug reaches Capitol HQ!',
+    deliveredText: 'Elena merged the PR on the Mall — the bug blew away in the autumn gust!',
+    levelUrl: 'levels/dc_rooftop_greybox_v1.json',
+    bindingsUrl: 'levels/dc_rooftop_art_bindings_v1.json',
+    unlockAfter: 'austin',
+    assets: {
+      skylineFar: 'assets/cities/dc/dc_skyline_far_wide.png',
+      skylineMid: 'assets/cities/dc/dc_skyline_mid.png',
+      props: {
+        roof_cap_left: 'assets/cities/dc/dc_marble_roof_cap_left.png',
+        roof_cap_right: 'assets/cities/dc/dc_marble_roof_cap_right.png',
+        roof_mid: 'assets/cities/dc/dc_marble_roof_tile.png',
+        roof_mid_window: 'assets/cities/dc/dc_marble_roof_tile_window.png',
+        roof_mid_poster: 'assets/cities/dc/dc_marble_roof_tile_plain.png',
+        wall_fill: 'assets/cities/dc/dc_marble_wall_fill.png',
+        marble_column: 'assets/cities/dc/dc_marble_column.png',
+        marble_column_tall: 'assets/cities/dc/dc_marble_column_tall.png',
+        marble_step_bounce: 'assets/cities/dc/dc_marble_step_bounce.png',
+        marble_step_bounce_squash: 'assets/cities/dc/dc_marble_step_bounce_squash.png',
+        marble_step_mega_bounce: 'assets/cities/dc/dc_marble_step_mega_bounce.png',
+        marble_step_mega_bounce_squash: 'assets/cities/dc/dc_marble_step_mega_bounce_squash.png',
+        wind_gust_streak: 'assets/cities/dc/dc_wind_gust_streak.png',
+        autumn_fog: 'assets/cities/dc/dc_autumn_fog_sprite.png',
+        capitol_dome: 'assets/cities/dc/dc_capitol_dome_sprite.png',
+        washington_monument: 'assets/cities/dc/dc_washington_monument_sprite.png',
+        lincoln_memorial: 'assets/cities/dc/dc_lincoln_memorial_sprite.png',
+        white_house: 'assets/cities/dc/dc_white_house_sprite.png',
+        neoclassical_block: 'assets/cities/dc/dc_neoclassical_block_sprite.png',
+        reflecting_pool: 'assets/cities/dc/dc_reflecting_pool_sprite.png',
+        flag_pole: 'assets/cities/dc/dc_flag_pole.png',
+        urn_planter: 'assets/cities/dc/dc_urn_planter.png',
+        brick_chimney: 'assets/cities/dc/dc_brick_chimney.png',
+        balustrade: 'assets/cities/dc/dc_balustrade_run.png'
+      }
+    }
   }
 ];
 

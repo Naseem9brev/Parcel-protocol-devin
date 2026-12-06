@@ -290,6 +290,27 @@ export class OtterPlayer {
     const prevBottom = this.y + this.h;
 
     this.x += this.vx * dt;
+
+    // Airborne wind gust zones (Washington D.C.): +x tailwind boost while airborne
+    if (!this.onGround && level.windGustZones && level.windGustZones.length) {
+      const cx = this.x + this.w * 0.5;
+      const cy = this.y + this.h * 0.5;
+      for (const z of level.windGustZones) {
+        const inZone = cx >= z.x && cx <= z.x + z.w && cy >= z.y && cy <= z.y + z.h;
+        if (inZone) {
+          const boost = (z.direction === '-x' ? -1 : 1) * (z.boost_px_s || 140);
+          this.x += boost * dt;
+          if (!z.enteredAt || simTime - z.enteredAt > 1.2) {
+            z.enteredAt = simTime;
+            this.chainCount += 1;
+            callbacks.onCleanMove?.('TAILWIND!', 'vault', cx, this.y);
+            callbacks.onSpark?.(this.x, cy, '#fde68a');
+          }
+          break;
+        }
+      }
+    }
+
     this.vy += gravity * dt;
     this.y += this.vy * dt;
 

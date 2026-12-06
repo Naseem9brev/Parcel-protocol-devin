@@ -1,0 +1,4900 @@
+{
+  "meta": {
+    "name": "dc_rooftop_art_bindings_v1",
+    "source_level": "dc_rooftop_greybox_v1.json",
+    "source_atlas": "Artist Dooku parcel-props.zip plus pending D.C. marble/federal set",
+    "art_scale_gameplay": 0.7,
+    "render_hint": "draw 2x sprites at 1.4x for crisp pixels at 1x logical size; parallax strips at 1.0x",
+    "authority": "level JSON geometry and collision win everywhere; art collision hints are visual guidance only",
+    "counts": {
+      "bindings": 278,
+      "reconciliation_notes": 25
+    }
+  },
+  "camera_parallax_layers": {
+    "sky": 0.05,
+    "far_skyline": 0.18,
+    "mid_skyline": 0.38,
+    "fog": 0.5,
+    "roof_decor": 0.8,
+    "foreground": 1.15
+  },
+  "sky": {
+    "name": "sky",
+    "sprite": "dc_sky_gradient",
+    "parallax": 0.05,
+    "type": "vertical_gradient",
+    "stops": [
+      {
+        "y": 0,
+        "color": "#8FC3E8"
+      },
+      {
+        "y": 360,
+        "color": "#C8DCE8"
+      },
+      {
+        "y": 720,
+        "color": "#F5DFC0"
+      }
+    ],
+    "note": "soft federal blue to warm parchment haze; replaces SF teal for D.C."
+  },
+  "parallax_strips": [
+    {
+      "name": "sky",
+      "sprite": "dc_sky_gradient",
+      "parallax": 0.05,
+      "type": "vertical_gradient",
+      "stops": [
+        {
+          "y": 0,
+          "color": "#8FC3E8"
+        },
+        {
+          "y": 360,
+          "color": "#C8DCE8"
+        },
+        {
+          "y": 720,
+          "color": "#F5DFC0"
+        }
+      ],
+      "note": "soft federal blue to warm parchment haze; replaces SF teal for D.C."
+    },
+    {
+      "name": "far_skyline",
+      "sprite": "dc_skyline_far_wide",
+      "parallax": 0.18,
+      "tile_size_2x": [
+        4096,
+        360
+      ],
+      "base_y": 120,
+      "repeat_x": true,
+      "landmarks": [
+        "dc_capitol_dome_sprite",
+        "dc_washington_monument_sprite",
+        "dc_lincoln_memorial_sprite",
+        "dc_white_house_sprite"
+      ],
+      "note": "Capitol dome, Washington Monument obelisk, memorial colonnades and White House silhouettes"
+    },
+    {
+      "name": "mid_skyline",
+      "sprite": "dc_skyline_mid",
+      "parallax": 0.38,
+      "tile_size_2x": [
+        2048,
+        320
+      ],
+      "base_y": 330,
+      "repeat_x": true,
+      "note": "neoclassical federal blocks, cornices and low marble rooflines"
+    },
+    {
+      "name": "fog",
+      "sprite": "dc_autumn_fog_sprite",
+      "parallax": 0.5,
+      "tile_size_2x": [
+        1024,
+        220
+      ],
+      "base_y": 455,
+      "alpha": 0.24,
+      "note": "warm haze bands; maple leaf motes optional foregroundFX"
+    }
+  ],
+  "bindings": [
+    {
+      "entity": "A0_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": -400.0,
+        "y": 602,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "A0_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": -225.0,
+        "y": 602,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 2/8; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A0_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": -50.0,
+        "y": 602,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 3/8; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A0_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 125.0,
+        "y": 602,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 4/8; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A0_tile_04",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 300.0,
+        "y": 602,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 5/8; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A0_tile_05",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 475.0,
+        "y": 602,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 6/8; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A0_tile_06",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 650.0,
+        "y": 602,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 7/8; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A0_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 825.0,
+        "y": 602,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "A1_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 1250.0,
+        "y": 602,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "A1_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 1407.1,
+        "y": 602,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 2/7; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A1_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 1564.3,
+        "y": 602,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 3/7; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A1_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 1721.4,
+        "y": 602,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 4/7; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A1_tile_04",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 1878.6,
+        "y": 602,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 5/7; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A1_tile_05",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 2035.7,
+        "y": 602,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 6/7; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A1_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 2192.9,
+        "y": 602,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "A2_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 2530.0,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "A2_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 2690.0,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 2/7; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A2_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 2850.0,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 3/7; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A2_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 3010.0,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 4/7; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A2_tile_04",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 3170.0,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 5/7; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A2_tile_05",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 3330.0,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 6/7; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A2_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 3490.0,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "A3_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 3810.0,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "A3_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 3975.0,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 2/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A3_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 4140.0,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 3/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A3_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 4305.0,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 4/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A3_tile_04",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 4470.0,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 5/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A3_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 4635.0,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "A4_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 5050.0,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "A4_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 5220.0,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 2/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A4_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 5390.0,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 3/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A4_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 5560.0,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 4/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A4_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 5730.0,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "A5_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 6150.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "A5_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 6312.5,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 2/4; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A5_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 6475.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A long marble roof tile 3/4; art may veined marble, level width wins"
+    },
+    {
+      "entity": "A5_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 6637.5,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "A marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "B0_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 6800.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "B0_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 6966.7,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 2/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B0_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 7133.3,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 3/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B0_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 7300.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 4/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B0_tile_04",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 7466.7,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 5/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B0_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 7633.3,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "B1_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 8060.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "B1_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 8225.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 2/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B1_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 8390.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 3/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B1_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 8555.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 4/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B1_tile_04",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 8720.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 5/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B1_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 8885.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "B2_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 9310.0,
+        "y": 614,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "B2_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 9475.0,
+        "y": 614,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 2/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B2_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 9640.0,
+        "y": 614,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 3/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B2_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 9805.0,
+        "y": 614,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 4/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B2_tile_04",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 9970.0,
+        "y": 614,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 5/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B2_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 10135.0,
+        "y": 614,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "B3_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 10580.0,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "B3_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 10754.3,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 2/7; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B3_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 10928.6,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 3/7; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B3_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 11102.9,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 4/7; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B3_tile_04",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 11277.1,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 5/7; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B3_tile_05",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 11451.4,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 6/7; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B3_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 11625.7,
+        "y": 630,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "B4_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 12150.0,
+        "y": 638,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "B4_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 12307.1,
+        "y": 638,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 2/7; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B4_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 12464.3,
+        "y": 638,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 3/7; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B4_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 12621.4,
+        "y": 638,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 4/7; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B4_tile_04",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 12778.6,
+        "y": 638,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 5/7; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B4_tile_05",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 12935.7,
+        "y": 638,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 6/7; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B4_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 13092.9,
+        "y": 638,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "B5_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 13510.0,
+        "y": 614,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "B5_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 13688.0,
+        "y": 614,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 2/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B5_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 13866.0,
+        "y": 614,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 3/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B5_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 14044.0,
+        "y": 614,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 4/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B5_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 14222.0,
+        "y": 614,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "B6_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 14760.0,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "B6_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 14928.0,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 2/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B6_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 15096.0,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 3/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B6_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 15264.0,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B long marble roof tile 4/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "B6_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 15432.0,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "B marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "C0_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 15600.0,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "C0_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 15780.0,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C long marble roof tile 2/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "C0_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 15960.0,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C long marble roof tile 3/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "C0_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 16140.0,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C long marble roof tile 4/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "C0_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 16320.0,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "C1_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 16900.0,
+        "y": 662,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "C1_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 17058.3,
+        "y": 662,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C long marble roof tile 2/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "C1_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 17216.7,
+        "y": 662,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C long marble roof tile 3/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "C1_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 17375.0,
+        "y": 662,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C long marble roof tile 4/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "C1_tile_04",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 17533.3,
+        "y": 662,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C long marble roof tile 5/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "C1_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 17691.7,
+        "y": 662,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "C2_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 18230.0,
+        "y": 634,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "C2_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 18391.7,
+        "y": 634,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C long marble roof tile 2/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "C2_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 18553.3,
+        "y": 634,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C long marble roof tile 3/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "C2_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 18715.0,
+        "y": 634,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C long marble roof tile 4/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "C2_tile_04",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 18876.7,
+        "y": 634,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C long marble roof tile 5/6; art may veined marble, level width wins"
+    },
+    {
+      "entity": "C2_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 19038.3,
+        "y": 634,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "C3_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 19500.0,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "C3_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 19680.0,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C long marble roof tile 2/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "C3_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 19860.0,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C long marble roof tile 3/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "C3_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 20040.0,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C long marble roof tile 4/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "C3_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 20220.0,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "C4_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 20800.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "C4_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 20975.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C long marble roof tile 2/8; art may veined marble, level width wins"
+    },
+    {
+      "entity": "C4_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 21150.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C long marble roof tile 3/8; art may veined marble, level width wins"
+    },
+    {
+      "entity": "C4_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 21325.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C long marble roof tile 4/8; art may veined marble, level width wins"
+    },
+    {
+      "entity": "C4_tile_04",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 21500.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C long marble roof tile 5/8; art may veined marble, level width wins"
+    },
+    {
+      "entity": "C4_tile_05",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 21675.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C long marble roof tile 6/8; art may veined marble, level width wins"
+    },
+    {
+      "entity": "C4_tile_06",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 21850.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C long marble roof tile 7/8; art may veined marble, level width wins"
+    },
+    {
+      "entity": "C4_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 22025.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "C marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "D0_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 22200.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "D0_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 22360.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D long marble roof tile 2/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "D0_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 22520.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D long marble roof tile 3/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "D0_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 22680.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D long marble roof tile 4/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "D0_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 22840.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "D1_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 23360.0,
+        "y": 642,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "D1_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 23528.0,
+        "y": 642,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D long marble roof tile 2/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "D1_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 23696.0,
+        "y": 642,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D long marble roof tile 3/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "D1_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 23864.0,
+        "y": 642,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D long marble roof tile 4/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "D1_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 24032.0,
+        "y": 642,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "D2_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 24560.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "D2_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 24728.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D long marble roof tile 2/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "D2_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 24896.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D long marble roof tile 3/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "D2_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 25064.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D long marble roof tile 4/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "D2_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 25232.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "D3_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 25700.0,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "D3_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 25850.0,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D long marble roof tile 2/4; art may veined marble, level width wins"
+    },
+    {
+      "entity": "D3_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 26000.0,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D long marble roof tile 3/4; art may veined marble, level width wins"
+    },
+    {
+      "entity": "D3_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 26150.0,
+        "y": 646,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "D4_cap_left",
+      "sprite": "dc_marble_roof_cap_left",
+      "alt_sprites": [
+        "dc_marble_roof_cap_left_plain"
+      ],
+      "anchor": {
+        "x": 26700.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D marble roof left cap; walk line 18px above collision top"
+    },
+    {
+      "entity": "D4_tile_01",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 26880.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D long marble roof tile 2/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "D4_tile_02",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 27060.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D long marble roof tile 3/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "D4_tile_03",
+      "sprite": "dc_marble_roof_tile",
+      "alt_sprites": [
+        "dc_marble_roof_tile_plain",
+        "dc_marble_roof_tile_window"
+      ],
+      "anchor": {
+        "x": 27240.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D long marble roof tile 4/5; art may veined marble, level width wins"
+    },
+    {
+      "entity": "D4_cap_right",
+      "sprite": "dc_marble_roof_cap_right",
+      "alt_sprites": [
+        "dc_marble_roof_cap_right_plain"
+      ],
+      "anchor": {
+        "x": 27420.0,
+        "y": 622,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "D marble roof right cap; final edge stays level geometry"
+    },
+    {
+      "entity": "A1_column_1",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 1468.0,
+        "y": 620,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "A1_column_2",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 1708.0,
+        "y": 620,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "A1_column_3",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 1948.0,
+        "y": 620,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "A2_column_1",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 2818.0,
+        "y": 648,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "A2_column_2",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 3058.0,
+        "y": 648,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "A2_column_3",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 3298.0,
+        "y": 648,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "A2_column_4",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 3538.0,
+        "y": 648,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "A3_column_1",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 3968.0,
+        "y": 648,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "A3_column_2",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 4208.0,
+        "y": 648,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "A3_column_3",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 4448.0,
+        "y": 648,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "A3_column_4",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 4688.0,
+        "y": 648,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "A4_column_1",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 5218.0,
+        "y": 648,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "A4_column_2",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 5458.0,
+        "y": 648,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "A4_column_3",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 5698.0,
+        "y": 648,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "A5_column_1",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 6318.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "A5_column_2",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 6558.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B0_column_1",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 7118.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B0_column_2",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 7358.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B0_column_3",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 7598.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B1_column_1",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 8268.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B1_column_2",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 8508.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B1_column_3",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 8748.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B1_column_4",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 8988.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B2_column_1",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 9518.0,
+        "y": 632,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B2_column_2",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 9758.0,
+        "y": 632,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B2_column_3",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 9998.0,
+        "y": 632,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B3_column_1",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 10768.0,
+        "y": 648,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B3_column_2",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 11028.0,
+        "y": 648,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B3_column_3",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 11288.0,
+        "y": 648,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B3_column_4",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 11498.0,
+        "y": 648,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B3_column_5",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 11698.0,
+        "y": 648,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B4_column_1",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 12368.0,
+        "y": 656,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B4_column_2",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 12608.0,
+        "y": 656,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B4_column_3",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 12848.0,
+        "y": 656,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B4_column_4",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 13088.0,
+        "y": 656,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B5_column_1",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 13668.0,
+        "y": 632,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B5_column_2",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 13908.0,
+        "y": 632,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B6_column_1",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 15018.0,
+        "y": 664,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B6_column_2",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 15258.0,
+        "y": 664,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "B6_column_3",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 15498.0,
+        "y": 664,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "C1_column_1",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 17218.0,
+        "y": 680,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "C1_column_2",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 17458.0,
+        "y": 680,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "C1_column_3",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 17698.0,
+        "y": 680,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "C2_column_1",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 18468.0,
+        "y": 652,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "C2_column_2",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 18708.0,
+        "y": 652,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "C2_column_3",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 18948.0,
+        "y": 652,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "C3_column_1",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 19718.0,
+        "y": 664,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "C3_column_2",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 19958.0,
+        "y": 664,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "C3_column_3",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 20198.0,
+        "y": 664,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "C4_column_1",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 21118.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "C4_column_2",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 21358.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "C4_column_3",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 21598.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "C4_column_4",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 21838.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "D0_column_1",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 22418.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "D0_column_2",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 22698.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "D1_column_1",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 23598.0,
+        "y": 660,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "D1_column_2",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 23838.0,
+        "y": 660,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "D1_column_3",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 24078.0,
+        "y": 660,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "D2_column_1",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 24798.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "D2_column_2",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 25038.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "D2_column_3",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 25318.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "D3_column_1",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 25918.0,
+        "y": 664,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "D3_column_2",
+      "sprite": "dc_marble_column",
+      "alt_sprites": [
+        "dc_marble_column_tall",
+        "dc_marble_column_broken"
+      ],
+      "anchor": {
+        "x": 26158.0,
+        "y": 664,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "solid column rhythm obstacle; level box wins, art may add capital/base flair"
+    },
+    {
+      "entity": "D4_delivery_desk",
+      "sprite": "dc_delivery_desk",
+      "alt_sprites": [
+        "delivery_desk"
+      ],
+      "anchor": {
+        "x": 27300.0,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "Capitol delivery desk; engineer and CI glow are separate actor bindings"
+    },
+    {
+      "entity": "B_colonnade_bounce_1",
+      "sprite": "dc_marble_step_bounce",
+      "alt_sprites": [
+        "awning_bounce"
+      ],
+      "anchor": {
+        "x": 11750,
+        "y": 648,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "marble step / low balustrade launch; no awning launch may pass its landing roof"
+    },
+    {
+      "entity": "B_colonnade_bounce_2",
+      "sprite": "dc_marble_step_mega_bounce",
+      "alt_sprites": [
+        "awning_bounce_squash"
+      ],
+      "anchor": {
+        "x": 14350,
+        "y": 632,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "marble step / low balustrade launch; no awning launch may pass its landing roof"
+    },
+    {
+      "entity": "D_marble_step_bounce",
+      "sprite": "dc_marble_step_bounce",
+      "alt_sprites": [
+        "awning_bounce"
+      ],
+      "anchor": {
+        "x": 24150,
+        "y": 660,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "marble step / low balustrade launch; no awning launch may pass its landing roof"
+    },
+    {
+      "entity": "A_practice_gap_catch_ledge",
+      "sprite": "dc_balustrade_catch",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 1000,
+        "y": 668,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "catch ledge / stone rail; practice gap only"
+    },
+    {
+      "entity": "P01",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1125,
+        "y": 450,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PR commit pickup"
+    },
+    {
+      "entity": "P02",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2440,
+        "y": 470,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PR commit pickup"
+    },
+    {
+      "entity": "P03",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 3730,
+        "y": 500,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PR commit pickup"
+    },
+    {
+      "entity": "P04",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4925,
+        "y": 500,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PR commit pickup"
+    },
+    {
+      "entity": "P05",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 6025,
+        "y": 490,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PR commit pickup"
+    },
+    {
+      "entity": "R01",
+      "sprite": "dc_golden_leaf_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 11270,
+        "y": 532,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "autumn leaf pickup variant"
+    },
+    {
+      "entity": "P06",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7930,
+        "y": 500,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PR commit pickup"
+    },
+    {
+      "entity": "P07",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9180,
+        "y": 500,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PR commit pickup"
+    },
+    {
+      "entity": "P08",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 10440,
+        "y": 490,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PR commit pickup"
+    },
+    {
+      "entity": "P09",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 11970,
+        "y": 500,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PR commit pickup"
+    },
+    {
+      "entity": "P10",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 13380,
+        "y": 490,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PR commit pickup"
+    },
+    {
+      "entity": "P11",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14580,
+        "y": 510,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PR commit pickup"
+    },
+    {
+      "entity": "P12",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16700,
+        "y": 500,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PR commit pickup"
+    },
+    {
+      "entity": "P13",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18040,
+        "y": 490,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PR commit pickup"
+    },
+    {
+      "entity": "P14",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19350,
+        "y": 500,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PR commit pickup"
+    },
+    {
+      "entity": "P15",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20600,
+        "y": 490,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PR commit pickup"
+    },
+    {
+      "entity": "R02",
+      "sprite": "dc_golden_leaf_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 18040,
+        "y": 430,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "autumn leaf pickup variant"
+    },
+    {
+      "entity": "P16",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23180,
+        "y": 500,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PR commit pickup"
+    },
+    {
+      "entity": "P17",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24480,
+        "y": 470,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PR commit pickup"
+    },
+    {
+      "entity": "P18",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25550,
+        "y": 500,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PR commit pickup"
+    },
+    {
+      "entity": "P19",
+      "sprite": "commit_pickup",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26500,
+        "y": 490,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "PR commit pickup"
+    },
+    {
+      "entity": "R03",
+      "sprite": "dc_golden_leaf_pickup",
+      "alt_sprites": [
+        "commit_pickup"
+      ],
+      "anchor": {
+        "x": 26500,
+        "y": 430,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "autumn leaf pickup variant"
+    },
+    {
+      "entity": "delivery_zone",
+      "sprite": "dc_capitol_delivery_gate",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27080,
+        "y": 555,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "fx",
+      "note": "delivery gate glow on final terrace"
+    },
+    {
+      "entity": "finish_marker",
+      "sprite": "dc_finish_obelisk",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27480,
+        "y": 640,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "small obelisk finish marker"
+    },
+    {
+      "entity": "spawn",
+      "sprite": "dc_spawn_colonnade",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 80,
+        "y": 620,
+        "align": "bottom_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "starting colonnade threshold"
+    },
+    {
+      "entity": "sky_capitol_dome",
+      "sprite": "dc_capitol_dome_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 5000,
+        "y": 250,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "Capitol dome"
+    },
+    {
+      "entity": "sky_washington_monument",
+      "sprite": "dc_washington_monument_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12400,
+        "y": 170,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "Washington Monument obelisk"
+    },
+    {
+      "entity": "sky_lincoln_memorial",
+      "sprite": "dc_lincoln_memorial_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20200,
+        "y": 330,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "Lincoln Memorial colonnade"
+    },
+    {
+      "entity": "sky_white_house",
+      "sprite": "dc_white_house_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25800,
+        "y": 350,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "far_skyline",
+      "note": "White House facade"
+    },
+    {
+      "entity": "sky_reflecting_pool",
+      "sprite": "dc_reflecting_pool_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 14600,
+        "y": 610,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "reflecting pool hint"
+    },
+    {
+      "entity": "fog_band",
+      "sprite": "dc_autumn_fog_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": -400,
+        "y": 430,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "fog",
+      "note": "warm D.C. haze"
+    },
+    {
+      "entity": "mid_block_00",
+      "sprite": "dc_neoclassical_block_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": -200,
+        "y": 550,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "neoclassical_block"
+    },
+    {
+      "entity": "mid_block_01",
+      "sprite": "dc_neoclassical_block_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1359,
+        "y": 509,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "neoclassical_block"
+    },
+    {
+      "entity": "mid_block_02",
+      "sprite": "dc_neoclassical_block_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2918,
+        "y": 468,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "neoclassical_block"
+    },
+    {
+      "entity": "mid_block_03",
+      "sprite": "dc_neoclassical_block_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 4477,
+        "y": 547,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "neoclassical_block"
+    },
+    {
+      "entity": "mid_block_04",
+      "sprite": "dc_neoclassical_block_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 6036,
+        "y": 506,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "neoclassical_block"
+    },
+    {
+      "entity": "mid_block_05",
+      "sprite": "dc_neoclassical_block_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7595,
+        "y": 465,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "neoclassical_block"
+    },
+    {
+      "entity": "mid_block_06",
+      "sprite": "dc_neoclassical_block_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8834,
+        "y": 544,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "neoclassical_block"
+    },
+    {
+      "entity": "mid_block_07",
+      "sprite": "dc_neoclassical_block_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 10393,
+        "y": 503,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "neoclassical_block"
+    },
+    {
+      "entity": "mid_block_08",
+      "sprite": "dc_neoclassical_block_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 11952,
+        "y": 462,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "neoclassical_block"
+    },
+    {
+      "entity": "mid_block_09",
+      "sprite": "dc_neoclassical_block_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 13511,
+        "y": 541,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "neoclassical_block"
+    },
+    {
+      "entity": "mid_block_10",
+      "sprite": "dc_neoclassical_block_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 15070,
+        "y": 500,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "neoclassical_block"
+    },
+    {
+      "entity": "mid_block_11",
+      "sprite": "dc_neoclassical_block_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 16309,
+        "y": 459,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "neoclassical_block"
+    },
+    {
+      "entity": "mid_block_12",
+      "sprite": "dc_neoclassical_block_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17868,
+        "y": 538,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "neoclassical_block"
+    },
+    {
+      "entity": "mid_block_13",
+      "sprite": "dc_neoclassical_block_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19427,
+        "y": 497,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "neoclassical_block"
+    },
+    {
+      "entity": "mid_block_14",
+      "sprite": "dc_neoclassical_block_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 20986,
+        "y": 456,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "neoclassical_block"
+    },
+    {
+      "entity": "mid_block_15",
+      "sprite": "dc_neoclassical_block_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 22545,
+        "y": 535,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "neoclassical_block"
+    },
+    {
+      "entity": "mid_block_16",
+      "sprite": "dc_neoclassical_block_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24104,
+        "y": 494,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "neoclassical_block"
+    },
+    {
+      "entity": "mid_block_17",
+      "sprite": "dc_neoclassical_block_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 25343,
+        "y": 453,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "neoclassical_block"
+    },
+    {
+      "entity": "mid_block_18",
+      "sprite": "dc_neoclassical_block_sprite",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26902,
+        "y": 532,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "mid_skyline",
+      "note": "neoclassical_block"
+    },
+    {
+      "entity": "A_urn_1",
+      "sprite": "dc_urn_planter",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 300,
+        "y": 550,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "marble urn"
+    },
+    {
+      "entity": "A_chimney_1",
+      "sprite": "dc_brick_chimney",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 700,
+        "y": 530,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "brick chimney"
+    },
+    {
+      "entity": "A_flag_1",
+      "sprite": "dc_flag_pole",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1600,
+        "y": 500,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "flag pole"
+    },
+    {
+      "entity": "A_urn_2",
+      "sprite": "dc_urn_planter",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 1900,
+        "y": 550,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "marble urn"
+    },
+    {
+      "entity": "A_balustrade_1",
+      "sprite": "dc_balustrade_run",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 2350,
+        "y": 592,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "stone balustrade"
+    },
+    {
+      "entity": "B_urn_1",
+      "sprite": "dc_urn_planter",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 7300,
+        "y": 570,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "urn_planter"
+    },
+    {
+      "entity": "B_chimney_1",
+      "sprite": "dc_brick_chimney",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 8600,
+        "y": 550,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "brick_chimney"
+    },
+    {
+      "entity": "B_urn_2",
+      "sprite": "dc_urn_planter",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 9600,
+        "y": 562,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "marble urn"
+    },
+    {
+      "entity": "B_flag_1",
+      "sprite": "dc_flag_pole",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 11000,
+        "y": 528,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "flag pole"
+    },
+    {
+      "entity": "B_urn_3",
+      "sprite": "dc_urn_planter",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 12500,
+        "y": 586,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "urn_planter"
+    },
+    {
+      "entity": "B_chimney_2",
+      "sprite": "dc_brick_chimney",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 13800,
+        "y": 542,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "brick_chimney"
+    },
+    {
+      "entity": "B_urn_4",
+      "sprite": "dc_urn_planter",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 15100,
+        "y": 594,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "urn_planter"
+    },
+    {
+      "entity": "C_urn_1",
+      "sprite": "dc_urn_planter",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 15800,
+        "y": 594,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "urn_planter"
+    },
+    {
+      "entity": "C_flag_1",
+      "sprite": "dc_flag_pole",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 17100,
+        "y": 560,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "flag pole"
+    },
+    {
+      "entity": "C_urn_2",
+      "sprite": "dc_urn_planter",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 18500,
+        "y": 582,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "urn_planter"
+    },
+    {
+      "entity": "C_chimney_1",
+      "sprite": "dc_brick_chimney",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 19800,
+        "y": 574,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "brick_chimney"
+    },
+    {
+      "entity": "C_urn_3",
+      "sprite": "dc_urn_planter",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 21200,
+        "y": 570,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "urn_planter"
+    },
+    {
+      "entity": "C_flag_2",
+      "sprite": "dc_flag_pole",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 21800,
+        "y": 520,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "flag pole"
+    },
+    {
+      "entity": "D_urn_1",
+      "sprite": "dc_urn_planter",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 22400,
+        "y": 570,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "urn_planter"
+    },
+    {
+      "entity": "D_chimney_1",
+      "sprite": "dc_brick_chimney",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 23600,
+        "y": 570,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "brick_chimney"
+    },
+    {
+      "entity": "D_urn_2",
+      "sprite": "dc_urn_planter",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 24800,
+        "y": 570,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "urn_planter"
+    },
+    {
+      "entity": "D_flag_1",
+      "sprite": "dc_flag_pole",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26000,
+        "y": 544,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "flag pole"
+    },
+    {
+      "entity": "D_urn_3",
+      "sprite": "dc_urn_planter",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 26800,
+        "y": 570,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "urn_planter"
+    },
+    {
+      "entity": "start_banner",
+      "sprite": "dc_start_banner",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 40,
+        "y": 500,
+        "align": "top_left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "roof_decor",
+      "note": "START"
+    },
+    {
+      "entity": "D4_engineer",
+      "sprite": "engineer_atlas",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27320,
+        "y": 640,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "actor",
+      "note": "waiting Cognition engineer on final terrace"
+    },
+    {
+      "entity": "D4_laptop",
+      "sprite": "laptop_prop",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27335,
+        "y": 610,
+        "align": "bottom_center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "actor",
+      "note": "engineer laptop"
+    },
+    {
+      "entity": "D4_ci_glow",
+      "sprite": "ci_glow",
+      "alt_sprites": [],
+      "anchor": {
+        "x": 27325,
+        "y": 555,
+        "align": "center"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "fx",
+      "note": "green CI glow"
+    }
+  ],
+  "decals": {
+    "chevron_stripes": [
+      {
+        "x": 910,
+        "y": 578,
+        "w": 90,
+        "h": 18,
+        "color": "#FFC24B",
+        "outline": "#5B3A12",
+        "gap": [
+          1000,
+          1250
+        ]
+      },
+      {
+        "x": 2260,
+        "y": 578,
+        "w": 90,
+        "h": 18,
+        "color": "#FFC24B",
+        "outline": "#5B3A12",
+        "gap": [
+          2350,
+          2530
+        ]
+      },
+      {
+        "x": 3560,
+        "y": 606,
+        "w": 90,
+        "h": 18,
+        "color": "#FFC24B",
+        "outline": "#5B3A12",
+        "gap": [
+          3650,
+          3810
+        ]
+      },
+      {
+        "x": 4710,
+        "y": 606,
+        "w": 90,
+        "h": 18,
+        "color": "#FFC24B",
+        "outline": "#5B3A12",
+        "gap": [
+          4800,
+          5050
+        ]
+      },
+      {
+        "x": 5810,
+        "y": 606,
+        "w": 90,
+        "h": 18,
+        "color": "#FFC24B",
+        "outline": "#5B3A12",
+        "gap": [
+          5900,
+          6150
+        ]
+      },
+      {
+        "x": 7710,
+        "y": 598,
+        "w": 90,
+        "h": 18,
+        "color": "#FFC24B",
+        "outline": "#5B3A12",
+        "gap": [
+          7800,
+          8060
+        ]
+      },
+      {
+        "x": 8960,
+        "y": 598,
+        "w": 90,
+        "h": 18,
+        "color": "#FFC24B",
+        "outline": "#5B3A12",
+        "gap": [
+          9050,
+          9310
+        ]
+      },
+      {
+        "x": 10210,
+        "y": 590,
+        "w": 90,
+        "h": 18,
+        "color": "#FFC24B",
+        "outline": "#5B3A12",
+        "gap": [
+          10300,
+          10580
+        ]
+      },
+      {
+        "x": 11710,
+        "y": 606,
+        "w": 90,
+        "h": 18,
+        "color": "#FFC24B",
+        "outline": "#5B3A12",
+        "gap": [
+          11800,
+          12150
+        ]
+      },
+      {
+        "x": 13160,
+        "y": 614,
+        "w": 90,
+        "h": 18,
+        "color": "#FFC24B",
+        "outline": "#5B3A12",
+        "gap": [
+          13250,
+          13510
+        ]
+      },
+      {
+        "x": 14310,
+        "y": 590,
+        "w": 90,
+        "h": 18,
+        "color": "#FFC24B",
+        "outline": "#5B3A12",
+        "gap": [
+          14400,
+          14760
+        ]
+      },
+      {
+        "x": 16410,
+        "y": 622,
+        "w": 90,
+        "h": 18,
+        "color": "#FFC24B",
+        "outline": "#5B3A12",
+        "gap": [
+          16500,
+          16900
+        ]
+      },
+      {
+        "x": 17760,
+        "y": 638,
+        "w": 90,
+        "h": 18,
+        "color": "#FFC24B",
+        "outline": "#5B3A12",
+        "gap": [
+          17850,
+          18230
+        ]
+      },
+      {
+        "x": 19110,
+        "y": 610,
+        "w": 90,
+        "h": 18,
+        "color": "#FFC24B",
+        "outline": "#5B3A12",
+        "gap": [
+          19200,
+          19500
+        ]
+      },
+      {
+        "x": 20310,
+        "y": 622,
+        "w": 90,
+        "h": 18,
+        "color": "#FFC24B",
+        "outline": "#5B3A12",
+        "gap": [
+          20400,
+          20800
+        ]
+      },
+      {
+        "x": 22910,
+        "y": 598,
+        "w": 90,
+        "h": 18,
+        "color": "#FFC24B",
+        "outline": "#5B3A12",
+        "gap": [
+          23000,
+          23360
+        ]
+      },
+      {
+        "x": 24110,
+        "y": 618,
+        "w": 90,
+        "h": 18,
+        "color": "#FFC24B",
+        "outline": "#5B3A12",
+        "gap": [
+          24200,
+          24560
+        ]
+      },
+      {
+        "x": 25310,
+        "y": 598,
+        "w": 90,
+        "h": 18,
+        "color": "#FFC24B",
+        "outline": "#5B3A12",
+        "gap": [
+          25400,
+          25700
+        ]
+      },
+      {
+        "x": 26210,
+        "y": 622,
+        "w": 90,
+        "h": 18,
+        "color": "#FFC24B",
+        "outline": "#5B3A12",
+        "gap": [
+          26300,
+          26700
+        ]
+      }
+    ],
+    "up_arrows": [
+      {
+        "x": 11761.0,
+        "y": 592,
+        "w": 28,
+        "h": 36,
+        "color": "#7DD3FC",
+        "outline": "#0F4C81",
+        "pad": "B_colonnade_bounce_1"
+      },
+      {
+        "x": 14361.0,
+        "y": 576,
+        "w": 28,
+        "h": 36,
+        "color": "#7DD3FC",
+        "outline": "#0F4C81",
+        "pad": "B_colonnade_bounce_2"
+      },
+      {
+        "x": 24161.0,
+        "y": 604,
+        "w": 28,
+        "h": 36,
+        "color": "#7DD3FC",
+        "outline": "#0F4C81",
+        "pad": "D_marble_step_bounce"
+      }
+    ],
+    "wind_gust_cues": [
+      {
+        "x": 16420,
+        "y": 445,
+        "w": 560,
+        "h": 230,
+        "direction": "+x",
+        "color": "#BAE6FD",
+        "outline": "#0369A1",
+        "gust": "C_wind_gust_1"
+      },
+      {
+        "x": 17720,
+        "y": 425,
+        "w": 570,
+        "h": 230,
+        "direction": "+x",
+        "color": "#BAE6FD",
+        "outline": "#0369A1",
+        "gust": "C_wind_gust_2"
+      },
+      {
+        "x": 20270,
+        "y": 435,
+        "w": 570,
+        "h": 230,
+        "direction": "+x",
+        "color": "#BAE6FD",
+        "outline": "#0369A1",
+        "gust": "C_wind_gust_3"
+      },
+      {
+        "x": 22870,
+        "y": 435,
+        "w": 540,
+        "h": 230,
+        "direction": "+x",
+        "color": "#BAE6FD",
+        "outline": "#0369A1",
+        "gust": "D_wind_gust_1"
+      },
+      {
+        "x": 26170,
+        "y": 435,
+        "w": 570,
+        "h": 230,
+        "direction": "+x",
+        "color": "#BAE6FD",
+        "outline": "#0369A1",
+        "gust": "D_wind_gust_2"
+      }
+    ]
+  },
+  "reconciliation_notes": [
+    "A0: art tiles 8 x ~175px vs level width 1400px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "A1: art tiles 7 x ~157px vs level width 1100px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "A2: art tiles 7 x ~160px vs level width 1120px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "A3: art tiles 6 x ~165px vs level width 990px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "A4: art tiles 5 x ~170px vs level width 850px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "A5: art tiles 4 x ~162px vs level width 650px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "B0: art tiles 6 x ~167px vs level width 1000px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "B1: art tiles 6 x ~165px vs level width 990px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "B2: art tiles 6 x ~165px vs level width 990px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "B3: art tiles 7 x ~174px vs level width 1220px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "B4: art tiles 7 x ~157px vs level width 1100px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "B5: art tiles 5 x ~178px vs level width 890px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "B6: art tiles 5 x ~168px vs level width 840px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "C0: art tiles 5 x ~180px vs level width 900px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "C1: art tiles 6 x ~158px vs level width 950px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "C2: art tiles 6 x ~162px vs level width 970px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "C3: art tiles 5 x ~180px vs level width 900px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "C4: art tiles 8 x ~175px vs level width 1400px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "D0: art tiles 5 x ~160px vs level width 800px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "D1: art tiles 5 x ~168px vs level width 840px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "D2: art tiles 5 x ~168px vs level width 840px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "D3: art tiles 4 x ~150px vs level width 600px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "D4: art tiles 5 x ~180px vs level width 900px (delta +0.0px) -- edge caps absorb rounding; collision unchanged",
+    "wind_gust_zones are pending Obi-Wan gameplay code: add boost_px_s to forward speed while airborne inside the zone; level geometry already validated with boosted range",
+    "D.C.-specific sprites are pending Artist Dooku: dc_marble_roof_*, dc_marble_column*, dc_skyline_*, dc_*_sprite landmarks, urn/chimney/banner/decor set"
+  ]
+}

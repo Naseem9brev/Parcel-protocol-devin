@@ -1,0 +1,2529 @@
+{
+  "meta": {
+    "name": "dc-marble-gust-run-v1",
+    "units": "logical_px",
+    "logical_height": 720,
+    "y_axis": "down",
+    "coordinate_note": "x right, y down. Roof rects extend below the view (h reaches y=780). All y values are world pixels.",
+    "gravity_px_s2": 2400,
+    "run_speed_profile": [
+      {
+        "segment": "A",
+        "from_x": 0,
+        "to_x": 6800,
+        "speed_px_s": 350
+      },
+      {
+        "segment": "B",
+        "from_x": 6800,
+        "to_x": 15600,
+        "speed_px_s": 380
+      },
+      {
+        "segment": "C",
+        "from_x": 15600,
+        "to_x": 22200,
+        "speed_px_s": 400
+      },
+      {
+        "segment": "D",
+        "from_x": 22200,
+        "to_x": 27600,
+        "speed_px_s": 410
+      }
+    ],
+    "jump": {
+      "velocity_px_s": -980,
+      "hold_multiplier": 1.08,
+      "coyote_s": 0.1,
+      "buffer_s": 0.12
+    },
+    "bounce_powers": {
+      "standard": -1300,
+      "mega": -1350
+    },
+    "wind_gust_schema": {
+      "field": "wind_gust_zones",
+      "shape": {
+        "id": "string",
+        "type": "wind_gust",
+        "x": "px",
+        "y": "px",
+        "w": "px",
+        "h": "px",
+        "direction": "+x",
+        "boost_px_s": "horizontal airborne boost",
+        "applies_to": "airborne"
+      },
+      "rule": "while the otter center is inside a zone and airborne, Obi-Wan adds boost_px_s to forward speed for validation-equivalent jump range; zones here cover the whole gap arc."
+    },
+    "otter_hitbox": {
+      "w": 40,
+      "h": 30,
+      "note": "column rhythm keeps >=150px edge gaps between solids, about 3.75 otter widths"
+    },
+    "segments": [
+      {
+        "id": "A",
+        "name": "Marble terrace warm-up",
+        "x0": 0,
+        "x1": 6800
+      },
+      {
+        "id": "B",
+        "name": "Column colonnade",
+        "x0": 6800,
+        "x1": 15600
+      },
+      {
+        "id": "C",
+        "name": "Wind gallery",
+        "x0": 15600,
+        "x1": 22200
+      },
+      {
+        "id": "D",
+        "name": "Capitol delivery sprint",
+        "x0": 22200,
+        "x1": 27600
+      }
+    ],
+    "estimated_clean_run_s": 72.3,
+    "speed_tuning_note": "Same cruise family as SF; D.C. feel comes from longer marble spans, column cadence and wind-assisted flight, not slower obstacles."
+  },
+  "spawn": {
+    "id": "spawn",
+    "x": 80,
+    "feet_y": 620,
+    "tags": [
+      "A"
+    ]
+  },
+  "finish_marker": {
+    "id": "finish_runoff",
+    "x": 27480,
+    "y": 640,
+    "tags": [
+      "D"
+    ]
+  },
+  "delivery_zone": {
+    "id": "delivery_zone",
+    "type": "delivery_zone",
+    "x": 27080,
+    "y": 555,
+    "w": 300,
+    "h": 85,
+    "tags": [
+      "D",
+      "finish"
+    ],
+    "note": "hand over PR parcel on the Capitol terrace; Bug skids behind"
+  },
+  "camera": {
+    "logical_height": 720,
+    "player_screen_fraction_x": 0.32,
+    "bottom_margin_px": 50,
+    "lead_rule": "lookahead_px = max(view_width * (1 - 0.32), ceil(1.5 * current_speed_px_s) + 80)",
+    "min_view_width_px": 1000,
+    "portrait_rule": "if viewport aspect < 1.6, zoom out uniformly until view_width >= 1000 so the 1.5 s lookahead survives on phones",
+    "vertical_rule": "all interactables sit inside y 400..700 world px, inside any framed view of the course band",
+    "parallax_layers": {
+      "sky": 0.05,
+      "far_skyline": 0.18,
+      "mid_skyline": 0.38,
+      "fog": 0.5,
+      "roof_decor": 0.8,
+      "foreground": 1.15
+    }
+  },
+  "wind_gust_zones": [
+    {
+      "id": "C_wind_gust_1",
+      "type": "wind_gust",
+      "x": 16380,
+      "y": 410,
+      "w": 640,
+      "h": 300,
+      "direction": "+x",
+      "boost_px_s": 140,
+      "applies_to": "airborne",
+      "tags": [
+        "interactable",
+        "wind",
+        "C"
+      ],
+      "note": "tailwind over gap 16500-16900"
+    },
+    {
+      "id": "C_wind_gust_2",
+      "type": "wind_gust",
+      "x": 17680,
+      "y": 390,
+      "w": 650,
+      "h": 300,
+      "direction": "+x",
+      "boost_px_s": 160,
+      "applies_to": "airborne",
+      "tags": [
+        "interactable",
+        "wind",
+        "C"
+      ],
+      "note": "tailwind over gap 17850-18230"
+    },
+    {
+      "id": "C_wind_gust_3",
+      "type": "wind_gust",
+      "x": 20230,
+      "y": 400,
+      "w": 650,
+      "h": 300,
+      "direction": "+x",
+      "boost_px_s": 160,
+      "applies_to": "airborne",
+      "tags": [
+        "interactable",
+        "wind",
+        "C"
+      ],
+      "note": "tailwind over gap 20400-20800"
+    },
+    {
+      "id": "D_wind_gust_1",
+      "type": "wind_gust",
+      "x": 22830,
+      "y": 400,
+      "w": 620,
+      "h": 300,
+      "direction": "+x",
+      "boost_px_s": 120,
+      "applies_to": "airborne",
+      "tags": [
+        "interactable",
+        "wind",
+        "D"
+      ],
+      "note": "tailwind over gap 23000-23360"
+    },
+    {
+      "id": "D_wind_gust_2",
+      "type": "wind_gust",
+      "x": 26130,
+      "y": 400,
+      "w": 650,
+      "h": 300,
+      "direction": "+x",
+      "boost_px_s": 160,
+      "applies_to": "airborne",
+      "tags": [
+        "interactable",
+        "wind",
+        "D"
+      ],
+      "note": "tailwind over final gap 26300-26700"
+    }
+  ],
+  "platforms": [
+    {
+      "id": "A0",
+      "type": "roof",
+      "x": -400,
+      "y": 620,
+      "w": 1400,
+      "h": 160.0,
+      "tags": [
+        "roof",
+        "marble",
+        "A"
+      ]
+    },
+    {
+      "id": "A1",
+      "type": "roof",
+      "x": 1250,
+      "y": 620,
+      "w": 1100,
+      "h": 160.0,
+      "tags": [
+        "roof",
+        "marble",
+        "A"
+      ]
+    },
+    {
+      "id": "A2",
+      "type": "roof",
+      "x": 2530,
+      "y": 648,
+      "w": 1120,
+      "h": 132.0,
+      "tags": [
+        "roof",
+        "marble",
+        "A"
+      ]
+    },
+    {
+      "id": "A3",
+      "type": "roof",
+      "x": 3810,
+      "y": 648,
+      "w": 990,
+      "h": 132.0,
+      "tags": [
+        "roof",
+        "marble",
+        "A"
+      ]
+    },
+    {
+      "id": "A4",
+      "type": "roof",
+      "x": 5050,
+      "y": 648,
+      "w": 850,
+      "h": 132.0,
+      "tags": [
+        "roof",
+        "marble",
+        "A"
+      ]
+    },
+    {
+      "id": "A5",
+      "type": "roof",
+      "x": 6150,
+      "y": 640,
+      "w": 650,
+      "h": 140.0,
+      "tags": [
+        "roof",
+        "marble",
+        "A"
+      ]
+    },
+    {
+      "id": "A1_column_1",
+      "type": "marble_column",
+      "x": 1450,
+      "y": 534,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "A",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "A1_column_2",
+      "type": "marble_column",
+      "x": 1690,
+      "y": 534,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "A",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "A1_column_3",
+      "type": "marble_column",
+      "x": 1930,
+      "y": 534,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "A",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "A2_column_1",
+      "type": "marble_column",
+      "x": 2800,
+      "y": 562,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "A",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "A2_column_2",
+      "type": "marble_column",
+      "x": 3040,
+      "y": 562,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "A",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "A2_column_3",
+      "type": "marble_column",
+      "x": 3280,
+      "y": 562,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "A",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "A2_column_4",
+      "type": "marble_column",
+      "x": 3520,
+      "y": 562,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "A",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "A3_column_1",
+      "type": "marble_column",
+      "x": 3950,
+      "y": 562,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "A",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "A3_column_2",
+      "type": "marble_column",
+      "x": 4190,
+      "y": 562,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "A",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "A3_column_3",
+      "type": "marble_column",
+      "x": 4430,
+      "y": 562,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "A",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "A3_column_4",
+      "type": "marble_column",
+      "x": 4670,
+      "y": 562,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "A",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "A4_column_1",
+      "type": "marble_column",
+      "x": 5200,
+      "y": 562,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "A",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "A4_column_2",
+      "type": "marble_column",
+      "x": 5440,
+      "y": 562,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "A",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "A4_column_3",
+      "type": "marble_column",
+      "x": 5680,
+      "y": 562,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "A",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "A5_column_1",
+      "type": "marble_column",
+      "x": 6300,
+      "y": 554,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "A",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "A5_column_2",
+      "type": "marble_column",
+      "x": 6540,
+      "y": 554,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "A",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B0",
+      "type": "roof",
+      "x": 6800,
+      "y": 640,
+      "w": 1000,
+      "h": 140.0,
+      "tags": [
+        "roof",
+        "marble",
+        "B"
+      ]
+    },
+    {
+      "id": "B1",
+      "type": "roof",
+      "x": 8060,
+      "y": 640,
+      "w": 990,
+      "h": 140.0,
+      "tags": [
+        "roof",
+        "marble",
+        "B"
+      ]
+    },
+    {
+      "id": "B2",
+      "type": "roof",
+      "x": 9310,
+      "y": 632,
+      "w": 990,
+      "h": 148.0,
+      "tags": [
+        "roof",
+        "marble",
+        "B"
+      ]
+    },
+    {
+      "id": "B3",
+      "type": "roof",
+      "x": 10580,
+      "y": 648,
+      "w": 1220,
+      "h": 132.0,
+      "tags": [
+        "roof",
+        "marble",
+        "B"
+      ]
+    },
+    {
+      "id": "B4",
+      "type": "roof",
+      "x": 12150,
+      "y": 656,
+      "w": 1100,
+      "h": 124.0,
+      "tags": [
+        "roof",
+        "marble",
+        "B"
+      ]
+    },
+    {
+      "id": "B5",
+      "type": "roof",
+      "x": 13510,
+      "y": 632,
+      "w": 890,
+      "h": 148.0,
+      "tags": [
+        "roof",
+        "marble",
+        "B"
+      ]
+    },
+    {
+      "id": "B6",
+      "type": "roof",
+      "x": 14760,
+      "y": 664,
+      "w": 840,
+      "h": 116.0,
+      "tags": [
+        "roof",
+        "marble",
+        "B"
+      ]
+    },
+    {
+      "id": "B0_column_1",
+      "type": "marble_column",
+      "x": 7100,
+      "y": 554,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B0_column_2",
+      "type": "marble_column",
+      "x": 7340,
+      "y": 554,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B0_column_3",
+      "type": "marble_column",
+      "x": 7580,
+      "y": 554,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B1_column_1",
+      "type": "marble_column",
+      "x": 8250,
+      "y": 554,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B1_column_2",
+      "type": "marble_column",
+      "x": 8490,
+      "y": 554,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B1_column_3",
+      "type": "marble_column",
+      "x": 8730,
+      "y": 554,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B1_column_4",
+      "type": "marble_column",
+      "x": 8970,
+      "y": 554,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B2_column_1",
+      "type": "marble_column",
+      "x": 9500,
+      "y": 546,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B2_column_2",
+      "type": "marble_column",
+      "x": 9740,
+      "y": 546,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B2_column_3",
+      "type": "marble_column",
+      "x": 9980,
+      "y": 546,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B3_column_1",
+      "type": "marble_column",
+      "x": 10750,
+      "y": 562,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B3_column_2",
+      "type": "marble_column",
+      "x": 11010,
+      "y": 562,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B3_column_3",
+      "type": "marble_column",
+      "x": 11270,
+      "y": 562,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B3_column_4",
+      "type": "marble_column",
+      "x": 11480,
+      "y": 562,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B3_column_5",
+      "type": "marble_column",
+      "x": 11680,
+      "y": 562,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B4_column_1",
+      "type": "marble_column",
+      "x": 12350,
+      "y": 570,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B4_column_2",
+      "type": "marble_column",
+      "x": 12590,
+      "y": 570,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B4_column_3",
+      "type": "marble_column",
+      "x": 12830,
+      "y": 570,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B4_column_4",
+      "type": "marble_column",
+      "x": 13070,
+      "y": 570,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B5_column_1",
+      "type": "marble_column",
+      "x": 13650,
+      "y": 546,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B5_column_2",
+      "type": "marble_column",
+      "x": 13890,
+      "y": 546,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B6_column_1",
+      "type": "marble_column",
+      "x": 15000,
+      "y": 578,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B6_column_2",
+      "type": "marble_column",
+      "x": 15240,
+      "y": 578,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "B6_column_3",
+      "type": "marble_column",
+      "x": 15480,
+      "y": 578,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "B",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "C0",
+      "type": "roof",
+      "x": 15600,
+      "y": 664,
+      "w": 900,
+      "h": 116.0,
+      "tags": [
+        "roof",
+        "marble",
+        "C"
+      ]
+    },
+    {
+      "id": "C1",
+      "type": "roof",
+      "x": 16900,
+      "y": 680,
+      "w": 950,
+      "h": 100.0,
+      "tags": [
+        "roof",
+        "marble",
+        "C"
+      ]
+    },
+    {
+      "id": "C2",
+      "type": "roof",
+      "x": 18230,
+      "y": 652,
+      "w": 970,
+      "h": 128.0,
+      "tags": [
+        "roof",
+        "marble",
+        "C"
+      ]
+    },
+    {
+      "id": "C3",
+      "type": "roof",
+      "x": 19500,
+      "y": 664,
+      "w": 900,
+      "h": 116.0,
+      "tags": [
+        "roof",
+        "marble",
+        "C"
+      ]
+    },
+    {
+      "id": "C4",
+      "type": "roof",
+      "x": 20800,
+      "y": 640,
+      "w": 1400,
+      "h": 140.0,
+      "tags": [
+        "roof",
+        "marble",
+        "C"
+      ]
+    },
+    {
+      "id": "C1_column_1",
+      "type": "marble_column",
+      "x": 17200,
+      "y": 594,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "C",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "C1_column_2",
+      "type": "marble_column",
+      "x": 17440,
+      "y": 594,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "C",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "C1_column_3",
+      "type": "marble_column",
+      "x": 17680,
+      "y": 594,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "C",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "C2_column_1",
+      "type": "marble_column",
+      "x": 18450,
+      "y": 566,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "C",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "C2_column_2",
+      "type": "marble_column",
+      "x": 18690,
+      "y": 566,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "C",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "C2_column_3",
+      "type": "marble_column",
+      "x": 18930,
+      "y": 566,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "C",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "C3_column_1",
+      "type": "marble_column",
+      "x": 19700,
+      "y": 578,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "C",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "C3_column_2",
+      "type": "marble_column",
+      "x": 19940,
+      "y": 578,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "C",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "C3_column_3",
+      "type": "marble_column",
+      "x": 20180,
+      "y": 578,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "C",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "C4_column_1",
+      "type": "marble_column",
+      "x": 21100,
+      "y": 554,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "C",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "C4_column_2",
+      "type": "marble_column",
+      "x": 21340,
+      "y": 554,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "C",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "C4_column_3",
+      "type": "marble_column",
+      "x": 21580,
+      "y": 554,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "C",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "C4_column_4",
+      "type": "marble_column",
+      "x": 21820,
+      "y": 554,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "C",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "D0",
+      "type": "roof",
+      "x": 22200,
+      "y": 640,
+      "w": 800,
+      "h": 140.0,
+      "tags": [
+        "roof",
+        "marble",
+        "D"
+      ]
+    },
+    {
+      "id": "D1",
+      "type": "roof",
+      "x": 23360,
+      "y": 660,
+      "w": 840,
+      "h": 120.0,
+      "tags": [
+        "roof",
+        "marble",
+        "D"
+      ]
+    },
+    {
+      "id": "D2",
+      "type": "roof",
+      "x": 24560,
+      "y": 640,
+      "w": 840,
+      "h": 140.0,
+      "tags": [
+        "roof",
+        "marble",
+        "D"
+      ]
+    },
+    {
+      "id": "D3",
+      "type": "roof",
+      "x": 25700,
+      "y": 664,
+      "w": 600,
+      "h": 116.0,
+      "tags": [
+        "roof",
+        "marble",
+        "D"
+      ]
+    },
+    {
+      "id": "D4",
+      "type": "roof",
+      "x": 26700,
+      "y": 640,
+      "w": 900,
+      "h": 140.0,
+      "tags": [
+        "roof",
+        "marble",
+        "D"
+      ]
+    },
+    {
+      "id": "D0_column_1",
+      "type": "marble_column",
+      "x": 22400,
+      "y": 554,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "D",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "D0_column_2",
+      "type": "marble_column",
+      "x": 22680,
+      "y": 554,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "D",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "D1_column_1",
+      "type": "marble_column",
+      "x": 23580,
+      "y": 574,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "D",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "D1_column_2",
+      "type": "marble_column",
+      "x": 23820,
+      "y": 574,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "D",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "D1_column_3",
+      "type": "marble_column",
+      "x": 24060,
+      "y": 574,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "D",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "D2_column_1",
+      "type": "marble_column",
+      "x": 24780,
+      "y": 554,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "D",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "D2_column_2",
+      "type": "marble_column",
+      "x": 25020,
+      "y": 554,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "D",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "D2_column_3",
+      "type": "marble_column",
+      "x": 25300,
+      "y": 554,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "D",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "D3_column_1",
+      "type": "marble_column",
+      "x": 25900,
+      "y": 578,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "D",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "D3_column_2",
+      "type": "marble_column",
+      "x": 26140,
+      "y": 578,
+      "w": 36,
+      "h": 86,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "D",
+        "column_rhythm"
+      ]
+    },
+    {
+      "id": "D4_delivery_desk",
+      "type": "desk",
+      "x": 27240,
+      "y": 570,
+      "w": 120,
+      "h": 70,
+      "tags": [
+        "solid",
+        "vault_obstacle",
+        "dc",
+        "D",
+        "delivery"
+      ]
+    }
+  ],
+  "bounce_pads": [
+    {
+      "id": "B_colonnade_bounce_1",
+      "type": "bounce_pad",
+      "style": "marble_step",
+      "x": 11750,
+      "y": 638,
+      "w": 50,
+      "h": 10,
+      "power_px_s": -1300,
+      "tags": [
+        "interactable",
+        "marble_step",
+        "B"
+      ]
+    },
+    {
+      "id": "B_colonnade_bounce_2",
+      "type": "bounce_pad",
+      "style": "mega_marble_step",
+      "x": 14350,
+      "y": 622,
+      "w": 50,
+      "h": 10,
+      "power_px_s": -1350,
+      "tags": [
+        "interactable",
+        "marble_step",
+        "B"
+      ]
+    },
+    {
+      "id": "D_marble_step_bounce",
+      "type": "bounce_pad",
+      "style": "marble_step",
+      "x": 24150,
+      "y": 650,
+      "w": 50,
+      "h": 10,
+      "power_px_s": -1300,
+      "tags": [
+        "interactable",
+        "marble_step",
+        "D"
+      ]
+    }
+  ],
+  "ledges": [
+    {
+      "id": "A_practice_gap_catch_ledge",
+      "type": "ledge",
+      "x": 1000,
+      "y": 650,
+      "w": 250,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "balustrade",
+        "A"
+      ],
+      "note": "practice gap full-width catch ledge: spans 1000-1250, a short jump lands on it and costs Bug distance only"
+    }
+  ],
+  "swing_hooks": [],
+  "fast_drop_zones": [],
+  "moving_platforms": [],
+  "pickups": [
+    {
+      "id": "P01",
+      "type": "commit",
+      "x": 1125,
+      "y": 450,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "practice gap arc"
+    },
+    {
+      "id": "P02",
+      "type": "commit",
+      "x": 2440,
+      "y": 470,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "first deadly plain-tap arc"
+    },
+    {
+      "id": "P03",
+      "type": "commit",
+      "x": 3730,
+      "y": 500,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "gap arc"
+    },
+    {
+      "id": "P04",
+      "type": "commit",
+      "x": 4925,
+      "y": 500,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "gap arc"
+    },
+    {
+      "id": "P05",
+      "type": "commit",
+      "x": 6025,
+      "y": 490,
+      "value": 100,
+      "tags": [
+        "A"
+      ],
+      "note": "gap arc"
+    },
+    {
+      "id": "R01",
+      "type": "risky",
+      "x": 11270,
+      "y": 532,
+      "value": 250,
+      "tags": [
+        "B"
+      ],
+      "note": "clean vault line over column rhythm"
+    },
+    {
+      "id": "P06",
+      "type": "commit",
+      "x": 7930,
+      "y": 500,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "gap arc"
+    },
+    {
+      "id": "P07",
+      "type": "commit",
+      "x": 9180,
+      "y": 500,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "gap arc"
+    },
+    {
+      "id": "P08",
+      "type": "commit",
+      "x": 10440,
+      "y": 490,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "gap arc"
+    },
+    {
+      "id": "P09",
+      "type": "commit",
+      "x": 11970,
+      "y": 500,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "marble-step bounce arc"
+    },
+    {
+      "id": "P10",
+      "type": "commit",
+      "x": 13380,
+      "y": 490,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "gap arc"
+    },
+    {
+      "id": "P11",
+      "type": "commit",
+      "x": 14580,
+      "y": 510,
+      "value": 100,
+      "tags": [
+        "B"
+      ],
+      "note": "mega marble-step arc"
+    },
+    {
+      "id": "P12",
+      "type": "commit",
+      "x": 16700,
+      "y": 500,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "wind-assisted gap arc"
+    },
+    {
+      "id": "P13",
+      "type": "commit",
+      "x": 18040,
+      "y": 490,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "wind-assisted gap arc"
+    },
+    {
+      "id": "P14",
+      "type": "commit",
+      "x": 19350,
+      "y": 500,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "plain gap arc"
+    },
+    {
+      "id": "P15",
+      "type": "commit",
+      "x": 20600,
+      "y": 490,
+      "value": 100,
+      "tags": [
+        "C"
+      ],
+      "note": "wind-assisted gap arc"
+    },
+    {
+      "id": "R02",
+      "type": "risky",
+      "x": 18040,
+      "y": 430,
+      "value": 250,
+      "tags": [
+        "C"
+      ],
+      "note": "wind apex"
+    },
+    {
+      "id": "P16",
+      "type": "commit",
+      "x": 23180,
+      "y": 500,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "wind-assisted gap arc"
+    },
+    {
+      "id": "P17",
+      "type": "commit",
+      "x": 24480,
+      "y": 470,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "marble-step bounce arc"
+    },
+    {
+      "id": "P18",
+      "type": "commit",
+      "x": 25550,
+      "y": 500,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "gap arc"
+    },
+    {
+      "id": "P19",
+      "type": "commit",
+      "x": 26500,
+      "y": 490,
+      "value": 100,
+      "tags": [
+        "D"
+      ],
+      "note": "final wind arc"
+    },
+    {
+      "id": "R03",
+      "type": "risky",
+      "x": 26500,
+      "y": 430,
+      "value": 250,
+      "tags": [
+        "D"
+      ],
+      "note": "final wind apex"
+    }
+  ],
+  "decor": [
+    {
+      "id": "D4_engineer",
+      "kind": "engineer_npc",
+      "x": 27320,
+      "y": 570,
+      "w": 36,
+      "h": 70,
+      "layer": "actor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "waiting Cognition engineer"
+    },
+    {
+      "id": "D4_laptop",
+      "kind": "laptop_prop",
+      "x": 27335,
+      "y": 584,
+      "w": 44,
+      "h": 26,
+      "layer": "actor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "engineer laptop"
+    },
+    {
+      "id": "D4_ci_glow",
+      "kind": "ci_glow",
+      "x": 27325,
+      "y": 555,
+      "w": 60,
+      "h": 55,
+      "layer": "fx",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "green CI glow"
+    },
+    {
+      "id": "sky_capitol_dome",
+      "kind": "capitol_dome",
+      "x": 5000,
+      "y": 250,
+      "w": 520,
+      "h": 370,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "Capitol dome"
+    },
+    {
+      "id": "sky_washington_monument",
+      "kind": "washington_monument",
+      "x": 12400,
+      "y": 170,
+      "w": 150,
+      "h": 450,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "Washington Monument obelisk"
+    },
+    {
+      "id": "sky_lincoln_memorial",
+      "kind": "lincoln_memorial",
+      "x": 20200,
+      "y": 330,
+      "w": 560,
+      "h": 290,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": "Lincoln Memorial colonnade"
+    },
+    {
+      "id": "sky_white_house",
+      "kind": "white_house",
+      "x": 25800,
+      "y": 350,
+      "w": 460,
+      "h": 270,
+      "layer": "far_skyline",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "White House facade"
+    },
+    {
+      "id": "sky_reflecting_pool",
+      "kind": "reflecting_pool",
+      "x": 14600,
+      "y": 610,
+      "w": 900,
+      "h": 90,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "reflecting pool hint"
+    },
+    {
+      "id": "fog_band",
+      "kind": "autumn_fog",
+      "x": -400,
+      "y": 430,
+      "w": 28400,
+      "h": 130,
+      "layer": "fog",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": "warm D.C. haze"
+    },
+    {
+      "id": "mid_block_00",
+      "kind": "neoclassical_block",
+      "x": -200,
+      "y": 550,
+      "w": 280,
+      "h": 100,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_01",
+      "kind": "neoclassical_block",
+      "x": 1359,
+      "y": 509,
+      "w": 280,
+      "h": 141,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_02",
+      "kind": "neoclassical_block",
+      "x": 2918,
+      "y": 468,
+      "w": 280,
+      "h": 182,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_03",
+      "kind": "neoclassical_block",
+      "x": 4477,
+      "y": 547,
+      "w": 280,
+      "h": 103,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_04",
+      "kind": "neoclassical_block",
+      "x": 6036,
+      "y": 506,
+      "w": 280,
+      "h": 144,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_05",
+      "kind": "neoclassical_block",
+      "x": 7595,
+      "y": 465,
+      "w": 280,
+      "h": 185,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_06",
+      "kind": "neoclassical_block",
+      "x": 8834,
+      "y": 544,
+      "w": 280,
+      "h": 106,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_07",
+      "kind": "neoclassical_block",
+      "x": 10393,
+      "y": 503,
+      "w": 280,
+      "h": 147,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_08",
+      "kind": "neoclassical_block",
+      "x": 11952,
+      "y": 462,
+      "w": 280,
+      "h": 188,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_09",
+      "kind": "neoclassical_block",
+      "x": 13511,
+      "y": 541,
+      "w": 280,
+      "h": 109,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_10",
+      "kind": "neoclassical_block",
+      "x": 15070,
+      "y": 500,
+      "w": 280,
+      "h": 150,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_11",
+      "kind": "neoclassical_block",
+      "x": 16309,
+      "y": 459,
+      "w": 280,
+      "h": 191,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_12",
+      "kind": "neoclassical_block",
+      "x": 17868,
+      "y": 538,
+      "w": 280,
+      "h": 112,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_13",
+      "kind": "neoclassical_block",
+      "x": 19427,
+      "y": 497,
+      "w": 280,
+      "h": 153,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_14",
+      "kind": "neoclassical_block",
+      "x": 20986,
+      "y": 456,
+      "w": 280,
+      "h": 194,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_15",
+      "kind": "neoclassical_block",
+      "x": 22545,
+      "y": 535,
+      "w": 280,
+      "h": 115,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_16",
+      "kind": "neoclassical_block",
+      "x": 24104,
+      "y": 494,
+      "w": 280,
+      "h": 156,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_17",
+      "kind": "neoclassical_block",
+      "x": 25343,
+      "y": 453,
+      "w": 280,
+      "h": 197,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "mid_block_18",
+      "kind": "neoclassical_block",
+      "x": 26902,
+      "y": 532,
+      "w": 280,
+      "h": 118,
+      "layer": "mid_skyline",
+      "collision": false,
+      "tags": [
+        "ALL"
+      ],
+      "label": ""
+    },
+    {
+      "id": "A_urn_1",
+      "kind": "urn_planter",
+      "x": 300,
+      "y": 550,
+      "w": 64,
+      "h": 70,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": "marble urn"
+    },
+    {
+      "id": "A_chimney_1",
+      "kind": "brick_chimney",
+      "x": 700,
+      "y": 530,
+      "w": 54,
+      "h": 90,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": "brick chimney"
+    },
+    {
+      "id": "A_flag_1",
+      "kind": "flag_pole",
+      "x": 1600,
+      "y": 500,
+      "w": 22,
+      "h": 120,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": "flag pole"
+    },
+    {
+      "id": "A_urn_2",
+      "kind": "urn_planter",
+      "x": 1900,
+      "y": 550,
+      "w": 64,
+      "h": 70,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": "marble urn"
+    },
+    {
+      "id": "A_balustrade_1",
+      "kind": "balustrade",
+      "x": 2350,
+      "y": 592,
+      "w": 220,
+      "h": 28,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": "stone balustrade"
+    },
+    {
+      "id": "B_urn_1",
+      "kind": "urn_planter",
+      "x": 7300,
+      "y": 570,
+      "w": 64,
+      "h": 70,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": ""
+    },
+    {
+      "id": "B_chimney_1",
+      "kind": "brick_chimney",
+      "x": 8600,
+      "y": 550,
+      "w": 54,
+      "h": 90,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": ""
+    },
+    {
+      "id": "B_urn_2",
+      "kind": "urn_planter",
+      "x": 9600,
+      "y": 562,
+      "w": 64,
+      "h": 70,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "marble urn"
+    },
+    {
+      "id": "B_flag_1",
+      "kind": "flag_pole",
+      "x": 11000,
+      "y": 528,
+      "w": 22,
+      "h": 120,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": "flag pole"
+    },
+    {
+      "id": "B_urn_3",
+      "kind": "urn_planter",
+      "x": 12500,
+      "y": 586,
+      "w": 64,
+      "h": 70,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": ""
+    },
+    {
+      "id": "B_chimney_2",
+      "kind": "brick_chimney",
+      "x": 13800,
+      "y": 542,
+      "w": 54,
+      "h": 90,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": ""
+    },
+    {
+      "id": "B_urn_4",
+      "kind": "urn_planter",
+      "x": 15100,
+      "y": 594,
+      "w": 64,
+      "h": 70,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "B"
+      ],
+      "label": ""
+    },
+    {
+      "id": "C_urn_1",
+      "kind": "urn_planter",
+      "x": 15800,
+      "y": 594,
+      "w": 64,
+      "h": 70,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": ""
+    },
+    {
+      "id": "C_flag_1",
+      "kind": "flag_pole",
+      "x": 17100,
+      "y": 560,
+      "w": 22,
+      "h": 120,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": "flag pole"
+    },
+    {
+      "id": "C_urn_2",
+      "kind": "urn_planter",
+      "x": 18500,
+      "y": 582,
+      "w": 64,
+      "h": 70,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": ""
+    },
+    {
+      "id": "C_chimney_1",
+      "kind": "brick_chimney",
+      "x": 19800,
+      "y": 574,
+      "w": 54,
+      "h": 90,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": ""
+    },
+    {
+      "id": "C_urn_3",
+      "kind": "urn_planter",
+      "x": 21200,
+      "y": 570,
+      "w": 64,
+      "h": 70,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": ""
+    },
+    {
+      "id": "C_flag_2",
+      "kind": "flag_pole",
+      "x": 21800,
+      "y": 520,
+      "w": 22,
+      "h": 120,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "C"
+      ],
+      "label": "flag pole"
+    },
+    {
+      "id": "D_urn_1",
+      "kind": "urn_planter",
+      "x": 22400,
+      "y": 570,
+      "w": 64,
+      "h": 70,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": ""
+    },
+    {
+      "id": "D_chimney_1",
+      "kind": "brick_chimney",
+      "x": 23600,
+      "y": 570,
+      "w": 54,
+      "h": 90,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": ""
+    },
+    {
+      "id": "D_urn_2",
+      "kind": "urn_planter",
+      "x": 24800,
+      "y": 570,
+      "w": 64,
+      "h": 70,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": ""
+    },
+    {
+      "id": "D_flag_1",
+      "kind": "flag_pole",
+      "x": 26000,
+      "y": 544,
+      "w": 22,
+      "h": 120,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": "flag pole"
+    },
+    {
+      "id": "D_urn_3",
+      "kind": "urn_planter",
+      "x": 26800,
+      "y": 570,
+      "w": 64,
+      "h": 70,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "D"
+      ],
+      "label": ""
+    },
+    {
+      "id": "start_banner",
+      "kind": "banner",
+      "x": 40,
+      "y": 500,
+      "w": 110,
+      "h": 120,
+      "layer": "roof_decor",
+      "collision": false,
+      "tags": [
+        "A"
+      ],
+      "label": "START"
+    }
+  ]
+}

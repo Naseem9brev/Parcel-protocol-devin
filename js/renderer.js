@@ -324,6 +324,9 @@ export class GameRenderer {
     // Timed bat swarm gates (Austin)
     this._drawBatSwarmGates(ctx, level.batSwarmGates, camX, worldW, simTime);
 
+    // Airborne wind gust lanes (Washington D.C.)
+    this._drawWindGustZones(ctx, level.windGustZones, camX, worldW, simTime);
+
     // Engine-drawn painted decals (takeoff chevron stripes & awning up arrows)
     this._drawDecals(ctx, level.decals, camX, worldW, simTime);
 
@@ -489,6 +492,7 @@ export class GameRenderer {
       } else {
         const cityDecorImg = this._getCityProp(d.kind);
         if (cityDecorImg) {
+          if (d.kind === 'autumn_fog') ctx.globalAlpha = 0.7;
           ctx.drawImage(cityDecorImg, d.x, d.y, d.w || cityDecorImg.width, d.h || cityDecorImg.height);
         }
       }
@@ -563,6 +567,20 @@ export class GameRenderer {
         ctx.strokeStyle = SF_PALETTE.ink;
         ctx.lineWidth = 3;
         ctx.strokeRect(p.x, p.y, p.w, roofDrawH);
+      } else if (p.type === 'marble_column') {
+        ctx.save();
+        if (p.tripped) ctx.globalAlpha = 0.45;
+        const colImg = this._getCityProp(p.h >= 120 ? 'marble_column_tall' : 'marble_column') || this._getCityProp('marble_column');
+        if (colImg) {
+          ctx.drawImage(colImg, p.x - 4, p.y - 4, p.w + 8, p.h + 8);
+        } else {
+          ctx.fillStyle = '#e7e5e4';
+          ctx.fillRect(p.x, p.y, p.w, p.h);
+          ctx.strokeStyle = SF_PALETTE.ink;
+          ctx.lineWidth = 3;
+          ctx.strokeRect(p.x, p.y, p.w, p.h);
+        }
+        ctx.restore();
       } else if (p.type === 'chimney_stack') {
         ctx.save();
         if (p.tripped) ctx.globalAlpha = 0.45;
@@ -701,6 +719,24 @@ export class GameRenderer {
           continue;
         }
       }
+      const isMarbleStep = b.style === 'marble_step' || b.style === 'mega_marble_step';
+      if (isMarbleStep) {
+        const propKey =
+          b.style === 'mega_marble_step'
+            ? squashing
+              ? 'marble_step_mega_bounce_squash'
+              : 'marble_step_mega_bounce'
+            : squashing
+              ? 'marble_step_bounce_squash'
+              : 'marble_step_bounce';
+        const stepImg = this._getCityProp(propKey);
+        if (stepImg) {
+          const drawW = Math.max(b.w + 56, 110);
+          const drawH = 54;
+          ctx.drawImage(stepImg, b.x + b.w * 0.5 - drawW * 0.5, b.y - 10, drawW, drawH);
+          continue;
+        }
+      }
       const key = squashing ? 'awning_bounce_squash' : 'awning_bounce';
       const squashOffsetY = squashing ? Math.sin((elapsed / 0.24) * Math.PI) * 7 : 0;
       const drawH = b.h + 36 - squashOffsetY;
@@ -750,6 +786,37 @@ export class GameRenderer {
       const telImg = this._getCityProp(g.isOpen ? 'bat_swarm_telegraph_open' : 'bat_swarm_telegraph');
       if (telImg) {
         ctx.drawImage(telImg, g.x - 8, g.y - 34, g.w + 16, 22);
+      }
+      ctx.restore();
+    }
+  }
+
+  _drawWindGustZones(ctx, zones, camX, worldW, simTime) {
+    if (!zones || !zones.length) return;
+    const streakImg = this._getCityProp('wind_gust_streak');
+    for (const z of zones) {
+      if (z.x + z.w < camX - 160 || z.x > camX + worldW + 160) continue;
+      ctx.save();
+      ctx.fillStyle = 'rgba(254, 243, 199, 0.14)';
+      ctx.fillRect(z.x, z.y, z.w, z.h);
+      const shift = (simTime * 220) % 240;
+      if (streakImg) {
+        ctx.globalAlpha = 0.78;
+        for (let sx = z.x - 240 + shift; sx < z.x + z.w; sx += 240) {
+          ctx.drawImage(streakImg, Math.max(z.x, sx), z.y + 30, 220, 90);
+          ctx.drawImage(streakImg, Math.max(z.x, sx + 90), z.y + 145, 220, 90);
+        }
+      } else {
+        ctx.strokeStyle = 'rgba(253, 230, 138, 0.7)';
+        ctx.lineWidth = 3;
+        for (let row = 0; row < 4; row++) {
+          const ly = z.y + 40 + row * 65;
+          const lx = z.x + ((simTime * 240 + row * 95) % Math.max(120, z.w - 110));
+          ctx.beginPath();
+          ctx.moveTo(lx, ly);
+          ctx.lineTo(lx + 90, ly);
+          ctx.stroke();
+        }
       }
       ctx.restore();
     }
