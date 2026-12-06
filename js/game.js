@@ -143,7 +143,8 @@ function isCoarseMobileViewport() {
 }
 function getAvailableDprTiers() {
   const cap = getNativeDpr();
-  const tiers = RENDER_DPR_TIERS.filter((t) => t <= cap + 0.001);
+  const minTier = isCoarseMobileViewport() ? 0.5 : 1.0;
+  const tiers = RENDER_DPR_TIERS.filter((t) => t <= cap + 0.001 && t >= minTier - 0.001);
   if (tiers.length === 0 || Math.abs(tiers[0] - cap) > 0.05) {
     tiers.unshift(Number(cap.toFixed(2)));
   }
