@@ -31,16 +31,30 @@ export function loadSave() {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return { ...DEFAULT_SAVE, completedMaps: {}, cityStats: {} };
     const parsed = JSON.parse(raw);
-    return {
-      bestScore: Number.isFinite(parsed.bestScore) ? Math.max(0, Math.floor(parsed.bestScore)) : 0,
-      bestTime: Number.isFinite(parsed.bestTime) && parsed.bestTime > 0 ? Number(parsed.bestTime) : null,
+    const bestScore = Number.isFinite(parsed.bestScore) ? Math.max(0, Math.floor(parsed.bestScore)) : 0;
+    const bestTime = Number.isFinite(parsed.bestTime) && parsed.bestTime > 0 ? Number(parsed.bestTime) : null;
+    const isLegacyFormat = parsed.cityStats === undefined;
+    const cityStats = sanitizeCityStats(parsed.cityStats);
+    if (isLegacyFormat && (bestScore > 0 || bestTime !== null)) {
+      cityStats.sf = {
+        bestScore,
+        bestTime: bestTime !== null ? Number(bestTime.toFixed(2)) : null
+      };
+    }
+    const save = {
+      bestScore,
+      bestTime,
       cinematicSeen: Boolean(parsed.cinematicSeen),
       jumpHintSeen: Boolean(parsed.jumpHintSeen),
       soundOn: parsed.soundOn === undefined ? true : Boolean(parsed.soundOn),
       lastCityId: typeof parsed.lastCityId === 'string' && parsed.lastCityId.trim() ? parsed.lastCityId.trim() : 'sf',
       completedMaps: parsed.completedMaps && typeof parsed.completedMaps === 'object' ? { ...parsed.completedMaps } : {},
-      cityStats: sanitizeCityStats(parsed.cityStats)
+      cityStats
     };
+    if (isLegacyFormat) {
+      return writeSave(save);
+    }
+    return save;
   } catch {
     return {
       ...memoryFallback,
@@ -73,11 +87,10 @@ export function writeSave(data) {
 export function getCityStats(save, cityId) {
   const entry = save?.cityStats?.[cityId];
   if (entry) return entry;
-  const hasAnyCityStats = Boolean(save?.cityStats && Object.keys(save.cityStats).length > 0);
-  if (cityId === 'sf' && !hasAnyCityStats) {
+  if (cityId === 'sf' && save?.cityStats === undefined && (save?.bestScore > 0 || save?.bestTime != null)) {
     return {
-      bestScore: save?.bestScore || 0,
-      bestTime: save?.bestTime ?? null
+      bestScore: save.bestScore || 0,
+      bestTime: save.bestTime ?? null
     };
   }
   return { bestScore: 0, bestTime: null };
@@ -128,12 +141,6 @@ export function recordDeliveryResult({ mapId, cityId = 'sf', score, timeSec, del
   }
 
   const nextCityStats = { ...prev.cityStats };
-  if (cityId !== 'sf' && !nextCityStats.sf && (prev.bestScore > 0 || prev.bestTime !== null)) {
-    nextCityStats.sf = {
-      bestScore: prev.bestScore,
-      bestTime: prev.bestTime
-    };
-  }
   nextCityStats[cityId] = {
     bestScore: nextCityBestScore,
     bestTime: nextCityBestTime

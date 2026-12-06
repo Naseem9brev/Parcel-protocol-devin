@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { CITIES, getNextCity, isCityBuilt, isCityUnlocked } from '../js/cities.js';
+import { getCityStats, loadSave, recordDeliveryResult } from '../js/storage.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -108,4 +109,107 @@ assert.equal(engAtlas.animations.idle.frames.length, 8);
 assert.equal(engAtlas.animations.cheer.frames.length, 10);
 assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_atlas.png');
 
-console.log('Parcel Protocol smoke checks passed (level JSON, 7-panel cinematic, engineer atlas).');
+// 4. Validate per-city best isolation (fresh player vs. one-time legacy save migration)
+{
+  const prevWindow = globalThis.window;
+  const store = new Map();
+  globalThis.window = {
+    localStorage: {
+      getItem: (k) => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => store.set(k, String(v)),
+      removeItem: (k) => store.delete(k),
+      clear: () => store.clear()
+    }
+  };
+  try {
+    // 4a. Fresh player: London + NY runs must not leak into San Francisco
+    store.clear();
+    const londonRun = recordDeliveryResult({
+      mapId: 'london_rooftop_greybox_v1',
+      cityId: 'london',
+      score: 517,
+      timeSec: 12.4,
+      delivered: false
+    });
+    assert.equal(londonRun.isNewBest, true);
+    assert.equal(getCityStats(londonRun.save, 'london').bestScore, 517);
+    assert.equal(getCityStats(londonRun.save, 'sf').bestScore, 0);
+
+    const nyRun = recordDeliveryResult({
+      mapId: 'ny_rooftop_greybox_v1',
+      cityId: 'ny',
+      score: 106,
+      timeSec: 5.1,
+      delivered: false
+    });
+    assert.equal(nyRun.isNewBest, true);
+    assert.equal(getCityStats(nyRun.save, 'ny').bestScore, 106);
+    assert.equal(getCityStats(nyRun.save, 'london').bestScore, 517);
+    assert.equal(getCityStats(nyRun.save, 'sf').bestScore, 0, 'Fresh player SF best must stay 0');
+
+    const firstSfRun = recordDeliveryResult({
+      mapId: 'sf_rooftop_greybox_v1',
+      cityId: 'sf',
+      score: 200,
+      timeSec: 8.0,
+      delivered: false
+    });
+    assert.equal(firstSfRun.isNewBest, true, 'First SF run under London best must still be NEW BEST');
+    assert.equal(getCityStats(firstSfRun.save, 'sf').bestScore, 200);
+
+    // 4b. Legacy pre-picker save (no cityStats key): migrates once into SF, never re-runs
+    store.clear();
+    store.set(
+      'parcel_protocol_save_v1',
+      JSON.stringify({
+        bestScore: 4200,
+        bestTime: 48.2,
+        cinematicSeen: true,
+        jumpHintSeen: true,
+        soundOn: true,
+        completedMaps: { sf_rooftop_greybox_v1: true }
+      })
+    );
+    const migrated = loadSave();
+    assert.deepEqual(getCityStats(migrated, 'sf'), { bestScore: 4200, bestTime: 48.2 });
+    assert.deepEqual(getCityStats(migrated, 'london'), { bestScore: 0, bestTime: null });
+    const persistedAfterMigrate = JSON.parse(store.get('parcel_protocol_save_v1'));
+    assert.deepEqual(persistedAfterMigrate.cityStats.sf, { bestScore: 4200, bestTime: 48.2 });
+
+    const legacyLondon = recordDeliveryResult({
+      mapId: 'london_rooftop_greybox_v1',
+      cityId: 'london',
+      score: 517,
+      timeSec: 11.0,
+      delivered: false
+    });
+    assert.equal(legacyLondon.isNewBest, true);
+    assert.equal(getCityStats(legacyLondon.save, 'sf').bestScore, 4200);
+    assert.equal(getCityStats(legacyLondon.save, 'london').bestScore, 517);
+
+    const legacySfLower = recordDeliveryResult({
+      mapId: 'sf_rooftop_greybox_v1',
+      cityId: 'sf',
+      score: 3000,
+      timeSec: 50.0,
+      delivered: false
+    });
+    assert.equal(legacySfLower.isNewBest, false);
+    assert.equal(getCityStats(legacySfLower.save, 'sf').bestScore, 4200);
+
+    const legacySfHigher = recordDeliveryResult({
+      mapId: 'sf_rooftop_greybox_v1',
+      cityId: 'sf',
+      score: 5000,
+      timeSec: 44.5,
+      delivered: true
+    });
+    assert.equal(legacySfHigher.isNewBest, true);
+    assert.deepEqual(getCityStats(legacySfHigher.save, 'sf'), { bestScore: 5000, bestTime: 44.5 });
+  } finally {
+    if (prevWindow === undefined) delete globalThis.window;
+    else globalThis.window = prevWindow;
+  }
+}
+
+console.log('Parcel Protocol smoke checks passed (level JSON, 7-panel cinematic, engineer atlas, per-city storage).');
