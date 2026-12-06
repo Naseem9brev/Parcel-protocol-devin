@@ -1311,8 +1311,8 @@ kbd,
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px;
     margin: 4px 0 6px;
-    max-height: 146px;
-    overflow-y: auto;
+    max-height: none;
+    overflow-y: visible;
   }
 
   .city-card-skyline {

@@ -51,25 +51,67 @@ export class GameRenderer {
     this._scaledSpriteCache = new WeakMap();
     this._wideDecorCache = new Map();
     this._deliveryBannerWidthCache = new Map();
+    this._filmGate = null;
+    this._bgInFlight = 0;
+    this._bgQueue = [];
   }
 
-  _loadImage(src, priority = 'auto') {
+  setFilmGate(gate) {
+    this._filmGate = gate;
+  }
+
+  releaseFilmGate() {
+    this._filmGate = null;
+    this._drainBgQueue();
+  }
+
+  _drainBgQueue() {
+    while (this._bgQueue.length > 0) {
+      const filmActive = !!this._filmGate?.isActive();
+      if (filmActive && this._bgInFlight > 0) break;
+      const next = this._bgQueue.shift();
+      next();
+      if (filmActive) break;
+    }
+  }
+
+  async _loadImage(src, priority = 'auto') {
     const resolved = resolveArtPath(src);
-    return new Promise((resolve) => {
-      const attempt = (url, fallback) => {
+    const fallback = resolved !== src ? src : null;
+    const loadImg = (effectivePriority) => new Promise((resolve) => {
+      const attempt = (url, nextFallback) => {
         const img = new Image();
-        if (priority === 'high' || priority === 'low') {
-          img.fetchPriority = priority;
+        if (effectivePriority === 'high' || effectivePriority === 'low') {
+          img.fetchPriority = effectivePriority;
         }
         img.onload = () => resolve(img);
         img.onerror = () => {
-          if (fallback) attempt(fallback, null);
+          if (nextFallback) attempt(nextFallback, null);
           else resolve(null);
         };
         img.src = url;
       };
-      attempt(resolved, resolved !== src ? src : null);
+      attempt(resolved, fallback);
     });
+
+    const gated = priority === 'low' && this._filmGate?.isActive();
+    if (gated) {
+      if (this._bgInFlight > 0) {
+        await new Promise((resolve) => this._bgQueue.push(resolve));
+      }
+      this._bgInFlight += 1;
+      try {
+        if (this._filmGate?.isActive()) {
+          await this._filmGate.waitForPanelIdle();
+        }
+        const effectivePriority = this._filmGate?.isActive() ? priority : 'auto';
+        return await loadImg(effectivePriority);
+      } finally {
+        this._bgInFlight = Math.max(0, this._bgInFlight - 1);
+        this._drainBgQueue();
+      }
+    }
+    return loadImg(priority);
   }
 
   async loadAssets(onProgress, priority = 'auto') {
@@ -80,7 +122,6 @@ export class GameRenderer {
       done += 1;
       onProgress?.(Math.min(1, done / Math.max(1, total)));
     };
-    const propsImgPromise = this._loadImage('assets/props/atlas.webp', priority);
     const openingSpritePreloads = new Map([
       ['otter_idle.webp', this._loadImage('assets/sprites/otter_idle.webp', priority)],
       ['otter_run.webp', this._loadImage('assets/sprites/otter_run.webp', priority)],
@@ -88,6 +129,7 @@ export class GameRenderer {
       ['otter_fall.webp', this._loadImage('assets/sprites/otter_fall.webp', priority)],
       ['bug_run.webp', this._loadImage('assets/sprites/bug_run.webp', priority)]
     ]);
+    const propsImgPromise = this._loadImage('assets/props/atlas.webp', priority);
     await Promise.all([
       (async () => {
         try {
@@ -158,7 +200,7 @@ export class GameRenderer {
     onProgress?.(1);
   }
 
-  async loadCityAssets(city, priority = 'auto') {
+  async loadCityAssets(city, priority = 'auto', onProgress = null) {
     this.activeCity = city;
     const urls = [];
     if (city?.assets?.skylineFar) urls.push(city.assets.skylineFar);
@@ -168,12 +210,17 @@ export class GameRenderer {
     }
     const pending = urls.filter((u) => !this.cityImgCache.has(u));
     if (pending.length > 0) {
+      let done = 0;
       await Promise.all(
         pending.map(async (url) => {
           const img = await this._loadImage(url, priority);
           this.cityImgCache.set(url, img);
+          done += 1;
+          onProgress?.(done / pending.length);
         })
       );
+    } else {
+      onProgress?.(1);
     }
     if (city?.id === 'sf') {
       if (city.assets?.skylineFar) this.skylineFarImg = this.cityImgCache.get(city.assets.skylineFar) || this.skylineFarImg;

@@ -16,15 +16,45 @@ export class OpeningCinematic {
     this.waitingForNextPanel = false;
     this.loadingAnimTime = 0;
     this._loadPromise = null;
-    this._streamingRemaining = false;
-    this._remainingWaiters = [];
+    this._requestedIds = new Set();
+    this._panelAbort = null;
+    this._panelFetchCount = 0;
+    this._panelIdleWaiters = [];
     this.reset();
   }
 
-  _loadImageDecoded(src, priority = 'auto') {
+  _loadImageDecoded(src, priority = 'auto', signal = null) {
     const resolved = resolveArtPath(src);
+    const fallback = resolved !== src ? src : null;
+    if (signal && typeof fetch === 'function' && typeof createImageBitmap === 'function') {
+      const opts = { signal };
+      if (priority === 'high' || priority === 'low') {
+        opts.priority = priority;
+      }
+      const attemptFetch = (url, nextFallback) => fetch(url, opts)
+        .then((res) => {
+          if (res.ok) return res.blob();
+          if (nextFallback && !signal.aborted) return attemptFetch(nextFallback, null);
+          return null;
+        })
+        .then((blob) => {
+          if (!blob || signal.aborted) return null;
+          if (blob instanceof ImageBitmap) return blob;
+          return createImageBitmap(blob);
+        })
+        .then((bitmap) => {
+          if (!bitmap) return null;
+          if (signal.aborted) {
+            bitmap.close?.();
+            return null;
+          }
+          return bitmap;
+        })
+        .catch(() => (nextFallback && !signal.aborted ? attemptFetch(nextFallback, null) : null));
+      return attemptFetch(resolved, fallback);
+    }
     return new Promise((resolve) => {
-      const attempt = (url, fallback) => {
+      const attempt = (url, nextFallback) => {
         const img = new Image();
         img.decoding = 'async';
         if (priority === 'high' || priority === 'low') {
@@ -39,12 +69,12 @@ export class OpeningCinematic {
           }
         };
         img.onerror = () => {
-          if (fallback) attempt(fallback, null);
+          if (nextFallback) attempt(nextFallback, null);
           else resolve(null);
         };
         img.src = url;
       };
-      attempt(resolved, resolved !== src ? src : null);
+      attempt(resolved, fallback);
     });
   }
 
@@ -93,9 +123,25 @@ export class OpeningCinematic {
       this._streamAllowed = false;
       this._loadPanel = (p, priority = 'low') => {
         if (!p || this.images.has(p.id)) return Promise.resolve();
-        return this._loadImageDecoded(p.src, priority).then((img) => {
-          if (img) this.images.set(p.id, img);
-          else this.failedIds.add(p.id);
+        if (!this._panelAbort || this._panelAbort.signal.aborted) {
+          this._panelAbort = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        }
+        const abortCtrl = this._panelAbort;
+        const signal = abortCtrl ? abortCtrl.signal : null;
+        this._panelFetchCount += 1;
+        return this._loadImageDecoded(p.src, priority, signal).then((img) => {
+          if (img) {
+            this.images.set(p.id, img);
+          } else if (!signal?.aborted) {
+            this.failedIds.add(p.id);
+          } else if (this._panelAbort === abortCtrl) {
+            this._requestedIds.delete(p.id);
+          }
+        }).finally(() => {
+          this._panelFetchCount = Math.max(0, this._panelFetchCount - 1);
+          if (this._panelFetchCount === 0) {
+            this._resolvePanelIdleWaiters();
+          }
         });
       };
 
@@ -128,23 +174,16 @@ export class OpeningCinematic {
   }
 
   streamRemainingPanels() {
-    if (this.finished || this.panels.length <= 1 || this._streamingRemaining) return;
+    if (this.finished || this.panels.length <= 1) return;
     const current = this.getActivePanel();
     if (!current) return;
-    // Wait 0.5 s on panel 1 so an instant Skip fetches no extra panels; once watching,
-    // stream panels 2–7 in strict order at high priority before rooftop/city art floods the link.
-    if (current.index === 0 && this.time < current.start + 0.5) return;
-    this._streamingRemaining = true;
-    (async () => {
-      for (let i = 1; i < this.panels.length; i++) {
-        if (this.finished) break;
-        const panel = this.panels[i];
-        if (!panel || this.images.has(panel.id) || this.failedIds.has(panel.id)) continue;
-        await this._loadPanel(panel, 'high');
-      }
-      this._streamingRemaining = false;
-      this._resolveRemainingPanelsWait();
-    })();
+    // Wait 0.5 s into each panel so an immediate Skip fetches no next-panel bytes;
+    // leaves 3.0 s of lead time on 3.5 s panels (~0.8-1.3 s at 400 kbps).
+    if (this.time < current.start + 0.5) return;
+    const nextPanel = this.panels[current.index + 1];
+    if (!nextPanel || this.images.has(nextPanel.id) || this._requestedIds.has(nextPanel.id)) return;
+    this._requestedIds.add(nextPanel.id);
+    this._loadPanel(nextPanel, 'high');
   }
 
   reset() {
@@ -154,28 +193,28 @@ export class OpeningCinematic {
     this.lateWaitTimer = 0;
     this.waitingForNextPanel = false;
     this.loadingAnimTime = 0;
-  }
-
-  _allRemainingPanelsSettled() {
-    if (this.finished || this.panels.length <= 1) return true;
-    for (let i = 1; i < this.panels.length; i++) {
-      const p = this.panels[i];
-      if (p && !this.images.has(p.id) && !this.failedIds.has(p.id)) return false;
+    if (this._requestedIds) {
+      for (const id of [...this._requestedIds]) {
+        if (!this.images.has(id)) this._requestedIds.delete(id);
+      }
     }
-    return true;
+    this.failedIds.clear();
   }
 
-  _resolveRemainingPanelsWait() {
-    if (!this._remainingWaiters.length) return;
-    const waiters = this._remainingWaiters;
-    this._remainingWaiters = [];
+  _resolvePanelIdleWaiters() {
+    if (!this._panelIdleWaiters.length) return;
+    const waiters = this._panelIdleWaiters;
+    this._panelIdleWaiters = [];
     for (const resolve of waiters) resolve();
   }
 
-  waitForRemainingPanelsOrSkip() {
-    if (this._allRemainingPanelsSettled()) return Promise.resolve();
+  waitForPanelIdle() {
+    const active = this.getActivePanel();
+    if (this.finished || this._panelFetchCount === 0 || (active && active.index < 2)) {
+      return Promise.resolve();
+    }
     return new Promise((resolve) => {
-      this._remainingWaiters.push(resolve);
+      this._panelIdleWaiters.push(resolve);
     });
   }
 
@@ -183,7 +222,14 @@ export class OpeningCinematic {
     this.finished = true;
     this.time = this.totalDuration;
     this.waitingForNextPanel = false;
-    this._resolveRemainingPanelsWait();
+    this._panelAbort?.abort();
+    this._panelAbort = null;
+    if (this._requestedIds) {
+      for (const id of [...this._requestedIds]) {
+        if (!this.images.has(id)) this._requestedIds.delete(id);
+      }
+    }
+    this._resolvePanelIdleWaiters();
   }
 
   update(dt) {
@@ -201,6 +247,10 @@ export class OpeningCinematic {
     if (current && nextTime >= current.end) {
       const nextPanel = this.panels[current.index + 1];
       if (nextPanel && !this.images.has(nextPanel.id)) {
+        if (!this._requestedIds.has(nextPanel.id) && this._loadPanel) {
+          this._requestedIds.add(nextPanel.id);
+          this._loadPanel(nextPanel, 'high');
+        }
         // Hold current panel with a small loading pip while the next panel is still downloading;
         // never end the film early while a panel is still in flight (Skip stays live throughout).
         this.waitingForNextPanel = true;
@@ -208,7 +258,7 @@ export class OpeningCinematic {
         if (this.failedIds.has(nextPanel.id)) {
           this.waitingForNextPanel = false;
           this.finished = true;
-          this._resolveRemainingPanelsWait();
+          this._resolvePanelIdleWaiters();
         }
         return;
       }
@@ -226,7 +276,7 @@ export class OpeningCinematic {
 
     if (this.time >= this.totalDuration) {
       this.finished = true;
-      this._resolveRemainingPanelsWait();
+      this._resolvePanelIdleWaiters();
     }
   }
 
