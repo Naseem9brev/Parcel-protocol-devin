@@ -800,6 +800,7 @@ function stepSimulation(dt) {
     els.cinematicCaption.textContent = cinematic.getCaption();
     els.cinematicProgress.style.width = `${(cinematic.getProgress() * 100).toFixed(1)}%`;
     if (cinematic.finished) {
+      renderer.releaseFilmGate();
       save = markCinematicSeen();
       setMode('delivery_card');
     }
@@ -990,6 +991,7 @@ input.setCallbacks({
   onSkip: () => {
     if (mode === 'cinematic') {
       cinematic.skip();
+      renderer.releaseFilmGate();
       save = markCinematicSeen();
       input.resetTransient();
       setMode('delivery_card');
@@ -1044,6 +1046,7 @@ input.setCallbacks({
 els.btnSkipCinematic.addEventListener('click', () => {
   sound.unlock();
   cinematic.skip();
+  renderer.releaseFilmGate();
   save = markCinematicSeen();
   setMode('delivery_card');
   startAssetsNow?.();
@@ -1178,11 +1181,17 @@ export async function bootGame({ cinematic: handedCinematic = null, panel1Promis
   assetsReadyPromise = (async () => {
     await panel1OrSkip;
     setRooftopLoadProgress(0.08);
-    if (!skippedEarly && !cinematic.finished) {
-      await cinematic.waitForRemainingPanelsOrSkip();
-    }
     const startupCity = activeCity;
-    const bgPriority = !skippedEarly && !cinematic.finished ? 'low' : 'auto';
+    const watchingFilm = !skippedEarly && !cinematic.finished;
+    if (watchingFilm) {
+      renderer.setFilmGate({
+        isActive: () => !cinematic.finished,
+        waitForPanelIdle: () => cinematic.waitForPanelIdle()
+      });
+    } else {
+      renderer.releaseFilmGate();
+    }
+    const bgPriority = watchingFilm ? 'low' : 'auto';
     const [loadedLevel] = await Promise.all([
       loadCityLevel(startupCity),
       renderer.loadAssets((r) => setRooftopLoadProgress(0.14 + r * 0.78), bgPriority),

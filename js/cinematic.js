@@ -15,12 +15,32 @@ export class OpeningCinematic {
     this.waitingForNextPanel = false;
     this.loadingAnimTime = 0;
     this._loadPromise = null;
-    this._streamingRemaining = false;
-    this._remainingWaiters = [];
+    this._requestedIds = new Set();
+    this._panelAbort = null;
+    this._panelFetchCount = 0;
+    this._panelIdleWaiters = [];
     this.reset();
   }
 
-  _loadImageDecoded(src, priority = 'auto') {
+  _loadImageDecoded(src, priority = 'auto', signal = null) {
+    if (signal && typeof fetch === 'function' && typeof createImageBitmap === 'function') {
+      const opts = { signal };
+      if (priority === 'high' || priority === 'low') {
+        opts.priority = priority;
+      }
+      return fetch(src, opts)
+        .then((res) => (res.ok ? res.blob() : null))
+        .then((blob) => (!blob || signal.aborted ? null : createImageBitmap(blob)))
+        .then((bitmap) => {
+          if (!bitmap) return null;
+          if (signal.aborted) {
+            bitmap.close?.();
+            return null;
+          }
+          return bitmap;
+        })
+        .catch(() => null);
+    }
     return new Promise((resolve) => {
       const img = new Image();
       img.decoding = 'async';
@@ -85,9 +105,24 @@ export class OpeningCinematic {
       this._streamAllowed = false;
       this._loadPanel = (p, priority = 'low') => {
         if (!p || this.images.has(p.id)) return Promise.resolve();
-        return this._loadImageDecoded(p.src, priority).then((img) => {
-          if (img) this.images.set(p.id, img);
-          else this.failedIds.add(p.id);
+        if (!this._panelAbort || this._panelAbort.signal.aborted) {
+          this._panelAbort = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        }
+        const signal = this._panelAbort ? this._panelAbort.signal : null;
+        this._panelFetchCount += 1;
+        return this._loadImageDecoded(p.src, priority, signal).then((img) => {
+          if (img) {
+            this.images.set(p.id, img);
+          } else if (!signal?.aborted) {
+            this.failedIds.add(p.id);
+          } else {
+            this._requestedIds.delete(p.id);
+          }
+        }).finally(() => {
+          this._panelFetchCount = Math.max(0, this._panelFetchCount - 1);
+          if (this._panelFetchCount === 0) {
+            this._resolvePanelIdleWaiters();
+          }
         });
       };
 
@@ -120,23 +155,16 @@ export class OpeningCinematic {
   }
 
   streamRemainingPanels() {
-    if (this.finished || this.panels.length <= 1 || this._streamingRemaining) return;
+    if (this.finished || this.panels.length <= 1) return;
     const current = this.getActivePanel();
     if (!current) return;
-    // Wait 0.5 s on panel 1 so an instant Skip fetches no extra panels; once watching,
-    // stream panels 2–7 in strict order at high priority before rooftop/city art floods the link.
+    // Wait 0.5 s on panel 1 so an instant Skip fetches no extra panels; otherwise fetch
+    // only the next upcoming panel at high priority so Skip never pays for later panels.
     if (current.index === 0 && this.time < current.start + 0.5) return;
-    this._streamingRemaining = true;
-    (async () => {
-      for (let i = 1; i < this.panels.length; i++) {
-        if (this.finished) break;
-        const panel = this.panels[i];
-        if (!panel || this.images.has(panel.id) || this.failedIds.has(panel.id)) continue;
-        await this._loadPanel(panel, 'high');
-      }
-      this._streamingRemaining = false;
-      this._resolveRemainingPanelsWait();
-    })();
+    const nextPanel = this.panels[current.index + 1];
+    if (!nextPanel || this.images.has(nextPanel.id) || this._requestedIds.has(nextPanel.id)) return;
+    this._requestedIds.add(nextPanel.id);
+    this._loadPanel(nextPanel, 'high');
   }
 
   reset() {
@@ -148,26 +176,17 @@ export class OpeningCinematic {
     this.loadingAnimTime = 0;
   }
 
-  _allRemainingPanelsSettled() {
-    if (this.finished || this.panels.length <= 1) return true;
-    for (let i = 1; i < this.panels.length; i++) {
-      const p = this.panels[i];
-      if (p && !this.images.has(p.id) && !this.failedIds.has(p.id)) return false;
-    }
-    return true;
-  }
-
-  _resolveRemainingPanelsWait() {
-    if (!this._remainingWaiters.length) return;
-    const waiters = this._remainingWaiters;
-    this._remainingWaiters = [];
+  _resolvePanelIdleWaiters() {
+    if (!this._panelIdleWaiters.length) return;
+    const waiters = this._panelIdleWaiters;
+    this._panelIdleWaiters = [];
     for (const resolve of waiters) resolve();
   }
 
-  waitForRemainingPanelsOrSkip() {
-    if (this._allRemainingPanelsSettled()) return Promise.resolve();
+  waitForPanelIdle() {
+    if (this.finished || this._panelFetchCount === 0) return Promise.resolve();
     return new Promise((resolve) => {
-      this._remainingWaiters.push(resolve);
+      this._panelIdleWaiters.push(resolve);
     });
   }
 
@@ -175,7 +194,9 @@ export class OpeningCinematic {
     this.finished = true;
     this.time = this.totalDuration;
     this.waitingForNextPanel = false;
-    this._resolveRemainingPanelsWait();
+    this._panelAbort?.abort();
+    this._panelAbort = null;
+    this._resolvePanelIdleWaiters();
   }
 
   update(dt) {
@@ -193,6 +214,10 @@ export class OpeningCinematic {
     if (current && nextTime >= current.end) {
       const nextPanel = this.panels[current.index + 1];
       if (nextPanel && !this.images.has(nextPanel.id)) {
+        if (!this._requestedIds.has(nextPanel.id) && this._loadPanel) {
+          this._requestedIds.add(nextPanel.id);
+          this._loadPanel(nextPanel, 'high');
+        }
         // Hold current panel with a small loading pip while the next panel is still downloading;
         // never end the film early while a panel is still in flight (Skip stays live throughout).
         this.waitingForNextPanel = true;
@@ -200,7 +225,7 @@ export class OpeningCinematic {
         if (this.failedIds.has(nextPanel.id)) {
           this.waitingForNextPanel = false;
           this.finished = true;
-          this._resolveRemainingPanelsWait();
+          this._resolvePanelIdleWaiters();
         }
         return;
       }
@@ -218,7 +243,7 @@ export class OpeningCinematic {
 
     if (this.time >= this.totalDuration) {
       this.finished = true;
-      this._resolveRemainingPanelsWait();
+      this._resolvePanelIdleWaiters();
     }
   }
 
