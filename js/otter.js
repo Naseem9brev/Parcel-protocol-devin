@@ -41,7 +41,7 @@ export class OtterPlayer {
     this.squashX = 1;
     this.squashY = 1;
     this.ridingPlatform = null;
-    this.pendingCleanVault = null;
+    this.pendingCleanVaults = [];
     this.bufferedHoldBoost = false;
   }
 
@@ -188,8 +188,8 @@ export class OtterPlayer {
         const py = this.y + this.h * 0.5;
         const dx = px - hook.attach_point.x;
         const dy = py - hook.attach_point.y;
-        const radius = (hook.trigger_radius_px || 85) + 18;
-        if (dx * dx + dy * dy <= radius * radius && (actionPressed || input.actionHeld || this.jumpBufferTimer > 0)) {
+        const radius = (hook.trigger_radius_px || 85) + 28;
+        if (dx * dx + dy * dy <= radius * radius) {
           hook.usedAt = simTime;
           this.activeSwing = hook;
           this.state = 'swing';
@@ -259,6 +259,7 @@ export class OtterPlayer {
           airborne: true,
           timer: 0.9
         };
+        this.jumpBufferTimer = 0;
       }
     }
 
@@ -278,7 +279,7 @@ export class OtterPlayer {
       }
     }
 
-    if (this.jumpBufferTimer > 0 && this.coyoteTimer > 0) {
+    if (this.jumpBufferTimer > 0 && this.coyoteTimer > 0 && !this.edgeJumpBuffer) {
       let deferToEdgeX = null;
       if (this.onGround && !this.edgeJumpBuffer && !edgeBufferHeldLaunch) {
         deferToEdgeX = findAheadDeadlyEdge();
@@ -481,7 +482,7 @@ export class OtterPlayer {
       if (p.isVaultObstacle && !p.tripped && !p.vaultAwarded) {
         if (prevX <= p.x + p.w && this.x > p.x + p.w && this.y + this.h <= p.y + 8) {
           p.vaultAwarded = true;
-          this.pendingCleanVault = { x: p.x + p.w * 0.5, y: p.y - 16 };
+          this.pendingCleanVaults.push({ x: p.x + p.w * 0.5, y: p.y - 16 });
         }
       }
     }
@@ -576,15 +577,16 @@ export class OtterPlayer {
       }
     }
 
-    // Award queued CLEAN VAULT only when the player has landed cleanly without stumbling
-    if (this.pendingCleanVault) {
+    // Award queued CLEAN VAULTs only when the player has landed cleanly without stumbling
+    if (this.pendingCleanVaults.length > 0) {
       if (this.stumbleTimer > 0) {
-        this.pendingCleanVault = null;
+        this.pendingCleanVaults.length = 0;
       } else if (this.onGround) {
-        const v = this.pendingCleanVault;
-        this.pendingCleanVault = null;
-        this.chainCount += 1;
-        callbacks.onCleanMove?.('CLEAN VAULT!', 'vault', v.x, v.y);
+        const vaults = this.pendingCleanVaults.splice(0);
+        for (const v of vaults) {
+          this.chainCount += 1;
+          callbacks.onCleanMove?.('CLEAN VAULT!', 'vault', v.x, v.y);
+        }
       }
     }
 
@@ -599,7 +601,7 @@ export class OtterPlayer {
 
     // Pit fall check
     if (this.y > 785) {
-      this.pendingCleanVault = null;
+      this.pendingCleanVaults.length = 0;
       this.state = 'caught';
       callbacks.onPitFall?.();
       return;

@@ -121,10 +121,21 @@ export class LevelRuntime {
         prevX: fromX,
         takeoffX,
         landX,
-        triggerX: takeoffX - 520,
+        triggerX: takeoffX - 180,
         triggeredAt: null
       };
     });
+
+    // Ensure every bus catch ledge sits within step-up range of its landing roof so running off never drops under the roof
+    for (const l of this.ledges) {
+      if (!/bus_catch_ledge/i.test(l.id || '')) continue;
+      const nextRoof = roofs
+        .filter((p) => p.x >= l.x + l.w - 40)
+        .sort((a, b) => a.x - b.x)[0];
+      if (nextRoof && l.y > nextRoof.y + 16) {
+        l.y = nextRoof.y + 16;
+      }
+    }
 
     this.batSwarmGates = (this.data.bat_swarm_gates || []).map((g) => ({
       ...g,
@@ -170,7 +181,7 @@ export class LevelRuntime {
             continue;
           }
         }
-        const localT = Math.max(0, simTime - m.triggeredAt);
+        const localT = Math.max(0, simTime - m.triggeredAt - 0.25);
         const wave = 0.5 - 0.5 * Math.cos((localT / period) * Math.PI * 2);
         m.x = fromX + (toX - fromX) * wave;
       } else {

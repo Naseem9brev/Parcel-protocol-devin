@@ -185,17 +185,22 @@ export class InputController {
     if (!this.canvas) return;
 
     // Desktop mouse click on canvas = jump/context action
+    // Ignore synthetic mousedown/mouseup emitted by mobile browsers after a touch tap
+    this._lastTouchTime = -10000;
     this.canvas.addEventListener('mousedown', (e) => {
       if (e.button !== 0) return;
+      if (performance.now() - this._lastTouchTime < 650) return;
       this._pressAction();
     });
     window.addEventListener('mouseup', () => {
+      if (performance.now() - this._lastTouchTime < 650) return;
       if (this.actionHeld) this._releaseAction();
     });
 
     // Touch tap/hold or swipe-down anywhere on canvas
     this.canvas.addEventListener('touchstart', (e) => {
       if (e.touches.length === 0) return;
+      this._lastTouchTime = performance.now();
       this._touchStartY = e.touches[0].clientY;
       this._swipeHandled = false;
       this._pressAction();

@@ -73,7 +73,8 @@ export function writeSave(data) {
 export function getCityStats(save, cityId) {
   const entry = save?.cityStats?.[cityId];
   if (entry) return entry;
-  if (cityId === 'sf') {
+  const hasAnyCityStats = Boolean(save?.cityStats && Object.keys(save.cityStats).length > 0);
+  if (cityId === 'sf' && !hasAnyCityStats) {
     return {
       bestScore: save?.bestScore || 0,
       bestTime: save?.bestTime ?? null

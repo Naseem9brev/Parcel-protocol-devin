@@ -727,18 +727,15 @@ function finishRun(delivered, reasonText, failKind = 'bug') {
 
   if (els.btnNextCity) {
     const nextCity = getNextCity(activeCity.id);
-    if (!nextCity) {
+    const nextBuilt = Boolean(nextCity && isCityBuilt(nextCity.id));
+    if (!nextCity || !nextBuilt) {
       els.btnNextCity.classList.add('hidden');
+      els.btnNextCity.disabled = true;
     } else {
       els.btnNextCity.classList.remove('hidden');
-      const nextBuilt = isCityBuilt(nextCity.id);
-      els.btnNextCity.disabled = !nextBuilt;
-      els.btnNextCity.textContent = nextBuilt
-        ? `Next City: ${nextCity.name}`
-        : `${nextCity.name} (Coming Soon)`;
-      els.btnNextCity.title = nextBuilt
-        ? `Play ${nextCity.name}`
-        : `${nextCity.name} is coming soon`;
+      els.btnNextCity.disabled = false;
+      els.btnNextCity.textContent = `Next City: ${nextCity.name}`;
+      els.btnNextCity.title = `Play ${nextCity.name}`;
     }
   }
 
