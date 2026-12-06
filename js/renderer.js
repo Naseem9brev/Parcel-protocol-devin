@@ -53,11 +53,14 @@ export class GameRenderer {
     this._deliveryBannerWidthCache = new Map();
   }
 
-  _loadImage(src) {
+  _loadImage(src, priority = 'auto') {
     const resolved = resolveArtPath(src);
     return new Promise((resolve) => {
       const attempt = (url, fallback) => {
         const img = new Image();
+        if (priority === 'high' || priority === 'low') {
+          img.fetchPriority = priority;
+        }
         img.onload = () => resolve(img);
         img.onerror = () => {
           if (fallback) attempt(fallback, null);
@@ -69,7 +72,7 @@ export class GameRenderer {
     });
   }
 
-  async loadAssets(onProgress) {
+  async loadAssets(onProgress, priority = 'auto') {
     this._deferredStarted = false;
     let total = 2; // propsAtlas + propsImg (sprite jobs added once sprites/atlas.json loads; city skylines load lazily per picked city)
     let done = 0;
@@ -77,13 +80,13 @@ export class GameRenderer {
       done += 1;
       onProgress?.(Math.min(1, done / Math.max(1, total)));
     };
-    const propsImgPromise = this._loadImage('assets/props/atlas.webp');
+    const propsImgPromise = this._loadImage('assets/props/atlas.webp', priority);
     const openingSpritePreloads = new Map([
-      ['otter_idle.webp', this._loadImage('assets/sprites/otter_idle.webp')],
-      ['otter_run.webp', this._loadImage('assets/sprites/otter_run.webp')],
-      ['otter_jump.webp', this._loadImage('assets/sprites/otter_jump.webp')],
-      ['otter_fall.webp', this._loadImage('assets/sprites/otter_fall.webp')],
-      ['bug_run.webp', this._loadImage('assets/sprites/bug_run.webp')]
+      ['otter_idle.webp', this._loadImage('assets/sprites/otter_idle.webp', priority)],
+      ['otter_run.webp', this._loadImage('assets/sprites/otter_run.webp', priority)],
+      ['otter_jump.webp', this._loadImage('assets/sprites/otter_jump.webp', priority)],
+      ['otter_fall.webp', this._loadImage('assets/sprites/otter_fall.webp', priority)],
+      ['bug_run.webp', this._loadImage('assets/sprites/bug_run.webp', priority)]
     ]);
     await Promise.all([
       (async () => {
@@ -130,7 +133,7 @@ export class GameRenderer {
           total += criticalOtter.length + criticalBug.length;
           onProgress?.(Math.min(1, done / Math.max(1, total)));
           const loadOpeningSprite = (file) =>
-            openingSpritePreloads.get(file) || this._loadImage(`assets/sprites/${file}`);
+            openingSpritePreloads.get(file) || this._loadImage(`assets/sprites/${file}`, priority);
           const jobs = [];
           for (const [k, def] of criticalOtter) {
             jobs.push(
@@ -155,7 +158,7 @@ export class GameRenderer {
     onProgress?.(1);
   }
 
-  async loadCityAssets(city) {
+  async loadCityAssets(city, priority = 'auto') {
     this.activeCity = city;
     const urls = [];
     if (city?.assets?.skylineFar) urls.push(city.assets.skylineFar);
@@ -167,7 +170,7 @@ export class GameRenderer {
     if (pending.length > 0) {
       await Promise.all(
         pending.map(async (url) => {
-          const img = await this._loadImage(url);
+          const img = await this._loadImage(url, priority);
           this.cityImgCache.set(url, img);
         })
       );

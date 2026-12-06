@@ -1434,11 +1434,15 @@ export async function bootGame({ cinematic: handedCinematic = null, panel1Promis
   assetsReadyPromise = (async () => {
     await panel1OrSkip;
     setRooftopLoadProgress(0.08);
+    if (!skippedEarly && !cinematic.finished) {
+      await cinematic.waitForRemainingPanelsOrSkip();
+    }
     const startupCity = activeCity;
+    const bgPriority = !skippedEarly && !cinematic.finished ? 'low' : 'auto';
     const [loadedLevel] = await Promise.all([
       loadCityLevel(startupCity),
-      renderer.loadAssets((r) => setRooftopLoadProgress(0.14 + r * 0.78)),
-      renderer.loadCityAssets(startupCity)
+      renderer.loadAssets((r) => setRooftopLoadProgress(0.14 + r * 0.78), bgPriority),
+      renderer.loadCityAssets(startupCity, bgPriority)
     ]);
     if (activeCity.id === startupCity.id) {
       level = loadedLevel;

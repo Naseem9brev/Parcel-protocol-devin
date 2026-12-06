@@ -16,6 +16,8 @@ export class OpeningCinematic {
     this.waitingForNextPanel = false;
     this.loadingAnimTime = 0;
     this._loadPromise = null;
+    this._streamingRemaining = false;
+    this._remainingWaiters = [];
     this.reset();
   }
 
@@ -126,18 +128,23 @@ export class OpeningCinematic {
   }
 
   streamRemainingPanels() {
-    if (this.finished || this.panels.length <= 1) return;
-    if (!this._requestedIds) this._requestedIds = new Set();
+    if (this.finished || this.panels.length <= 1 || this._streamingRemaining) return;
     const current = this.getActivePanel();
     if (!current) return;
-    // Preload the next panel at low priority once the viewer has watched 0.5 s of the current
-    // panel (leaves 3.0 s of lead time on 3.5 s panels while avoiding wasted fetches on quick Skip),
-    // independent of rooftop asset loading so slow links never truncate the film.
-    if (this.time < current.start + 0.5) return;
-    const nextPanel = this.panels[current.index + 1];
-    if (!nextPanel || this.images.has(nextPanel.id) || this._requestedIds.has(nextPanel.id)) return;
-    this._requestedIds.add(nextPanel.id);
-    this._loadPanel(nextPanel, 'low');
+    // Wait 0.5 s on panel 1 so an instant Skip fetches no extra panels; once watching,
+    // stream panels 2–7 in strict order at high priority before rooftop/city art floods the link.
+    if (current.index === 0 && this.time < current.start + 0.5) return;
+    this._streamingRemaining = true;
+    (async () => {
+      for (let i = 1; i < this.panels.length; i++) {
+        if (this.finished) break;
+        const panel = this.panels[i];
+        if (!panel || this.images.has(panel.id) || this.failedIds.has(panel.id)) continue;
+        await this._loadPanel(panel, 'high');
+      }
+      this._streamingRemaining = false;
+      this._resolveRemainingPanelsWait();
+    })();
   }
 
   reset() {
@@ -149,10 +156,34 @@ export class OpeningCinematic {
     this.loadingAnimTime = 0;
   }
 
+  _allRemainingPanelsSettled() {
+    if (this.finished || this.panels.length <= 1) return true;
+    for (let i = 1; i < this.panels.length; i++) {
+      const p = this.panels[i];
+      if (p && !this.images.has(p.id) && !this.failedIds.has(p.id)) return false;
+    }
+    return true;
+  }
+
+  _resolveRemainingPanelsWait() {
+    if (!this._remainingWaiters.length) return;
+    const waiters = this._remainingWaiters;
+    this._remainingWaiters = [];
+    for (const resolve of waiters) resolve();
+  }
+
+  waitForRemainingPanelsOrSkip() {
+    if (this._allRemainingPanelsSettled()) return Promise.resolve();
+    return new Promise((resolve) => {
+      this._remainingWaiters.push(resolve);
+    });
+  }
+
   skip() {
     this.finished = true;
     this.time = this.totalDuration;
     this.waitingForNextPanel = false;
+    this._resolveRemainingPanelsWait();
   }
 
   update(dt) {
@@ -170,19 +201,14 @@ export class OpeningCinematic {
     if (current && nextTime >= current.end) {
       const nextPanel = this.panels[current.index + 1];
       if (nextPanel && !this.images.has(nextPanel.id)) {
-        // If the viewer watched to the panel boundary before rooftop preloading unlocked streaming,
-        // request the next panel immediately so the comic never times out on an unrequested image.
-        if (!this._requestedIds) this._requestedIds = new Set();
-        if (!this._requestedIds.has(nextPanel.id) && this._loadPanel) {
-          this._requestedIds.add(nextPanel.id);
-          this._loadPanel(nextPanel, 'high');
-        }
-        // Hold current panel with a small loading pip until next panel decodes (15s max on slow links).
+        // Hold current panel with a small loading pip while the next panel is still downloading;
+        // never end the film early while a panel is still in flight (Skip stays live throughout).
         this.waitingForNextPanel = true;
         this.lateWaitTimer += dt;
-        if (this.failedIds.has(nextPanel.id) || this.lateWaitTimer >= 15.0) {
+        if (this.failedIds.has(nextPanel.id)) {
           this.waitingForNextPanel = false;
           this.finished = true;
+          this._resolveRemainingPanelsWait();
         }
         return;
       }
@@ -200,6 +226,7 @@ export class OpeningCinematic {
 
     if (this.time >= this.totalDuration) {
       this.finished = true;
+      this._resolveRemainingPanelsWait();
     }
   }
 
