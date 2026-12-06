@@ -440,4 +440,53 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
   simGapDoubleTap(austin, 17910, [40, 80]);
 }
 
-console.log('Parcel Protocol smoke checks passed (level JSON, 7-panel cinematic, engineer atlas, per-city storage, gap fast-drop guard).');
+// 6. Validate Tokyo kabuki canyon short taps near edge (x=18044..18086, <=0.12s hold) survive every arrival delay
+{
+  for (const delayS of [0.0, 0.2, 0.5, 0.8]) {
+    for (const takeoffX of [18044, 18056, 18068, 18080, 18086]) {
+      for (const holdS of [0.0, 0.06, 0.12]) {
+        const lvl = new LevelRuntime(structuredClone(tokyo), {});
+        const otter = new OtterPlayer();
+        const c1 = lvl.platforms.find((p) => p.id === 'C1_before_neon');
+        const c2 = lvl.platforms.find((p) => p.id === 'C2_after_neon');
+        otter.reset({ x: 17900, feet_y: c1.y }, 400);
+        let simTime = delayS;
+        let jumped = false;
+        let jumpT = -1;
+        let fell = false;
+        const dt = 1 / 60;
+        for (let i = 0; i < 360; i++) {
+          simTime += dt;
+          lvl.updateMovingPlatforms(simTime, otter.x);
+          let actionPending = false;
+          if (!jumped && otter.x >= takeoffX) {
+            actionPending = true;
+            jumped = true;
+            jumpT = simTime;
+          }
+          const actionHeld = jumped && simTime - jumpT < holdS;
+          const input = {
+            actionHeld,
+            dropHeld: false,
+            consumeActionPress: () => {
+              const p = actionPending;
+              actionPending = false;
+              return p;
+            },
+            consumeDropPress: () => false
+          };
+          otter.update(dt, simTime, input, lvl, {
+            onPitFall: () => {
+              fell = true;
+            }
+          });
+          if (fell || (otter.onGround && otter.x >= c2.x)) break;
+        }
+        assert.equal(fell, false, `Tokyo kabuki tap fell (x=${takeoffX}, hold=${holdS}, delay=${delayS})`);
+        assert.ok(otter.x >= c2.x, `Tokyo kabuki tap did not reach C2 (x=${takeoffX}, hold=${holdS}, delay=${delayS}, endX=${otter.x})`);
+      }
+    }
+  }
+}
+
+console.log('Parcel Protocol smoke checks passed (level JSON, 7-panel cinematic, engineer atlas, per-city storage, gap fast-drop guard, Tokyo kabuki canyon).');

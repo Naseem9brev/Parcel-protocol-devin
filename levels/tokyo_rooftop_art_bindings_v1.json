@@ -4117,7 +4117,7 @@
       "sprite": "neon_sign_platform",
       "alt_sprites": [],
       "anchor": {
-        "x": 18420,
+        "x": 18385,
         "y": 615,
         "align": "top_left"
       },
@@ -4958,7 +4958,7 @@
         "shape": "neon_sign_frame",
         "x": 18180,
         "y": 564,
-        "w": 140,
+        "w": 175,
         "h": 46,
         "color": "#ff3df2",
         "phase_ms": 0,
@@ -4971,9 +4971,9 @@
       {
         "id": "neon_frame_neon_kabuki_right",
         "shape": "neon_sign_frame",
-        "x": 18420,
+        "x": 18385,
         "y": 569,
-        "w": 140,
+        "w": 175,
         "h": 46,
         "color": "#31e6ff",
         "phase_ms": 1150,
