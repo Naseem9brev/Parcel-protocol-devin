@@ -14,7 +14,7 @@
     {
       "id": "panel1_lab_tube",
       "title": "1. LAB TUBE",
-      "image": "webp/panel1_lab_tube.webp",
+      "image": "webp/panel1_lab_tube.avif",
       "start_s": 0,
       "duration_s": 3.5,
       "caption": "Night at the Cognition lab. A new teammate is growing.",
@@ -24,7 +24,7 @@
     {
       "id": "alt_birth",
       "title": "2. BIRTH",
-      "image": "webp/alt_birth.webp",
+      "image": "webp/alt_birth.avif",
       "start_s": 3.5,
       "duration_s": 3.5,
       "caption": "Hello, world. The engineers hand newborn Devin its laptop.",
@@ -34,7 +34,7 @@
     {
       "id": "panel2_first_fix",
       "title": "3. FIRST FIX",
-      "image": "webp/panel2_first_fix.webp",
+      "image": "webp/panel2_first_fix.avif",
       "start_s": 7.0,
       "duration_s": 3.5,
       "caption": "Newborn Devin gets a spanner. Lesson one: fix the leak.",
@@ -44,7 +44,7 @@
     {
       "id": "panel3_cheer",
       "title": "4. CHEERING SCIENTISTS",
-      "image": "webp/panel3_cheer.webp",
+      "image": "webp/panel3_cheer.avif",
       "start_s": 10.5,
       "duration_s": 3.5,
       "caption": "PR merged. The lab goes wild.",
@@ -54,7 +54,7 @@
     {
       "id": "panel4_first_jobs",
       "title": "5. FIRST JOBS",
-      "image": "webp/panel4_first_jobs.webp",
+      "image": "webp/panel4_first_jobs.avif",
       "start_s": 14.0,
       "duration_s": 3.5,
       "caption": "Devin grows up fast. Tickets in, PR parcels out.",
@@ -64,7 +64,7 @@
     {
       "id": "panel5_bug_escapes",
       "title": "6. THE BUG ESCAPES",
-      "image": "webp/panel5_bug_escapes.webp",
+      "image": "webp/panel5_bug_escapes.avif",
       "start_s": 17.5,
       "duration_s": 3.5,
       "caption": "Then something hatches in quarantine.",
@@ -74,7 +74,7 @@
     {
       "id": "panel6_run",
       "title": "7. RUN",
-      "image": "webp/panel6_run.webp",
+      "image": "webp/panel6_run.avif",
       "start_s": 21.0,
       "duration_s": 3.5,
       "caption": "Devin grabs the PR and jumps for the rooftops. The Bug follows.",

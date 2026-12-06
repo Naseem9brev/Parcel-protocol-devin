@@ -114,19 +114,19 @@
   "facing": "right",
   "animations": {
    "run": {
-    "file": "bug_run.webp",
+    "file": "bug_run.avif",
     "frames": 8,
     "fps": 14,
     "loop": true
    },
    "tackle": {
-    "file": "bug_tackle.webp",
+    "file": "bug_tackle.avif",
     "frames": 6,
     "fps": 12,
     "loop": false
    },
    "idle": {
-    "file": "bug_idle.webp",
+    "file": "bug_idle.avif",
     "frames": 4,
     "fps": 8,
     "loop": true
