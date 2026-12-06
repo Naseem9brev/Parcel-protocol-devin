@@ -697,7 +697,7 @@
       "sprite": "roof_cap_left",
       "alt_sprites": [],
       "anchor": {
-        "x": 5120,
+        "x": 5060,
         "y": 636.8,
         "align": "top_left"
       },
@@ -715,7 +715,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 5187,
+        "x": 5127,
         "y": 636.8,
         "align": "top_left"
       },
@@ -732,7 +732,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 5321,
+        "x": 5261,
         "y": 636.8,
         "align": "top_left"
       },
@@ -749,7 +749,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 5455,
+        "x": 5395,
         "y": 636.8,
         "align": "top_left"
       },
@@ -766,7 +766,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 5589,
+        "x": 5529,
         "y": 636.8,
         "align": "top_left"
       },
@@ -783,7 +783,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 5723,
+        "x": 5663,
         "y": 636.8,
         "align": "top_left"
       },
@@ -800,7 +800,7 @@
         "roof_mid_poster"
       ],
       "anchor": {
-        "x": 5857,
+        "x": 5797,
         "y": 636.8,
         "align": "top_left"
       },
@@ -813,7 +813,7 @@
       "sprite": "roof_cap_right",
       "alt_sprites": [],
       "anchor": {
-        "x": 5991,
+        "x": 5931,
         "y": 636.8,
         "align": "top_left"
       },
@@ -3583,7 +3583,7 @@
       "sprite": "crate_small",
       "alt_sprites": [],
       "anchor": {
-        "x": 20224.0,
+        "x": 19864.0,
         "y": 635,
         "align": "bottom_center"
       },
@@ -3596,7 +3596,7 @@
         44.8,
         46.2
       ],
-      "note": "level box [20200,595,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +6px taller; bottoms flush so vault height stays readable."
+      "note": "level box [19840,595,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +6px taller; bottoms flush so vault height stays readable."
     },
     {
       "entity": "D0_crate_1",
@@ -3880,7 +3880,7 @@
         98.0,
         12.6
       ],
-      "note": "art grab window is wider than the 320px level ledge; visual overhang only, JSON rect stays the trigger"
+      "note": "art grab window is wider than the 260px level ledge; visual overhang only, JSON rect stays the trigger"
     },
     {
       "entity": "B5_bus_catch_ledge",
@@ -5349,7 +5349,7 @@
     "A1: art tiling width 1206px vs level width 1170px (delta +36px) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "A2: art tiling width 1206px vs level width 1140px (delta +66px) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "A3: art tiling width 1072px vs level width 1020px (delta +52px) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
-    "A4: art tiling width 938px vs level width 920px (delta +18px) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
+    "A4: art tiling width 938px vs level width 980px (delta -42px) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "A5: art tiling width 804px vs level width 840px (delta -36px) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "B0: art tiling width 1072px vs level width 1120px (delta -48px) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
     "B1: art tiling width 1206px vs level width 1150px (delta +56px) -- edge tiles stretch/shrink or overlap into the gap; gap edges stay level geometry",
