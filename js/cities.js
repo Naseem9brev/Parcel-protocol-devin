@@ -305,7 +305,10 @@ export function isCityOpen(cityId) {
 export function getNextCity(cityId) {
   const idx = CITIES.findIndex((c) => c.id === cityId);
   if (idx < 0 || idx >= CITIES.length - 1) return null;
-  return CITIES[idx + 1];
+  for (let i = idx + 1; i < CITIES.length; i++) {
+    if (isCityBuilt(CITIES[i].id)) return CITIES[i];
+  }
+  return null;
 }
 
 export function isCityCompleted(cityId, save) {
