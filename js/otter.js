@@ -307,17 +307,15 @@ export class OtterPlayer {
       } else {
         const cx = this.x + this.w * 0.5;
         const feetY = this.y + this.h;
-        const aheadPad = this.onGround
-          ? (level.bouncePads || []).find(
-              (bp) =>
-                bp.x + bp.w * 0.5 > cx + 8 &&
-                bp.x - this.x <= 300 &&
-                Math.abs(feetY - (bp.y + bp.h)) <= 36 &&
-                !level.platforms.some(
-                  (p) => p.isVaultObstacle && p.x + p.w >= this.x - 4 && p.x <= bp.x + 10
-                )
+        const aheadPad = (level.bouncePads || []).find(
+          (bp) =>
+            bp.x + bp.w * 0.5 > cx + 8 &&
+            bp.x - this.x <= 300 &&
+            Math.abs(feetY - (bp.y + bp.h)) <= 60 &&
+            !level.platforms.some(
+              (p) => p.isVaultObstacle && p.x > cx - 8 && p.x <= bp.x + 10
             )
-          : null;
+        );
         if (aheadPad) {
           const distToPad = Math.max(24, aheadPad.x + aheadPad.w * 0.5 - cx);
           const cruiseSpeed = Math.max(targetSpeed, level.getTargetSpeedAtX(this.x));

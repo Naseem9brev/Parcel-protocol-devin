@@ -1216,6 +1216,20 @@
       "note": "catch ledge under the billboard overhang"
     },
     {
+      "id": "D2_gap_catch_ledge",
+      "type": "ledge",
+      "x": 27200,
+      "y": 690,
+      "w": 420,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "D"
+      ],
+      "note": "D2 final vent catch net: full-width ledge under the 27200-27620 gap"
+    },
+    {
       "id": "D4_antenna_catch_ledge",
       "type": "ledge",
       "x": 28870,
