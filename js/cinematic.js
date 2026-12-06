@@ -89,11 +89,17 @@ export class OpeningCinematic {
   }
 
   streamRemainingPanels() {
-    if (!this._streamAllowed || this._streamStarted || this.panels.length <= 1) return;
-    this._streamStarted = true;
-    for (let i = 1; i < this.panels.length; i += 1) {
-      this._loadPanel(this.panels[i]);
-    }
+    if (!this._streamAllowed || this.finished || this.panels.length <= 1) return;
+    if (!this._requestedIds) this._requestedIds = new Set();
+    const current = this.getActivePanel();
+    if (!current) return;
+    // Preload at most one panel ahead once the viewer has watched 0.5 s of the current panel
+    // (leaves 3.0 s of lead time on 3.5 s panels while avoiding wasted fetches on quick Skip).
+    if (this.time < current.start + 0.5) return;
+    const nextPanel = this.panels[current.index + 1];
+    if (!nextPanel || this.images.has(nextPanel.id) || this._requestedIds.has(nextPanel.id)) return;
+    this._requestedIds.add(nextPanel.id);
+    this._loadPanel(nextPanel);
   }
 
   reset() {
