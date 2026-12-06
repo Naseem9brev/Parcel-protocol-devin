@@ -1,16 +1,21 @@
 export async function loadSanFranciscoLevel() {
-  const [res, bindRes] = await Promise.all([
+  const [res, decalsRes] = await Promise.all([
     fetch('levels/sf_rooftop_greybox_v1.json'),
-    fetch('levels/sf_rooftop_art_bindings_v1.json').catch(() => null)
+    fetch('levels/sf_rooftop_decals_v1.json').catch(() => null)
   ]);
   if (!res.ok) {
     throw new Error(`Failed to load SF level JSON: ${res.status}`);
   }
   const raw = await res.json();
   let bindings = null;
-  if (bindRes && bindRes.ok) {
+  if (decalsRes && decalsRes.ok) {
     try {
-      bindings = await bindRes.json();
+      bindings = await decalsRes.json();
+    } catch {}
+  } else {
+    try {
+      const bindRes = await fetch('levels/sf_rooftop_art_bindings_v1.json');
+      if (bindRes.ok) bindings = await bindRes.json();
     } catch {}
   }
   return new LevelRuntime(raw, bindings);

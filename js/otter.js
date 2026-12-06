@@ -229,7 +229,7 @@ export class OtterPlayer {
         if (curRoof) {
           const edgeX = curRoof.x + curRoof.w;
           const distToEdge = edgeX - cx;
-          if (distToEdge >= 32 && distToEdge <= 115) {
+          if (distToEdge >= 32 && distToEdge <= 155) {
             const hasNextFlushRoof = level.platforms.some(
               (p) =>
                 p !== curRoof &&
@@ -257,7 +257,7 @@ export class OtterPlayer {
         this.edgeJumpBuffer = {
           edgeX: deferToEdgeX,
           held: input.actionHeld,
-          timer: 0.42
+          timer: 0.55
         };
         this.jumpBufferTimer = 0;
       } else {

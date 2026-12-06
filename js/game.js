@@ -209,6 +209,7 @@ function findFirstWideGapTakeoffX(lvl) {
     .filter((p) => p.type === 'roof' && p.x < 7500)
     .sort((a, b) => a.x - b.x);
   const pads = lvl.bouncePads || [];
+  const ledges = lvl.ledges || [];
   let fallback = null;
   for (let i = 0; i < roofs.length - 1; i += 1) {
     const curEnd = roofs[i].x + roofs[i].w;
@@ -217,6 +218,10 @@ function findFirstWideGapTakeoffX(lvl) {
     if (gap < 140) continue;
     const hasBouncePad = pads.some((bp) => bp.x + bp.w >= curEnd - 80 && bp.x <= curEnd + 40);
     if (hasBouncePad) continue;
+    const hasCatchLedge = ledges.some(
+      (l) => /practice|catch_ledge/i.test(l.id || '') && l.x >= curEnd - 20 && l.x <= nextStart + 20
+    );
+    if (hasCatchLedge) continue;
     if (fallback === null) fallback = curEnd;
     if (gap >= 170) return curEnd;
   }
@@ -695,6 +700,7 @@ window.addEventListener('resize', resizeCanvas);
 window.__PARCEL_PROTOCOL__ = {
   getState: () => ({
     mode,
+    assetsReady,
     runTime,
     otterX: otter.x,
     otterY: otter.y,
@@ -754,7 +760,9 @@ async function init() {
     if (mode === 'cinematic' || mode === 'delivery_card') {
       resetRunEntities();
     }
-    cinematic.allowStreamRemaining();
+    if (mode === 'cinematic' && !cinematic.finished) {
+      cinematic.allowStreamRemaining();
+    }
   })();
 
   if (window.__EARLY_START_REQUESTED__) {

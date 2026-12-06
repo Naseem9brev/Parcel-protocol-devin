@@ -58,16 +58,23 @@ export class GameRenderer {
           this.spritesAtlas = await res.json();
           const otterEntries = Object.entries(this.spritesAtlas?.otter?.animations || {});
           const bugEntries = Object.entries(this.spritesAtlas?.bug?.animations || {});
-          // Only Stage A otter animations + all Bug animations gate the run; Stages B-D otter
-          // animations (slide, climb, hang, pullup, swing, fastdrop, celebrate) load during play.
-          const stageAAnims = new Set(['idle', 'run', 'jump', 'fall', 'vault', 'bounce', 'stumble', 'caught']);
+          // Minimum Stage A opening gate: only animations visible at run start gate launch.
+          // Everything else (stumble, vault, bounce, Bug tackle/idle, caught, Stages B-D, Priya)
+          // loads in strict gameplay priority order as soon as play starts.
+          const openingOtterAnims = new Set(['idle', 'run', 'jump', 'fall']);
+          const openingBugAnims = new Set(['run']);
           const criticalOtter = [];
-          this._deferredOtterEntries = [];
+          const criticalBug = [];
+          this._deferredEntries = [];
           for (const entry of otterEntries) {
-            if (stageAAnims.has(entry[0])) criticalOtter.push(entry);
-            else this._deferredOtterEntries.push(entry);
+            if (openingOtterAnims.has(entry[0])) criticalOtter.push(entry);
+            else this._deferredEntries.push({ who: 'otter', key: entry[0], def: entry[1] });
           }
-          total += criticalOtter.length + bugEntries.length;
+          for (const entry of bugEntries) {
+            if (openingBugAnims.has(entry[0])) criticalBug.push(entry);
+            else this._deferredEntries.push({ who: 'bug', key: entry[0], def: entry[1] });
+          }
+          total += criticalOtter.length + criticalBug.length;
           onProgress?.(Math.min(1, done / Math.max(1, total)));
           const jobs = [];
           for (const [k, def] of criticalOtter) {
@@ -78,8 +85,7 @@ export class GameRenderer {
               })
             );
           }
-          // Load all Bug animations (run, tackle, idle) up front with rooftops so tackle is always ready
-          for (const [k, def] of bugEntries) {
+          for (const [k, def] of criticalBug) {
             jobs.push(
               this._loadImage(`assets/sprites/${def.file}`).then((img) => {
                 if (img) this.spriteImgs.set(`bug:${k}`, img);
@@ -105,13 +111,33 @@ export class GameRenderer {
   loadDeferredAssets() {
     if (this._deferredStarted) return;
     this._deferredStarted = true;
-    for (const [k, def] of this._deferredOtterEntries || []) {
-      if (this.spriteImgs.has(`otter:${k}`)) continue;
-      this._loadImage(`assets/sprites/${def.file}`).then((img) => {
-        if (img) this.spriteImgs.set(`otter:${k}`, img);
-      });
-    }
+    const priorityOrder = [
+      'otter:stumble',
+      'otter:vault',
+      'otter:bounce',
+      'bug:tackle',
+      'bug:idle',
+      'otter:caught',
+      'otter:slide',
+      'otter:climb',
+      'otter:hang',
+      'otter:pullup',
+      'otter:swing',
+      'otter:fastdrop',
+      'otter:celebrate'
+    ];
+    const rank = (e) => {
+      const idx = priorityOrder.indexOf(`${e.who}:${e.key}`);
+      return idx === -1 ? 99 : idx;
+    };
+    const ordered = [...(this._deferredEntries || [])].sort((a, b) => rank(a) - rank(b));
     (async () => {
+      for (const item of ordered) {
+        const mapKey = `${item.who}:${item.key}`;
+        if (this.spriteImgs.has(mapKey)) continue;
+        const img = await this._loadImage(`assets/sprites/${item.def.file}`);
+        if (img) this.spriteImgs.set(mapKey, img);
+      }
       try {
         const res = await fetch('assets/engineer/engineer_atlas.json');
         if (res.ok) {
