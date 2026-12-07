@@ -14,10 +14,35 @@ try {
   }
 } catch {}
 
+const GAME_MODULE_PRELOADS = [
+  'js/game.js',
+  'js/renderer.js',
+  'js/levelLoader.js',
+  'js/cities.js',
+  'js/otter.js',
+  'js/bug.js',
+  'js/input.js',
+  'js/storage.js'
+];
+let gamePreloadsInjected = false;
+
+function preloadGameModules(lowPriority = false) {
+  if (gamePreloadsInjected || typeof document === 'undefined' || !document.head) return;
+  gamePreloadsInjected = true;
+  for (const href of GAME_MODULE_PRELOADS) {
+    const link = document.createElement('link');
+    link.rel = 'modulepreload';
+    link.href = href;
+    if (lowPriority) link.fetchPriority = 'low';
+    document.head.appendChild(link);
+  }
+}
+
 const params = new URLSearchParams(window.location.search);
 const FORCE_SKIP_CINEMATIC = params.get('skipCinematic') === '1';
 const skippedEarly = FORCE_SKIP_CINEMATIC || window.__EARLY_SKIP_REQUESTED__;
 // Kick off the game module fetch immediately when skipping the opening story
+if (skippedEarly) preloadGameModules(false);
 const earlyGameImport = skippedEarly ? import('./game.js') : null;
 
 const canvas = document.getElementById('game-canvas');
@@ -79,9 +104,10 @@ function onStoryVisibilityChange() {
   }
 }
 
-function loadFullGame(panel1Promise) {
+function loadFullGame(panel1Promise, lowPriority = false) {
   if (gameImportStarted) return;
   gameImportStarted = true;
+  preloadGameModules(lowPriority);
   (earlyGameImport || import('./game.js'))
     .then((mod) => {
       stopStoryLoop();
@@ -137,7 +163,7 @@ if (skippedEarly) {
         syncStoryUi();
         cinematic.render(ctx, viewW, viewH);
       }
-      loadFullGame(panel1Promise);
+      loadFullGame(panel1Promise, true);
     },
     (err) => {
       console.error('Opening story failed to load:', err);

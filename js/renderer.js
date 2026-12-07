@@ -68,10 +68,9 @@ export class GameRenderer {
   _drainBgQueue() {
     while (this._bgQueue.length > 0) {
       const filmActive = !!this._filmGate?.isActive();
-      if (filmActive && this._bgInFlight > 0) break;
+      if (filmActive && this._bgInFlight >= 2) break;
       const next = this._bgQueue.shift();
       next();
-      if (filmActive) break;
     }
   }
 
@@ -96,7 +95,7 @@ export class GameRenderer {
 
     const gated = priority === 'low' && this._filmGate?.isActive();
     if (gated) {
-      if (this._bgInFlight > 0) {
+      if (this._bgInFlight >= 2) {
         await new Promise((resolve) => this._bgQueue.push(resolve));
       }
       this._bgInFlight += 1;
@@ -123,7 +122,6 @@ export class GameRenderer {
       onProgress?.(Math.min(1, done / Math.max(1, total)));
     };
     const openingSpritePreloads = new Map([
-      ['otter_idle.webp', this._loadImage('assets/sprites/otter_idle.webp', priority)],
       ['otter_run.webp', this._loadImage('assets/sprites/otter_run.webp', priority)],
       ['otter_jump.webp', this._loadImage('assets/sprites/otter_jump.webp', priority)],
       ['bug_run.webp', this._loadImage('assets/sprites/bug_run.webp', priority)]
@@ -158,7 +156,7 @@ export class GameRenderer {
           // Minimum Stage A opening gate: only animations visible at run start gate launch.
           // Everything else (stumble, vault, bounce, Bug tackle/idle, caught, Stages B-D, Priya)
           // loads in strict gameplay priority order as soon as play starts.
-          const openingOtterAnims = new Set(['idle', 'run', 'jump']);
+          const openingOtterAnims = new Set(['run', 'jump']);
           const openingBugAnims = new Set(['run']);
           const criticalOtter = [];
           const criticalBug = [];
@@ -441,7 +439,8 @@ export class GameRenderer {
       'otter:pullup',
       'otter:swing',
       'otter:fastdrop',
-      'otter:celebrate'
+      'otter:celebrate',
+      'otter:idle'
     ];
     const rank = (e) => {
       const idx = priorityOrder.indexOf(`${e.who}:${e.key}`);
@@ -1718,7 +1717,9 @@ export class GameRenderer {
     // Map gameplay state -> Artist Dooku's 15 otter animations
     let animName = OTTER_STATE_ANIM[otter.state] || 'run';
     let img = this.spriteImgs.get(`otter:${animName}`);
+    let holdUprightJump = false;
     if (!img) {
+      holdUprightJump = animName === 'fall' && !otter.grounded;
       animName = otter.grounded ? 'run' : 'jump';
       img = this.spriteImgs.get(`otter:${animName}`);
     }
@@ -1728,7 +1729,9 @@ export class GameRenderer {
       const [ax, ay] = this.spritesAtlas.otter.anchor || [128, 236];
       const fps = animDef.fps || 12;
       const rawIdx = Math.floor(simTime * fps);
-      const frameIdx = animDef.loop ? rawIdx % animDef.frames : Math.min(animDef.frames - 1, rawIdx % animDef.frames);
+      const frameIdx = holdUprightJump
+        ? 0
+        : (animDef.loop ? rawIdx % animDef.frames : Math.min(animDef.frames - 1, rawIdx % animDef.frames));
       // >= 100px tall at 1280x720 (174*0.62 = 108px) and >= 70px tall at 390x844 (174*0.88*0.4875 = 75px)
       const scale = this._lastIsPortrait ? 0.88 : 0.62;
       const dw = Math.round(cw * scale);
