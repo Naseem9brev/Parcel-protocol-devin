@@ -7,7 +7,7 @@
     "render_hint": "draw 2x sprites at 1.4x for crisp pixels at 1x logical size; parallax strips at 1.0x",
     "authority": "level JSON geometry and collision win everywhere; art collision hints are visual guidance only, deltas listed in reconciliation_notes",
     "counts": {
-      "bindings": 340,
+      "bindings": 342,
       "reconciliation_notes": 32
     }
   },
@@ -4456,6 +4456,28 @@
       ]
     },
     {
+      "entity": "C0_gap_catch_ledge",
+      "sprite": "nyc_fire_escape_tread",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 17500,
+        "y": 660,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "fire-escape tread variant requested; art grab window may overhang, JSON rect stays truth",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ]
+    },
+    {
       "entity": "C2_gap_catch_ledge",
       "sprite": "nyc_fire_escape_tread",
       "alt_sprites": [
@@ -4486,6 +4508,28 @@
       "anchor": {
         "x": 21800,
         "y": 660,
+        "align": "left"
+      },
+      "scale": 0.7,
+      "flip": false,
+      "layer": "world",
+      "note": "fire-escape tread variant requested; art grab window may overhang, JSON rect stays truth",
+      "collision": [
+        4.2,
+        5.6,
+        98.0,
+        12.6
+      ]
+    },
+    {
+      "entity": "C4_gap_catch_ledge",
+      "sprite": "nyc_fire_escape_tread",
+      "alt_sprites": [
+        "ledge_hang"
+      ],
+      "anchor": {
+        "x": 23200,
+        "y": 670,
         "align": "left"
       },
       "scale": 0.7,
