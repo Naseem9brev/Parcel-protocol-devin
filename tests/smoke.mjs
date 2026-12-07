@@ -1099,6 +1099,22 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
       assert.equal(bitmapSources[1], mockBlob, 'Orientation re-warm must pass Blob to createImageBitmap');
       assert.equal(bm1.closed, true, 'Superseded ImageBitmap must be closed');
 
+      // If createImageBitmap resize fails, pending full-size bitmap stays open and is cached at scale 1
+      const prevImpl = globalThis.createImageBitmap;
+      globalThis.createImageBitmap = async () => { throw new Error('resize unsupported'); };
+      try {
+        const failHandle = { naturalWidth: 1120, naturalHeight: 224, width: 1120, height: 224, _isSpriteHandle: true };
+        const failPending = { width: 1120, height: 224, closed: false, close() { this.closed = true; this.width = 0; this.height = 0; } };
+        renderer._spriteBlobs.set(failHandle, { size: 34140, type: 'image/webp' });
+        renderer._spritePendingBitmaps.set(failHandle, failPending);
+        const fallbackBm = await renderer._warmSpriteBitmap(failHandle, 0.7);
+        assert.equal(fallbackBm, failPending, 'Resize failure must fall back to pending ImageBitmap');
+        assert.equal(failPending.closed, false, 'Fallback pending ImageBitmap must remain open');
+        assert.equal(renderer._scaledSpriteCache.get(failHandle)?.scale, 1, 'Fallback bitmap must be cached with scale 1');
+      } finally {
+        globalThis.createImageBitmap = prevImpl;
+      }
+
       const draws = [];
       const mockCtx = {
         save() {},
@@ -1107,7 +1123,7 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
       };
       renderer._flushGpuWarmQueue(mockCtx, 0, 1);
       assert.equal(draws.length, 1, 'Flush must execute 1x1 Canvas 2D drawImage to warm Skia texture cache');
-      assert.equal(renderer._gpuWarmQueue.length, 1);
+      assert.equal(renderer._gpuWarmQueue.length, 2);
     } finally {
       globalThis.createImageBitmap = prevCreateBitmap;
       globalThis.document = prevDocument;

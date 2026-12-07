@@ -264,8 +264,8 @@ export class GameRenderer {
             jobs.push(
               loadOpeningSprite(def.file).then(async (img) => {
                 if (img) {
-                  await this._warmSpriteBitmap(img, this._getOtterScale());
-                  this.spriteImgs.set(`otter:${k}`, img);
+                  const warmed = await this._warmSpriteBitmap(img, this._getOtterScale());
+                  if (warmed || !img._isSpriteHandle) this.spriteImgs.set(`otter:${k}`, img);
                 }
                 tick();
               })
@@ -275,8 +275,8 @@ export class GameRenderer {
             jobs.push(
               loadOpeningSprite(def.file).then(async (img) => {
                 if (img) {
-                  await this._warmSpriteBitmap(img, this._getBugScale());
-                  this.spriteImgs.set(`bug:${k}`, img);
+                  const warmed = await this._warmSpriteBitmap(img, this._getBugScale());
+                  if (warmed || !img._isSpriteHandle) this.spriteImgs.set(`bug:${k}`, img);
                 }
                 tick();
               })
@@ -422,14 +422,12 @@ export class GameRenderer {
 
     const promise = (async () => {
       let surface = null;
+      let surfaceScale = targetScale;
       const pending = this._spritePendingBitmaps.get(img);
       if (pending) this._spritePendingBitmaps.delete(img);
       if (!needsScale && pending) {
         surface = pending;
       } else {
-        if (pending && typeof pending.close === 'function') {
-          try { pending.close(); } catch {}
-        }
         if (typeof createImageBitmap === 'function') {
           try {
             const blob = this._spriteBlobs.get(img);
@@ -442,6 +440,14 @@ export class GameRenderer {
           } catch {
             surface = null;
           }
+        }
+        if (surface) {
+          if (pending && typeof pending.close === 'function') {
+            try { pending.close(); } catch {}
+          }
+        } else if (pending) {
+          surface = pending;
+          surfaceScale = 1;
         }
       }
       if (!surface && !img._isSpriteHandle) {
@@ -467,7 +473,7 @@ export class GameRenderer {
           try { prev.surface.close(); } catch {}
         }
       }
-      this._scaledSpriteCache.set(img, { scale: targetScale, surface });
+      this._scaledSpriteCache.set(img, { scale: surfaceScale, surface });
       this._enqueueGpuWarm(surface);
       return surface;
     })();
@@ -743,8 +749,8 @@ export class GameRenderer {
         if (img) {
           const baseScale = item.who === 'bug' ? this._getBugScale() : this._getOtterScale();
           const imgScale = baseScale / this._getSheetScale(img);
-          await this._warmSpriteBitmap(img, imgScale);
-          this.spriteImgs.set(mapKey, img);
+          const warmed = await this._warmSpriteBitmap(img, imgScale);
+          if (warmed || !img._isSpriteHandle) this.spriteImgs.set(mapKey, img);
         }
       }
       try {
@@ -775,8 +781,8 @@ export class GameRenderer {
           }
         }
         if (engImg) {
-          await this._warmSpriteBitmap(engImg, this._getEngineerScale());
-          this.engineerImg = engImg;
+          const warmed = await this._warmSpriteBitmap(engImg, this._getEngineerScale());
+          if (warmed || !engImg._isSpriteHandle) this.engineerImg = engImg;
         }
       } catch {}
       if (this._gpuWarmQueue.length > 0 && typeof requestAnimationFrame === 'function') {
