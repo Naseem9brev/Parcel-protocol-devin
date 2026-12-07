@@ -397,13 +397,12 @@ export class GameRenderer {
     }
   }
 
-  async _warmSpriteBitmap(img, scale) {
+  async _warmSpriteBitmap(img) {
     if (!img) return null;
     const iw = img.naturalWidth || img.width;
     const ih = img.naturalHeight || img.height;
     if (!iw || !ih) return null;
-    const needsScale = Math.abs(scale - 1) >= 0.01;
-    const targetScale = needsScale ? scale : 1;
+    const targetScale = 1;
     const existing = this._scaledSpriteCache.get(img);
     if (existing && Math.abs(existing.scale - targetScale) < 0.001) {
       const surf = existing.surface;
@@ -417,50 +416,35 @@ export class GameRenderer {
       return inflight.promise;
     }
 
-    const sw = needsScale ? Math.max(1, Math.round(iw * scale)) : iw;
-    const sh = needsScale ? Math.max(1, Math.round(ih * scale)) : ih;
     const seq = ++this._spriteWarmSeq;
     this._spriteWarmLatest.set(img, seq);
 
     const promise = (async () => {
       let surface = null;
-      let surfaceScale = targetScale;
       const pending = this._spritePendingBitmaps.get(img);
       if (pending) this._spritePendingBitmaps.delete(img);
-      if (!needsScale && pending) {
+      if (pending) {
         surface = pending;
-      } else {
-        if (typeof createImageBitmap === 'function') {
-          try {
-            const blob = this._spriteBlobs.get(img);
-            const source = blob || (img._isSpriteHandle ? null : img);
-            if (source) {
-              surface = needsScale
-                ? await createImageBitmap(source, { resizeWidth: sw, resizeHeight: sh, resizeQuality: 'high' })
-                : await createImageBitmap(source);
-            }
-          } catch {
-            surface = null;
+      } else if (typeof createImageBitmap === 'function') {
+        try {
+          const blob = this._spriteBlobs.get(img);
+          const source = blob || (img._isSpriteHandle ? null : img);
+          if (source) {
+            surface = await createImageBitmap(source);
           }
-        }
-        if (surface) {
-          if (pending && typeof pending.close === 'function') {
-            try { pending.close(); } catch {}
-          }
-        } else if (pending) {
-          surface = pending;
-          surfaceScale = 1;
+        } catch {
+          surface = null;
         }
       }
       if (!surface && !img._isSpriteHandle) {
         if (typeof img.decode === 'function') {
           try { await img.decode(); } catch {}
         }
-        const canvas = makeOffscreenCanvas(sw, sh);
+        const canvas = makeOffscreenCanvas(iw, ih);
         if (canvas) {
           const octx = canvas.getContext('2d');
           if (octx) {
-            octx.drawImage(img, 0, 0, iw, ih, 0, 0, sw, sh);
+            octx.drawImage(img, 0, 0, iw, ih, 0, 0, iw, ih);
             surface = canvas;
           }
         }
@@ -482,7 +466,8 @@ export class GameRenderer {
           try { prev.surface.close(); } catch {}
         }
       }
-      this._scaledSpriteCache.set(img, { scale: surfaceScale, surface });
+      this._spriteBlobs.delete(img);
+      this._scaledSpriteCache.set(img, { scale: targetScale, surface });
       this._enqueueGpuWarm(surface);
       return surface;
     })();
@@ -537,17 +522,8 @@ export class GameRenderer {
     return img;
   }
 
-  async _warmAndRegisterSprite(mapKey, img, who) {
-    const sheetScale = this._getSheetScale(img);
-    let warmed = null;
-    while (true) {
-      const token = this._orientationWarmToken;
-      const isPortrait = this._isPortrait();
-      const baseScale = who === 'bug' ? this._getBugScale(isPortrait) : this._getOtterScale(isPortrait);
-      const imgScale = baseScale / sheetScale;
-      warmed = await this._warmSpriteBitmap(img, imgScale);
-      if (token === this._orientationWarmToken && isPortrait === this._isPortrait()) break;
-    }
+  async _warmAndRegisterSprite(mapKey, img) {
+    const warmed = await this._warmSpriteBitmap(img);
     const usable = warmed || this._scaledSpriteCache.get(img)?.surface || null;
     if (usable || !img._isSpriteHandle) {
       this.spriteImgs.set(mapKey, img);
@@ -555,45 +531,17 @@ export class GameRenderer {
     return usable;
   }
 
-  _rewarmSpritesForOrientation(isPortrait) {
-    const token = ++this._orientationWarmToken;
-    const otterScale = this._getOtterScale(isPortrait);
-    const bugScale = this._getBugScale(isPortrait);
-    const entries = [...this.spriteImgs.entries()];
-    (async () => {
-      for (const [key, img] of entries) {
-        if (token !== this._orientationWarmToken) return;
-        const baseScale = key.startsWith('bug:') ? bugScale : otterScale;
-        const imgScale = baseScale / this._getSheetScale(img);
-        await this._warmSpriteBitmap(img, imgScale);
-        await new Promise((r) => setTimeout(r, 16));
-      }
-    })();
+  _rewarmSpritesForOrientation() {
+    this._orientationWarmToken += 1;
   }
 
-  _getScaledSprite(img, scale) {
+  _getScaledSprite(img) {
     if (!img) return null;
-    const needsScale = Math.abs(scale - 1) >= 0.01;
-    const targetScale = needsScale ? scale : 1;
     const cached = this._scaledSpriteCache.get(img);
     if (cached && cached.surface && (cached.surface.width || 0) > 0 && (cached.surface.height || 0) > 0) {
-      if (Math.abs(cached.scale - targetScale) < 0.001 || img._isSpriteHandle) {
-        return cached.surface;
-      }
+      return cached.surface;
     }
-    if (img._isSpriteHandle || !needsScale) return null;
-    const iw = img.naturalWidth || img.width;
-    const ih = img.naturalHeight || img.height;
-    if (!iw || !ih) return null;
-    const sw = Math.max(1, Math.round(iw * scale));
-    const sh = Math.max(1, Math.round(ih * scale));
-    const canvas = makeOffscreenCanvas(sw, sh);
-    if (!canvas) return null;
-    const octx = canvas.getContext('2d');
-    if (!octx) return null;
-    octx.drawImage(img, 0, 0, iw, ih, 0, 0, sw, sh);
-    this._scaledSpriteCache.set(img, { scale: targetScale, surface: canvas });
-    return canvas;
+    return null;
   }
 
   _getBakedMidSkyline(midImg, skyStops, skyKey) {
@@ -805,7 +753,7 @@ export class GameRenderer {
           }
         }
         if (engImg) {
-          const warmed = await this._warmSpriteBitmap(engImg, this._getEngineerScale());
+          const warmed = await this._warmSpriteBitmap(engImg);
           if (warmed || !engImg._isSpriteHandle) this.engineerImg = engImg;
         }
       } catch {}

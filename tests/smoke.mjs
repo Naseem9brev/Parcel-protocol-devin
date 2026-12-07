@@ -1078,10 +1078,12 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
       const pendingFull = { width: 1920, height: 200, closed: false, close() { this.closed = true; this.width = 0; this.height = 0; } };
       renderer._spriteBlobs.set(mockBugImg, mockBlob);
       renderer._spritePendingBitmaps.set(mockBugImg, pendingFull);
-      const bm1 = await renderer._warmSpriteBitmap(mockBugImg, 0.62 / 0.625);
-      assert.equal(bm1, pendingFull, 'Portrait drawn bug_tackle reuses pending 1:1 ImageBitmap without extra decode');
+      const bm1 = await renderer._warmSpriteBitmap(mockBugImg);
+      assert.equal(bm1, pendingFull, 'Drawn bug_tackle reuses pending 1:1 ImageBitmap without extra decode or downscale');
       assert.equal(pendingFull.closed, false, 'Reused 1:1 ImageBitmap stays open');
-      assert.equal(renderer._getScaledSprite(mockBugImg, 0.62 / 0.625), bm1);
+      assert.equal(renderer._scaledSpriteCache.get(mockBugImg)?.scale, 1, 'Cached bitmap stays at native scale 1');
+      assert.equal(renderer._spriteBlobs.has(mockBugImg), false, 'Raw Blob reference is released once 1:1 bitmap is cached');
+      assert.equal(renderer._getScaledSprite(mockBugImg), bm1);
       assert.equal(renderer._gpuWarmQueue.length, 1);
 
       const mockEngImg = { naturalWidth: 1440, naturalHeight: 432, width: 1440, height: 432, _isSpriteHandle: true };
@@ -1089,28 +1091,28 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
       const pendingEng = { width: 1440, height: 432, closed: false, close() { this.closed = true; this.width = 0; this.height = 0; } };
       renderer._spriteBlobs.set(mockEngImg, mockEngBlob);
       renderer._spritePendingBitmaps.set(mockEngImg, pendingEng);
-      const bmEng = await renderer._warmSpriteBitmap(mockEngImg, 0.5);
-      assert.equal(pendingEng.closed, true, 'Full-size pending ImageBitmap must be closed when warming a scaled copy');
-      assert.equal(bmEng.width, 720, 'Scaled engineer atlas warms at target size');
-      assert.equal(bitmapSources[0], mockEngBlob, '_warmSpriteBitmap must decode from Blob off-thread when available');
+      const bmEng = await renderer._warmSpriteBitmap(mockEngImg);
+      assert.equal(bmEng, pendingEng, 'Drawn engineer atlas keeps native 1:1 ImageBitmap without second downscale');
+      assert.equal(bmEng.width, 1440, 'Engineer atlas preserves full drawn width for crisp DPR 1/2/3 rendering');
+      assert.equal(pendingEng.closed, false, 'Reused engineer ImageBitmap stays open');
+      assert.equal(createdBitmaps.length, 0, 'Pending 1:1 bitmaps must not trigger redundant createImageBitmap resize');
 
-      const bm2 = await renderer._warmSpriteBitmap(mockBugImg, 0.50 / 0.625);
-      assert.equal(bm2.width, Math.round(1920 * (0.50 / 0.625)), 'Landscape drawn bug_tackle resizes from Blob off-thread');
-      assert.equal(bitmapSources[1], mockBlob, 'Orientation re-warm must pass Blob to createImageBitmap');
-      assert.equal(bm1.closed, true, 'Superseded ImageBitmap must be closed');
-
-      // If createImageBitmap resize fails, pending full-size bitmap stays open and is cached at scale 1
+      // When no pending bitmap exists, _warmSpriteBitmap decodes from Blob at native 1:1 without resize options
+      const decodeOpts = [];
       const prevImpl = globalThis.createImageBitmap;
-      globalThis.createImageBitmap = async () => { throw new Error('resize unsupported'); };
+      globalThis.createImageBitmap = async (src, opts) => {
+        decodeOpts.push(opts);
+        return prevImpl(src, opts);
+      };
       try {
-        const failHandle = { naturalWidth: 1120, naturalHeight: 224, width: 1120, height: 224, _isSpriteHandle: true };
-        const failPending = { width: 1120, height: 224, closed: false, close() { this.closed = true; this.width = 0; this.height = 0; } };
-        renderer._spriteBlobs.set(failHandle, { size: 34140, type: 'image/webp' });
-        renderer._spritePendingBitmaps.set(failHandle, failPending);
-        const fallbackBm = await renderer._warmSpriteBitmap(failHandle, 0.7);
-        assert.equal(fallbackBm, failPending, 'Resize failure must fall back to pending ImageBitmap');
-        assert.equal(failPending.closed, false, 'Fallback pending ImageBitmap must remain open');
-        assert.equal(renderer._scaledSpriteCache.get(failHandle)?.scale, 1, 'Fallback bitmap must be cached with scale 1');
+        const blobOnlyHandle = { naturalWidth: 1120, naturalHeight: 224, width: 1120, height: 224, _isSpriteHandle: true };
+        const blobOnly = { size: 34140, type: 'image/webp', width: 1120, height: 224 };
+        renderer._spriteBlobs.set(blobOnlyHandle, blobOnly);
+        const bmFromBlob = await renderer._warmSpriteBitmap(blobOnlyHandle);
+        assert.equal(bitmapSources[0], blobOnly, '_warmSpriteBitmap must decode from Blob off-thread when pending bitmap is absent');
+        assert.equal(decodeOpts[0], undefined, '_warmSpriteBitmap must not pass resizeWidth/resizeHeight pre-downscale options');
+        assert.equal(bmFromBlob.width, 1120, 'Decoded Blob bitmap preserves native width');
+        assert.equal(renderer._scaledSpriteCache.get(blobOnlyHandle)?.scale, 1);
       } finally {
         globalThis.createImageBitmap = prevImpl;
       }
@@ -1125,8 +1127,8 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
       assert.equal(draws.length, 1, 'Flush must execute 1x1 Canvas 2D drawImage to warm Skia texture cache');
       assert.equal(renderer._gpuWarmQueue.length, 2);
 
-      // 7e. Regression: rotation firing mid-deferred-decode must re-warm the late-arriving sheet
-      // to the new orientation's scale instead of leaving it cached at the stale landscape scale.
+      // 7e. Regression: rotation firing mid-deferred-decode keeps every sprite registered at native
+      // orientation-independent scale 1 (no stale landscape-scale mismatch after rotation).
       {
         const rotRenderer = new GameRenderer();
         rotRenderer._lastIsPortrait = false; // start in landscape
@@ -1143,25 +1145,16 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
         rotRenderer._spriteSheetScales.set(idleHandle, 1);
 
         await rotRenderer._warmAndRegisterSprite('otter:run', runHandle, 'otter');
-        assert.equal(rotRenderer._scaledSpriteCache.get(runHandle)?.scale, 0.62, 'Initial landscape otter:run scale');
+        assert.equal(rotRenderer._scaledSpriteCache.get(runHandle)?.scale, 1, 'otter:run stays at native 1:1 scale');
 
-        // Intercept the first landscape decode of otter:bounce so we can rotate mid-flight
-        let releaseLandscapeBounce = null;
+        let releaseBounce = null;
         let bounceDecodeStarted = null;
         const bounceStartedPromise = new Promise((r) => { bounceDecodeStarted = r; });
-        let landscapeBounceBm = null;
         const prevBitmapFn = globalThis.createImageBitmap;
         globalThis.createImageBitmap = async (src, opts) => {
-          if (src === bounceBlob && opts?.resizeWidth && !releaseLandscapeBounce) {
+          if (src === bounceBlob && !releaseBounce) {
             bounceDecodeStarted();
-            await new Promise((r) => { releaseLandscapeBounce = r; });
-            landscapeBounceBm = {
-              width: opts.resizeWidth,
-              height: opts.resizeHeight,
-              closed: false,
-              close() { this.closed = true; this.width = 0; this.height = 0; }
-            };
-            return landscapeBounceBm;
+            await new Promise((r) => { releaseBounce = r; });
           }
           return prevBitmapFn(src, opts);
         };
@@ -1169,35 +1162,18 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
           const bounceJob = rotRenderer._warmAndRegisterSprite('otter:bounce', bounceHandle, 'otter');
           await bounceStartedPromise;
 
-          // Rotate to portrait while otter:bounce is mid-decode (absent from spriteImgs snapshot!)
+          // Rotate to portrait while otter:bounce is mid-decode
           rotRenderer._lastIsPortrait = true;
           rotRenderer._rewarmSpritesForOrientation(true);
 
-          // Now finish the in-flight landscape decode and also warm bug:idle in portrait
-          releaseLandscapeBounce();
+          releaseBounce();
           await bounceJob;
           await rotRenderer._warmAndRegisterSprite('bug:idle', idleHandle, 'bug');
 
-          // Give _rewarmSpritesForOrientation's 16ms tick time to finish otter:run
-          await new Promise((r) => setTimeout(r, 40));
-
           assert.equal(rotRenderer.spriteImgs.get('otter:bounce'), bounceHandle, 'otter:bounce must register after rotation');
-          assert.equal(
-            rotRenderer._scaledSpriteCache.get(bounceHandle)?.scale,
-            1,
-            'otter:bounce must re-warm to portrait scale (1.000) when rotation fires mid-decode'
-          );
-          assert.equal(landscapeBounceBm?.closed, true, 'Stale landscape otter:bounce bitmap must be closed');
-          assert.equal(
-            rotRenderer._scaledSpriteCache.get(idleHandle)?.scale,
-            0.62,
-            'bug:idle must warm to portrait scale (0.620)'
-          );
-          assert.equal(
-            rotRenderer._scaledSpriteCache.get(runHandle)?.scale,
-            0.88,
-            'Previously registered otter:run must re-warm to portrait scale (0.880)'
-          );
+          assert.equal(rotRenderer._scaledSpriteCache.get(bounceHandle)?.scale, 1, 'otter:bounce stays at native 1:1 scale after rotation');
+          assert.equal(rotRenderer._scaledSpriteCache.get(idleHandle)?.scale, 1, 'bug:idle warms at native 1:1 scale');
+          assert.equal(rotRenderer._scaledSpriteCache.get(runHandle)?.scale, 1, 'otter:run remains at native 1:1 scale without re-decode');
         } finally {
           globalThis.createImageBitmap = prevBitmapFn;
         }
