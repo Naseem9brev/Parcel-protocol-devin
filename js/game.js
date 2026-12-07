@@ -1454,7 +1454,11 @@ export async function bootGame({ cinematic: handedCinematic = null, panel1Promis
     if (watchingFilm) {
       renderer.setFilmGate({
         isActive: () => !cinematic.finished,
-        waitForPanelIdle: () => cinematic.waitForPanelIdle()
+        waitForPanelIdle: () => cinematic.waitForPanelIdle(),
+        maxInFlight: () => {
+          const active = cinematic.getActivePanel();
+          return active && active.index < 2 ? 2 : 1;
+        }
       });
     } else {
       renderer.releaseFilmGate();
@@ -1463,10 +1467,16 @@ export async function bootGame({ cinematic: handedCinematic = null, panel1Promis
     let coreRatio = 0;
     let cityRatio = 0;
     const updateStartupProgress = () => setRooftopLoadProgress(0.14 + coreRatio * 0.44 + cityRatio * 0.38);
+    const waitForCityDirArt = watchingFilm
+      ? async () => {
+          await cinematic.waitForAllPanelsOrSkip();
+          return activeCity.id === startupCity.id;
+        }
+      : null;
     const [loadedLevel] = await Promise.all([
-      loadCityLevel(startupCity),
+      loadCityLevel(startupCity, waitForCityDirArt),
       renderer.loadAssets((r) => { coreRatio = r; updateStartupProgress(); }, bgPriority),
-      renderer.loadCityAssets(startupCity, bgPriority, (r) => { cityRatio = r; updateStartupProgress(); })
+      renderer.loadCityAssets(startupCity, bgPriority, (r) => { cityRatio = r; updateStartupProgress(); }, waitForCityDirArt)
     ]);
     if (activeCity.id === startupCity.id) {
       level = loadedLevel;

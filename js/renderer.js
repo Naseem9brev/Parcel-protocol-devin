@@ -62,16 +62,28 @@ export class GameRenderer {
 
   releaseFilmGate() {
     this._filmGate = null;
-    this._drainBgQueue();
+    const waiters = this._bgQueue;
+    this._bgQueue = [];
+    for (const next of waiters) next(false);
+  }
+
+  _bgConcurrencyLimit() {
+    if (!this._filmGate?.isActive()) return Infinity;
+    return typeof this._filmGate.maxInFlight === 'function' ? this._filmGate.maxInFlight() : 1;
   }
 
   _drainBgQueue() {
     while (this._bgQueue.length > 0) {
       const filmActive = !!this._filmGate?.isActive();
-      if (filmActive && this._bgInFlight >= 2) break;
-      this._bgInFlight += 1;
-      const next = this._bgQueue.shift();
-      next();
+      if (filmActive) {
+        if (this._bgInFlight >= this._bgConcurrencyLimit()) break;
+        this._bgInFlight += 1;
+        const next = this._bgQueue.shift();
+        next(true);
+      } else {
+        const next = this._bgQueue.shift();
+        next(false);
+      }
     }
   }
 
@@ -96,10 +108,12 @@ export class GameRenderer {
 
     const gated = priority === 'low' && this._filmGate?.isActive();
     if (gated) {
-      if (this._bgInFlight >= 2) {
-        await new Promise((resolve) => this._bgQueue.push(resolve));
+      let holdsBgSlot = false;
+      if (this._bgInFlight >= this._bgConcurrencyLimit()) {
+        holdsBgSlot = await new Promise((resolve) => this._bgQueue.push(resolve));
       } else {
         this._bgInFlight += 1;
+        holdsBgSlot = true;
       }
       try {
         if (this._filmGate?.isActive()) {
@@ -108,8 +122,10 @@ export class GameRenderer {
         const effectivePriority = this._filmGate?.isActive() ? priority : 'auto';
         return await loadImg(effectivePriority);
       } finally {
-        this._bgInFlight = Math.max(0, this._bgInFlight - 1);
-        this._drainBgQueue();
+        if (holdsBgSlot) {
+          this._bgInFlight = Math.max(0, this._bgInFlight - 1);
+          this._drainBgQueue();
+        }
       }
     }
     return loadImg(priority);
@@ -199,7 +215,7 @@ export class GameRenderer {
     onProgress?.(1);
   }
 
-  async loadCityAssets(city, priority = 'auto', onProgress = null) {
+  async loadCityAssets(city, priority = 'auto', onProgress = null, waitForCityDirArt = null) {
     this.activeCity = city;
     const urls = [];
     if (city?.assets?.skylineFar) urls.push(city.assets.skylineFar);
@@ -207,17 +223,34 @@ export class GameRenderer {
     for (const url of Object.values(city?.assets?.props || {})) {
       if (url) urls.push(url);
     }
+    let abortedCityDir = false;
     const pending = urls.filter((u) => !this.cityImgCache.has(u));
     if (pending.length > 0) {
       let done = 0;
-      await Promise.all(
-        pending.map(async (url) => {
-          const img = await this._loadImage(url, priority);
-          this.cityImgCache.set(url, img);
-          done += 1;
-          onProgress?.(done / pending.length);
-        })
-      );
+      const loadUrl = async (url, effectivePriority) => {
+        const img = await this._loadImage(url, effectivePriority);
+        this.cityImgCache.set(url, img);
+        done += 1;
+        onProgress?.(done / pending.length);
+      };
+      const sharedUrls = waitForCityDirArt
+        ? pending.filter((u) => !u.startsWith('assets/cities/'))
+        : pending;
+      const cityDirUrls = waitForCityDirArt
+        ? pending.filter((u) => u.startsWith('assets/cities/'))
+        : [];
+      await Promise.all([
+        Promise.all(sharedUrls.map((url) => loadUrl(url, priority))),
+        (async () => {
+          if (cityDirUrls.length === 0) return;
+          const shouldContinue = await waitForCityDirArt();
+          if (shouldContinue === false) {
+            abortedCityDir = true;
+            return;
+          }
+          await Promise.all(cityDirUrls.map((url) => loadUrl(url, 'auto')));
+        })()
+      ]);
     } else {
       onProgress?.(1);
     }
@@ -225,7 +258,7 @@ export class GameRenderer {
       if (city.assets?.skylineFar) this.skylineFarImg = this.cityImgCache.get(city.assets.skylineFar) || this.skylineFarImg;
       if (city.assets?.skylineMid) this.skylineMidImg = this.cityImgCache.get(city.assets.skylineMid) || this.skylineMidImg;
     }
-    if (city?.id) {
+    if (city?.id && !abortedCityDir) {
       if (!this.loadedCityIds) this.loadedCityIds = new Set();
       this.loadedCityIds.add(city.id);
       this._roofTileCache.delete(city.id);

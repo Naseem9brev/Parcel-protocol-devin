@@ -20,6 +20,7 @@ export class OpeningCinematic {
     this._panelAbort = null;
     this._panelFetchCount = 0;
     this._panelIdleWaiters = [];
+    this._allPanelsWaiters = [];
     this.reset();
   }
 
@@ -142,6 +143,9 @@ export class OpeningCinematic {
           if (this._panelFetchCount === 0) {
             this._resolvePanelIdleWaiters();
           }
+          if (this._allPanelsSettled()) {
+            this._resolveAllPanelsWaiters();
+          }
         });
       };
 
@@ -201,6 +205,26 @@ export class OpeningCinematic {
     this.failedIds.clear();
   }
 
+  _allPanelsSettled() {
+    if (this.finished) return true;
+    if (!this.loaded || this.panels.length === 0) return false;
+    return this.panels.every((p) => this.images.has(p.id) || this.failedIds.has(p.id));
+  }
+
+  _resolveAllPanelsWaiters() {
+    if (!this._allPanelsWaiters.length) return;
+    const waiters = this._allPanelsWaiters;
+    this._allPanelsWaiters = [];
+    for (const resolve of waiters) resolve();
+  }
+
+  waitForAllPanelsOrSkip() {
+    if (this._allPanelsSettled()) return Promise.resolve();
+    return new Promise((resolve) => {
+      this._allPanelsWaiters.push(resolve);
+    });
+  }
+
   _resolvePanelIdleWaiters() {
     if (!this._panelIdleWaiters.length) return;
     const waiters = this._panelIdleWaiters;
@@ -209,8 +233,7 @@ export class OpeningCinematic {
   }
 
   waitForPanelIdle() {
-    const active = this.getActivePanel();
-    if (this.finished || this._panelFetchCount === 0 || (active && active.index < 2)) {
+    if (this.finished || this._panelFetchCount === 0) {
       return Promise.resolve();
     }
     return new Promise((resolve) => {
@@ -230,6 +253,7 @@ export class OpeningCinematic {
       }
     }
     this._resolvePanelIdleWaiters();
+    this._resolveAllPanelsWaiters();
   }
 
   update(dt) {
@@ -259,6 +283,7 @@ export class OpeningCinematic {
           this.waitingForNextPanel = false;
           this.finished = true;
           this._resolvePanelIdleWaiters();
+          this._resolveAllPanelsWaiters();
         }
         return;
       }
@@ -277,6 +302,7 @@ export class OpeningCinematic {
     if (this.time >= this.totalDuration) {
       this.finished = true;
       this._resolvePanelIdleWaiters();
+      this._resolveAllPanelsWaiters();
     }
   }
 
