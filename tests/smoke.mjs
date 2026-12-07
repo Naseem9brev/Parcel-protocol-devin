@@ -1073,14 +1073,26 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
       renderer.engineerAtlas = { frameWidth: 144 };
       assert.equal(renderer._getEngineerScale(), 0.5);
 
-      const mockBugImg = { naturalWidth: 1920, naturalHeight: 200 };
+      const mockBugImg = { naturalWidth: 1920, naturalHeight: 200, width: 1920, height: 200, _isSpriteHandle: true };
       const mockBlob = { size: 124302, type: 'image/webp' };
+      const pendingFull = { width: 1920, height: 200, closed: false, close() { this.closed = true; this.width = 0; this.height = 0; } };
       renderer._spriteBlobs.set(mockBugImg, mockBlob);
+      renderer._spritePendingBitmaps.set(mockBugImg, pendingFull);
       const bm1 = await renderer._warmSpriteBitmap(mockBugImg, 0.62 / 0.625);
-      assert.equal(bm1.width, 1920, 'Portrait drawn bug_tackle warms at 1:1 without unnecessary resize');
-      assert.equal(bitmapSources[0], mockBlob, '_warmSpriteBitmap must decode from Blob off-thread when available');
+      assert.equal(bm1, pendingFull, 'Portrait drawn bug_tackle reuses pending 1:1 ImageBitmap without extra decode');
+      assert.equal(pendingFull.closed, false, 'Reused 1:1 ImageBitmap stays open');
       assert.equal(renderer._getScaledSprite(mockBugImg, 0.62 / 0.625), bm1);
       assert.equal(renderer._gpuWarmQueue.length, 1);
+
+      const mockEngImg = { naturalWidth: 1440, naturalHeight: 432, width: 1440, height: 432, _isSpriteHandle: true };
+      const mockEngBlob = { size: 102416, type: 'image/webp' };
+      const pendingEng = { width: 1440, height: 432, closed: false, close() { this.closed = true; this.width = 0; this.height = 0; } };
+      renderer._spriteBlobs.set(mockEngImg, mockEngBlob);
+      renderer._spritePendingBitmaps.set(mockEngImg, pendingEng);
+      const bmEng = await renderer._warmSpriteBitmap(mockEngImg, 0.5);
+      assert.equal(pendingEng.closed, true, 'Full-size pending ImageBitmap must be closed when warming a scaled copy');
+      assert.equal(bmEng.width, 720, 'Scaled engineer atlas warms at target size');
+      assert.equal(bitmapSources[0], mockEngBlob, '_warmSpriteBitmap must decode from Blob off-thread when available');
 
       const bm2 = await renderer._warmSpriteBitmap(mockBugImg, 0.50 / 0.625);
       assert.equal(bm2.width, Math.round(1920 * (0.50 / 0.625)), 'Landscape drawn bug_tackle resizes from Blob off-thread');
@@ -1095,7 +1107,7 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
       };
       renderer._flushGpuWarmQueue(mockCtx, 0, 1);
       assert.equal(draws.length, 1, 'Flush must execute 1x1 Canvas 2D drawImage to warm Skia texture cache');
-      assert.equal(renderer._gpuWarmQueue.length, 0);
+      assert.equal(renderer._gpuWarmQueue.length, 1);
     } finally {
       globalThis.createImageBitmap = prevCreateBitmap;
       globalThis.document = prevDocument;

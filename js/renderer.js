@@ -51,6 +51,7 @@ export class GameRenderer {
     this._scaledSpriteCache = new WeakMap();
     this._spriteSheetScales = new WeakMap();
     this._spriteBlobs = new WeakMap();
+    this._spritePendingBitmaps = new WeakMap();
     this._spriteWarmPromises = new WeakMap();
     this._gpuWarmQueue = [];
     this._gpuWarmed = new WeakSet();
@@ -154,8 +155,16 @@ export class GameRenderer {
           if (!res.ok) continue;
           const blob = await res.blob();
           const base = await createImageBitmap(blob);
-          this._spriteBlobs.set(base, blob);
-          return base;
+          const handle = {
+            naturalWidth: base.width,
+            naturalHeight: base.height,
+            width: base.width,
+            height: base.height,
+            _isSpriteHandle: true
+          };
+          this._spriteBlobs.set(handle, blob);
+          this._spritePendingBitmaps.set(handle, base);
+          return handle;
         } catch {}
       }
       return null;
@@ -253,10 +262,10 @@ export class GameRenderer {
           this._openingWarmPromises = [];
           for (const [k, def] of criticalOtter) {
             jobs.push(
-              loadOpeningSprite(def.file).then((img) => {
+              loadOpeningSprite(def.file).then(async (img) => {
                 if (img) {
+                  await this._warmSpriteBitmap(img, this._getOtterScale());
                   this.spriteImgs.set(`otter:${k}`, img);
-                  this._openingWarmPromises.push(this._warmSpriteBitmap(img, this._getOtterScale()));
                 }
                 tick();
               })
@@ -264,10 +273,10 @@ export class GameRenderer {
           }
           for (const [k, def] of criticalBug) {
             jobs.push(
-              loadOpeningSprite(def.file).then((img) => {
+              loadOpeningSprite(def.file).then(async (img) => {
                 if (img) {
+                  await this._warmSpriteBitmap(img, this._getBugScale());
                   this.spriteImgs.set(`bug:${k}`, img);
-                  this._openingWarmPromises.push(this._warmSpriteBitmap(img, this._getBugScale()));
                 }
                 tick();
               })
@@ -413,21 +422,29 @@ export class GameRenderer {
 
     const promise = (async () => {
       let surface = null;
-      const isBitmap = typeof ImageBitmap !== 'undefined' && img instanceof ImageBitmap;
-      if (!needsScale && isBitmap) {
-        surface = img;
-      } else if (typeof createImageBitmap === 'function') {
-        try {
-          const blob = this._spriteBlobs.get(img);
-          const source = blob || img;
-          surface = needsScale
-            ? await createImageBitmap(source, { resizeWidth: sw, resizeHeight: sh, resizeQuality: 'high' })
-            : await createImageBitmap(source);
-        } catch {
-          surface = null;
+      const pending = this._spritePendingBitmaps.get(img);
+      if (pending) this._spritePendingBitmaps.delete(img);
+      if (!needsScale && pending) {
+        surface = pending;
+      } else {
+        if (pending && typeof pending.close === 'function') {
+          try { pending.close(); } catch {}
+        }
+        if (typeof createImageBitmap === 'function') {
+          try {
+            const blob = this._spriteBlobs.get(img);
+            const source = blob || (img._isSpriteHandle ? null : img);
+            if (source) {
+              surface = needsScale
+                ? await createImageBitmap(source, { resizeWidth: sw, resizeHeight: sh, resizeQuality: 'high' })
+                : await createImageBitmap(source);
+            }
+          } catch {
+            surface = null;
+          }
         }
       }
-      if (!surface) {
+      if (!surface && !img._isSpriteHandle) {
         if (typeof img.decode === 'function') {
           try { await img.decode(); } catch {}
         }
@@ -526,11 +543,12 @@ export class GameRenderer {
     const needsScale = Math.abs(scale - 1) >= 0.01;
     const targetScale = needsScale ? scale : 1;
     const cached = this._scaledSpriteCache.get(img);
-    if (cached && Math.abs(cached.scale - targetScale) < 0.001) {
-      const surf = cached.surface;
-      if (surf && (surf.width || 0) > 0 && (surf.height || 0) > 0) return surf;
+    if (cached && cached.surface && (cached.surface.width || 0) > 0 && (cached.surface.height || 0) > 0) {
+      if (Math.abs(cached.scale - targetScale) < 0.001 || img._isSpriteHandle) {
+        return cached.surface;
+      }
     }
-    if (!needsScale) return null;
+    if (img._isSpriteHandle || !needsScale) return null;
     const iw = img.naturalWidth || img.width;
     const ih = img.naturalHeight || img.height;
     if (!iw || !ih) return null;
@@ -723,16 +741,17 @@ export class GameRenderer {
         await pause(60);
         const img = await this._loadDrawnSprite(`assets/sprites/${item.def.file}`);
         if (img) {
-          this.spriteImgs.set(mapKey, img);
           const baseScale = item.who === 'bug' ? this._getBugScale() : this._getOtterScale();
           const imgScale = baseScale / this._getSheetScale(img);
           await this._warmSpriteBitmap(img, imgScale);
+          this.spriteImgs.set(mapKey, img);
         }
       }
       try {
         await pause(400);
         const drawnEng = resolveDrawnArt('assets/engineer/engineer_atlas.webp');
         let loaded = false;
+        let engImg = null;
         if (drawnEng?.atlas) {
           try {
             const dRes = await fetch(drawnEng.atlas);
@@ -742,7 +761,7 @@ export class GameRenderer {
               const dImg = await this._loadSpriteBlob(imgPath);
               if (dImg) {
                 this.engineerAtlas = atlas;
-                this.engineerImg = dImg;
+                engImg = dImg;
                 loaded = true;
               }
             }
@@ -752,11 +771,12 @@ export class GameRenderer {
           const res = await fetch('assets/engineer/engineer_atlas.json');
           if (res.ok) {
             this.engineerAtlas = await res.json();
-            this.engineerImg = await this._loadSpriteBlob(`assets/engineer/${this.engineerAtlas.image || 'engineer_atlas.webp'}`);
+            engImg = await this._loadSpriteBlob(`assets/engineer/${this.engineerAtlas.image || 'engineer_atlas.webp'}`);
           }
         }
-        if (this.engineerImg) {
-          await this._warmSpriteBitmap(this.engineerImg, this._getEngineerScale());
+        if (engImg) {
+          await this._warmSpriteBitmap(engImg, this._getEngineerScale());
+          this.engineerImg = engImg;
         }
       } catch {}
       if (this._gpuWarmQueue.length > 0 && typeof requestAnimationFrame === 'function') {
@@ -2039,7 +2059,7 @@ export class GameRenderer {
       const dh = f.h * drawScale;
       const scaledSheet = this._getScaledSprite(this.engineerImg, drawScale);
       if (scaledSheet) {
-        const sScale = Math.abs(drawScale - 1) >= 0.01 ? drawScale : 1;
+        const sScale = this._scaledSpriteCache.get(this.engineerImg)?.scale ?? (Math.abs(drawScale - 1) >= 0.01 ? drawScale : 1);
         ctx.drawImage(
           scaledSheet,
           Math.round(f.x * sScale),
@@ -2051,7 +2071,7 @@ export class GameRenderer {
           dw,
           dh
         );
-      } else {
+      } else if (!this.engineerImg._isSpriteHandle) {
         ctx.drawImage(
           this.engineerImg,
           f.x,
@@ -2133,7 +2153,9 @@ export class GameRenderer {
       const dw = Math.round(cw * scale);
       const dh = Math.round(ch * scale);
       const scaledSheet = this._getScaledSprite(img, imgScale);
-      const sScale = Math.abs(imgScale - 1) >= 0.01 ? imgScale : 1;
+      const sScale = scaledSheet
+        ? (this._scaledSpriteCache.get(img)?.scale ?? (Math.abs(imgScale - 1) >= 0.01 ? imgScale : 1))
+        : 1;
       if (Math.abs(otter.squashX - 1) < 0.002 && Math.abs(otter.squashY - 1) < 0.002) {
         const dx = Math.round(cx - ax * scale);
         const dy = Math.round(feetY - ay * scale);
@@ -2142,7 +2164,7 @@ export class GameRenderer {
           const sw = Math.min(Math.round(srcCw * sScale), scaledSheet.width - sx);
           const sh = Math.min(Math.round(srcCh * sScale), scaledSheet.height);
           ctx.drawImage(scaledSheet, sx, 0, sw, sh, dx, dy, dw, dh);
-        } else {
+        } else if (!img._isSpriteHandle) {
           ctx.drawImage(img, frameIdx * srcCw, 0, srcCw, srcCh, dx, dy, dw, dh);
         }
       } else {
@@ -2154,7 +2176,7 @@ export class GameRenderer {
           const sw = Math.min(Math.round(srcCw * sScale), scaledSheet.width - sx);
           const sh = Math.min(Math.round(srcCh * sScale), scaledSheet.height);
           ctx.drawImage(scaledSheet, sx, 0, sw, sh, -ax * scale, -ay * scale, dw, dh);
-        } else {
+        } else if (!img._isSpriteHandle) {
           ctx.drawImage(img, frameIdx * srcCw, 0, srcCw, srcCh, -ax * scale, -ay * scale, dw, dh);
         }
         ctx.restore();
@@ -2279,13 +2301,15 @@ export class GameRenderer {
       const dx = Math.round(drawX - ax * scale);
       const dy = Math.round(bug.y + 46 - ay * scale);
       const scaledSheet = this._getScaledSprite(img, imgScale);
-      const sScale = Math.abs(imgScale - 1) >= 0.01 ? imgScale : 1;
+      const sScale = scaledSheet
+        ? (this._scaledSpriteCache.get(img)?.scale ?? (Math.abs(imgScale - 1) >= 0.01 ? imgScale : 1))
+        : 1;
       if (scaledSheet) {
         const sx = Math.round(frameIdx * srcCw * sScale);
         const sw = Math.min(Math.round(srcCw * sScale), scaledSheet.width - sx);
         const sh = Math.min(Math.round(srcCh * sScale), scaledSheet.height);
         ctx.drawImage(scaledSheet, sx, 0, sw, sh, dx, dy, dw, dh);
-      } else {
+      } else if (!img._isSpriteHandle) {
         ctx.drawImage(img, frameIdx * srcCw, 0, srcCw, srcCh, dx, dy, dw, dh);
       }
       return;
