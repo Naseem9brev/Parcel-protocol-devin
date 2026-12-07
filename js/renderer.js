@@ -69,6 +69,7 @@ export class GameRenderer {
     while (this._bgQueue.length > 0) {
       const filmActive = !!this._filmGate?.isActive();
       if (filmActive && this._bgInFlight >= 2) break;
+      this._bgInFlight += 1;
       const next = this._bgQueue.shift();
       next();
     }
@@ -97,8 +98,9 @@ export class GameRenderer {
     if (gated) {
       if (this._bgInFlight >= 2) {
         await new Promise((resolve) => this._bgQueue.push(resolve));
+      } else {
+        this._bgInFlight += 1;
       }
-      this._bgInFlight += 1;
       try {
         if (this._filmGate?.isActive()) {
           await this._filmGate.waitForPanelIdle();
