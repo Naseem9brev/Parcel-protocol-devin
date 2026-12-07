@@ -267,7 +267,7 @@
     {
       "id": "A4_duct_1",
       "type": "duct",
-      "x": 5450,
+      "x": 5490,
       "y": 629,
       "w": 70,
       "h": 26,
@@ -466,19 +466,6 @@
       ]
     },
     {
-      "id": "B2_crate_1",
-      "type": "crate",
-      "x": 9700,
-      "y": 615,
-      "w": 48,
-      "h": 40,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "B"
-      ]
-    },
-    {
       "id": "B3_crate_1",
       "type": "crate",
       "x": 10700,
@@ -492,22 +479,9 @@
       ]
     },
     {
-      "id": "B3_duct_1",
-      "type": "duct",
-      "x": 10900,
-      "y": 629,
-      "w": 70,
-      "h": 26,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "B"
-      ]
-    },
-    {
       "id": "B4_ac_1",
       "type": "ac_unit",
-      "x": 11700,
+      "x": 11820,
       "y": 585,
       "w": 60,
       "h": 50,
@@ -521,19 +495,6 @@
       "id": "B6_crate_1",
       "type": "crate",
       "x": 14000,
-      "y": 615,
-      "w": 48,
-      "h": 40,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "B"
-      ]
-    },
-    {
-      "id": "B6_crate_2",
-      "type": "crate",
-      "x": 14200,
       "y": 615,
       "w": 48,
       "h": 40,
@@ -644,7 +605,7 @@
     {
       "id": "C3_crate_1",
       "type": "crate",
-      "x": 19760,
+      "x": 19890,
       "y": 615,
       "w": 48,
       "h": 40,
@@ -661,19 +622,6 @@
       "y": 591,
       "w": 48,
       "h": 40,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "C"
-      ]
-    },
-    {
-      "id": "C4_duct_1",
-      "type": "duct",
-      "x": 21400,
-      "y": 605,
-      "w": 70,
-      "h": 26,
       "tags": [
         "solid",
         "vault_obstacle",
@@ -780,19 +728,6 @@
       ]
     },
     {
-      "id": "D0_duct_1",
-      "type": "duct",
-      "x": 23200,
-      "y": 605,
-      "w": 70,
-      "h": 26,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "D"
-      ]
-    },
-    {
       "id": "D2_crate_1",
       "type": "crate",
       "x": 25400,
@@ -817,19 +752,6 @@
         "vault_obstacle",
         "D",
         "delivery"
-      ]
-    },
-    {
-      "id": "D4_crate_1",
-      "type": "crate",
-      "x": 27240,
-      "y": 630,
-      "w": 48,
-      "h": 40,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "D"
       ]
     }
   ],

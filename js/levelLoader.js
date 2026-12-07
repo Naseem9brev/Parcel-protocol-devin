@@ -159,17 +159,26 @@ export class LevelRuntime {
       }
     }
 
-    this.batSwarmGates = (this.data.bat_swarm_gates || []).map((g) => ({
-      ...g,
-      isOpen: true,
-      cycleT: 0,
-      lastHitAt: -10,
-      cleared: false,
-      crossing: false,
-      hitDuringCrossing: false,
-      triggerX: g.x - 520,
-      triggeredAt: null
-    }));
+    this.batSwarmGates = (this.data.bat_swarm_gates || []).map((g) => {
+      const gateRoof = roofs.find(
+        (p) => g.x >= p.x && g.x <= p.x + p.w + 20 && Math.abs(p.y - (g.y + g.h)) <= 40
+      );
+      const syncTriggerX =
+        g.arrival_sync?.policy === 'otter_arrival' && Number.isFinite(g.arrival_sync.approach_x)
+          ? g.arrival_sync.approach_x
+          : Math.max(gateRoof ? gateRoof.x + 20 : g.x - 240, g.x - 240);
+      return {
+        ...g,
+        isOpen: true,
+        cycleT: 0,
+        lastHitAt: -10,
+        cleared: false,
+        crossing: false,
+        hitDuringCrossing: false,
+        triggerX: syncTriggerX,
+        triggeredAt: null
+      };
+    });
 
     this.windGustZones = (this.data.wind_gust_zones || []).map((z) => ({
       ...z

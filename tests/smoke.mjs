@@ -759,6 +759,146 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
   }
 }
 
+// 6b. Validate Austin bat swarm gate arrival sync (BAT1 via swing, BAT2 via truck bounce, BAT3 via C2->C3 gap + C3_crate_1) and dropped second props at B3/B6/C4/D0
+{
+  const removedProps = ['B3_duct_1', 'B6_crate_2', 'C4_duct_1', 'D0_duct_1'];
+  for (const propId of removedProps) {
+    assert.equal(
+      austin.platforms.some((p) => p.id === propId),
+      false,
+      `Austin replacement level must drop second prop ${propId}`
+    );
+  }
+  for (const delayS of [0.0, 0.7, 1.5, 2.3, 3.1, 4.0]) {
+    // BAT1 via C1_oak_swing
+    {
+      const lvl = new LevelRuntime(structuredClone(austin), {});
+      const b6 = lvl.platforms.find((p) => p.id === 'B6');
+      const gate = lvl.batSwarmGates.find((g) => g.id === 'BAT1');
+      const hook = lvl.swingHooks.find((h) => h.id === 'C1_oak_swing');
+      const otter = new OtterPlayer();
+      otter.reset({ x: 16300, feet_y: b6.y }, 400);
+      let simTime = delayS;
+      let stumbles = 0;
+      let cleared = false;
+      let closedDuring = false;
+      const dt = 1 / 60;
+      for (let i = 0; i < 400; i++) {
+        simTime += dt;
+        lvl.updateMovingPlatforms(simTime, otter.x);
+        const cx = otter.x + otter.w * 0.5;
+        const inSwing = cx > hook.attach_point.x - 330 && cx < hook.release_hint_x + 20;
+        let press = inSwing && otter.onGround && cx > 16460;
+        otter.update(
+          dt,
+          simTime,
+          {
+            actionHeld: inSwing,
+            dropHeld: false,
+            consumeActionPress: () => { const p = press; press = false; return p; },
+            consumeDropPress: () => false
+          },
+          lvl,
+          {
+            onStumble: () => { stumbles += 1; },
+            onCleanMove: (label) => { if (label === 'SWARM CLEAR!') cleared = true; }
+          }
+        );
+        if (otter.x + otter.w > gate.x + 8 && otter.x < gate.x + gate.w - 8 && !gate.isOpen) {
+          closedDuring = true;
+        }
+        if (otter.x > gate.x + gate.w + 40) break;
+      }
+      assert.equal(stumbles, 0, `Austin BAT1 swing arrival must have zero stumbles (delay=${delayS})`);
+      assert.equal(closedDuring, false, `Austin BAT1 must remain open during crossing (delay=${delayS})`);
+      assert.equal(cleared, true, `Austin BAT1 must award SWARM CLEAR! (delay=${delayS})`);
+    }
+    // BAT2 via C2_mega_truck bounce
+    {
+      const lvl = new LevelRuntime(structuredClone(austin), {});
+      const c1 = lvl.platforms.find((p) => p.id === 'C1');
+      const gate = lvl.batSwarmGates.find((g) => g.id === 'BAT2');
+      const otter = new OtterPlayer();
+      otter.reset({ x: 17750, feet_y: c1.y }, 400);
+      let simTime = delayS;
+      let stumbles = 0;
+      let cleared = false;
+      let closedDuring = false;
+      const dt = 1 / 60;
+      for (let i = 0; i < 400; i++) {
+        simTime += dt;
+        lvl.updateMovingPlatforms(simTime, otter.x);
+        otter.update(
+          dt,
+          simTime,
+          {
+            actionHeld: false,
+            dropHeld: false,
+            consumeActionPress: () => false,
+            consumeDropPress: () => false
+          },
+          lvl,
+          {
+            onStumble: () => { stumbles += 1; },
+            onCleanMove: (label) => { if (label === 'SWARM CLEAR!') cleared = true; }
+          }
+        );
+        if (otter.x + otter.w > gate.x + 8 && otter.x < gate.x + gate.w - 8 && !gate.isOpen) {
+          closedDuring = true;
+        }
+        if (otter.x > gate.x + gate.w + 40) break;
+      }
+      assert.equal(stumbles, 0, `Austin BAT2 bounce arrival must have zero stumbles (delay=${delayS})`);
+      assert.equal(closedDuring, false, `Austin BAT2 must remain open during crossing (delay=${delayS})`);
+      assert.equal(cleared, true, `Austin BAT2 must award SWARM CLEAR! (delay=${delayS})`);
+    }
+    // BAT3 via C2->C3 gap jump + C3_crate_1 vault
+    {
+      const lvl = new LevelRuntime(structuredClone(austin), {});
+      const c2 = lvl.platforms.find((p) => p.id === 'C2');
+      const gate = lvl.batSwarmGates.find((g) => g.id === 'BAT3');
+      const otter = new OtterPlayer();
+      otter.reset({ x: 19200, feet_y: c2.y }, 400);
+      let simTime = delayS;
+      let stumbles = 0;
+      let cleared = false;
+      let closedDuring = false;
+      let jumpedGap = false;
+      let jumpedCrate = false;
+      const dt = 1 / 60;
+      for (let i = 0; i < 400; i++) {
+        simTime += dt;
+        lvl.updateMovingPlatforms(simTime, otter.x);
+        let press = false;
+        if (!jumpedGap && otter.x >= 19330) { press = true; jumpedGap = true; }
+        if (!jumpedCrate && otter.x >= 19800 && otter.onGround) { press = true; jumpedCrate = true; }
+        otter.update(
+          dt,
+          simTime,
+          {
+            actionHeld: false,
+            dropHeld: false,
+            consumeActionPress: () => { const p = press; press = false; return p; },
+            consumeDropPress: () => false
+          },
+          lvl,
+          {
+            onStumble: () => { stumbles += 1; },
+            onCleanMove: (label) => { if (label === 'SWARM CLEAR!') cleared = true; }
+          }
+        );
+        if (otter.x + otter.w > gate.x + 8 && otter.x < gate.x + gate.w - 8 && !gate.isOpen) {
+          closedDuring = true;
+        }
+        if (otter.x > gate.x + gate.w + 40) break;
+      }
+      assert.equal(stumbles, 0, `Austin BAT3 gap+vault arrival must have zero stumbles (delay=${delayS})`);
+      assert.equal(closedDuring, false, `Austin BAT3 must remain open during crossing (delay=${delayS})`);
+      assert.equal(cleared, true, `Austin BAT3 must award SWARM CLEAR! (delay=${delayS})`);
+    }
+  }
+}
+
 // 7. Validate mobile UX & performance guards (rotate prompt, touch/overscroll locks, tab-hide pause, adaptive DPR, audio unlock)
 {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
