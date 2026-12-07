@@ -7,7 +7,7 @@ import { CITIES, getNextCity, isCityBuilt, isCityUnlocked } from '../js/cities.j
 import { LevelRuntime } from '../js/levelLoader.js';
 import { OtterPlayer } from '../js/otter.js';
 import { getCityStats, loadSave, recordDeliveryResult } from '../js/storage.js';
-import { PHONE_ART_MAP } from '../js/phone-art.js';
+import { DRAWN_ART_MAP, PHONE_ART_MAP, resolveDrawnArt } from '../js/phone-art.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -1013,6 +1013,222 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
       globalThis.document = prevDocument;
     }
   }
+
+  // 7d. Validate drawn_art.json <-> js/phone-art.js parity, phone-only engineer gating, and warm-up pipeline
+  {
+    const drawnManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'drawn_art.json'), 'utf8'));
+    assert.deepEqual(
+      Object.keys(DRAWN_ART_MAP).sort(),
+      Object.keys(drawnManifest.sheets).sort(),
+      'js/phone-art.js DRAWN_ART_MAP keys must match assets/drawn_art.json 1:1'
+    );
+    for (const [origPath, meta] of Object.entries(drawnManifest.sheets)) {
+      const mapped = DRAWN_ART_MAP[origPath];
+      assert.equal(mapped.file, meta.file, `DRAWN_ART_MAP file mismatch for ${origPath}`);
+      assert.equal(mapped.sheetScale, meta.sheetScale, `DRAWN_ART_MAP sheetScale mismatch for ${origPath}`);
+      if (meta.atlas) {
+        assert.equal(mapped.atlas, meta.atlas, `DRAWN_ART_MAP atlas mismatch for ${origPath}`);
+        assert.ok(fs.existsSync(path.join(ROOT, meta.atlas)), `Missing drawn atlas JSON: ${meta.atlas}`);
+      }
+      assert.ok(fs.existsSync(path.join(ROOT, origPath)), `Original sheet missing: ${origPath}`);
+      const drawnAbs = path.join(ROOT, meta.file);
+      assert.ok(fs.existsSync(drawnAbs), `Drawn sheet missing: ${meta.file}`);
+      const buf = fs.readFileSync(drawnAbs);
+      assert.ok(buf.length > 100 && buf.subarray(0, 4).toString() === 'RIFF' && buf.subarray(8, 12).toString() === 'WEBP', `Invalid WebP drawn sheet: ${meta.file}`);
+    }
+
+    const prevWindow = globalThis.window;
+    try {
+      globalThis.window = { innerWidth: 1280, innerHeight: 720 };
+      assert.equal(resolveDrawnArt('assets/engineer/engineer_atlas.webp'), null, 'Drawn engineer atlas must be phones-only');
+      assert.equal(resolveDrawnArt('assets/sprites/bug_tackle.webp')?.file, 'assets/sprites/drawn/bug_tackle.webp');
+      globalThis.window = { innerWidth: 390, innerHeight: 844 };
+      assert.equal(resolveDrawnArt('assets/engineer/engineer_atlas.webp')?.atlas, 'assets/engineer/drawn/engineer_atlas.json');
+      globalThis.window = { innerWidth: 844, innerHeight: 390 };
+      assert.equal(resolveDrawnArt('assets/engineer/engineer_atlas.webp')?.atlas, 'assets/engineer/drawn/engineer_atlas.json');
+    } finally {
+      globalThis.window = prevWindow;
+    }
+
+    const { GameRenderer } = await import('../js/renderer.js');
+    const prevCreateBitmap = globalThis.createImageBitmap;
+    const prevDocument = globalThis.document;
+    const createdBitmaps = [];
+    const bitmapSources = [];
+    globalThis.createImageBitmap = async (src, opts) => {
+      bitmapSources.push(src);
+      const bm = {
+        width: opts?.resizeWidth || src.naturalWidth || src.width || 1920,
+        height: opts?.resizeHeight || src.naturalHeight || src.height || 200,
+        closed: false,
+        close() { this.closed = true; this.width = 0; this.height = 0; }
+      };
+      createdBitmaps.push(bm);
+      return bm;
+    };
+    try {
+      const renderer = new GameRenderer();
+      renderer.engineerAtlas = { frameWidth: 288 };
+      assert.equal(renderer._getEngineerScale(), 0.25);
+      renderer.engineerAtlas = { frameWidth: 144 };
+      assert.equal(renderer._getEngineerScale(), 0.5);
+
+      const mockBugImg = { naturalWidth: 1920, naturalHeight: 200, width: 1920, height: 200, _isSpriteHandle: true };
+      const mockBlob = { size: 124302, type: 'image/webp' };
+      const pendingFull = { width: 1920, height: 200, closed: false, close() { this.closed = true; this.width = 0; this.height = 0; } };
+      renderer._spriteBlobs.set(mockBugImg, mockBlob);
+      renderer._spritePendingBitmaps.set(mockBugImg, pendingFull);
+      const bm1 = await renderer._warmSpriteBitmap(mockBugImg);
+      assert.equal(bm1, pendingFull, 'Drawn bug_tackle reuses pending 1:1 ImageBitmap without extra decode or downscale');
+      assert.equal(pendingFull.closed, false, 'Reused 1:1 ImageBitmap stays open');
+      assert.equal(renderer._scaledSpriteCache.get(mockBugImg)?.scale, 1, 'Cached bitmap stays at native scale 1');
+      assert.equal(renderer._spriteBlobs.has(mockBugImg), false, 'Raw Blob reference is released once 1:1 bitmap is cached');
+      assert.equal(renderer._getScaledSprite(mockBugImg), bm1);
+      assert.equal(renderer._gpuWarmQueue.length, 1);
+
+      const mockEngImg = { naturalWidth: 1440, naturalHeight: 432, width: 1440, height: 432, _isSpriteHandle: true };
+      const mockEngBlob = { size: 102416, type: 'image/webp' };
+      const pendingEng = { width: 1440, height: 432, closed: false, close() { this.closed = true; this.width = 0; this.height = 0; } };
+      renderer._spriteBlobs.set(mockEngImg, mockEngBlob);
+      renderer._spritePendingBitmaps.set(mockEngImg, pendingEng);
+      const bmEng = await renderer._warmSpriteBitmap(mockEngImg);
+      assert.equal(bmEng, pendingEng, 'Drawn engineer atlas keeps native 1:1 ImageBitmap without second downscale');
+      assert.equal(bmEng.width, 1440, 'Engineer atlas preserves full drawn width for crisp DPR 1/2/3 rendering');
+      assert.equal(pendingEng.closed, false, 'Reused engineer ImageBitmap stays open');
+      assert.equal(createdBitmaps.length, 0, 'Pending 1:1 bitmaps must not trigger redundant createImageBitmap resize');
+
+      // When no pending bitmap exists, _warmSpriteBitmap decodes from Blob at native 1:1 without resize options
+      const decodeOpts = [];
+      const prevImpl = globalThis.createImageBitmap;
+      globalThis.createImageBitmap = async (src, opts) => {
+        decodeOpts.push(opts);
+        return prevImpl(src, opts);
+      };
+      try {
+        const blobOnlyHandle = { naturalWidth: 1120, naturalHeight: 224, width: 1120, height: 224, _isSpriteHandle: true };
+        const blobOnly = { size: 34140, type: 'image/webp', width: 1120, height: 224 };
+        renderer._spriteBlobs.set(blobOnlyHandle, blobOnly);
+        const bmFromBlob = await renderer._warmSpriteBitmap(blobOnlyHandle);
+        assert.equal(bitmapSources[0], blobOnly, '_warmSpriteBitmap must decode from Blob off-thread when pending bitmap is absent');
+        assert.equal(decodeOpts[0], undefined, '_warmSpriteBitmap must not pass resizeWidth/resizeHeight pre-downscale options');
+        assert.equal(bmFromBlob.width, 1120, 'Decoded Blob bitmap preserves native width');
+        assert.equal(renderer._scaledSpriteCache.get(blobOnlyHandle)?.scale, 1);
+      } finally {
+        globalThis.createImageBitmap = prevImpl;
+      }
+
+      // In browser DOM environments, _warmSpriteBitmap blits the 1:1 ImageBitmap onto an
+      // HTMLCanvasElement backing surface and immediately closes the ImageBitmap so GPU-accelerated
+      // Canvas 2D samples directly without trilinear mipmap softening or duplicate pixel memory.
+      {
+        const prevDoc = globalThis.document;
+        const createdCanvases = [];
+        globalThis.document = {
+          createElement(tag) {
+            assert.equal(tag, 'canvas');
+            const blitDraws = [];
+            const canvas = {
+              width: 0,
+              height: 0,
+              blitDraws,
+              getContext(kind) {
+                assert.equal(kind, '2d');
+                return { drawImage(...args) { blitDraws.push(args); } };
+              }
+            };
+            createdCanvases.push(canvas);
+            return canvas;
+          }
+        };
+        try {
+          const domRenderer = new GameRenderer();
+          const domHandle = { naturalWidth: 2048, naturalHeight: 256, width: 2048, height: 256, _isSpriteHandle: true };
+          const domPending = { width: 2048, height: 256, closed: false, close() { this.closed = true; this.width = 0; this.height = 0; } };
+          domRenderer._spriteBlobs.set(domHandle, { size: 64000, type: 'image/webp' });
+          domRenderer._spritePendingBitmaps.set(domHandle, domPending);
+          const surf = await domRenderer._warmSpriteBitmap(domHandle);
+          assert.equal(createdCanvases.length, 1, 'Browser path must allocate a 1:1 canvas backing surface');
+          assert.equal(surf, createdCanvases[0], 'Cached surface must be the 1:1 canvas');
+          assert.equal(surf.width, 2048);
+          assert.equal(surf.height, 256);
+          assert.equal(surf.blitDraws.length, 1);
+          assert.equal(surf.blitDraws[0][0], domPending);
+          assert.equal(domPending.closed, true, 'Source ImageBitmap must be closed immediately after 1:1 blit to keep decoded memory flat');
+          assert.equal(domRenderer._scaledSpriteCache.get(domHandle)?.scale, 1);
+          assert.equal(domRenderer._spriteBlobs.has(domHandle), false);
+          assert.equal(domRenderer._gpuWarmQueue[0], surf);
+        } finally {
+          if (prevDoc === undefined) delete globalThis.document;
+          else globalThis.document = prevDoc;
+        }
+      }
+
+      const draws = [];
+      const mockCtx = {
+        save() {},
+        restore() {},
+        drawImage(...args) { draws.push(args); }
+      };
+      renderer._flushGpuWarmQueue(mockCtx, 0, 1);
+      assert.equal(draws.length, 1, 'Flush must execute 1x1 Canvas 2D drawImage to warm Skia texture cache');
+      assert.equal(renderer._gpuWarmQueue.length, 2);
+
+      // 7e. Regression: rotation firing mid-deferred-decode keeps every sprite registered at native
+      // orientation-independent scale 1 (no stale landscape-scale mismatch after rotation).
+      {
+        const rotRenderer = new GameRenderer();
+        rotRenderer._lastIsPortrait = false; // start in landscape
+        const runHandle = { naturalWidth: 1024, naturalHeight: 256, width: 1024, height: 256, _isSpriteHandle: true };
+        const bounceHandle = { naturalWidth: 896, naturalHeight: 224, width: 896, height: 224, _isSpriteHandle: true };
+        const idleHandle = { naturalWidth: 1024, naturalHeight: 320, width: 1024, height: 320, _isSpriteHandle: true };
+        const runBlob = { id: 'otter:run', width: 1024, height: 256 };
+        const bounceBlob = { id: 'otter:bounce', width: 896, height: 224 };
+        const idleBlob = { id: 'bug:idle', width: 1024, height: 320 };
+        rotRenderer._spriteBlobs.set(runHandle, runBlob);
+        rotRenderer._spriteBlobs.set(bounceHandle, bounceBlob);
+        rotRenderer._spriteBlobs.set(idleHandle, idleBlob);
+        rotRenderer._spriteSheetScales.set(bounceHandle, 0.875);
+        rotRenderer._spriteSheetScales.set(idleHandle, 1);
+
+        await rotRenderer._warmAndRegisterSprite('otter:run', runHandle, 'otter');
+        assert.equal(rotRenderer._scaledSpriteCache.get(runHandle)?.scale, 1, 'otter:run stays at native 1:1 scale');
+
+        let releaseBounce = null;
+        let bounceDecodeStarted = null;
+        const bounceStartedPromise = new Promise((r) => { bounceDecodeStarted = r; });
+        const prevBitmapFn = globalThis.createImageBitmap;
+        globalThis.createImageBitmap = async (src, opts) => {
+          if (src === bounceBlob && !releaseBounce) {
+            bounceDecodeStarted();
+            await new Promise((r) => { releaseBounce = r; });
+          }
+          return prevBitmapFn(src, opts);
+        };
+        try {
+          const bounceJob = rotRenderer._warmAndRegisterSprite('otter:bounce', bounceHandle, 'otter');
+          await bounceStartedPromise;
+
+          // Rotate to portrait while otter:bounce is mid-decode
+          rotRenderer._lastIsPortrait = true;
+          rotRenderer._rewarmSpritesForOrientation(true);
+
+          releaseBounce();
+          await bounceJob;
+          await rotRenderer._warmAndRegisterSprite('bug:idle', idleHandle, 'bug');
+
+          assert.equal(rotRenderer.spriteImgs.get('otter:bounce'), bounceHandle, 'otter:bounce must register after rotation');
+          assert.equal(rotRenderer._scaledSpriteCache.get(bounceHandle)?.scale, 1, 'otter:bounce stays at native 1:1 scale after rotation');
+          assert.equal(rotRenderer._scaledSpriteCache.get(idleHandle)?.scale, 1, 'bug:idle warms at native 1:1 scale');
+          assert.equal(rotRenderer._scaledSpriteCache.get(runHandle)?.scale, 1, 'otter:run remains at native 1:1 scale without re-decode');
+        } finally {
+          globalThis.createImageBitmap = prevBitmapFn;
+        }
+      }
+    } finally {
+      globalThis.createImageBitmap = prevCreateBitmap;
+      globalThis.document = prevDocument;
+    }
+  }
 }
 
-console.log('Parcel Protocol smoke checks passed (level JSON, 7-panel cinematic, engineer atlas, per-city storage, gap fast-drop guard, Tokyo kabuki canyon, 150-300px pad pull, mobile UX & perf guards, phone art manifest, skyline sky-cache regression).');
+console.log('Parcel Protocol smoke checks passed (level JSON, 7-panel cinematic, engineer atlas, per-city storage, gap fast-drop guard, Tokyo kabuki canyon, 150-300px pad pull, mobile UX & perf guards, phone art manifest, drawn art & sprite warm-up, skyline sky-cache regression).');

@@ -34,6 +34,45 @@ export function isPhoneArtViewport() {
   return false;
 }
 
+// Drawn-size sprite sheet mapping backed by Dooku's assets/drawn_art.json.
+// Embedded synchronously to avoid adding a serial network RTT; tests/smoke.mjs asserts 1:1 parity.
+export const DRAWN_ART_MAP = Object.freeze({
+  'assets/sprites/bug_tackle.webp': Object.freeze({
+    file: 'assets/sprites/drawn/bug_tackle.webp',
+    sheetScale: 0.625,
+    phoneOnly: false
+  }),
+  'assets/sprites/otter_stumble.webp': Object.freeze({
+    file: 'assets/sprites/drawn/otter_stumble.webp',
+    sheetScale: 0.875,
+    phoneOnly: false
+  }),
+  'assets/sprites/otter_fall.webp': Object.freeze({
+    file: 'assets/sprites/drawn/otter_fall.webp',
+    sheetScale: 0.875,
+    phoneOnly: false
+  }),
+  'assets/sprites/otter_bounce.webp': Object.freeze({
+    file: 'assets/sprites/drawn/otter_bounce.webp',
+    sheetScale: 0.875,
+    phoneOnly: false
+  }),
+  'assets/engineer/engineer_atlas.webp': Object.freeze({
+    file: 'assets/engineer/drawn/engineer_atlas.webp',
+    atlas: 'assets/engineer/drawn/engineer_atlas.json',
+    sheetScale: 0.5,
+    phoneOnly: true
+  })
+});
+
+export function resolveDrawnArt(src) {
+  if (!src) return null;
+  const entry = DRAWN_ART_MAP[src];
+  if (!entry) return null;
+  if (entry.phoneOnly && !isPhoneArtViewport()) return null;
+  return entry;
+}
+
 export function resolveArtPath(src) {
   if (!src || !isPhoneArtViewport()) return src;
   return PHONE_ART_MAP[src] || src;

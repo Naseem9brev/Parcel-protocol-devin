@@ -1,0 +1,95 @@
+{
+ "note": "Drawn-size copies of sheets that stalled on first draw. Originals are unchanged and nothing loads these until the loader is wired. sheetScale = copy size / original size; multiply the atlas cell and anchor by it and divide the draw scale by it.",
+ "sheets": {
+  "assets/sprites/bug_tackle.webp": {
+   "file": "assets/sprites/drawn/bug_tackle.webp",
+   "sheetScale": 0.625,
+   "size": [
+    1920,
+    200
+   ],
+   "cell": [
+    320,
+    200
+   ],
+   "anchor": [
+    160,
+    187.5
+   ],
+   "frames": 6,
+   "safe": "all viewports (game never samples above 0.62)"
+  },
+  "assets/sprites/otter_stumble.webp": {
+   "file": "assets/sprites/drawn/otter_stumble.webp",
+   "sheetScale": 0.875,
+   "size": [
+    1120,
+    224
+   ],
+   "cell": [
+    224,
+    224
+   ],
+   "anchor": [
+    112,
+    206.5
+   ],
+   "frames": 5,
+   "safe": "all viewports (game never samples above 0.88)"
+  },
+  "assets/engineer/engineer_atlas.webp": {
+   "file": "assets/engineer/drawn/engineer_atlas.webp",
+   "atlas": "assets/engineer/drawn/engineer_atlas.json",
+   "sheetScale": 0.5,
+   "size": [
+    1440,
+    432
+   ],
+   "cell": [
+    144,
+    216
+   ],
+   "anchor": [
+    72,
+    206
+   ],
+   "safe": "phones only; softer where camera scale x DPR exceeds 2 (large or Retina desktops)"
+  },
+  "assets/sprites/otter_fall.webp": {
+   "file": "assets/sprites/drawn/otter_fall.webp",
+   "sheetScale": 0.875,
+   "size": [
+    896,
+    224
+   ],
+   "cell": [
+    224,
+    224
+   ],
+   "anchor": [
+    112,
+    206.5
+   ],
+   "frames": 4,
+   "safe": "all viewports (game never samples above 0.88)"
+  },
+  "assets/sprites/otter_bounce.webp": {
+   "file": "assets/sprites/drawn/otter_bounce.webp",
+   "sheetScale": 0.875,
+   "size": [
+    896,
+    224
+   ],
+   "cell": [
+    224,
+    224
+   ],
+   "anchor": [
+    112,
+    206.5
+   ],
+   "frames": 4,
+   "safe": "all viewports (game never samples above 0.88)"
+  }
+ }
+}
