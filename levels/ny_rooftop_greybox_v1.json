@@ -199,19 +199,6 @@
       ]
     },
     {
-      "id": "A0_crate_1",
-      "type": "crate",
-      "x": 760,
-      "y": 578,
-      "w": 48,
-      "h": 42,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "A"
-      ]
-    },
-    {
       "id": "A1_crate_1",
       "type": "crate",
       "x": 1700,
@@ -563,19 +550,6 @@
       "type": "crate",
       "x": 15250,
       "y": 605,
-      "w": 48,
-      "h": 40,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "B"
-      ]
-    },
-    {
-      "id": "B6_crate_4",
-      "type": "crate",
-      "x": 16200,
-      "y": 580,
       "w": 48,
       "h": 40,
       "tags": [

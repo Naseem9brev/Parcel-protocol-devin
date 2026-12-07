@@ -7,7 +7,7 @@
     "render_hint": "draw 2x sprites at 1.4x for crisp pixels at 1x logical size; parallax strips at 1.0x",
     "authority": "level JSON geometry and collision win everywhere; art collision hints are visual guidance only, deltas listed in reconciliation_notes",
     "counts": {
-      "bindings": 342,
+      "bindings": 340,
       "reconciliation_notes": 32
     }
   },
@@ -3278,26 +3278,6 @@
       ]
     },
     {
-      "entity": "A0_crate_1",
-      "sprite": "crate_small",
-      "alt_sprites": [],
-      "anchor": {
-        "x": 784.0,
-        "y": 620,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "level box [760,578,48,42] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
-      "collision": [
-        1.4,
-        8.4,
-        44.8,
-        46.2
-      ]
-    },
-    {
       "entity": "A1_crate_1",
       "sprite": "crate_small",
       "alt_sprites": [],
@@ -3712,26 +3692,6 @@
       "flip": false,
       "layer": "world",
       "note": "level box [15250,605,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
-      "collision": [
-        1.4,
-        8.4,
-        44.8,
-        46.2
-      ]
-    },
-    {
-      "entity": "B6_crate_4",
-      "sprite": "crate_small",
-      "alt_sprites": [],
-      "anchor": {
-        "x": 16224.0,
-        "y": 620,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "level box [16200,580,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Bottoms flush so vault height stays truthful.",
       "collision": [
         1.4,
         8.4,
