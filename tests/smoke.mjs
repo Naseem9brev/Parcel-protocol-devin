@@ -1124,6 +1124,84 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
       renderer._flushGpuWarmQueue(mockCtx, 0, 1);
       assert.equal(draws.length, 1, 'Flush must execute 1x1 Canvas 2D drawImage to warm Skia texture cache');
       assert.equal(renderer._gpuWarmQueue.length, 2);
+
+      // 7e. Regression: rotation firing mid-deferred-decode must re-warm the late-arriving sheet
+      // to the new orientation's scale instead of leaving it cached at the stale landscape scale.
+      {
+        const rotRenderer = new GameRenderer();
+        rotRenderer._lastIsPortrait = false; // start in landscape
+        const runHandle = { naturalWidth: 1024, naturalHeight: 256, width: 1024, height: 256, _isSpriteHandle: true };
+        const bounceHandle = { naturalWidth: 896, naturalHeight: 224, width: 896, height: 224, _isSpriteHandle: true };
+        const idleHandle = { naturalWidth: 1024, naturalHeight: 320, width: 1024, height: 320, _isSpriteHandle: true };
+        const runBlob = { id: 'otter:run', width: 1024, height: 256 };
+        const bounceBlob = { id: 'otter:bounce', width: 896, height: 224 };
+        const idleBlob = { id: 'bug:idle', width: 1024, height: 320 };
+        rotRenderer._spriteBlobs.set(runHandle, runBlob);
+        rotRenderer._spriteBlobs.set(bounceHandle, bounceBlob);
+        rotRenderer._spriteBlobs.set(idleHandle, idleBlob);
+        rotRenderer._spriteSheetScales.set(bounceHandle, 0.875);
+        rotRenderer._spriteSheetScales.set(idleHandle, 1);
+
+        await rotRenderer._warmAndRegisterSprite('otter:run', runHandle, 'otter');
+        assert.equal(rotRenderer._scaledSpriteCache.get(runHandle)?.scale, 0.62, 'Initial landscape otter:run scale');
+
+        // Intercept the first landscape decode of otter:bounce so we can rotate mid-flight
+        let releaseLandscapeBounce = null;
+        let bounceDecodeStarted = null;
+        const bounceStartedPromise = new Promise((r) => { bounceDecodeStarted = r; });
+        let landscapeBounceBm = null;
+        const prevBitmapFn = globalThis.createImageBitmap;
+        globalThis.createImageBitmap = async (src, opts) => {
+          if (src === bounceBlob && opts?.resizeWidth && !releaseLandscapeBounce) {
+            bounceDecodeStarted();
+            await new Promise((r) => { releaseLandscapeBounce = r; });
+            landscapeBounceBm = {
+              width: opts.resizeWidth,
+              height: opts.resizeHeight,
+              closed: false,
+              close() { this.closed = true; this.width = 0; this.height = 0; }
+            };
+            return landscapeBounceBm;
+          }
+          return prevBitmapFn(src, opts);
+        };
+        try {
+          const bounceJob = rotRenderer._warmAndRegisterSprite('otter:bounce', bounceHandle, 'otter');
+          await bounceStartedPromise;
+
+          // Rotate to portrait while otter:bounce is mid-decode (absent from spriteImgs snapshot!)
+          rotRenderer._lastIsPortrait = true;
+          rotRenderer._rewarmSpritesForOrientation(true);
+
+          // Now finish the in-flight landscape decode and also warm bug:idle in portrait
+          releaseLandscapeBounce();
+          await bounceJob;
+          await rotRenderer._warmAndRegisterSprite('bug:idle', idleHandle, 'bug');
+
+          // Give _rewarmSpritesForOrientation's 16ms tick time to finish otter:run
+          await new Promise((r) => setTimeout(r, 40));
+
+          assert.equal(rotRenderer.spriteImgs.get('otter:bounce'), bounceHandle, 'otter:bounce must register after rotation');
+          assert.equal(
+            rotRenderer._scaledSpriteCache.get(bounceHandle)?.scale,
+            1,
+            'otter:bounce must re-warm to portrait scale (1.000) when rotation fires mid-decode'
+          );
+          assert.equal(landscapeBounceBm?.closed, true, 'Stale landscape otter:bounce bitmap must be closed');
+          assert.equal(
+            rotRenderer._scaledSpriteCache.get(idleHandle)?.scale,
+            0.62,
+            'bug:idle must warm to portrait scale (0.620)'
+          );
+          assert.equal(
+            rotRenderer._scaledSpriteCache.get(runHandle)?.scale,
+            0.88,
+            'Previously registered otter:run must re-warm to portrait scale (0.880)'
+          );
+        } finally {
+          globalThis.createImageBitmap = prevBitmapFn;
+        }
+      }
     } finally {
       globalThis.createImageBitmap = prevCreateBitmap;
       globalThis.document = prevDocument;

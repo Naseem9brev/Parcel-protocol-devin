@@ -53,6 +53,8 @@ export class GameRenderer {
     this._spriteBlobs = new WeakMap();
     this._spritePendingBitmaps = new WeakMap();
     this._spriteWarmPromises = new WeakMap();
+    this._spriteWarmLatest = new WeakMap();
+    this._spriteWarmSeq = 0;
     this._gpuWarmQueue = [];
     this._gpuWarmed = new WeakSet();
     this._openingWarmPromises = [];
@@ -264,8 +266,7 @@ export class GameRenderer {
             jobs.push(
               loadOpeningSprite(def.file).then(async (img) => {
                 if (img) {
-                  const warmed = await this._warmSpriteBitmap(img, this._getOtterScale());
-                  if (warmed || !img._isSpriteHandle) this.spriteImgs.set(`otter:${k}`, img);
+                  await this._warmAndRegisterSprite(`otter:${k}`, img, 'otter');
                 }
                 tick();
               })
@@ -275,8 +276,7 @@ export class GameRenderer {
             jobs.push(
               loadOpeningSprite(def.file).then(async (img) => {
                 if (img) {
-                  const warmed = await this._warmSpriteBitmap(img, this._getBugScale());
-                  if (warmed || !img._isSpriteHandle) this.spriteImgs.set(`bug:${k}`, img);
+                  await this._warmAndRegisterSprite(`bug:${k}`, img, 'bug');
                 }
                 tick();
               })
@@ -419,6 +419,8 @@ export class GameRenderer {
 
     const sw = needsScale ? Math.max(1, Math.round(iw * scale)) : iw;
     const sh = needsScale ? Math.max(1, Math.round(ih * scale)) : ih;
+    const seq = ++this._spriteWarmSeq;
+    this._spriteWarmLatest.set(img, seq);
 
     const promise = (async () => {
       let surface = null;
@@ -464,6 +466,13 @@ export class GameRenderer {
         }
       }
       if (!surface) return null;
+
+      if (this._spriteWarmLatest.get(img) !== seq) {
+        if (surface !== img && typeof surface.close === 'function') {
+          try { surface.close(); } catch {}
+        }
+        return this._scaledSpriteCache.get(img)?.surface || null;
+      }
 
       const prev = this._scaledSpriteCache.get(img);
       if (prev && prev.surface && prev.surface !== surface) {
@@ -526,6 +535,23 @@ export class GameRenderer {
     const img = await this._loadSpriteBlob(origSrc);
     if (img) this._spriteSheetScales.set(img, 1);
     return img;
+  }
+
+  async _warmAndRegisterSprite(mapKey, img, who) {
+    const sheetScale = this._getSheetScale(img);
+    let warmed = null;
+    while (true) {
+      const token = this._orientationWarmToken;
+      const isPortrait = this._isPortrait();
+      const baseScale = who === 'bug' ? this._getBugScale(isPortrait) : this._getOtterScale(isPortrait);
+      const imgScale = baseScale / sheetScale;
+      warmed = await this._warmSpriteBitmap(img, imgScale);
+      if (token === this._orientationWarmToken && isPortrait === this._isPortrait()) break;
+    }
+    if (warmed || !img._isSpriteHandle) {
+      this.spriteImgs.set(mapKey, img);
+    }
+    return warmed;
   }
 
   _rewarmSpritesForOrientation(isPortrait) {
@@ -747,10 +773,7 @@ export class GameRenderer {
         await pause(60);
         const img = await this._loadDrawnSprite(`assets/sprites/${item.def.file}`);
         if (img) {
-          const baseScale = item.who === 'bug' ? this._getBugScale() : this._getOtterScale();
-          const imgScale = baseScale / this._getSheetScale(img);
-          const warmed = await this._warmSpriteBitmap(img, imgScale);
-          if (warmed || !img._isSpriteHandle) this.spriteImgs.set(mapKey, img);
+          await this._warmAndRegisterSprite(mapKey, img, item.who);
         }
       }
       try {
