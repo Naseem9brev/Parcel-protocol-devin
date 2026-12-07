@@ -46,8 +46,25 @@ assert.equal(getNextCity('austin')?.id, 'dc');
 assert.equal(getNextCity('dc')?.id, 'singapore');
 assert.equal(getNextCity('singapore')?.id, 'tokyo');
 assert.equal(isCityBuilt('tokyo'), true, 'Tokyo must be open in the Tokyo release');
-assert.equal(isCityBuilt('ny'), false, 'New York must remain coming soon in the Tokyo release');
+assert.equal(isCityBuilt('ny'), true, 'New York must be open in the New York release');
+assert.equal(getNextCity('london')?.id, 'ny', 'London next city must advance to New York');
 assert.equal(getNextCity('tokyo'), null);
+
+// 1c. Verify every NYC art file in assets/cities/ny/*.png is wired in CITIES ny.assets
+{
+  const nyCity = CITIES.find((c) => c.id === 'ny');
+  const wiredNyUrls = new Set(
+    [nyCity.assets.skylineFar, nyCity.assets.skylineMid, ...Object.values(nyCity.assets.props)].filter(Boolean)
+  );
+  const nyPngFiles = fs
+    .readdirSync(path.join(ROOT, 'assets/cities/ny'))
+    .filter((f) => f.endsWith('.png'))
+    .map((f) => `assets/cities/ny/${f}`);
+  for (const relPath of nyPngFiles) {
+    assert.ok(wiredNyUrls.has(relPath), `Unwired NYC art asset in js/cities.js: ${relPath}`);
+  }
+  assert.equal(nyPngFiles.length, 25, 'Expected all 25 NYC PNG art files to be wired');
+}
 
 for (const city of CITIES) {
   assert.ok(city.recipient, `Missing recipient for ${city.id}`);
