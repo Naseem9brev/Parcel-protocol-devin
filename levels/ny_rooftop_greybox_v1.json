@@ -199,19 +199,6 @@
       ]
     },
     {
-      "id": "A0_crate_1",
-      "type": "crate",
-      "x": 760,
-      "y": 578,
-      "w": 48,
-      "h": 42,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "A"
-      ]
-    },
-    {
       "id": "A1_crate_1",
       "type": "crate",
       "x": 1700,
@@ -563,19 +550,6 @@
       "type": "crate",
       "x": 15250,
       "y": 605,
-      "w": 48,
-      "h": 40,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "B"
-      ]
-    },
-    {
-      "id": "B6_crate_4",
-      "type": "crate",
-      "x": 16200,
-      "y": 580,
       "w": 48,
       "h": 40,
       "tags": [
@@ -1174,6 +1148,20 @@
       "note": "catch ledge before the steam-alley roof"
     },
     {
+      "id": "C0_gap_catch_ledge",
+      "type": "ledge",
+      "x": 17500,
+      "y": 660,
+      "w": 400,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "C"
+      ],
+      "note": "C0 late-tap catch net: walk-out ledge under the 17500-17900 gap, 25px below C1"
+    },
+    {
       "id": "C2_gap_catch_ledge",
       "type": "ledge",
       "x": 20300,
@@ -1200,6 +1188,20 @@
         "C"
       ],
       "note": "C3 mega steam catch net: walk-out ledge under the 21800-22180 gap"
+    },
+    {
+      "id": "C4_gap_catch_ledge",
+      "type": "ledge",
+      "x": 23200,
+      "y": 670,
+      "w": 300,
+      "side": "right",
+      "grabbable": true,
+      "tags": [
+        "interactable",
+        "C"
+      ],
+      "note": "C4 late-tap catch net: walk-out ledge under the 23200-23500 gap, 25px below D0"
     },
     {
       "id": "D1_billboard_catch_ledge",

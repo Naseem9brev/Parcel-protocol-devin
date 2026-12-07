@@ -451,8 +451,8 @@ export class GameRenderer {
     return Boolean(this.loadedCityIds && this.loadedCityIds.has(cityId));
   }
 
-  _getCityProp(name) {
-    const url = this.activeCity?.assets?.props?.[name];
+  _getCityProp(name, city = this.activeCity) {
+    const url = city?.assets?.props?.[name];
     return url ? this.cityImgCache.get(url) || null : null;
   }
 
@@ -808,26 +808,50 @@ export class GameRenderer {
       }
     }
 
-    // Painterly fog / atmospheric ribbons (pre-baked seamless tile, integer-aligned visible slices)
-    const fogColor = renderCity?.id === 'london' ? 'rgba(225, 205, 225, 0.22)' : 'rgba(225, 248, 245, 0.24)';
-    const fogTile = this._getBakedFogTile(fogColor);
-    let fogStart = -Math.round((camX * 0.42 + simTime * 14) % 520);
-    if (fogStart > 0) fogStart -= 520;
-    if (fogTile) {
-      for (let x = fogStart; x < viewW; x += 520) {
-        const visX0 = x < 0 ? 0 : x;
-        const visX1 = x + 520 > viewW ? viewW : x + 520;
-        const dw = visX1 - visX0;
-        if (dw <= 0) continue;
-        ctx.drawImage(fogTile, visX0 - x, 0, dw, 100, visX0, 575, dw, 100);
-      }
+    // Painterly fog / atmospheric ribbons (city harbor haze strips when configured, else pre-baked seamless tile)
+    const hasHarborHaze = Boolean(renderCity?.assets?.props?.harbor_haze_a || renderCity?.assets?.props?.harbor_haze_b);
+    if (hasHarborHaze) {
+      const hazeA = this._getCityProp('harbor_haze_a', renderCity);
+      const hazeB = this._getCityProp('harbor_haze_b', renderCity);
+      const drawHazeStrip = (img, bottomY, xOffset, driftSpeed) => {
+        if (!img) return;
+        const tileW = img.naturalWidth || img.width || 1024;
+        const tileH = img.naturalHeight || img.height || 256;
+        const y = Math.round(bottomY - tileH);
+        let startX = -Math.round((((camX + 400 - xOffset) * 0.5 + simTime * driftSpeed) % tileW + tileW) % tileW);
+        if (startX > 0) startX -= tileW;
+        for (let x = startX; x < viewW; x += tileW) {
+          const visX0 = x < 0 ? 0 : x;
+          const visX1 = x + tileW > viewW ? viewW : x + tileW;
+          const dw = visX1 - visX0;
+          if (dw <= 0) continue;
+          ctx.drawImage(img, visX0 - x, 0, dw, tileH, visX0, y, dw, tileH);
+        }
+      };
+      // Match ny_rooftop_art_bindings_v1.json: parallax 0.5, haze_a bottom_left y=672, haze_b half-tile offset bottom_left y=640
+      drawHazeStrip(hazeA, 672, 0, 8);
+      drawHazeStrip(hazeB, 640, 512, 14);
     } else {
-      ctx.fillStyle = fogColor;
-      for (let x = fogStart - 520; x < viewW + 520; x += 520) {
-        if (x + 570 < 0 || x - 50 > viewW) continue;
-        ctx.beginPath();
-        ctx.ellipse(x + 260, 625, 310, 46, 0, 0, Math.PI * 2);
-        ctx.fill();
+      const fogColor = renderCity?.id === 'london' ? 'rgba(225, 205, 225, 0.22)' : 'rgba(225, 248, 245, 0.24)';
+      const fogTile = this._getBakedFogTile(fogColor);
+      let fogStart = -Math.round((camX * 0.42 + simTime * 14) % 520);
+      if (fogStart > 0) fogStart -= 520;
+      if (fogTile) {
+        for (let x = fogStart; x < viewW; x += 520) {
+          const visX0 = x < 0 ? 0 : x;
+          const visX1 = x + 520 > viewW ? viewW : x + 520;
+          const dw = visX1 - visX0;
+          if (dw <= 0) continue;
+          ctx.drawImage(fogTile, visX0 - x, 0, dw, 100, visX0, 575, dw, 100);
+        }
+      } else {
+        ctx.fillStyle = fogColor;
+        for (let x = fogStart - 520; x < viewW + 520; x += 520) {
+          if (x + 570 < 0 || x - 50 > viewW) continue;
+          ctx.beginPath();
+          ctx.ellipse(x + 260, 625, 310, 46, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
     }
   }
@@ -839,7 +863,14 @@ export class GameRenderer {
       const dw = d.w || 80;
       if (d.x + dw < camX - 240 || d.x > viewRight + 240) continue;
       if (d.kind === 'engineer_npc' || d.kind === 'laptop_prop' || d.kind === 'ci_glow') continue;
-      if (d.kind === 'tower_crane' || d.kind === 'banner') continue;
+      if (d.kind === 'tower_crane') continue;
+      if (d.kind === 'banner') {
+        const bannerImg = this._getCityProp('start_banner');
+        if (bannerImg) {
+          ctx.drawImage(bannerImg, d.x, d.y, d.w || bannerImg.width, d.h || bannerImg.height);
+        }
+        continue;
+      }
 
       if (d.kind === 'transamerica_pyramid') {
         ctx.fillStyle = 'rgba(130, 148, 168, 0.45)';
@@ -1122,6 +1153,14 @@ export class GameRenderer {
 
       if (m.type === 'moving_fire_escape') {
         const feImg = this._getCityProp('moving_fire_escape');
+        const railImg = this._getCityProp('moving_fire_escape_railing');
+        if (railImg) {
+          const railW = m.w + 12;
+          const railH = Math.round(
+            railW * ((railImg.naturalHeight || railImg.height || 120) / (railImg.naturalWidth || railImg.width || 216))
+          );
+          ctx.drawImage(railImg, m.x - 6, m.y + m.h - 4, railW, railH);
+        }
         if (feImg) {
           ctx.drawImage(feImg, m.x - 6, m.y - 4, m.w + 12, m.h + 24);
           continue;
@@ -1529,8 +1568,19 @@ export class GameRenderer {
   }
 
   _drawLedges(ctx, ledges, camX, worldW) {
+    const cityLedgeImg = this._getCityProp('fire_escape_tread');
     for (const l of ledges) {
       if (l.x + l.w < camX - 100 || l.x > camX + worldW + 100) continue;
+      if (cityLedgeImg) {
+        const drawW = l.w + 8;
+        const drawH = 40;
+        const tiles = drawW > 220 ? Math.max(2, Math.round(drawW / 140)) : 1;
+        const segW = drawW / tiles;
+        for (let t = 0; t < tiles; t += 1) {
+          ctx.drawImage(cityLedgeImg, l.x - 4 + t * segW, l.y - 4, segW, drawH);
+        }
+        continue;
+      }
       if (this._drawProp(ctx, 'ledge_hang', l.x - 4, l.y - 4, l.w + 8, 28)) {
         continue;
       }
