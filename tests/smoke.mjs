@@ -1054,10 +1054,12 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
     const prevCreateBitmap = globalThis.createImageBitmap;
     const prevDocument = globalThis.document;
     const createdBitmaps = [];
-    globalThis.createImageBitmap = async (img, opts) => {
+    const bitmapSources = [];
+    globalThis.createImageBitmap = async (src, opts) => {
+      bitmapSources.push(src);
       const bm = {
-        width: opts?.resizeWidth || img.naturalWidth,
-        height: opts?.resizeHeight || img.naturalHeight,
+        width: opts?.resizeWidth || src.naturalWidth || src.width || 1920,
+        height: opts?.resizeHeight || src.naturalHeight || src.height || 200,
         closed: false,
         close() { this.closed = true; this.width = 0; this.height = 0; }
       };
@@ -1072,10 +1074,18 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
       assert.equal(renderer._getEngineerScale(), 0.5);
 
       const mockBugImg = { naturalWidth: 1920, naturalHeight: 200 };
+      const mockBlob = { size: 124302, type: 'image/webp' };
+      renderer._spriteBlobs.set(mockBugImg, mockBlob);
       const bm1 = await renderer._warmSpriteBitmap(mockBugImg, 0.62 / 0.625);
       assert.equal(bm1.width, 1920, 'Portrait drawn bug_tackle warms at 1:1 without unnecessary resize');
+      assert.equal(bitmapSources[0], mockBlob, '_warmSpriteBitmap must decode from Blob off-thread when available');
       assert.equal(renderer._getScaledSprite(mockBugImg, 0.62 / 0.625), bm1);
       assert.equal(renderer._gpuWarmQueue.length, 1);
+
+      const bm2 = await renderer._warmSpriteBitmap(mockBugImg, 0.50 / 0.625);
+      assert.equal(bm2.width, Math.round(1920 * (0.50 / 0.625)), 'Landscape drawn bug_tackle resizes from Blob off-thread');
+      assert.equal(bitmapSources[1], mockBlob, 'Orientation re-warm must pass Blob to createImageBitmap');
+      assert.equal(bm1.closed, true, 'Superseded ImageBitmap must be closed');
 
       const draws = [];
       const mockCtx = {

@@ -50,6 +50,7 @@ export class GameRenderer {
     this._propsRoofTiles = null;
     this._scaledSpriteCache = new WeakMap();
     this._spriteSheetScales = new WeakMap();
+    this._spriteBlobs = new WeakMap();
     this._spriteWarmPromises = new WeakMap();
     this._gpuWarmQueue = [];
     this._gpuWarmed = new WeakSet();
@@ -137,6 +138,57 @@ export class GameRenderer {
     return loadImg(priority);
   }
 
+  async _loadSpriteBlob(src, priority = 'auto') {
+    if (typeof fetch !== 'function' || typeof createImageBitmap !== 'function') {
+      return this._loadImage(src, priority);
+    }
+    const resolved = resolveArtPath(src);
+    const urls = resolved !== src ? [resolved, src] : [src];
+    const fetchBlob = async (effectivePriority) => {
+      const opts = (effectivePriority === 'high' || effectivePriority === 'low')
+        ? { priority: effectivePriority }
+        : undefined;
+      for (const url of urls) {
+        try {
+          const res = await fetch(url, opts);
+          if (!res.ok) continue;
+          const blob = await res.blob();
+          const base = await createImageBitmap(blob);
+          this._spriteBlobs.set(base, blob);
+          return base;
+        } catch {}
+      }
+      return null;
+    };
+
+    const gated = priority === 'low' && this._filmGate?.isActive();
+    let result = null;
+    if (gated) {
+      let holdsBgSlot = false;
+      if (this._bgInFlight >= this._bgConcurrencyLimit()) {
+        holdsBgSlot = await new Promise((resolve) => this._bgQueue.push(resolve));
+      } else {
+        this._bgInFlight += 1;
+        holdsBgSlot = true;
+      }
+      try {
+        if (this._filmGate?.isActive()) {
+          await this._filmGate.waitForPanelIdle();
+        }
+        const effectivePriority = this._filmGate?.isActive() ? priority : 'auto';
+        result = await fetchBlob(effectivePriority);
+      } finally {
+        if (holdsBgSlot) {
+          this._bgInFlight = Math.max(0, this._bgInFlight - 1);
+          this._drainBgQueue();
+        }
+      }
+    } else {
+      result = await fetchBlob(priority);
+    }
+    return result || this._loadImage(src, priority);
+  }
+
   async loadAssets(onProgress, priority = 'auto') {
     this._deferredStarted = false;
     let total = 2; // propsAtlas + propsImg (sprite jobs added once sprites/atlas.json loads; city skylines load lazily per picked city)
@@ -146,9 +198,9 @@ export class GameRenderer {
       onProgress?.(Math.min(1, done / Math.max(1, total)));
     };
     const openingSpritePreloads = new Map([
-      ['otter_run.webp', this._loadImage('assets/sprites/otter_run.webp', priority)],
-      ['otter_jump.webp', this._loadImage('assets/sprites/otter_jump.webp', priority)],
-      ['bug_run.webp', this._loadImage('assets/sprites/bug_run.webp', priority)]
+      ['otter_run.webp', this._loadSpriteBlob('assets/sprites/otter_run.webp', priority)],
+      ['otter_jump.webp', this._loadSpriteBlob('assets/sprites/otter_jump.webp', priority)],
+      ['bug_run.webp', this._loadSpriteBlob('assets/sprites/bug_run.webp', priority)]
     ]);
     const propsImgPromise = this._loadImage('assets/props/atlas.webp', priority);
     await Promise.all([
@@ -196,7 +248,7 @@ export class GameRenderer {
           total += criticalOtter.length + criticalBug.length;
           onProgress?.(Math.min(1, done / Math.max(1, total)));
           const loadOpeningSprite = (file) =>
-            openingSpritePreloads.get(file) || this._loadImage(`assets/sprites/${file}`, priority);
+            openingSpritePreloads.get(file) || this._loadSpriteBlob(`assets/sprites/${file}`, priority);
           const jobs = [];
           this._openingWarmPromises = [];
           for (const [k, def] of criticalOtter) {
@@ -361,11 +413,16 @@ export class GameRenderer {
 
     const promise = (async () => {
       let surface = null;
-      if (typeof createImageBitmap === 'function') {
+      const isBitmap = typeof ImageBitmap !== 'undefined' && img instanceof ImageBitmap;
+      if (!needsScale && isBitmap) {
+        surface = img;
+      } else if (typeof createImageBitmap === 'function') {
         try {
+          const blob = this._spriteBlobs.get(img);
+          const source = blob || img;
           surface = needsScale
-            ? await createImageBitmap(img, { resizeWidth: sw, resizeHeight: sh, resizeQuality: 'high' })
-            : await createImageBitmap(img);
+            ? await createImageBitmap(source, { resizeWidth: sw, resizeHeight: sh, resizeQuality: 'high' })
+            : await createImageBitmap(source);
         } catch {
           surface = null;
         }
@@ -389,7 +446,7 @@ export class GameRenderer {
       if (prev && prev.surface && prev.surface !== surface) {
         const qIdx = this._gpuWarmQueue.indexOf(prev.surface);
         if (qIdx !== -1) this._gpuWarmQueue.splice(qIdx, 1);
-        if (typeof prev.surface.close === 'function') {
+        if (prev.surface !== img && typeof prev.surface.close === 'function') {
           try { prev.surface.close(); } catch {}
         }
       }
@@ -437,13 +494,13 @@ export class GameRenderer {
   async _loadDrawnSprite(origSrc) {
     const drawn = resolveDrawnArt(origSrc);
     if (drawn?.file) {
-      const drawnImg = await this._loadImage(drawn.file);
+      const drawnImg = await this._loadSpriteBlob(drawn.file);
       if (drawnImg) {
         this._spriteSheetScales.set(drawnImg, drawn.sheetScale || 1);
         return drawnImg;
       }
     }
-    const img = await this._loadImage(origSrc);
+    const img = await this._loadSpriteBlob(origSrc);
     if (img) this._spriteSheetScales.set(img, 1);
     return img;
   }
@@ -682,7 +739,7 @@ export class GameRenderer {
             if (dRes.ok) {
               const atlas = await dRes.json();
               const imgPath = drawnEng.file || `assets/engineer/drawn/${atlas.image || 'engineer_atlas.webp'}`;
-              const dImg = await this._loadImage(imgPath);
+              const dImg = await this._loadSpriteBlob(imgPath);
               if (dImg) {
                 this.engineerAtlas = atlas;
                 this.engineerImg = dImg;
@@ -695,7 +752,7 @@ export class GameRenderer {
           const res = await fetch('assets/engineer/engineer_atlas.json');
           if (res.ok) {
             this.engineerAtlas = await res.json();
-            this.engineerImg = await this._loadImage(`assets/engineer/${this.engineerAtlas.image || 'engineer_atlas.webp'}`);
+            this.engineerImg = await this._loadSpriteBlob(`assets/engineer/${this.engineerAtlas.image || 'engineer_atlas.webp'}`);
           }
         }
         if (this.engineerImg) {
