@@ -3179,7 +3179,7 @@
       "sprite": "crate_small",
       "alt_sprites": [],
       "anchor": {
-        "x": 7225.0,
+        "x": 7185.0,
         "y": 655,
         "align": "bottom_center"
       },
@@ -3192,14 +3192,14 @@
         44.8,
         46.2
       ],
-      "note": "level box [7200,611,50,44] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +2px taller; bottoms flush so vault height stays readable."
+      "note": "level box [7160,611,50,44] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +2px taller; bottoms flush so vault height stays readable."
     },
     {
       "entity": "B0_crate_2a",
       "sprite": "crate_small",
       "alt_sprites": [],
       "anchor": {
-        "x": 7465.0,
+        "x": 7485.0,
         "y": 655,
         "align": "bottom_center"
       },
@@ -3212,7 +3212,7 @@
         44.8,
         46.2
       ],
-      "note": "level box [7440,611,50,44] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +2px taller; bottoms flush so vault height stays readable."
+      "note": "level box [7420,611,50,44] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +2px taller; bottoms flush so vault height stays readable."
     },
     {
       "entity": "B0_crate_2b",
@@ -3221,7 +3221,7 @@
         "crate_stack"
       ],
       "anchor": {
-        "x": 7465.0,
+        "x": 7485.0,
         "y": 611,
         "align": "bottom_center"
       },

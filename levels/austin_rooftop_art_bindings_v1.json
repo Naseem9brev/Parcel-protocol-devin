@@ -7,7 +7,7 @@
     "render_hint": "draw 2x sprites at 1.4x for crisp pixels at 1x logical size; parallax strips at 1.0x",
     "authority": "level JSON geometry and collision win everywhere; art collision hints are visual guidance only, deltas listed in reconciliation_notes",
     "counts": {
-      "bindings": 335,
+      "bindings": 329,
       "reconciliation_notes": 0
     }
   },
@@ -3173,7 +3173,7 @@
         "duct_low"
       ],
       "anchor": {
-        "x": 5450,
+        "x": 5490,
         "y": 655,
         "align": "bottom_left"
       },
@@ -3279,22 +3279,6 @@
       "note": "ac_unit on roof; level rect 60x50 is authority"
     },
     {
-      "entity": "B2_crate_1",
-      "sprite": "crate_small",
-      "alt_sprites": [
-        "crate_small"
-      ],
-      "anchor": {
-        "x": 9700,
-        "y": 655,
-        "align": "bottom_left"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "crate on roof; level rect 48x40 is authority"
-    },
-    {
       "entity": "B3_crate_1",
       "sprite": "crate_small",
       "alt_sprites": [
@@ -3311,29 +3295,13 @@
       "note": "crate on roof; level rect 48x40 is authority"
     },
     {
-      "entity": "B3_duct_1",
-      "sprite": "duct_low",
-      "alt_sprites": [
-        "duct_low"
-      ],
-      "anchor": {
-        "x": 10900,
-        "y": 655,
-        "align": "bottom_left"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "duct on roof; level rect 70x26 is authority"
-    },
-    {
       "entity": "B4_ac_1",
       "sprite": "ac_unit",
       "alt_sprites": [
         "ac_unit"
       ],
       "anchor": {
-        "x": 11700,
+        "x": 11820,
         "y": 635,
         "align": "bottom_left"
       },
@@ -3350,22 +3318,6 @@
       ],
       "anchor": {
         "x": 14000,
-        "y": 655,
-        "align": "bottom_left"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "crate on roof; level rect 48x40 is authority"
-    },
-    {
-      "entity": "B6_crate_2",
-      "sprite": "crate_small",
-      "alt_sprites": [
-        "crate_small"
-      ],
-      "anchor": {
-        "x": 14200,
         "y": 655,
         "align": "bottom_left"
       },
@@ -3413,7 +3365,7 @@
         "crate_small"
       ],
       "anchor": {
-        "x": 19760,
+        "x": 19890,
         "y": 655,
         "align": "bottom_left"
       },
@@ -3437,22 +3389,6 @@
       "flip": false,
       "layer": "world",
       "note": "crate on roof; level rect 48x40 is authority"
-    },
-    {
-      "entity": "C4_duct_1",
-      "sprite": "duct_low",
-      "alt_sprites": [
-        "duct_low"
-      ],
-      "anchor": {
-        "x": 21400,
-        "y": 631,
-        "align": "bottom_left"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "duct on roof; level rect 70x26 is authority"
     },
     {
       "entity": "C5_crate_1",
@@ -3503,22 +3439,6 @@
       "note": "crate on roof; level rect 48x40 is authority"
     },
     {
-      "entity": "D0_duct_1",
-      "sprite": "duct_low",
-      "alt_sprites": [
-        "duct_low"
-      ],
-      "anchor": {
-        "x": 23200,
-        "y": 631,
-        "align": "bottom_left"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "duct on roof; level rect 70x26 is authority"
-    },
-    {
       "entity": "D2_crate_1",
       "sprite": "crate_small",
       "alt_sprites": [
@@ -3549,22 +3469,6 @@
       "flip": false,
       "layer": "world",
       "note": "desk on roof; level rect 120x70 is authority"
-    },
-    {
-      "entity": "D4_crate_1",
-      "sprite": "crate_small",
-      "alt_sprites": [
-        "crate_small"
-      ],
-      "anchor": {
-        "x": 27240,
-        "y": 670,
-        "align": "bottom_left"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "note": "crate on roof; level rect 48x40 is authority"
     },
     {
       "entity": "A4_food_truck_1",

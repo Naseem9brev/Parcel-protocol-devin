@@ -202,7 +202,7 @@
     {
       "id": "A1_crate_1",
       "type": "crate",
-      "x": 1500,
+      "x": 1520,
       "y": 585,
       "w": 48,
       "h": 42,
@@ -394,7 +394,7 @@
     {
       "id": "B0_crate_2a",
       "type": "crate",
-      "x": 7550,
+      "x": 7620,
       "y": 611,
       "w": 50,
       "h": 44,
@@ -407,7 +407,7 @@
     {
       "id": "B0_crate_2b",
       "type": "crate",
-      "x": 7550,
+      "x": 7620,
       "y": 567,
       "w": 50,
       "h": 44,
@@ -416,19 +416,6 @@
         "vault_obstacle",
         "B",
         "stacked"
-      ]
-    },
-    {
-      "id": "B0_ac_1",
-      "type": "ac_unit",
-      "x": 7750,
-      "y": 605,
-      "w": 60,
-      "h": 50,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "B"
       ]
     },
     {
@@ -674,19 +661,6 @@
       ]
     },
     {
-      "id": "C2_duct_1",
-      "type": "duct",
-      "x": 18600,
-      "y": 644,
-      "w": 70,
-      "h": 26,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "C"
-      ]
-    },
-    {
       "id": "C3_chimney_1",
       "type": "chimney_stack",
       "x": 20000,
@@ -702,12 +676,12 @@
       ]
     },
     {
-      "id": "C3_crate_1",
-      "type": "crate",
-      "x": 19840,
-      "y": 595,
-      "w": 48,
-      "h": 40,
+      "id": "C4_duct_1",
+      "type": "duct",
+      "x": 21400,
+      "y": 629,
+      "w": 70,
+      "h": 26,
       "tags": [
         "solid",
         "vault_obstacle",
@@ -1320,13 +1294,13 @@
     {
       "id": "P18",
       "type": "commit",
-      "x": 27340,
+      "x": 27390,
       "y": 310,
       "value": 100,
       "tags": [
         "D"
       ],
-      "note": "final bounce arc from takeoff"
+      "note": "on the D4 mega-bounce descending arc: arc passes ~5-12px from this point; was x27340, 29px off the arc and collectible from 1 press frame in 416 (Vader pad sweep)"
     }
   ],
   "decor": [
