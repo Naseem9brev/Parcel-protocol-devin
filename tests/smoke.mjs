@@ -7,7 +7,7 @@ import { CITIES, getNextCity, isCityBuilt, isCityUnlocked } from '../js/cities.j
 import { LevelRuntime } from '../js/levelLoader.js';
 import { OtterPlayer } from '../js/otter.js';
 import { getCityStats, loadSave, recordDeliveryResult } from '../js/storage.js';
-import { PHONE_ART_MAP } from '../js/phone-art.js';
+import { DRAWN_ART_MAP, PHONE_ART_MAP, resolveDrawnArt } from '../js/phone-art.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -1013,6 +1013,84 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
       globalThis.document = prevDocument;
     }
   }
+
+  // 7d. Validate drawn_art.json <-> js/phone-art.js parity, phone-only engineer gating, and warm-up pipeline
+  {
+    const drawnManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'drawn_art.json'), 'utf8'));
+    assert.deepEqual(
+      Object.keys(DRAWN_ART_MAP).sort(),
+      Object.keys(drawnManifest.sheets).sort(),
+      'js/phone-art.js DRAWN_ART_MAP keys must match assets/drawn_art.json 1:1'
+    );
+    for (const [origPath, meta] of Object.entries(drawnManifest.sheets)) {
+      const mapped = DRAWN_ART_MAP[origPath];
+      assert.equal(mapped.file, meta.file, `DRAWN_ART_MAP file mismatch for ${origPath}`);
+      assert.equal(mapped.sheetScale, meta.sheetScale, `DRAWN_ART_MAP sheetScale mismatch for ${origPath}`);
+      if (meta.atlas) {
+        assert.equal(mapped.atlas, meta.atlas, `DRAWN_ART_MAP atlas mismatch for ${origPath}`);
+        assert.ok(fs.existsSync(path.join(ROOT, meta.atlas)), `Missing drawn atlas JSON: ${meta.atlas}`);
+      }
+      assert.ok(fs.existsSync(path.join(ROOT, origPath)), `Original sheet missing: ${origPath}`);
+      const drawnAbs = path.join(ROOT, meta.file);
+      assert.ok(fs.existsSync(drawnAbs), `Drawn sheet missing: ${meta.file}`);
+      const buf = fs.readFileSync(drawnAbs);
+      assert.ok(buf.length > 100 && buf.subarray(0, 4).toString() === 'RIFF' && buf.subarray(8, 12).toString() === 'WEBP', `Invalid WebP drawn sheet: ${meta.file}`);
+    }
+
+    const prevWindow = globalThis.window;
+    try {
+      globalThis.window = { innerWidth: 1280, innerHeight: 720 };
+      assert.equal(resolveDrawnArt('assets/engineer/engineer_atlas.webp'), null, 'Drawn engineer atlas must be phones-only');
+      assert.equal(resolveDrawnArt('assets/sprites/bug_tackle.webp')?.file, 'assets/sprites/drawn/bug_tackle.webp');
+      globalThis.window = { innerWidth: 390, innerHeight: 844 };
+      assert.equal(resolveDrawnArt('assets/engineer/engineer_atlas.webp')?.atlas, 'assets/engineer/drawn/engineer_atlas.json');
+      globalThis.window = { innerWidth: 844, innerHeight: 390 };
+      assert.equal(resolveDrawnArt('assets/engineer/engineer_atlas.webp')?.atlas, 'assets/engineer/drawn/engineer_atlas.json');
+    } finally {
+      globalThis.window = prevWindow;
+    }
+
+    const { GameRenderer } = await import('../js/renderer.js');
+    const prevCreateBitmap = globalThis.createImageBitmap;
+    const prevDocument = globalThis.document;
+    const createdBitmaps = [];
+    globalThis.createImageBitmap = async (img, opts) => {
+      const bm = {
+        width: opts?.resizeWidth || img.naturalWidth,
+        height: opts?.resizeHeight || img.naturalHeight,
+        closed: false,
+        close() { this.closed = true; this.width = 0; this.height = 0; }
+      };
+      createdBitmaps.push(bm);
+      return bm;
+    };
+    try {
+      const renderer = new GameRenderer();
+      renderer.engineerAtlas = { frameWidth: 288 };
+      assert.equal(renderer._getEngineerScale(), 0.25);
+      renderer.engineerAtlas = { frameWidth: 144 };
+      assert.equal(renderer._getEngineerScale(), 0.5);
+
+      const mockBugImg = { naturalWidth: 1920, naturalHeight: 200 };
+      const bm1 = await renderer._warmSpriteBitmap(mockBugImg, 0.62 / 0.625);
+      assert.equal(bm1.width, 1920, 'Portrait drawn bug_tackle warms at 1:1 without unnecessary resize');
+      assert.equal(renderer._getScaledSprite(mockBugImg, 0.62 / 0.625), bm1);
+      assert.equal(renderer._gpuWarmQueue.length, 1);
+
+      const draws = [];
+      const mockCtx = {
+        save() {},
+        restore() {},
+        drawImage(...args) { draws.push(args); }
+      };
+      renderer._flushGpuWarmQueue(mockCtx, 0, 1);
+      assert.equal(draws.length, 1, 'Flush must execute 1x1 Canvas 2D drawImage to warm Skia texture cache');
+      assert.equal(renderer._gpuWarmQueue.length, 0);
+    } finally {
+      globalThis.createImageBitmap = prevCreateBitmap;
+      globalThis.document = prevDocument;
+    }
+  }
 }
 
-console.log('Parcel Protocol smoke checks passed (level JSON, 7-panel cinematic, engineer atlas, per-city storage, gap fast-drop guard, Tokyo kabuki canyon, 150-300px pad pull, mobile UX & perf guards, phone art manifest, skyline sky-cache regression).');
+console.log('Parcel Protocol smoke checks passed (level JSON, 7-panel cinematic, engineer atlas, per-city storage, gap fast-drop guard, Tokyo kabuki canyon, 150-300px pad pull, mobile UX & perf guards, phone art manifest, drawn art & sprite warm-up, skyline sky-cache regression).');

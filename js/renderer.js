@@ -1,5 +1,5 @@
 import { SF_PALETTE } from './config.js';
-import { resolveArtPath } from './phone-art.js';
+import { resolveArtPath, resolveDrawnArt } from './phone-art.js';
 
 const OTTER_STATE_ANIM = {
   run: 'run',
@@ -49,6 +49,12 @@ export class GameRenderer {
     this._roofTileCache = new Map();
     this._propsRoofTiles = null;
     this._scaledSpriteCache = new WeakMap();
+    this._spriteSheetScales = new WeakMap();
+    this._spriteWarmPromises = new WeakMap();
+    this._gpuWarmQueue = [];
+    this._gpuWarmed = new WeakSet();
+    this._openingWarmPromises = [];
+    this._orientationWarmToken = 0;
     this._wideDecorCache = new Map();
     this._deliveryBannerWidthCache = new Map();
     this._filmGate = null;
@@ -192,10 +198,14 @@ export class GameRenderer {
           const loadOpeningSprite = (file) =>
             openingSpritePreloads.get(file) || this._loadImage(`assets/sprites/${file}`, priority);
           const jobs = [];
+          this._openingWarmPromises = [];
           for (const [k, def] of criticalOtter) {
             jobs.push(
               loadOpeningSprite(def.file).then((img) => {
-                if (img) this.spriteImgs.set(`otter:${k}`, img);
+                if (img) {
+                  this.spriteImgs.set(`otter:${k}`, img);
+                  this._openingWarmPromises.push(this._warmSpriteBitmap(img, this._getOtterScale()));
+                }
                 tick();
               })
             );
@@ -203,7 +213,10 @@ export class GameRenderer {
           for (const [k, def] of criticalBug) {
             jobs.push(
               loadOpeningSprite(def.file).then((img) => {
-                if (img) this.spriteImgs.set(`bug:${k}`, img);
+                if (img) {
+                  this.spriteImgs.set(`bug:${k}`, img);
+                  this._openingWarmPromises.push(this._warmSpriteBitmap(img, this._getBugScale()));
+                }
                 tick();
               })
             );
@@ -298,12 +311,172 @@ export class GameRenderer {
     return canvas;
   }
 
-  _getScaledSprite(img, scale) {
-    if (!img || Math.abs(scale - 1) < 0.01) return null;
-    const cached = this._scaledSpriteCache.get(img);
-    if (cached && cached.scale === scale) return cached.canvas;
+  _isPortrait() {
+    if (typeof this._lastIsPortrait === 'boolean') return this._lastIsPortrait;
+    return typeof window !== 'undefined' && window.innerHeight > window.innerWidth;
+  }
+
+  _getOtterScale(isPortrait = this._isPortrait()) {
+    return isPortrait ? 0.88 : 0.62;
+  }
+
+  _getBugScale(isPortrait = this._isPortrait()) {
+    return isPortrait ? 0.62 : 0.50;
+  }
+
+  _getEngineerScale() {
+    const frameW = this.engineerAtlas?.frameWidth || 288;
+    return 72 / frameW;
+  }
+
+  _enqueueGpuWarm(surface) {
+    if (!surface || this._gpuWarmed.has(surface)) return;
+    if (!this._gpuWarmQueue.includes(surface)) {
+      this._gpuWarmQueue.push(surface);
+    }
+  }
+
+  async _warmSpriteBitmap(img, scale) {
+    if (!img) return null;
     const iw = img.naturalWidth || img.width;
     const ih = img.naturalHeight || img.height;
+    if (!iw || !ih) return null;
+    const needsScale = Math.abs(scale - 1) >= 0.01;
+    const targetScale = needsScale ? scale : 1;
+    const existing = this._scaledSpriteCache.get(img);
+    if (existing && Math.abs(existing.scale - targetScale) < 0.001) {
+      const surf = existing.surface;
+      if (surf && (surf.width || 0) > 0 && (surf.height || 0) > 0) {
+        this._enqueueGpuWarm(surf);
+        return surf;
+      }
+    }
+    const inflight = this._spriteWarmPromises.get(img);
+    if (inflight && Math.abs(inflight.scale - targetScale) < 0.001) {
+      return inflight.promise;
+    }
+
+    const sw = needsScale ? Math.max(1, Math.round(iw * scale)) : iw;
+    const sh = needsScale ? Math.max(1, Math.round(ih * scale)) : ih;
+
+    const promise = (async () => {
+      let surface = null;
+      if (typeof createImageBitmap === 'function') {
+        try {
+          surface = needsScale
+            ? await createImageBitmap(img, { resizeWidth: sw, resizeHeight: sh, resizeQuality: 'high' })
+            : await createImageBitmap(img);
+        } catch {
+          surface = null;
+        }
+      }
+      if (!surface) {
+        if (typeof img.decode === 'function') {
+          try { await img.decode(); } catch {}
+        }
+        const canvas = makeOffscreenCanvas(sw, sh);
+        if (canvas) {
+          const octx = canvas.getContext('2d');
+          if (octx) {
+            octx.drawImage(img, 0, 0, iw, ih, 0, 0, sw, sh);
+            surface = canvas;
+          }
+        }
+      }
+      if (!surface) return null;
+
+      const prev = this._scaledSpriteCache.get(img);
+      if (prev && prev.surface && prev.surface !== surface) {
+        const qIdx = this._gpuWarmQueue.indexOf(prev.surface);
+        if (qIdx !== -1) this._gpuWarmQueue.splice(qIdx, 1);
+        if (typeof prev.surface.close === 'function') {
+          try { prev.surface.close(); } catch {}
+        }
+      }
+      this._scaledSpriteCache.set(img, { scale: targetScale, surface });
+      this._enqueueGpuWarm(surface);
+      return surface;
+    })();
+
+    this._spriteWarmPromises.set(img, { scale: targetScale, promise });
+    try {
+      return await promise;
+    } finally {
+      const cur = this._spriteWarmPromises.get(img);
+      if (cur && cur.promise === promise) {
+        this._spriteWarmPromises.delete(img);
+      }
+    }
+  }
+
+  _flushGpuWarmQueue(ctx, camY, maxPerFrame = 1) {
+    if (!this._gpuWarmQueue || this._gpuWarmQueue.length === 0) return;
+    let warmed = 0;
+    const drawY = Math.floor(camY) + 1;
+    while (warmed < maxPerFrame && this._gpuWarmQueue.length > 0) {
+      const surface = this._gpuWarmQueue.shift();
+      if (!surface || this._gpuWarmed.has(surface)) continue;
+      const sw = surface.width || 0;
+      const sh = surface.height || 0;
+      if (sw <= 0 || sh <= 0) continue;
+      // Draw 1x1 texel before the opaque sky overwrites it in the same frame so Skia
+      // uploads and caches the decoded bitmap on the actual Canvas 2D draw path off hot frames.
+      ctx.save();
+      ctx.globalAlpha = 0.01;
+      ctx.drawImage(surface, 0, 0, 1, 1, 0, drawY, 1, 1);
+      ctx.restore();
+      this._gpuWarmed.add(surface);
+      warmed += 1;
+    }
+  }
+
+  _getSheetScale(img) {
+    return (img && this._spriteSheetScales.get(img)) || 1;
+  }
+
+  async _loadDrawnSprite(origSrc) {
+    const drawn = resolveDrawnArt(origSrc);
+    if (drawn?.file) {
+      const drawnImg = await this._loadImage(drawn.file);
+      if (drawnImg) {
+        this._spriteSheetScales.set(drawnImg, drawn.sheetScale || 1);
+        return drawnImg;
+      }
+    }
+    const img = await this._loadImage(origSrc);
+    if (img) this._spriteSheetScales.set(img, 1);
+    return img;
+  }
+
+  _rewarmSpritesForOrientation(isPortrait) {
+    const token = ++this._orientationWarmToken;
+    const otterScale = this._getOtterScale(isPortrait);
+    const bugScale = this._getBugScale(isPortrait);
+    const entries = [...this.spriteImgs.entries()];
+    (async () => {
+      for (const [key, img] of entries) {
+        if (token !== this._orientationWarmToken) return;
+        const baseScale = key.startsWith('bug:') ? bugScale : otterScale;
+        const imgScale = baseScale / this._getSheetScale(img);
+        await this._warmSpriteBitmap(img, imgScale);
+        await new Promise((r) => setTimeout(r, 16));
+      }
+    })();
+  }
+
+  _getScaledSprite(img, scale) {
+    if (!img) return null;
+    const needsScale = Math.abs(scale - 1) >= 0.01;
+    const targetScale = needsScale ? scale : 1;
+    const cached = this._scaledSpriteCache.get(img);
+    if (cached && Math.abs(cached.scale - targetScale) < 0.001) {
+      const surf = cached.surface;
+      if (surf && (surf.width || 0) > 0 && (surf.height || 0) > 0) return surf;
+    }
+    if (!needsScale) return null;
+    const iw = img.naturalWidth || img.width;
+    const ih = img.naturalHeight || img.height;
+    if (!iw || !ih) return null;
     const sw = Math.max(1, Math.round(iw * scale));
     const sh = Math.max(1, Math.round(ih * scale));
     const canvas = makeOffscreenCanvas(sw, sh);
@@ -311,7 +484,7 @@ export class GameRenderer {
     const octx = canvas.getContext('2d');
     if (!octx) return null;
     octx.drawImage(img, 0, 0, iw, ih, 0, 0, sw, sh);
-    this._scaledSpriteCache.set(img, { scale, canvas });
+    this._scaledSpriteCache.set(img, { scale: targetScale, surface: canvas });
     return canvas;
   }
 
@@ -484,21 +657,67 @@ export class GameRenderer {
     const ordered = [...(this._deferredEntries || [])].sort((a, b) => rank(a) - rank(b));
     this._deferredPromise = (async () => {
       const pause = (ms = 60) => new Promise((r) => setTimeout(r, ms));
+      if (this._openingWarmPromises.length > 0) {
+        await Promise.all(this._openingWarmPromises);
+      }
       for (const item of ordered) {
         const mapKey = `${item.who}:${item.key}`;
         if (this.spriteImgs.has(mapKey)) continue;
         await pause(60);
-        const img = await this._loadImage(`assets/sprites/${item.def.file}`);
-        if (img) this.spriteImgs.set(mapKey, img);
+        const img = await this._loadDrawnSprite(`assets/sprites/${item.def.file}`);
+        if (img) {
+          this.spriteImgs.set(mapKey, img);
+          const baseScale = item.who === 'bug' ? this._getBugScale() : this._getOtterScale();
+          const imgScale = baseScale / this._getSheetScale(img);
+          await this._warmSpriteBitmap(img, imgScale);
+        }
       }
       try {
         await pause(400);
-        const res = await fetch('assets/engineer/engineer_atlas.json');
-        if (res.ok) {
-          this.engineerAtlas = await res.json();
-          this.engineerImg = await this._loadImage(`assets/engineer/${this.engineerAtlas.image || 'engineer_atlas.webp'}`);
+        const drawnEng = resolveDrawnArt('assets/engineer/engineer_atlas.webp');
+        let loaded = false;
+        if (drawnEng?.atlas) {
+          try {
+            const dRes = await fetch(drawnEng.atlas);
+            if (dRes.ok) {
+              const atlas = await dRes.json();
+              const imgPath = drawnEng.file || `assets/engineer/drawn/${atlas.image || 'engineer_atlas.webp'}`;
+              const dImg = await this._loadImage(imgPath);
+              if (dImg) {
+                this.engineerAtlas = atlas;
+                this.engineerImg = dImg;
+                loaded = true;
+              }
+            }
+          } catch {}
+        }
+        if (!loaded) {
+          const res = await fetch('assets/engineer/engineer_atlas.json');
+          if (res.ok) {
+            this.engineerAtlas = await res.json();
+            this.engineerImg = await this._loadImage(`assets/engineer/${this.engineerAtlas.image || 'engineer_atlas.webp'}`);
+          }
+        }
+        if (this.engineerImg) {
+          await this._warmSpriteBitmap(this.engineerImg, this._getEngineerScale());
         }
       } catch {}
+      if (this._gpuWarmQueue.length > 0 && typeof requestAnimationFrame === 'function') {
+        await new Promise((resolve) => {
+          let ticks = 0;
+          const timer = setTimeout(resolve, 120);
+          const step = () => {
+            ticks += 1;
+            if (this._gpuWarmQueue.length === 0 || ticks >= 4) {
+              clearTimeout(timer);
+              resolve();
+            } else {
+              requestAnimationFrame(step);
+            }
+          };
+          requestAnimationFrame(step);
+        });
+      }
       this.deferredSpritesReady = true;
     })();
     return this._deferredPromise;
@@ -637,8 +856,12 @@ export class GameRenderer {
     // Snap camera to integer logical pixels so 1:1 desktop renders hit Skia's fast integer blit path
     const camX = Math.round(cam.camX);
     const camY = Math.round(cam.camY);
+    const prevIsPortrait = this._lastIsPortrait;
     this._lastIsPortrait = isPortrait;
     this._lastCamX = camX;
+    if (typeof prevIsPortrait === 'boolean' && prevIsPortrait !== isPortrait) {
+      this._rewarmSpritesForOrientation(isPortrait);
+    }
 
     const sx = this.shake > 0 ? Math.round((Math.random() - 0.5) * this.shake) : 0;
     const sy = this.shake > 0 ? Math.round((Math.random() - 0.5) * this.shake) : 0;
@@ -646,6 +869,9 @@ export class GameRenderer {
     ctx.save();
     ctx.scale(scale, scale);
     ctx.translate(sx, sy - camY);
+
+    // Warm at most one pre-decoded sprite surface per frame before the opaque sky paints over it
+    this._flushGpuWarmQueue(ctx, camY, 1);
 
     // 1. Sky & San Francisco Parallax Backdrop (fills full viewport edge-to-edge on portrait phones)
     this._drawSkyAndParallax(ctx, camX, camY, worldW, worldH, simTime, level);
@@ -1749,20 +1975,38 @@ export class GameRenderer {
         ? Math.floor(this.engineerAnimTime * fps) % anim.frames.length
         : Math.min(anim.frames.length - 1, Math.floor(this.engineerAnimTime * fps));
       const f = anim.frames[frameIdx];
-      const drawScale = 0.25; // 288x432 -> 72x108 px on rooftop
+      const drawScale = this._getEngineerScale(); // 288x432 -> 72x108 px on rooftop (adapts to resized sheets)
       const anchorX = (this.engineerAtlas.anchor?.x || 144) * drawScale;
       const anchorY = (this.engineerAtlas.anchor?.y || 412) * drawScale;
-      ctx.drawImage(
-        this.engineerImg,
-        f.x,
-        f.y,
-        f.w,
-        f.h,
-        engX - anchorX,
-        feetY - anchorY,
-        f.w * drawScale,
-        f.h * drawScale
-      );
+      const dw = f.w * drawScale;
+      const dh = f.h * drawScale;
+      const scaledSheet = this._getScaledSprite(this.engineerImg, drawScale);
+      if (scaledSheet) {
+        const sScale = Math.abs(drawScale - 1) >= 0.01 ? drawScale : 1;
+        ctx.drawImage(
+          scaledSheet,
+          Math.round(f.x * sScale),
+          Math.round(f.y * sScale),
+          Math.round(f.w * sScale),
+          Math.round(f.h * sScale),
+          engX - anchorX,
+          feetY - anchorY,
+          dw,
+          dh
+        );
+      } else {
+        ctx.drawImage(
+          this.engineerImg,
+          f.x,
+          f.y,
+          f.w,
+          f.h,
+          engX - anchorX,
+          feetY - anchorY,
+          dw,
+          dh
+        );
+      }
     } else {
       ctx.fillStyle = '#38bdf8';
       ctx.beginPath();
@@ -1824,26 +2068,37 @@ export class GameRenderer {
         ? 0
         : (animDef.loop ? rawIdx % animDef.frames : Math.min(animDef.frames - 1, rawIdx % animDef.frames));
       // >= 100px tall at 1280x720 (174*0.62 = 108px) and >= 70px tall at 390x844 (174*0.88*0.4875 = 75px)
-      const scale = this._lastIsPortrait ? 0.88 : 0.62;
+      const scale = this._getOtterScale();
+      const sheetScale = this._getSheetScale(img);
+      const srcCw = cw * sheetScale;
+      const srcCh = ch * sheetScale;
+      const imgScale = scale / sheetScale;
       const dw = Math.round(cw * scale);
       const dh = Math.round(ch * scale);
-      const scaledSheet = this._getScaledSprite(img, scale);
+      const scaledSheet = this._getScaledSprite(img, imgScale);
+      const sScale = Math.abs(imgScale - 1) >= 0.01 ? imgScale : 1;
       if (Math.abs(otter.squashX - 1) < 0.002 && Math.abs(otter.squashY - 1) < 0.002) {
         const dx = Math.round(cx - ax * scale);
         const dy = Math.round(feetY - ay * scale);
         if (scaledSheet) {
-          ctx.drawImage(scaledSheet, Math.round(frameIdx * cw * scale), 0, dw, dh, dx, dy, dw, dh);
+          const sx = Math.round(frameIdx * srcCw * sScale);
+          const sw = Math.min(Math.round(srcCw * sScale), scaledSheet.width - sx);
+          const sh = Math.min(Math.round(srcCh * sScale), scaledSheet.height);
+          ctx.drawImage(scaledSheet, sx, 0, sw, sh, dx, dy, dw, dh);
         } else {
-          ctx.drawImage(img, frameIdx * cw, 0, cw, ch, dx, dy, dw, dh);
+          ctx.drawImage(img, frameIdx * srcCw, 0, srcCw, srcCh, dx, dy, dw, dh);
         }
       } else {
         ctx.save();
         ctx.translate(cx, feetY);
         ctx.scale(otter.squashX, otter.squashY);
         if (scaledSheet) {
-          ctx.drawImage(scaledSheet, Math.round(frameIdx * cw * scale), 0, dw, dh, -ax * scale, -ay * scale, dw, dh);
+          const sx = Math.round(frameIdx * srcCw * sScale);
+          const sw = Math.min(Math.round(srcCw * sScale), scaledSheet.width - sx);
+          const sh = Math.min(Math.round(srcCh * sScale), scaledSheet.height);
+          ctx.drawImage(scaledSheet, sx, 0, sw, sh, -ax * scale, -ay * scale, dw, dh);
         } else {
-          ctx.drawImage(img, frameIdx * cw, 0, cw, ch, -ax * scale, -ay * scale, dw, dh);
+          ctx.drawImage(img, frameIdx * srcCw, 0, srcCw, srcCh, -ax * scale, -ay * scale, dw, dh);
         }
         ctx.restore();
       }
@@ -1953,7 +2208,11 @@ export class GameRenderer {
       const [ax, ay] = this.spritesAtlas.bug.anchor || [256, 300];
       const fps = animDef.fps || 14;
       const frameIdx = Math.floor(simTime * fps) % animDef.frames;
-      const scale = this._lastIsPortrait ? 0.62 : 0.50;
+      const scale = this._getBugScale();
+      const sheetScale = this._getSheetScale(img);
+      const srcCw = cw * sheetScale;
+      const srcCh = ch * sheetScale;
+      const imgScale = scale / sheetScale;
       // On portrait phones, keep the Bug's head and claws visible on screen without overlapping the otter's back
       const drawX = this._lastIsPortrait
         ? Math.min(otter.x - 120, Math.max(bug.x, (this._lastCamX || 0) + 12))
@@ -1962,11 +2221,15 @@ export class GameRenderer {
       const dh = Math.round(ch * scale);
       const dx = Math.round(drawX - ax * scale);
       const dy = Math.round(bug.y + 46 - ay * scale);
-      const scaledSheet = this._getScaledSprite(img, scale);
+      const scaledSheet = this._getScaledSprite(img, imgScale);
+      const sScale = Math.abs(imgScale - 1) >= 0.01 ? imgScale : 1;
       if (scaledSheet) {
-        ctx.drawImage(scaledSheet, Math.round(frameIdx * cw * scale), 0, dw, dh, dx, dy, dw, dh);
+        const sx = Math.round(frameIdx * srcCw * sScale);
+        const sw = Math.min(Math.round(srcCw * sScale), scaledSheet.width - sx);
+        const sh = Math.min(Math.round(srcCh * sScale), scaledSheet.height);
+        ctx.drawImage(scaledSheet, sx, 0, sw, sh, dx, dy, dw, dh);
       } else {
-        ctx.drawImage(img, frameIdx * cw, 0, cw, ch, dx, dy, dw, dh);
+        ctx.drawImage(img, frameIdx * srcCw, 0, srcCw, srcCh, dx, dy, dw, dh);
       }
       return;
     }
