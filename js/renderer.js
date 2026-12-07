@@ -977,8 +977,16 @@ export class GameRenderer {
             const drawRow1 = row1Y < visRoofBot;
             const drawRow2 = row2Y < visRoofBot;
             const row0H = Math.min(tileH, visRoofBot - p.y);
-            const row1H = drawRow1 ? Math.min(tileH, visRoofBot - row1Y) : 0;
-            const row2H = drawRow2 ? Math.min(tileH, visRoofBot - row2Y) : 0;
+            let wallPat = null;
+            if (drawRow1 && wall && typeof ctx.createPattern === 'function') {
+              if (roofTiles._wallPatCtx !== ctx) {
+                roofTiles._wallPattern = ctx.createPattern(wall, 'repeat');
+                roofTiles._wallPatCtx = ctx;
+              }
+              wallPat = roofTiles._wallPattern;
+            }
+            const row1H = drawRow1 && !wallPat ? Math.min(tileH, visRoofBot - row1Y) : 0;
+            const row2H = drawRow2 && !wallPat ? Math.min(tileH, visRoofBot - row2Y) : 0;
             for (let tileIdx = firstIdx; ; tileIdx += 1) {
               const tx = p.x + tileIdx * tileW;
               if (tx >= visRight) break;
@@ -994,12 +1002,19 @@ export class GameRenderer {
                     ? capR
                     : variants[(i + tileIdx) % vLen];
               ctx.drawImage(img, sx, 0, dw, row0H, dx, p.y, dw, row0H);
-              if (drawRow1) {
+              if (row1H > 0) {
                 ctx.drawImage(wall, sx, 0, dw, row1H, dx, row1Y, dw, row1H);
               }
-              if (drawRow2) {
+              if (row2H > 0) {
                 ctx.drawImage(wall, sx, 0, dw, row2H, dx, row2Y, dw, row2H);
               }
+            }
+            if (drawRow1 && wallPat) {
+              ctx.save();
+              ctx.translate(p.x, row1Y);
+              ctx.fillStyle = wallPat;
+              ctx.fillRect(visLeft - p.x, 0, visRight - visLeft, visRoofBot - row1Y);
+              ctx.restore();
             }
           } else {
             const visW = visRight - visLeft;
