@@ -717,28 +717,34 @@ export class GameRenderer {
     const botY = Math.ceil(camY + worldH + 2);
     const viewW = Math.ceil(worldW);
     const skyStops = level?.bindings?.sky?.stops;
-    const skyKey = this.activeCity?.id || 'default';
+    const renderCity = level?.city || this.activeCity;
+    const skyKey = renderCity?.id || 'default';
     let skyCache = this._skyGradCache;
     if (!skyCache || skyCache.ctx !== ctx || skyCache.key !== skyKey || skyCache.stopsRef !== skyStops) {
       const grad = ctx.createLinearGradient(0, 0, 0, 720);
       let bottomSkyColor = '#A8D8CE';
+      let skySig = 'default';
       if (Array.isArray(skyStops) && skyStops.length >= 2) {
+        const sigParts = [];
         for (const st of skyStops) {
           const t = Math.max(0, Math.min(1, (st.y ?? 0) / 720));
           grad.addColorStop(t, st.color);
+          sigParts.push(`${st.y ?? 0}:${st.color}`);
         }
         bottomSkyColor = skyStops[skyStops.length - 1].color;
+        skySig = sigParts.join('|');
       } else {
         grad.addColorStop(0, '#58B6A5');
         grad.addColorStop(0.55, '#8FD4C8');
         grad.addColorStop(1, '#A8D8CE');
       }
-      skyCache = { ctx, key: skyKey, stopsRef: skyStops, grad, bottomSkyColor };
+      skyCache = { ctx, key: skyKey, stopsRef: skyStops, skySig, grad, bottomSkyColor };
       this._skyGradCache = skyCache;
     }
-    const { grad, bottomSkyColor } = skyCache;
-    const farUrl = this.activeCity?.assets?.skylineFar;
-    const midUrl = this.activeCity?.assets?.skylineMid;
+    const { grad, bottomSkyColor, skySig } = skyCache;
+    const bakedSkyKey = `${skyKey}:${skySig}`;
+    const farUrl = renderCity?.assets?.skylineFar;
+    const midUrl = renderCity?.assets?.skylineMid;
     const farImg = (farUrl && this.cityImgCache.get(farUrl)) || this.skylineFarImg;
     const midImg = (midUrl && this.cityImgCache.get(midUrl)) || this.skylineMidImg;
 
@@ -746,7 +752,7 @@ export class GameRenderer {
     if (farImg) {
       ctx.fillStyle = grad;
       if (topY < 120) ctx.fillRect(0, topY, viewW, 120 - topY);
-      const bakedFar = this._getBakedFarSkyline(farImg, skyStops, skyKey);
+      const bakedFar = this._getBakedFarSkyline(farImg, skyStops, bakedSkyKey);
       const tileW = 4096;
       const tileH = 320;
       const srcW = bakedFar.width || tileW;
@@ -773,7 +779,7 @@ export class GameRenderer {
 
     // Mid-ground buildings parallax: top 140px alpha over far skyline, bottom 220px opaque with sky baked in
     if (midImg) {
-      const bakedMid = this._getBakedMidSkyline(midImg, skyStops, skyKey);
+      const bakedMid = this._getBakedMidSkyline(midImg, skyStops, bakedSkyKey);
       const tileW = 1024;
       let startX = -Math.round(((camX + 400) * 0.38) % tileW);
       if (startX > 0) startX -= tileW;
@@ -803,7 +809,7 @@ export class GameRenderer {
     }
 
     // Painterly fog / atmospheric ribbons (pre-baked seamless tile, integer-aligned visible slices)
-    const fogColor = this.activeCity?.id === 'london' ? 'rgba(225, 205, 225, 0.22)' : 'rgba(225, 248, 245, 0.24)';
+    const fogColor = renderCity?.id === 'london' ? 'rgba(225, 205, 225, 0.22)' : 'rgba(225, 248, 245, 0.24)';
     const fogTile = this._getBakedFogTile(fogColor);
     let fogStart = -Math.round((camX * 0.42 + simTime * 14) % 520);
     if (fogStart > 0) fogStart -= 520;

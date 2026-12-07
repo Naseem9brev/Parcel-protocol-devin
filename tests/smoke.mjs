@@ -685,6 +685,72 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
     const buf = fs.readFileSync(phoneAbs);
     assert.ok(buf.length > 100 && buf.subarray(0, 4).toString() === 'RIFF' && buf.subarray(8, 12).toString() === 'WEBP', `Invalid WebP phone asset: ${phonePath}`);
   }
+  // 7c. Regression check: baked far/mid skyline caches must not lock in default teal before city bindings arrive
+  {
+    const { GameRenderer } = await import('../js/renderer.js');
+    const prevDocument = globalThis.document;
+    const makeMockCtx = () => {
+      const fills = [];
+      return {
+        fills,
+        createLinearGradient() {
+          const stops = [];
+          return { stops, addColorStop(t, color) { stops.push([t, color]); } };
+        },
+        fillRect() { fills.push(this.fillStyle); },
+        drawImage() {},
+        save() {},
+        restore() {},
+        createPattern() { return null; },
+        translate() {},
+        clearRect() {},
+        beginPath() {},
+        ellipse() {},
+        arc() {},
+        fill() {}
+      };
+    };
+    const makeMockCanvas = (w = 1280, h = 720) => {
+      const ctx = makeMockCtx();
+      return { width: w, height: h, _ctx: ctx, getContext() { return ctx; } };
+    };
+    globalThis.document = { createElement: () => makeMockCanvas() };
+    try {
+      const renderer = new GameRenderer();
+      const sfCity = { id: 'sf', assets: { skylineFar: 'assets/props/skyline_far_wide.webp', skylineMid: 'assets/props/skyline_mid.webp' } };
+      const sfLevel = { city: sfCity, bindings: {} };
+      const mainCtx = makeMockCtx();
+      for (const cityId of ['tokyo', 'singapore', 'austin', 'london', 'dc']) {
+        const bindings = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels', `${cityId}_rooftop_art_bindings_v1.json`), 'utf8'));
+        const expectedFirstColor = bindings.sky.stops[0].color;
+        const farUrl = `assets/cities/${cityId}/${cityId}_skyline_far.webp`;
+        const midUrl = `assets/cities/${cityId}/${cityId}_skyline_mid.webp`;
+        const city = { id: cityId, assets: { skylineFar: farUrl, skylineMid: midUrl } };
+        const farImg = { src: farUrl, naturalWidth: 4096, naturalHeight: 320, width: 4096, height: 320 };
+        const midImg = { src: midUrl, naturalWidth: 1024, naturalHeight: 360, width: 1024, height: 360 };
+        renderer.cityImgCache.set(farUrl, farImg);
+        renderer.cityImgCache.set(midUrl, midImg);
+
+        // Case 1: picker switch sets activeCity before level swaps from SF
+        renderer.activeCity = city;
+        renderer._drawSkyAndParallax(mainCtx, 0, 0, 1280, 720, 0, sfLevel);
+        // Case 2: city level renders once before bindings arrive (default teal)
+        renderer._drawSkyAndParallax(mainCtx, 0, 0, 1280, 720, 0, { city, bindings: null });
+        // Now real bindings arrive: baked far & mid skylines must re-bake with the city's own sky stops
+        renderer._drawSkyAndParallax(mainCtx, 0, 0, 1280, 720, 0, { city, bindings });
+
+        const skySig = bindings.sky.stops.map((st) => `${st.y ?? 0}:${st.color}`).join('|');
+        const farBaked = renderer._farSkylineCache.get(`${cityId}:${skySig}:${farUrl}:4096x320`);
+        const midBaked = renderer._midSkylineCache.get(`${cityId}:${skySig}:${midUrl}`);
+        assert.ok(farBaked, `${cityId} far skyline must be cached under its sky-stop signature`);
+        assert.ok(midBaked, `${cityId} mid skyline must be cached under its sky-stop signature`);
+        assert.equal(farBaked._ctx.fills[0].stops[0][1], expectedFirstColor, `${cityId} far skyline must bake its own sky color, not default teal`);
+        assert.equal(midBaked.bot._ctx.fills[0].stops[0][1], expectedFirstColor, `${cityId} mid skyline must bake its own sky color, not default teal`);
+      }
+    } finally {
+      globalThis.document = prevDocument;
+    }
+  }
 }
 
-console.log('Parcel Protocol smoke checks passed (level JSON, 7-panel cinematic, engineer atlas, per-city storage, gap fast-drop guard, Tokyo kabuki canyon, 150-300px pad pull, mobile UX & perf guards, phone art manifest).');
+console.log('Parcel Protocol smoke checks passed (level JSON, 7-panel cinematic, engineer atlas, per-city storage, gap fast-drop guard, Tokyo kabuki canyon, 150-300px pad pull, mobile UX & perf guards, phone art manifest, skyline sky-cache regression).');
