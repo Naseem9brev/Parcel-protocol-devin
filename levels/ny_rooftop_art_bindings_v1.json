@@ -3342,14 +3342,14 @@
       "sprite": "duct_low",
       "alt_sprites": [],
       "anchor": {
-        "x": 3555.0,
+        "x": 3635.0,
         "y": 645,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
-      "note": "level box [3520,619,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
+      "note": "level box [3600,619,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Bottoms flush so vault height stays truthful.",
       "collision": [
         2.8,
         9.8,
