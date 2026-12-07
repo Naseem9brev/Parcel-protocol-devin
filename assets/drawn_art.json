@@ -54,6 +54,42 @@
     206
    ],
    "safe": "phones only; softer where camera scale x DPR exceeds 2 (large or Retina desktops)"
+  },
+  "assets/sprites/otter_fall.webp": {
+   "file": "assets/sprites/drawn/otter_fall.webp",
+   "sheetScale": 0.875,
+   "size": [
+    896,
+    224
+   ],
+   "cell": [
+    224,
+    224
+   ],
+   "anchor": [
+    112,
+    206.5
+   ],
+   "frames": 4,
+   "safe": "all viewports (game never samples above 0.88)"
+  },
+  "assets/sprites/otter_bounce.webp": {
+   "file": "assets/sprites/drawn/otter_bounce.webp",
+   "sheetScale": 0.875,
+   "size": [
+    896,
+    224
+   ],
+   "cell": [
+    224,
+    224
+   ],
+   "anchor": [
+    112,
+    206.5
+   ],
+   "frames": 4,
+   "safe": "all viewports (game never samples above 0.88)"
   }
  }
 }
