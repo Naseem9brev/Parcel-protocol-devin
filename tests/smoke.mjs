@@ -606,6 +606,99 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
       }
     }
   }
+  // 5g. Singapore D0_orchard_bounce: 20-frame hold pressed 295..350px before pad (incl. 35 frames before trigger at 435 px/s) must pull onto pad and clear gap
+  {
+    const sg = JSON.parse(
+      fs.readFileSync(path.join(ROOT, 'levels/singapore_rooftop_greybox_v1.json'), 'utf8')
+    );
+    const pad = sg.bounce_pads.find((b) => b.id === 'D0_orchard_bounce');
+    const d0 = sg.platforms.find((p) => p.id === 'D0_garden_roof');
+    const d1 = sg.platforms.find((p) => p.id === 'D1_orchard_roof');
+    for (const d of [295, 300, 301, 302, 310, 330, 350]) {
+      const lvl = new LevelRuntime(structuredClone(sg), {});
+      const otter = new OtterPlayer();
+      const speed = lvl.getTargetSpeedAtX(pad.x - d);
+      otter.reset({ x: pad.x - d, feet_y: d0.y }, speed);
+      let fell = false;
+      let bounced = false;
+      let simTime = 0;
+      const dt = 1 / 60;
+      for (let i = 0; i < 240; i++) {
+        simTime += dt;
+        let actionPending = i === 0;
+        otter.update(
+          dt,
+          simTime,
+          {
+            actionHeld: i < 20,
+            dropHeld: false,
+            consumeActionPress: () => {
+              const p = actionPending;
+              actionPending = false;
+              return p;
+            },
+            consumeDropPress: () => false
+          },
+          lvl,
+          {
+            onCleanMove: (label) => { if (label === 'BOUNCE!') bounced = true; },
+            onPitFall: () => { fell = true; }
+          }
+        );
+        if (fell || (otter.onGround && otter.x >= d1.x)) break;
+      }
+      assert.equal(fell, false, `Singapore D0_orchard_bounce 20-frame hold ${d}px before pad must not fall`);
+      assert.equal(bounced, true, `Singapore D0_orchard_bounce 20-frame hold ${d}px before pad must bounce`);
+      assert.ok(otter.onGround && otter.x >= d1.x, `Singapore D0_orchard_bounce 20-frame hold ${d}px before pad must land on D1`);
+    }
+  }
+  // 5h. London D4_mega_bounce: cruise-sized pull cap keeps 300px cutoff even over cruise speed so P18 stays collected at d=301..305
+  {
+    const lon = JSON.parse(
+      fs.readFileSync(path.join(ROOT, 'levels/london_rooftop_greybox_v1.json'), 'utf8')
+    );
+    const pad = lon.bounce_pads.find((b) => b.id === 'D4_mega_bounce');
+    const d3 = lon.platforms.find((p) => p.id === 'D3');
+    const p18 = lon.pickups.find((p) => p.id === 'P18');
+    for (const speedOffset of [0, 30]) {
+      for (const d of [301, 305]) {
+        const lvl = new LevelRuntime(structuredClone(lon), {});
+        const otter = new OtterPlayer();
+        const speed = lvl.getTargetSpeedAtX(pad.x - d) + speedOffset;
+        otter.reset({ x: pad.x - d, feet_y: d3.y }, speed);
+        let bounced = false;
+        let minDist = Infinity;
+        let simTime = 0;
+        const dt = 1 / 60;
+        for (let i = 0; i < 160; i++) {
+          simTime += dt;
+          let actionPending = i === 0;
+          otter.update(
+            dt,
+            simTime,
+            {
+              actionHeld: i < 20,
+              dropHeld: false,
+              consumeActionPress: () => {
+                const p = actionPending;
+                actionPending = false;
+                return p;
+              },
+              consumeDropPress: () => false
+            },
+            lvl,
+            {
+              onCleanMove: (label) => { if (label === 'BOUNCE!') bounced = true; }
+            }
+          );
+          const dist = Math.hypot(otter.x + otter.w * 0.5 - p18.x, otter.y + otter.h * 0.5 - p18.y);
+          if (dist < minDist) minDist = dist;
+        }
+        assert.equal(bounced, true, `London D4_mega_bounce 20-frame hold ${d}px before pad (+${speedOffset}px/s) must bounce`);
+        assert.ok(minDist <= 34, `London D4_mega_bounce P18 must remain collected at d=${d} (+${speedOffset}px/s, minDist=${minDist.toFixed(1)})`);
+      }
+    }
+  }
 }
 
 // 6. Validate Tokyo kabuki canyon short taps near edge (x=18044..18086, <=0.12s hold) survive every arrival delay

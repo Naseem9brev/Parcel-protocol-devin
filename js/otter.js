@@ -307,10 +307,11 @@ export class OtterPlayer {
       } else {
         const cx = this.x + this.w * 0.5;
         const feetY = this.y + this.h;
+        const maxHoldFlightX = level.getTargetSpeedAtX(this.x) * 0.84;
         const aheadPad = (level.bouncePads || []).find(
           (bp) =>
             bp.x + bp.w * 0.5 > cx + 8 &&
-            bp.x - this.x <= 300 &&
+            bp.x - this.x <= Math.max(300, Math.ceil(maxHoldFlightX - (bp.w + 10))) &&
             Math.abs(feetY - (bp.y + bp.h)) <= 60 &&
             !level.platforms.some(
               (p) => p.isVaultObstacle && p.x > cx - 8 && p.x <= bp.x + 10
