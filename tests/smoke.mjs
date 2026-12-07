@@ -652,21 +652,24 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
       assert.ok(otter.onGround && otter.x >= d1.x, `Singapore D0_orchard_bounce 20-frame hold ${d}px before pad must land on D1`);
     }
   }
-  // 5h. London D4_mega_bounce: cruise-sized pull cap keeps 300px cutoff even over cruise speed so P18 stays collected at d=301..305
+  // 5h. London D4_mega_bounce: P18 at x=27390 is collected across the 50..300px cruise-sized pull window (both cruise and +30px/s), and d=301..305 still bounces cleanly
   {
     const lon = JSON.parse(
       fs.readFileSync(path.join(ROOT, 'levels/london_rooftop_greybox_v1.json'), 'utf8')
     );
     const pad = lon.bounce_pads.find((b) => b.id === 'D4_mega_bounce');
     const d3 = lon.platforms.find((p) => p.id === 'D3');
+    const d4 = lon.platforms.find((p) => p.id === 'D4');
     const p18 = lon.pickups.find((p) => p.id === 'P18');
+    assert.equal(p18.x, 27390, 'London P18 must be at x=27390 on the D4 mega-bounce arc');
     for (const speedOffset of [0, 30]) {
-      for (const d of [301, 305]) {
+      for (const d of [50, 100, 150, 200, 250, 300, 301, 305]) {
         const lvl = new LevelRuntime(structuredClone(lon), {});
         const otter = new OtterPlayer();
         const speed = lvl.getTargetSpeedAtX(pad.x - d) + speedOffset;
         otter.reset({ x: pad.x - d, feet_y: d3.y }, speed);
         let bounced = false;
+        let fell = false;
         let minDist = Infinity;
         let simTime = 0;
         const dt = 1 / 60;
@@ -688,14 +691,20 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
             },
             lvl,
             {
-              onCleanMove: (label) => { if (label === 'BOUNCE!') bounced = true; }
+              onCleanMove: (label) => { if (label === 'BOUNCE!') bounced = true; },
+              onPitFall: () => { fell = true; }
             }
           );
           const dist = Math.hypot(otter.x + otter.w * 0.5 - p18.x, otter.y + otter.h * 0.5 - p18.y);
           if (dist < minDist) minDist = dist;
+          if (fell || (otter.onGround && otter.x >= d4.x)) break;
         }
+        assert.equal(fell, false, `London D4_mega_bounce 20-frame hold ${d}px before pad (+${speedOffset}px/s) must not fall`);
         assert.equal(bounced, true, `London D4_mega_bounce 20-frame hold ${d}px before pad (+${speedOffset}px/s) must bounce`);
-        assert.ok(minDist <= 34, `London D4_mega_bounce P18 must remain collected at d=${d} (+${speedOffset}px/s, minDist=${minDist.toFixed(1)})`);
+        assert.ok(otter.onGround && otter.x >= d4.x, `London D4_mega_bounce 20-frame hold ${d}px before pad (+${speedOffset}px/s) must land on D4`);
+        if (d <= 300) {
+          assert.ok(minDist <= 34, `London D4_mega_bounce P18 must be collected at d=${d} (+${speedOffset}px/s, minDist=${minDist.toFixed(1)})`);
+        }
       }
     }
   }

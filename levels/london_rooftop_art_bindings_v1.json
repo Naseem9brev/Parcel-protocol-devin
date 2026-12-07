@@ -7,7 +7,7 @@
     "render_hint": "draw 2x sprites at 1.4x for crisp pixels at 1x logical size; parallax strips at 1.0x",
     "authority": "level JSON geometry and collision win everywhere; art collision hints are visual guidance only, deltas listed in reconciliation_notes",
     "counts": {
-      "bindings": 303,
+      "bindings": 301,
       "reconciliation_notes": 38
     }
   },
@@ -3141,7 +3141,7 @@
       "sprite": "crate_small",
       "alt_sprites": [],
       "anchor": {
-        "x": 1524.0,
+        "x": 1544.0,
         "y": 627,
         "align": "bottom_center"
       },
@@ -3154,7 +3154,7 @@
         44.8,
         46.2
       ],
-      "note": "level box [1500,585,48,42] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +4px taller; bottoms flush so vault height stays readable."
+      "note": "level box [1520,585,48,42] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +4px taller; bottoms flush so vault height stays readable."
     },
     {
       "entity": "A1_chimney_1",
@@ -3289,7 +3289,7 @@
       "sprite": "crate_small",
       "alt_sprites": [],
       "anchor": {
-        "x": 7575.0,
+        "x": 7645.0,
         "y": 655,
         "align": "bottom_center"
       },
@@ -3302,7 +3302,7 @@
         44.8,
         46.2
       ],
-      "note": "level box [7550,611,50,44] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +2px taller; bottoms flush so vault height stays readable."
+      "note": "level box [7620,611,50,44] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +2px taller; bottoms flush so vault height stays readable."
     },
     {
       "entity": "B0_crate_2b",
@@ -3311,7 +3311,7 @@
         "crate_stack"
       ],
       "anchor": {
-        "x": 7575.0,
+        "x": 7645.0,
         "y": 611,
         "align": "bottom_center"
       },
@@ -3325,26 +3325,6 @@
         46.2
       ],
       "note": "half of a stacked pair (B0_crate_2a/2b); crate_stack sprite exists as a single-piece alternative"
-    },
-    {
-      "entity": "B0_ac_1",
-      "sprite": "ac_unit",
-      "alt_sprites": [],
-      "anchor": {
-        "x": 7780.0,
-        "y": 655,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "collision": [
-        2.8,
-        7.0,
-        70.0,
-        49.0
-      ],
-      "note": "level box [7750,605,60,50] vs art collision [2.8, 7.0, 70.0, 49.0] (scaled). Near match."
     },
     {
       "entity": "B2_chimney_1",
@@ -3545,26 +3525,6 @@
       "note": "level box [19040,630,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +6px taller; bottoms flush so vault height stays readable."
     },
     {
-      "entity": "C2_duct_1",
-      "sprite": "duct_low",
-      "alt_sprites": [],
-      "anchor": {
-        "x": 18635.0,
-        "y": 670,
-        "align": "bottom_center"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "collision": [
-        2.8,
-        9.8,
-        89.6,
-        33.6
-      ],
-      "note": "level box [18600,644,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Art +8px taller; bottoms flush so vault height stays readable."
-    },
-    {
       "entity": "C3_chimney_1",
       "sprite": "chimney_stack",
       "alt_sprites": [],
@@ -3579,24 +3539,24 @@
       "note": "London signature chimney hop. Level box [20000,525,44,110] vs placeholder art 64x210 art px at 0.7 = 44.8x147 level px: stack body fits the box, pots rise above it. PLACEHOLDER art by Luke (make_london_art.py); Dooku final pending. Shared vault mechanic -- no new Obi-Wan code."
     },
     {
-      "entity": "C3_crate_1",
-      "sprite": "crate_small",
+      "entity": "C4_duct_1",
+      "sprite": "duct_low",
       "alt_sprites": [],
       "anchor": {
-        "x": 19864.0,
-        "y": 635,
+        "x": 21435.0,
+        "y": 655,
         "align": "bottom_center"
       },
       "scale": 0.7,
       "flip": false,
       "layer": "world",
       "collision": [
-        1.4,
-        8.4,
-        44.8,
-        46.2
+        2.8,
+        9.8,
+        89.6,
+        33.6
       ],
-      "note": "level box [19840,595,48,40] vs art collision [1.4, 8.4, 44.8, 46.2] (scaled). Art +6px taller; bottoms flush so vault height stays readable."
+      "note": "level box [21400,629,70,26] vs art collision [2.8, 9.8, 89.6, 33.6] (scaled). Art +8px taller; bottoms flush so vault height stays readable."
     },
     {
       "entity": "D0_crate_1",
@@ -4309,7 +4269,7 @@
       "sprite": "commit_pickup",
       "alt_sprites": [],
       "anchor": {
-        "x": 27340,
+        "x": 27390,
         "y": 310,
         "align": "center"
       },
