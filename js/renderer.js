@@ -436,6 +436,22 @@ export class GameRenderer {
           surface = null;
         }
       }
+      if (surface && typeof surface.close === 'function') {
+        // Blit the off-thread decoded ImageBitmap 1:1 onto an HTMLCanvasElement backing surface
+        // and immediately close the ImageBitmap. On GPU-accelerated Canvas 2D (Skia Ganesh),
+        // drawing a raw ImageBitmap below 0.5x triggers trilinear mipmap softening at phone DPR 1
+        // and 0.5, whereas a 1:1 canvas surface samples directly with bilinear filtering while
+        // keeping the exact same decoded pixel footprint.
+        const sw = surface.width || iw;
+        const sh = surface.height || ih;
+        const canvas = makeOffscreenCanvas(sw, sh);
+        const octx = canvas ? canvas.getContext('2d') : null;
+        if (octx) {
+          octx.drawImage(surface, 0, 0);
+          try { surface.close(); } catch {}
+          surface = canvas;
+        }
+      }
       if (!surface && !img._isSpriteHandle) {
         if (typeof img.decode === 'function') {
           try { await img.decode(); } catch {}
@@ -452,8 +468,13 @@ export class GameRenderer {
       if (!surface) return null;
 
       if (this._spriteWarmLatest.get(img) !== seq) {
-        if (surface !== img && typeof surface.close === 'function') {
-          try { surface.close(); } catch {}
+        if (surface !== img) {
+          if (typeof surface.close === 'function') {
+            try { surface.close(); } catch {}
+          } else if (typeof surface.getContext === 'function') {
+            surface.width = 0;
+            surface.height = 0;
+          }
         }
         return this._scaledSpriteCache.get(img)?.surface || null;
       }
@@ -462,8 +483,13 @@ export class GameRenderer {
       if (prev && prev.surface && prev.surface !== surface) {
         const qIdx = this._gpuWarmQueue.indexOf(prev.surface);
         if (qIdx !== -1) this._gpuWarmQueue.splice(qIdx, 1);
-        if (prev.surface !== img && typeof prev.surface.close === 'function') {
-          try { prev.surface.close(); } catch {}
+        if (prev.surface !== img) {
+          if (typeof prev.surface.close === 'function') {
+            try { prev.surface.close(); } catch {}
+          } else if (typeof prev.surface.getContext === 'function') {
+            prev.surface.width = 0;
+            prev.surface.height = 0;
+          }
         }
       }
       this._spriteBlobs.delete(img);

@@ -1117,6 +1117,52 @@ assert.ok(fs.existsSync(path.join(engDir, engAtlas.image)), 'Missing engineer_at
         globalThis.createImageBitmap = prevImpl;
       }
 
+      // In browser DOM environments, _warmSpriteBitmap blits the 1:1 ImageBitmap onto an
+      // HTMLCanvasElement backing surface and immediately closes the ImageBitmap so GPU-accelerated
+      // Canvas 2D samples directly without trilinear mipmap softening or duplicate pixel memory.
+      {
+        const prevDoc = globalThis.document;
+        const createdCanvases = [];
+        globalThis.document = {
+          createElement(tag) {
+            assert.equal(tag, 'canvas');
+            const blitDraws = [];
+            const canvas = {
+              width: 0,
+              height: 0,
+              blitDraws,
+              getContext(kind) {
+                assert.equal(kind, '2d');
+                return { drawImage(...args) { blitDraws.push(args); } };
+              }
+            };
+            createdCanvases.push(canvas);
+            return canvas;
+          }
+        };
+        try {
+          const domRenderer = new GameRenderer();
+          const domHandle = { naturalWidth: 2048, naturalHeight: 256, width: 2048, height: 256, _isSpriteHandle: true };
+          const domPending = { width: 2048, height: 256, closed: false, close() { this.closed = true; this.width = 0; this.height = 0; } };
+          domRenderer._spriteBlobs.set(domHandle, { size: 64000, type: 'image/webp' });
+          domRenderer._spritePendingBitmaps.set(domHandle, domPending);
+          const surf = await domRenderer._warmSpriteBitmap(domHandle);
+          assert.equal(createdCanvases.length, 1, 'Browser path must allocate a 1:1 canvas backing surface');
+          assert.equal(surf, createdCanvases[0], 'Cached surface must be the 1:1 canvas');
+          assert.equal(surf.width, 2048);
+          assert.equal(surf.height, 256);
+          assert.equal(surf.blitDraws.length, 1);
+          assert.equal(surf.blitDraws[0][0], domPending);
+          assert.equal(domPending.closed, true, 'Source ImageBitmap must be closed immediately after 1:1 blit to keep decoded memory flat');
+          assert.equal(domRenderer._scaledSpriteCache.get(domHandle)?.scale, 1);
+          assert.equal(domRenderer._spriteBlobs.has(domHandle), false);
+          assert.equal(domRenderer._gpuWarmQueue[0], surf);
+        } finally {
+          if (prevDoc === undefined) delete globalThis.document;
+          else globalThis.document = prevDoc;
+        }
+      }
+
       const draws = [];
       const mockCtx = {
         save() {},
