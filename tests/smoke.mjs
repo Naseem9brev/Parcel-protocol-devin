@@ -22,6 +22,9 @@ assert.equal(level.ledges.length, 7);
 assert.equal(level.swing_hooks.length, 2);
 assert.equal(level.fast_drop_zones.length, 0);
 assert.equal(level.moving_platforms.length, 1);
+assert.equal(level.platforms.find((p) => p.id === 'B0_crate_1')?.x, 7160);
+assert.equal(level.platforms.find((p) => p.id === 'B0_crate_2a')?.x, 7460);
+assert.equal(level.platforms.find((p) => p.id === 'B0_crate_2b')?.x, 7460);
 assert.ok(level.delivery_zone.x > 27000);
 
 const bindingsPath = path.join(ROOT, 'levels/sf_rooftop_art_bindings_v1.json');
