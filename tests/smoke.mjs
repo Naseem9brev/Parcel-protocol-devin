@@ -94,6 +94,15 @@ assert.ok(dc.platforms.some((p) => p.type === 'marble_column'));
 
 const sg = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels/singapore_rooftop_greybox_v1.json'), 'utf8'));
 assert.ok(sg.moving_platforms.some((m) => m.type === 'mrt_train_roof'));
+assert.equal(sg.platforms.find((p) => p.id === 'B0_parcel_stack_1'), undefined, 'Singapore clean-run pass must remove B0_parcel_stack_1');
+assert.equal(sg.platforms.find((p) => p.id === 'B1_planter_box_1')?.x, 8960, 'Singapore clean-run pass must place B1_planter_box_1 at x=8960');
+assert.equal(sg.platforms.find((p) => p.id === 'B1_mrt_signal_1')?.x, 9400, 'Singapore clean-run pass must move B1_mrt_signal_1 to x=9400');
+assert.equal(sg.platforms.find((p) => p.id === 'B3_planter_box_1')?.x, 12080, 'Singapore clean-run pass must keep B3_planter_box_1 at x=12080');
+const sgBindings = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels/singapore_rooftop_art_bindings_v1.json'), 'utf8'));
+assert.equal(sgBindings.bindings.find((b) => b.entity === 'B0_parcel_stack_1'), undefined, 'Singapore bindings must remove B0_parcel_stack_1');
+assert.equal(sgBindings.bindings.find((b) => b.entity === 'B1_planter_box_1')?.anchor?.x, 8992, 'Singapore bindings must anchor B1_planter_box_1 at x=8992');
+assert.equal(sgBindings.bindings.find((b) => b.entity === 'B1_mrt_signal_1')?.anchor?.x, 9428, 'Singapore bindings must anchor B1_mrt_signal_1 at x=9428');
+assert.equal(sgBindings.bindings.find((b) => b.entity === 'B3_planter_box_1')?.anchor?.x, 12116, 'Singapore bindings must anchor B3_planter_box_1 at x=12116');
 
 const tokyo = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels/tokyo_rooftop_greybox_v1.json'), 'utf8'));
 assert.ok(tokyo.signature_mechanics.neon_signs.length >= 2);
