@@ -2,6 +2,32 @@ class SoundEngine {
   constructor() {
     this.ctx = null;
     this.muted = false;
+    this._gestureBound = false;
+    this._unlocked = false;
+    this._bindFirstGestureUnlock();
+  }
+
+  _bindFirstGestureUnlock() {
+    if (this._gestureBound || typeof window === 'undefined') return;
+    this._gestureBound = true;
+    const onFirstGesture = () => {
+      this.unlock();
+      if (this.ctx && this.ctx.state === 'running') {
+        this._unlocked = true;
+        window.removeEventListener('touchstart', onFirstGesture, true);
+        window.removeEventListener('touchend', onFirstGesture, true);
+        window.removeEventListener('pointerdown', onFirstGesture, true);
+        window.removeEventListener('mousedown', onFirstGesture, true);
+        window.removeEventListener('click', onFirstGesture, true);
+        window.removeEventListener('keydown', onFirstGesture, true);
+      }
+    };
+    window.addEventListener('touchstart', onFirstGesture, { capture: true, passive: true });
+    window.addEventListener('touchend', onFirstGesture, { capture: true, passive: true });
+    window.addEventListener('pointerdown', onFirstGesture, { capture: true, passive: true });
+    window.addEventListener('mousedown', onFirstGesture, { capture: true, passive: true });
+    window.addEventListener('click', onFirstGesture, { capture: true, passive: true });
+    window.addEventListener('keydown', onFirstGesture, { capture: true, passive: true });
   }
 
   setMuted(muted) {
@@ -9,18 +35,40 @@ class SoundEngine {
   }
 
   unlock() {
-    if (this.ctx) {
-      if (this.ctx.state === 'suspended') {
-        this.ctx.resume().catch(() => {});
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      try {
+        this.ctx = new AudioCtx();
+      } catch {
+        this.ctx = null;
+        return;
       }
-      return;
     }
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    try {
-      this.ctx = new AudioCtx();
-    } catch {
-      this.ctx = null;
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+    if (!this._unlocked && this.ctx) {
+      try {
+        const buf = this.ctx.createBuffer(1, 1, 22050);
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(this.ctx.destination);
+        src.start(0);
+        if (this.ctx.state === 'running') this._unlocked = true;
+      } catch {}
+    }
+  }
+
+  suspend() {
+    if (this.ctx && this.ctx.state === 'running') {
+      this.ctx.suspend().catch(() => {});
+    }
+  }
+
+  resume() {
+    if (!this.muted && this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
     }
   }
 

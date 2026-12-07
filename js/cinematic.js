@@ -1,5 +1,6 @@
 import { WORLD_HEIGHT } from './config.js';
 import { sound } from './audio.js';
+import { resolveArtPath } from './phone-art.js';
 
 const PANEL1_PRELOAD_SRC = 'assets/cinematic/panel1_lab_tube.webp';
 
@@ -15,26 +16,66 @@ export class OpeningCinematic {
     this.waitingForNextPanel = false;
     this.loadingAnimTime = 0;
     this._loadPromise = null;
+    this._requestedIds = new Set();
+    this._panelAbort = null;
+    this._panelFetchCount = 0;
+    this._panelIdleWaiters = [];
+    this._allPanelsWaiters = [];
     this.reset();
   }
 
-  _loadImageDecoded(src, priority = 'auto') {
-    return new Promise((resolve) => {
-      const img = new Image();
-      img.decoding = 'async';
+  _loadImageDecoded(src, priority = 'auto', signal = null) {
+    const resolved = resolveArtPath(src);
+    const fallback = resolved !== src ? src : null;
+    if (signal && typeof fetch === 'function' && typeof createImageBitmap === 'function') {
+      const opts = { signal };
       if (priority === 'high' || priority === 'low') {
-        img.fetchPriority = priority;
+        opts.priority = priority;
       }
-      img.onload = () => {
-        const finish = () => resolve(img);
-        if (typeof img.decode === 'function') {
-          img.decode().then(finish, finish);
-        } else {
-          finish();
+      const attemptFetch = (url, nextFallback) => fetch(url, opts)
+        .then((res) => {
+          if (res.ok) return res.blob();
+          if (nextFallback && !signal.aborted) return attemptFetch(nextFallback, null);
+          return null;
+        })
+        .then((blob) => {
+          if (!blob || signal.aborted) return null;
+          if (blob instanceof ImageBitmap) return blob;
+          return createImageBitmap(blob);
+        })
+        .then((bitmap) => {
+          if (!bitmap) return null;
+          if (signal.aborted) {
+            bitmap.close?.();
+            return null;
+          }
+          return bitmap;
+        })
+        .catch(() => (nextFallback && !signal.aborted ? attemptFetch(nextFallback, null) : null));
+      return attemptFetch(resolved, fallback);
+    }
+    return new Promise((resolve) => {
+      const attempt = (url, nextFallback) => {
+        const img = new Image();
+        img.decoding = 'async';
+        if (priority === 'high' || priority === 'low') {
+          img.fetchPriority = priority;
         }
+        img.onload = () => {
+          const finish = () => resolve(img);
+          if (typeof img.decode === 'function') {
+            img.decode().then(finish, finish);
+          } else {
+            finish();
+          }
+        };
+        img.onerror = () => {
+          if (nextFallback) attempt(nextFallback, null);
+          else resolve(null);
+        };
+        img.src = url;
       };
-      img.onerror = () => resolve(null);
-      img.src = src;
+      attempt(resolved, fallback);
     });
   }
 
@@ -83,9 +124,28 @@ export class OpeningCinematic {
       this._streamAllowed = false;
       this._loadPanel = (p, priority = 'low') => {
         if (!p || this.images.has(p.id)) return Promise.resolve();
-        return this._loadImageDecoded(p.src, priority).then((img) => {
-          if (img) this.images.set(p.id, img);
-          else this.failedIds.add(p.id);
+        if (!this._panelAbort || this._panelAbort.signal.aborted) {
+          this._panelAbort = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        }
+        const abortCtrl = this._panelAbort;
+        const signal = abortCtrl ? abortCtrl.signal : null;
+        this._panelFetchCount += 1;
+        return this._loadImageDecoded(p.src, priority, signal).then((img) => {
+          if (img) {
+            this.images.set(p.id, img);
+          } else if (!signal?.aborted) {
+            this.failedIds.add(p.id);
+          } else if (this._panelAbort === abortCtrl) {
+            this._requestedIds.delete(p.id);
+          }
+        }).finally(() => {
+          this._panelFetchCount = Math.max(0, this._panelFetchCount - 1);
+          if (this._panelFetchCount === 0) {
+            this._resolvePanelIdleWaiters();
+          }
+          if (this._allPanelsSettled()) {
+            this._resolveAllPanelsWaiters();
+          }
         });
       };
 
@@ -119,17 +179,15 @@ export class OpeningCinematic {
 
   streamRemainingPanels() {
     if (this.finished || this.panels.length <= 1) return;
-    if (!this._requestedIds) this._requestedIds = new Set();
     const current = this.getActivePanel();
     if (!current) return;
-    // Preload the next panel at low priority once the viewer has watched 0.5 s of the current
-    // panel (leaves 3.0 s of lead time on 3.5 s panels while avoiding wasted fetches on quick Skip),
-    // independent of rooftop asset loading so slow links never truncate the film.
+    // Wait 0.5 s into each panel so an immediate Skip fetches no next-panel bytes;
+    // leaves 3.0 s of lead time on 3.5 s panels (~0.8-1.3 s at 400 kbps).
     if (this.time < current.start + 0.5) return;
     const nextPanel = this.panels[current.index + 1];
     if (!nextPanel || this.images.has(nextPanel.id) || this._requestedIds.has(nextPanel.id)) return;
     this._requestedIds.add(nextPanel.id);
-    this._loadPanel(nextPanel, 'low');
+    this._loadPanel(nextPanel, 'high');
   }
 
   reset() {
@@ -139,12 +197,63 @@ export class OpeningCinematic {
     this.lateWaitTimer = 0;
     this.waitingForNextPanel = false;
     this.loadingAnimTime = 0;
+    if (this._requestedIds) {
+      for (const id of [...this._requestedIds]) {
+        if (!this.images.has(id)) this._requestedIds.delete(id);
+      }
+    }
+    this.failedIds.clear();
+  }
+
+  _allPanelsSettled() {
+    if (this.finished) return true;
+    if (!this.loaded || this.panels.length === 0) return false;
+    return this.panels.every((p) => this.images.has(p.id) || this.failedIds.has(p.id));
+  }
+
+  _resolveAllPanelsWaiters() {
+    if (!this._allPanelsWaiters.length) return;
+    const waiters = this._allPanelsWaiters;
+    this._allPanelsWaiters = [];
+    for (const resolve of waiters) resolve();
+  }
+
+  waitForAllPanelsOrSkip() {
+    if (this._allPanelsSettled()) return Promise.resolve();
+    return new Promise((resolve) => {
+      this._allPanelsWaiters.push(resolve);
+    });
+  }
+
+  _resolvePanelIdleWaiters() {
+    if (!this._panelIdleWaiters.length) return;
+    const waiters = this._panelIdleWaiters;
+    this._panelIdleWaiters = [];
+    for (const resolve of waiters) resolve();
+  }
+
+  waitForPanelIdle() {
+    if (this.finished || this._panelFetchCount === 0) {
+      return Promise.resolve();
+    }
+    return new Promise((resolve) => {
+      this._panelIdleWaiters.push(resolve);
+    });
   }
 
   skip() {
     this.finished = true;
     this.time = this.totalDuration;
     this.waitingForNextPanel = false;
+    this._panelAbort?.abort();
+    this._panelAbort = null;
+    if (this._requestedIds) {
+      for (const id of [...this._requestedIds]) {
+        if (!this.images.has(id)) this._requestedIds.delete(id);
+      }
+    }
+    this._resolvePanelIdleWaiters();
+    this._resolveAllPanelsWaiters();
   }
 
   update(dt) {
@@ -162,19 +271,19 @@ export class OpeningCinematic {
     if (current && nextTime >= current.end) {
       const nextPanel = this.panels[current.index + 1];
       if (nextPanel && !this.images.has(nextPanel.id)) {
-        // If the viewer watched to the panel boundary before rooftop preloading unlocked streaming,
-        // request the next panel immediately so the comic never times out on an unrequested image.
-        if (!this._requestedIds) this._requestedIds = new Set();
         if (!this._requestedIds.has(nextPanel.id) && this._loadPanel) {
           this._requestedIds.add(nextPanel.id);
           this._loadPanel(nextPanel, 'high');
         }
-        // Hold current panel with a small loading pip until next panel decodes (15s max on slow links).
+        // Hold current panel with a small loading pip while the next panel is still downloading;
+        // never end the film early while a panel is still in flight (Skip stays live throughout).
         this.waitingForNextPanel = true;
         this.lateWaitTimer += dt;
-        if (this.failedIds.has(nextPanel.id) || this.lateWaitTimer >= 15.0) {
+        if (this.failedIds.has(nextPanel.id)) {
           this.waitingForNextPanel = false;
           this.finished = true;
+          this._resolvePanelIdleWaiters();
+          this._resolveAllPanelsWaiters();
         }
         return;
       }
@@ -192,6 +301,8 @@ export class OpeningCinematic {
 
     if (this.time >= this.totalDuration) {
       this.finished = true;
+      this._resolvePanelIdleWaiters();
+      this._resolveAllPanelsWaiters();
     }
   }
 
@@ -237,8 +348,9 @@ export class OpeningCinematic {
     ctx.fillRect(0, 0, worldW, WORLD_HEIGHT);
 
     // 16:9 comic frame centered in viewport
-    const maxW = worldW - 48;
-    const maxH = 365;
+    const isPortrait = viewH > viewW;
+    const maxW = worldW - (isPortrait ? 28 : 48);
+    const maxH = isPortrait ? 310 : 365;
     let frameW = maxW;
     let frameH = frameW * (9 / 16);
     if (frameH > maxH) {
@@ -246,7 +358,7 @@ export class OpeningCinematic {
       frameW = frameH * (16 / 9);
     }
     const frameX = (worldW - frameW) * 0.5;
-    const frameY = 58;
+    const frameY = isPortrait ? Math.max(76, (WORLD_HEIGHT - 220 - frameH) * 0.5) : 58;
 
     const active = this.getActivePanel();
     if (!active) {

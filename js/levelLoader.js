@@ -2,16 +2,29 @@ import { getCityById } from './cities.js';
 
 const rawLevelCache = new Map();
 
-export async function loadCityLevel(cityOrId) {
+export async function loadCityLevel(cityOrId, waitForBindings = null) {
   const city = typeof cityOrId === 'string' ? getCityById(cityOrId) : cityOrId;
   if (rawLevelCache.has(city.id)) {
     const cached = rawLevelCache.get(city.id);
     return new LevelRuntime(cached.raw, cached.bindings, city);
   }
   const primaryBindingsUrl = city.decalsUrl || city.bindingsUrl;
+  const deferBindings = !!waitForBindings && !city.decalsUrl && !!primaryBindingsUrl;
+  let bindingsAborted = false;
   const [res, primaryRes] = await Promise.all([
     fetch(city.levelUrl),
-    primaryBindingsUrl ? fetch(primaryBindingsUrl).catch(() => null) : Promise.resolve(null)
+    primaryBindingsUrl
+      ? (async () => {
+          if (deferBindings) {
+            const shouldContinue = await waitForBindings();
+            if (shouldContinue === false) {
+              bindingsAborted = true;
+              return null;
+            }
+          }
+          return fetch(primaryBindingsUrl).catch(() => null);
+        })()
+      : Promise.resolve(null)
   ]);
   if (!res.ok) {
     throw new Error(`Failed to load ${city.name} level JSON: ${res.status}`);
@@ -22,13 +35,15 @@ export async function loadCityLevel(cityOrId) {
     try {
       bindings = await primaryRes.json();
     } catch {}
-  } else if (city.decalsUrl && city.bindingsUrl && city.bindingsUrl !== city.decalsUrl) {
+  } else if (!bindingsAborted && city.decalsUrl && city.bindingsUrl && city.bindingsUrl !== city.decalsUrl) {
     try {
       const bindRes = await fetch(city.bindingsUrl);
       if (bindRes.ok) bindings = await bindRes.json();
     } catch {}
   }
-  rawLevelCache.set(city.id, { raw, bindings });
+  if (!bindingsAborted) {
+    rawLevelCache.set(city.id, { raw, bindings });
+  }
   return new LevelRuntime(raw, bindings, city);
 }
 

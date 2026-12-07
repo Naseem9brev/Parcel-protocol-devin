@@ -8,13 +8,16 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self';">
   <title>Parcel Protocol — Devin Rooftop Parkour</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b1412'/><circle cx='16' cy='16' r='10' fill='%232dd4bf'/></svg>">
-  <link rel="preload" as="image" href="assets/cinematic/panel1_lab_tube.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/cinematic/phone/panel1_lab_tube.webp" media="(max-width: 500px), (max-height: 500px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/cinematic/panel1_lab_tube.webp" media="(min-width: 501px) and (min-height: 501px)" fetchpriority="high">
   <link rel="preload" as="fetch" href="assets/cinematic/cinematic_panels.json" crossorigin>
   <link rel="modulepreload" href="js/story-boot.js">
   <link rel="modulepreload" href="js/cinematic.js">
+  <link rel="modulepreload" href="js/phone-art.js">
   <link rel="modulepreload" href="js/config.js">
   <link rel="modulepreload" href="js/audio.js">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/early-skip.js"></script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -58,10 +61,31 @@
       </div>
     </header>
 
-    <!-- One-time portrait orientation tip -->
+    <!-- One-time portrait orientation tip (kept hidden; superseded by rotate-overlay) -->
     <div id="rotate-hint" class="rotate-hint hidden" role="status">
       Turn your phone sideways for a bigger view
     </div>
+
+    <!-- Portrait Rotate Prompt Overlay (auto-pauses run in portrait, resumes cleanly on landscape) -->
+    <section id="rotate-overlay" class="overlay rotate-overlay hidden" aria-modal="true" role="dialog" aria-label="Rotate your phone">
+      <div class="delivery-card compact-card rotate-card">
+        <div class="rotate-art-row" aria-hidden="true">
+          <div class="rotate-otter-sprite"></div>
+          <svg class="rotate-phone-icon" viewBox="0 0 64 64" width="54" height="54" fill="none">
+            <rect x="20" y="10" width="24" height="40" rx="5" stroke="#2dd4bf" stroke-width="3.2" fill="rgba(45, 212, 191, 0.14)"/>
+            <circle cx="32" cy="44" r="2.2" fill="#2dd4bf"/>
+            <path d="M49 20 A18 18 0 0 1 49 42" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+            <polyline points="45,39 49,43 54,39" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="pr-chip">LANDSCAPE RECOMMENDED</span>
+        <h2 class="modal-title rotate-title">ROTATE YOUR PHONE</h2>
+        <p class="mission-subtext rotate-copy">Turn your phone sideways for the rooftop view. Your run resumes automatically when you turn.</p>
+        <div class="card-actions">
+          <button id="btn-continue-portrait" class="btn btn-ghost" type="button">Continue in Portrait</button>
+        </div>
+      </div>
+    </section>
 
     <!-- 7-Panel Opening Cinematic Overlay (Skip bottom-right from frame 1) -->
     <div id="cinematic-ui" class="overlay cinematic-overlay">
@@ -196,7 +220,6 @@
     </div>
   </div>
 
-  <script defer src="js/early-skip.js"></script>
   <script type="module" src="js/story-boot.js"></script>
 </body>
 </html>

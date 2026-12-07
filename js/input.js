@@ -15,11 +15,13 @@ export class InputController {
       onSkip: null,
       onPause: null,
       onMute: null,
-      onDebugToggle: null
+      onDebugToggle: null,
+      isPlaying: null
     };
 
     this._touchStartY = null;
     this._swipeHandled = false;
+    this._activeTouches = new Map();
 
     this._bindKeyboard();
     this._bindTouchButtons();
@@ -47,6 +49,9 @@ export class InputController {
     this.dropHeld = false;
     this.actionPressedQueue = false;
     this.dropPressedQueue = false;
+    this._activeTouches.clear();
+    this._touchStartY = null;
+    this._swipeHandled = false;
     this.touchActionBtn?.classList.remove('active');
     this.touchDropBtn?.classList.remove('active');
   }
@@ -77,10 +82,21 @@ export class InputController {
 
   _bindKeyboard() {
     window.addEventListener('keydown', (e) => {
+      this.callbacks.onAnyGesture?.();
+
+      const focused = document.activeElement;
+      if (
+        e.code === 'Space' &&
+        focused &&
+        focused.tagName === 'BUTTON' &&
+        focused.closest('#rotate-overlay:not(.hidden)')
+      ) {
+        return;
+      }
+
       if (['Space', 'ArrowUp', 'ArrowDown', 'KeyW', 'KeyS'].includes(e.code)) {
         e.preventDefault();
       }
-      this.callbacks.onAnyGesture?.();
 
       if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
         const alreadyHeld = e.code === 'Space' && window.__SPACE_HELD__;
@@ -162,6 +178,7 @@ export class InputController {
       const down = (e) => {
         e.preventDefault();
         e.stopPropagation();
+        this._lastTouchTime = performance.now();
         el.classList.add('active');
         onDown();
       };
@@ -175,21 +192,43 @@ export class InputController {
       el.addEventListener('pointerup', up);
       el.addEventListener('pointercancel', up);
       el.addEventListener('pointerleave', up);
+      el.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      }, { passive: false });
     };
 
     bindBtn(this.touchActionBtn, () => this._pressAction(), () => this._releaseAction());
     bindBtn(this.touchDropBtn, () => this._pressDrop(), () => this._releaseDrop());
   }
 
+  _isInteractiveTarget(target) {
+    if (!target || typeof target.closest !== 'function') return false;
+    return Boolean(target.closest('button, a, input, select, textarea, [role="button"], .overlay:not(.hidden)'));
+  }
+
+  _isActivePlay() {
+    return typeof this.callbacks.isPlaying === 'function' ? Boolean(this.callbacks.isPlaying()) : true;
+  }
+
   _bindCanvasPointerAndTouch() {
     if (!this.canvas) return;
+    const shell = document.getElementById('app') || this.canvas;
 
-    // Desktop mouse click on canvas = jump/context action
+    // Prevent browser double-tap zoom, pinch zoom, and long-press context menu
+    shell.addEventListener('contextmenu', (e) => e.preventDefault());
+    shell.addEventListener('dblclick', (e) => e.preventDefault());
+    window.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+    window.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
+
+    // Desktop mouse click anywhere on gameplay surface = jump/context action
     // Ignore synthetic mousedown/mouseup emitted by mobile browsers after a touch tap
     this._lastTouchTime = -10000;
-    this.canvas.addEventListener('mousedown', (e) => {
+    shell.addEventListener('mousedown', (e) => {
       if (e.button !== 0) return;
       if (performance.now() - this._lastTouchTime < 650) return;
+      if (this._isInteractiveTarget(e.target)) return;
+      if (!this._isActivePlay()) return;
       this._pressAction();
     });
     window.addEventListener('mouseup', () => {
@@ -197,30 +236,50 @@ export class InputController {
       if (this.actionHeld) this._releaseAction();
     });
 
-    // Touch tap/hold or swipe-down anywhere on canvas
-    this.canvas.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 0) return;
+    // Full-screen touch tap/hold or swipe-down anywhere during active play
+    shell.addEventListener('touchstart', (e) => {
       this._lastTouchTime = performance.now();
-      this._touchStartY = e.touches[0].clientY;
-      this._swipeHandled = false;
-      this._pressAction();
-    }, { passive: true });
-
-    this.canvas.addEventListener('touchmove', (e) => {
-      if (this._touchStartY === null || this._swipeHandled || e.touches.length === 0) return;
-      const dy = e.touches[0].clientY - this._touchStartY;
-      if (dy > 32) {
-        this._swipeHandled = true;
-        this._releaseAction();
-        this._pressDrop();
-        window.setTimeout(() => this._releaseDrop(), 220);
+      this.callbacks.onAnyGesture?.();
+      if (this._isInteractiveTarget(e.target)) return;
+      if (!this._isActivePlay()) return;
+      e.preventDefault();
+      for (const t of e.changedTouches) {
+        this._activeTouches.set(t.identifier, { startY: t.clientY, swipeHandled: false });
       }
-    }, { passive: true });
+      // Always queue a fresh jump press on every new finger tap (even if another thumb is still down)
+      this.actionPressedQueue = true;
+      this.actionHeld = true;
+      this.touchActionBtn?.classList.add('active');
+    }, { passive: false });
 
-    this.canvas.addEventListener('touchend', () => {
-      this._releaseAction();
-      this._touchStartY = null;
-      this._swipeHandled = false;
-    }, { passive: true });
+    shell.addEventListener('touchmove', (e) => {
+      if (this._activeTouches.size === 0) return;
+      e.preventDefault();
+      for (const t of e.changedTouches) {
+        const rec = this._activeTouches.get(t.identifier);
+        if (!rec || rec.swipeHandled) continue;
+        const dy = t.clientY - rec.startY;
+        if (dy > 32) {
+          rec.swipeHandled = true;
+          this._releaseAction();
+          this._pressDrop();
+          window.setTimeout(() => this._releaseDrop(), 220);
+        }
+      }
+    }, { passive: false });
+
+    const onTouchEndOrCancel = (e) => {
+      if (this._activeTouches.size === 0) return;
+      for (const t of e.changedTouches) {
+        this._activeTouches.delete(t.identifier);
+      }
+      if (this._activeTouches.size === 0) {
+        this._releaseAction();
+        this.touchActionBtn?.classList.remove('active');
+      }
+    };
+
+    shell.addEventListener('touchend', onTouchEndOrCancel, { passive: true });
+    shell.addEventListener('touchcancel', onTouchEndOrCancel, { passive: true });
   }
 }

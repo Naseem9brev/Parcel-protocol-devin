@@ -79,10 +79,12 @@ const els = {
   touchControls: document.getElementById('touch-controls'),
   touchAction: document.getElementById('touch-action'),
   rotateHint: document.getElementById('rotate-hint'),
+  rotateOverlay: document.getElementById('rotate-overlay'),
+  btnContinuePortrait: document.getElementById('btn-continue-portrait'),
   resultBugBadge: document.getElementById('result-bug-badge')
 };
 
-const ctx = els.canvas.getContext('2d');
+const ctx = els.canvas.getContext('2d', { alpha: false });
 const input = new InputController(els.canvas, els.touchAction);
 let cinematic = new OpeningCinematic();
 const otter = new OtterPlayer();
@@ -120,10 +122,93 @@ let scoreAnimRaf = null;
 let lastSegmentId = 'A';
 let pickupScore = 0;
 let parkourScore = 0;
+let usedTestDeliveryHook = false;
 let lastFrameTs = 0;
 let accumulator = 0;
 let viewW = window.innerWidth;
 let viewH = window.innerHeight;
+let portraitPaused = false;
+let portraitOverride = false;
+let tabHidden = typeof document !== 'undefined' ? Boolean(document.hidden) : false;
+
+// Adaptive render resolution (drops backing DPR on slow frames for weak phones; recovers smoothly)
+const RENDER_DPR_TIERS = [2.0, 1.5, 1.25, 1.0, 0.85, 0.72, 0.6, 0.5];
+function getNativeDpr() {
+  return Math.min(window.devicePixelRatio || 1, 2);
+}
+function isCoarseMobileViewport() {
+  try {
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return true;
+  } catch {}
+  return Math.min(window.innerWidth, window.innerHeight) <= 500;
+}
+function getAvailableDprTiers() {
+  const cap = getNativeDpr();
+  const minTier = isCoarseMobileViewport() ? 0.5 : 1.0;
+  const tiers = RENDER_DPR_TIERS.filter((t) => t <= cap + 0.001 && t >= minTier - 0.001);
+  if (tiers.length === 0 || Math.abs(tiers[0] - cap) > 0.05) {
+    tiers.unshift(Number(cap.toFixed(2)));
+  }
+  return tiers;
+}
+let dprTierIndex = 0;
+let effectiveDpr = getNativeDpr();
+let emaFrameMs = 16.67;
+let slowFrameStreak = 0;
+let lastDprAdjustTs = 0;
+
+function initAdaptiveDpr() {
+  const tiers = getAvailableDprTiers();
+  // On high-DPR phones, start at <=1.0x DPR so weak phones settle above 55 FPS immediately
+  if (isCoarseMobileViewport() && tiers[0] > 1.0) {
+    const idx = tiers.findIndex((t) => t <= 1.0);
+    dprTierIndex = idx >= 0 ? idx : 0;
+  } else {
+    dprTierIndex = 0;
+  }
+  effectiveDpr = tiers[dprTierIndex];
+}
+initAdaptiveDpr();
+
+function updateAdaptiveDpr(rawFrameMs, nowTs) {
+  if (rawFrameMs <= 0 || rawFrameMs > 120) return;
+  emaFrameMs = emaFrameMs * 0.84 + rawFrameMs * 0.16;
+  if (rawFrameMs > 19.8) {
+    slowFrameStreak += 1;
+  } else if (rawFrameMs < 17.5) {
+    slowFrameStreak = Math.max(0, slowFrameStreak - 1);
+  }
+
+  const tiers = getAvailableDprTiers();
+  if (dprTierIndex >= tiers.length || effectiveDpr < tiers[tiers.length - 1] - 0.001) {
+    dprTierIndex = Math.min(dprTierIndex, tiers.length - 1);
+    effectiveDpr = tiers[dprTierIndex];
+    lastDprAdjustTs = nowTs;
+    resizeCanvas();
+    return;
+  }
+  const elapsed = nowTs - lastDprAdjustTs;
+
+  // Drop resolution quickly on slow frames so FPS stays above Maul's 55 avg / >=45 floor
+  if ((emaFrameMs > 19.5 || slowFrameStreak >= 4) && dprTierIndex < tiers.length - 1 && elapsed >= 140) {
+    const step = emaFrameMs > 23 ? 2 : 1;
+    dprTierIndex = Math.min(tiers.length - 1, dprTierIndex + step);
+    effectiveDpr = tiers[dprTierIndex];
+    slowFrameStreak = 0;
+    emaFrameMs = 16.67;
+    lastDprAdjustTs = nowTs;
+    resizeCanvas();
+    return;
+  }
+
+  // Step back up gradually only with sustained 60 Hz headroom (~16.67ms/frame)
+  if (emaFrameMs <= 17.2 && slowFrameStreak === 0 && dprTierIndex > 0 && elapsed >= 5000) {
+    dprTierIndex -= 1;
+    effectiveDpr = tiers[dprTierIndex];
+    lastDprAdjustTs = nowTs;
+    resizeCanvas();
+  }
+}
 
 sound.setMuted(!save.soundOn);
 
@@ -133,17 +218,39 @@ function updateMuteButton() {
   }
 }
 
-let rotateHintShown = false;
-let rotateHintTimer = null;
-function maybeShowPortraitRotateHint() {
-  if (rotateHintShown || !els.rotateHint) return;
-  if (window.innerHeight > window.innerWidth) {
-    rotateHintShown = true;
-    els.rotateHint.classList.remove('hidden');
-    clearTimeout(rotateHintTimer);
-    rotateHintTimer = setTimeout(() => {
-      els.rotateHint?.classList.add('hidden');
-    }, 4500);
+function isPortraitViewport() {
+  return window.innerHeight > window.innerWidth;
+}
+
+function isActiveRunMode(m) {
+  return m === 'countdown' || m === 'playing' || m === 'caught_tackle' || m === 'delivery_handoff';
+}
+
+function syncPortraitGate() {
+  const portrait = isPortraitViewport();
+  if (!portrait) {
+    portraitOverride = false;
+    if (portraitPaused) {
+      portraitPaused = false;
+      els.rotateOverlay?.classList.add('hidden');
+      lastFrameTs = 0;
+      accumulator = 0;
+      input.resetTransient();
+    }
+    return;
+  }
+
+  const shouldPause = isActiveRunMode(mode) && !portraitOverride;
+  if (shouldPause !== portraitPaused) {
+    portraitPaused = shouldPause;
+    els.rotateOverlay?.classList.toggle('hidden', !portraitPaused);
+    if (portraitPaused) {
+      input.resetTransient();
+    } else {
+      lastFrameTs = 0;
+      accumulator = 0;
+      input.resetTransient();
+    }
   }
 }
 
@@ -435,12 +542,25 @@ async function selectCity(cityId, { persist = true } = {}) {
 }
 
 function resizeCanvas() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const tiers = getAvailableDprTiers();
+  const minTier = tiers[tiers.length - 1] ?? 1;
+  const cap = getNativeDpr();
+  if (dprTierIndex >= tiers.length || effectiveDpr < minTier - 0.001) {
+    dprTierIndex = Math.min(dprTierIndex, tiers.length - 1);
+    effectiveDpr = tiers[dprTierIndex] ?? cap;
+  }
+  const dpr = Math.max(minTier, Math.min(cap, effectiveDpr || cap));
   viewW = window.innerWidth;
   viewH = window.innerHeight;
-  els.canvas.width = Math.max(1, Math.floor(viewW * dpr));
-  els.canvas.height = Math.max(1, Math.floor(viewH * dpr));
+  const targetW = Math.max(1, Math.floor(viewW * dpr));
+  const targetH = Math.max(1, Math.floor(viewH * dpr));
+  if (els.canvas.width !== targetW || els.canvas.height !== targetH) {
+    els.canvas.width = targetW;
+    els.canvas.height = targetH;
+    resultFramePainted = false;
+  }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  syncPortraitGate();
 }
 
 function showBanner(title, sub, duration = 1.9) {
@@ -550,11 +670,15 @@ function animateWinScore(targetScore) {
   }
   const durationMs = 850;
   const startTs = performance.now();
+  let lastPaintTs = 0;
   els.resScore.textContent = '0';
   const tick = (now) => {
     const t = Math.min(1, (now - startTs) / durationMs);
-    const eased = 1 - Math.pow(1 - t, 3);
-    els.resScore.textContent = String(Math.round(finalVal * eased));
+    if (t >= 1 || now - lastPaintTs >= 50) {
+      lastPaintTs = now;
+      const eased = 1 - Math.pow(1 - t, 3);
+      els.resScore.textContent = String(Math.round(finalVal * eased));
+    }
     if (t < 1 && mode === 'result') {
       scoreAnimRaf = requestAnimationFrame(tick);
     } else {
@@ -565,8 +689,23 @@ function animateWinScore(targetScore) {
   scoreAnimRaf = requestAnimationFrame(tick);
 }
 
+const _lastHud = {
+  segText: '',
+  pctText: '',
+  timeText: '',
+  scoreText: '',
+  bugWidth: '',
+  bugState: '',
+  critical: false
+};
+
+let resultFramePainted = false;
+
 function setMode(next) {
-  if (next !== 'result') cancelScoreCountUp();
+  if (next !== 'result') {
+    cancelScoreCountUp();
+    resultFramePainted = false;
+  }
   mode = next;
   els.cinematicUi.classList.toggle('hidden', next !== 'cinematic');
   els.deliveryCardUi.classList.toggle('hidden', next !== 'delivery_card');
@@ -585,6 +724,7 @@ function setMode(next) {
 
   if (next !== 'playing') {
     els.dangerVignette.classList.remove('critical');
+    _lastHud.critical = false;
     els.gameplayHint?.classList.add('hidden');
     hintTimer = 0;
   }
@@ -592,27 +732,61 @@ function setMode(next) {
     renderer.loadDeferredAssets()?.then(() => {
       syncSpriteReadyFlags();
     });
-    maybeShowPortraitRotateHint();
   }
   if (next === 'delivery_card') {
     refreshCardStats();
   }
+  syncPortraitGate();
 }
 
-function syncHud() {
+let lastHudSyncAt = -1;
+
+function syncHud(force = false) {
   if (!level) return;
+  const prox = bug.getProximityState();
+  const isCritical = prox === 'critical';
+  if (!force && lastHudSyncAt >= 0 && simTime - lastHudSyncAt < 0.1 && isCritical === _lastHud.critical) {
+    return;
+  }
+  lastHudSyncAt = simTime;
   const seg = level.getSegmentAtX(otter.x);
   const pct = Math.round(level.getProgress(otter.x) * 100);
   const danger = bug.getDangerRatio();
-  const prox = bug.getProximityState();
 
-  els.hudSegment.textContent = `${seg.id} • ${seg.name}`;
-  els.hudProgress.textContent = `${pct}%`;
-  els.hudTime.textContent = formatTime(runTime);
-  els.hudScore.textContent = String(computeCurrentScore(false));
-  els.hudBugBar.style.width = `${Math.round(danger * 100)}%`;
-  els.hudBugState.textContent = prox === 'critical' ? 'DANGER!' : prox === 'snapping' ? 'CLOSE' : 'BUG';
-  els.dangerVignette.classList.toggle('critical', prox === 'critical');
+  const segText = `${seg.id} • ${seg.name}`;
+  if (segText !== _lastHud.segText) {
+    _lastHud.segText = segText;
+    els.hudSegment.textContent = segText;
+  }
+  const pctText = `${pct}%`;
+  if (pctText !== _lastHud.pctText) {
+    _lastHud.pctText = pctText;
+    els.hudProgress.textContent = pctText;
+  }
+  const timeText = formatTime(runTime);
+  if (timeText !== _lastHud.timeText) {
+    _lastHud.timeText = timeText;
+    els.hudTime.textContent = timeText;
+  }
+  const scoreText = String(computeCurrentScore(false));
+  if (scoreText !== _lastHud.scoreText) {
+    _lastHud.scoreText = scoreText;
+    els.hudScore.textContent = scoreText;
+  }
+  const bugScale = Math.max(0, Math.min(1, Math.round(danger * 100) / 100));
+  if (bugScale !== _lastHud.bugWidth) {
+    _lastHud.bugWidth = bugScale;
+    els.hudBugBar.style.transform = `scaleX(${bugScale})`;
+  }
+  const bugState = prox === 'critical' ? 'DANGER!' : prox === 'snapping' ? 'CLOSE' : 'BUG';
+  if (bugState !== _lastHud.bugState) {
+    _lastHud.bugState = bugState;
+    els.hudBugState.textContent = bugState;
+  }
+  if (isCritical !== _lastHud.critical) {
+    _lastHud.critical = isCritical;
+    els.dangerVignette.classList.toggle('critical', isCritical);
+  }
 }
 
 function resetRunEntities() {
@@ -623,8 +797,10 @@ function resetRunEntities() {
   renderer.reset();
   simTime = 0;
   runTime = 0;
+  lastHudSyncAt = -1;
   pickupScore = 0;
   parkourScore = 0;
+  usedTestDeliveryHook = false;
   lastSegmentId = 'A';
   els.stageBanner.classList.add('hidden');
   bannerTimer = 0;
@@ -713,27 +889,35 @@ async function startRunWithCountdown(instant = false) {
   setMode('countdown');
 }
 
-function computeCurrentScore(delivered = false) {
+function computeScoreBreakdown(delivered = false) {
   const distScore = Math.floor(Math.max(0, (otter.x - level.spawn.x) * 0.04));
-  let total = distScore + pickupScore + parkourScore;
-  if (delivered) {
-    const timeBonus = Math.max(250, Math.floor(SCORING.timeBonusBase + (SCORING.targetClearSeconds - runTime) * 30));
-    const noHit = otter.hitsTaken === 0 ? SCORING.noHitBonus : 0;
-    total += timeBonus + noHit;
-  }
-  return total;
+  const timeBonus = delivered
+    ? Math.max(250, Math.floor(SCORING.timeBonusBase + (SCORING.targetClearSeconds - runTime) * 30))
+    : 0;
+  const noHit = delivered && otter.hitsTaken === 0 ? SCORING.noHitBonus : 0;
+  const total = distScore + pickupScore + parkourScore + timeBonus + noHit;
+  return { distScore, timeBonus, noHit, pickupScore, parkourScore, total };
+}
+
+function computeCurrentScore(delivered = false) {
+  return computeScoreBreakdown(delivered).total;
 }
 
 function finishRun(delivered, reasonText, failKind = 'bug') {
-  const finalScore = computeCurrentScore(delivered);
-  const { save: updated, isNewBest } = recordDeliveryResult({
-    mapId: level.meta.name || activeCity.mapId,
-    cityId: activeCity.id,
-    score: finalScore,
-    timeSec: runTime,
-    delivered
-  });
-  save = updated;
+  const breakdown = computeScoreBreakdown(delivered);
+  const finalScore = breakdown.total;
+  let isNewBest = false;
+  if (!usedTestDeliveryHook) {
+    const res = recordDeliveryResult({
+      mapId: level.meta.name || activeCity.mapId,
+      cityId: activeCity.id,
+      score: finalScore,
+      timeSec: runTime,
+      delivered
+    });
+    save = res.save;
+    isNewBest = res.isNewBest;
+  }
 
   const isBugCatch = !delivered && failKind === 'bug';
   els.resultBadge.textContent = delivered
@@ -750,7 +934,7 @@ function finishRun(delivered, reasonText, failKind = 'bug') {
   }
   els.resultTitle.textContent = delivered ? 'PR DELIVERED!' : 'PR DROPPED';
   els.resultSubtitle.textContent = reasonText;
-  els.resultNewBest.classList.toggle('hidden', !isNewBest);
+  els.resultNewBest.classList.toggle('hidden', !delivered || !isNewBest);
 
   const cityStats = getCityStats(save, activeCity.id);
   els.resTime.textContent = formatTime(runTime);
@@ -774,10 +958,20 @@ function finishRun(delivered, reasonText, failKind = 'bug') {
   }
 
   const progressPct = Math.round(level.getProgress(otter.x) * 100);
-  const timeBonus = delivered ? Math.max(0, Math.round((95 - runTime) * 20)) : 0;
-  const noHitTxt = delivered && otter.hitsTaken === 0 ? ' • No-Hit +1000' : '';
-  const leadTxt = delivered ? `Time Bonus +${timeBonus} • ` : `Delivery ${progressPct}% • `;
-  els.resBreakdown.textContent = `${leadTxt}Pickups +${pickupScore} • Parkour +${parkourScore}${noHitTxt}`;
+  const parts = [];
+  if (delivered) {
+    parts.push(`Distance +${breakdown.distScore}`);
+    parts.push(`Time Bonus +${breakdown.timeBonus}`);
+  } else {
+    parts.push(`Delivery ${progressPct}%`);
+    parts.push(`Distance +${breakdown.distScore}`);
+  }
+  parts.push(`Pickups +${breakdown.pickupScore}`);
+  parts.push(`Parkour +${breakdown.parkourScore}`);
+  if (breakdown.noHit > 0) {
+    parts.push(`No-Hit +${breakdown.noHit}`);
+  }
+  els.resBreakdown.textContent = parts.join(' • ');
 
   if (!delivered) {
     els.resScore.textContent = String(finalScore);
@@ -800,6 +994,7 @@ function stepSimulation(dt) {
     els.cinematicCaption.textContent = cinematic.getCaption();
     els.cinematicProgress.style.width = `${(cinematic.getProgress() * 100).toFixed(1)}%`;
     if (cinematic.finished) {
+      renderer.releaseFilmGate();
       save = markCinematicSeen();
       setMode('delivery_card');
     }
@@ -916,7 +1111,7 @@ function stepSimulation(dt) {
     renderer.triggerEngineerCheer();
     sound.deliver();
     renderer.spawnSpark(dz.x + 120, dz.y, '#2dd4bf', 24);
-    syncHud();
+    syncHud(true);
     setMode('delivery_handoff');
     return;
   }
@@ -965,20 +1160,34 @@ function stepSimulation(dt) {
 }
 
 function frame(ts) {
+  if (tabHidden) {
+    lastFrameTs = 0;
+    window.requestAnimationFrame(frame);
+    return;
+  }
+  const prevTs = lastFrameTs;
   if (!lastFrameTs) lastFrameTs = ts;
-  const rawDt = Math.min(0.05, Math.max(0, (ts - lastFrameTs) / 1000)) * SLOWMO_SCALE;
+  const rawFrameMs = prevTs ? Math.max(0, ts - prevTs) : 16.67;
+  const rawDt = Math.min(0.05, rawFrameMs / 1000) * SLOWMO_SCALE;
   lastFrameTs = ts;
 
-  accumulator += rawDt;
-  while (accumulator >= FIXED_DT) {
-    stepSimulation(FIXED_DT);
-    accumulator -= FIXED_DT;
+  if (!portraitPaused) {
+    accumulator += rawDt;
+    while (accumulator >= FIXED_DT) {
+      stepSimulation(FIXED_DT);
+      accumulator -= FIXED_DT;
+    }
+
+    if (mode === 'playing' || mode === 'cinematic' || mode === 'countdown') {
+      updateAdaptiveDpr(rawFrameMs, ts);
+    }
   }
 
   if (mode === 'cinematic') {
     cinematic.render(ctx, viewW, viewH);
-  } else if (level) {
+  } else if (level && (mode !== 'result' || !resultFramePainted)) {
     renderer.render(ctx, viewW, viewH, level, otter, bug, simTime, debugMode);
+    if (mode === 'result') resultFramePainted = true;
   }
 
   window.requestAnimationFrame(frame);
@@ -987,9 +1196,15 @@ function frame(ts) {
 // Wire UI & Input callbacks
 input.setCallbacks({
   onAnyGesture: () => sound.unlock(),
+  isPlaying: () => mode === 'playing' && !portraitPaused && !tabHidden,
   onSkip: () => {
+    if (mode === 'loading') {
+      window.__EARLY_SKIP_REQUESTED__ = true;
+      return true;
+    }
     if (mode === 'cinematic') {
       cinematic.skip();
+      renderer.releaseFilmGate();
       save = markCinematicSeen();
       input.resetTransient();
       setMode('delivery_card');
@@ -1038,12 +1253,14 @@ input.setCallbacks({
   },
   onDebugToggle: () => {
     debugMode = !debugMode;
+    resultFramePainted = false;
   }
 });
 
 els.btnSkipCinematic.addEventListener('click', () => {
   sound.unlock();
   cinematic.skip();
+  renderer.releaseFilmGate();
   save = markCinematicSeen();
   setMode('delivery_card');
   startAssetsNow?.();
@@ -1092,14 +1309,67 @@ els.btnBackCard.addEventListener('click', () => {
   setMode('delivery_card');
 });
 
+els.btnContinuePortrait?.addEventListener('click', () => {
+  sound.unlock();
+  portraitOverride = true;
+  syncPortraitGate();
+});
+
+function handleVisibilityOrPageHide() {
+  tabHidden = Boolean(document.hidden);
+  if (tabHidden) {
+    input.resetTransient();
+    sound.suspend();
+    if (mode === 'playing' && !portraitPaused) {
+      setMode('paused');
+    }
+  } else {
+    lastFrameTs = 0;
+    accumulator = 0;
+    if (save.soundOn) sound.resume();
+    syncPortraitGate();
+  }
+}
+
+document.addEventListener('visibilitychange', handleVisibilityOrPageHide);
+window.addEventListener('pagehide', () => {
+  tabHidden = true;
+  input.resetTransient();
+  sound.suspend();
+  if (mode === 'playing' && !portraitPaused) {
+    setMode('paused');
+  }
+});
+window.addEventListener('pageshow', () => {
+  tabHidden = Boolean(document.hidden);
+  if (!tabHidden) {
+    lastFrameTs = 0;
+    accumulator = 0;
+    if (save.soundOn) sound.resume();
+    syncPortraitGate();
+  }
+});
+
 window.addEventListener('resize', resizeCanvas);
+window.addEventListener('orientationchange', () => {
+  window.setTimeout(resizeCanvas, 60);
+});
+try {
+  window.screen?.orientation?.addEventListener?.('change', resizeCanvas);
+} catch {}
 
 // Expose minimal read-only state & test hooks for automated verification
 window.__PARCEL_PROTOCOL__ = {
   getState: () => {
     const curSave = loadSave();
+    const nativeDpr = getNativeDpr();
     return {
       mode,
+      portraitPaused,
+      tabHidden,
+      effectiveDpr,
+      renderScale: Number((effectiveDpr / Math.max(0.1, nativeDpr)).toFixed(2)),
+      audioState: sound.ctx ? sound.ctx.state : 'uninitialized',
       assetsReady,
       gateAssetsReady,
       allSpritesReady,
@@ -1128,6 +1398,7 @@ window.__PARCEL_PROTOCOL__ = {
   selectCity: (cityId, opts) => selectCity(cityId, opts),
   triggerDeliveryForTest: () => {
     if (!level) return;
+    usedTestDeliveryHook = true;
     otter.x = level.deliveryZone.x + 40;
     otter.y = level.deliveryZone.y;
   }
@@ -1179,10 +1450,33 @@ export async function bootGame({ cinematic: handedCinematic = null, panel1Promis
     await panel1OrSkip;
     setRooftopLoadProgress(0.08);
     const startupCity = activeCity;
+    const watchingFilm = !skippedEarly && !cinematic.finished;
+    if (watchingFilm) {
+      renderer.setFilmGate({
+        isActive: () => !cinematic.finished,
+        waitForPanelIdle: () => cinematic.waitForPanelIdle(),
+        maxInFlight: () => {
+          const active = cinematic.getActivePanel();
+          return active && active.index < 2 ? 2 : 1;
+        }
+      });
+    } else {
+      renderer.releaseFilmGate();
+    }
+    const bgPriority = watchingFilm ? 'low' : 'auto';
+    let coreRatio = 0;
+    let cityRatio = 0;
+    const updateStartupProgress = () => setRooftopLoadProgress(0.14 + coreRatio * 0.44 + cityRatio * 0.38);
+    const waitForCityDirArt = watchingFilm
+      ? async () => {
+          await cinematic.waitForAllPanelsOrSkip();
+          return activeCity.id === startupCity.id;
+        }
+      : null;
     const [loadedLevel] = await Promise.all([
-      loadCityLevel(startupCity),
-      renderer.loadAssets((r) => setRooftopLoadProgress(0.14 + r * 0.78)),
-      renderer.loadCityAssets(startupCity)
+      loadCityLevel(startupCity, waitForCityDirArt),
+      renderer.loadAssets((r) => { coreRatio = r; updateStartupProgress(); }, bgPriority),
+      renderer.loadCityAssets(startupCity, bgPriority, (r) => { cityRatio = r; updateStartupProgress(); }, waitForCityDirArt)
     ]);
     if (activeCity.id === startupCity.id) {
       level = loadedLevel;

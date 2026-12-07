@@ -1,0 +1,22 @@
+{
+  "note": "Phone art: load the value in place of the key on phones; a path not listed has no phone copy.",
+  "files": {
+    "assets/cinematic/alt_birth.webp": "assets/cinematic/phone/alt_birth.webp",
+    "assets/cinematic/panel1_lab_tube.webp": "assets/cinematic/phone/panel1_lab_tube.webp",
+    "assets/cinematic/panel2_first_fix.webp": "assets/cinematic/phone/panel2_first_fix.webp",
+    "assets/cinematic/panel3_cheer.webp": "assets/cinematic/phone/panel3_cheer.webp",
+    "assets/cinematic/panel4_first_jobs.webp": "assets/cinematic/phone/panel4_first_jobs.webp",
+    "assets/cinematic/panel5_bug_escapes.webp": "assets/cinematic/phone/panel5_bug_escapes.webp",
+    "assets/cinematic/panel6_run.webp": "assets/cinematic/phone/panel6_run.webp",
+    "assets/props/skyline_far_wide.webp": "assets/props/phone/skyline_far_wide.webp",
+    "assets/cities/london/london_skyline_far.png": "assets/cities/london/phone/london_skyline_far.webp",
+    "assets/cities/london/london_skyline_mid.png": "assets/cities/london/phone/london_skyline_mid.webp",
+    "assets/cities/ny/nyc_skyline_far_wide.png": "assets/cities/ny/phone/nyc_skyline_far_wide.webp",
+    "assets/cities/austin/skyline_far_wide_austin.png": "assets/cities/austin/phone/skyline_far_wide_austin.webp",
+    "assets/cities/austin/skyline_mid_austin.png": "assets/cities/austin/phone/skyline_mid_austin.webp",
+    "assets/cities/dc/dc_skyline_far_wide.png": "assets/cities/dc/phone/dc_skyline_far_wide.webp",
+    "assets/cities/singapore/skyline_far_wide.png": "assets/cities/singapore/phone/skyline_far_wide.webp",
+    "assets/cities/tokyo/tokyo_skyline_far.png": "assets/cities/tokyo/phone/tokyo_skyline_far.webp",
+    "assets/cities/tokyo/tokyo_skyline_mid.png": "assets/cities/tokyo/phone/tokyo_skyline_mid.webp"
+  }
+}

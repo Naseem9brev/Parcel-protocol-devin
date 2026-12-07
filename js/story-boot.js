@@ -14,8 +14,36 @@ try {
   }
 } catch {}
 
+const GAME_MODULE_PRELOADS = [
+  'js/game.js',
+  'js/renderer.js',
+  'js/levelLoader.js',
+  'js/cities.js',
+  'js/otter.js',
+  'js/bug.js',
+  'js/input.js',
+  'js/storage.js'
+];
+let gamePreloadsInjected = false;
+
+function preloadGameModules(lowPriority = false) {
+  if (gamePreloadsInjected || typeof document === 'undefined' || !document.head) return;
+  gamePreloadsInjected = true;
+  for (const href of GAME_MODULE_PRELOADS) {
+    const link = document.createElement('link');
+    link.rel = 'modulepreload';
+    link.href = href;
+    if (lowPriority) link.fetchPriority = 'low';
+    document.head.appendChild(link);
+  }
+}
+
 const params = new URLSearchParams(window.location.search);
 const FORCE_SKIP_CINEMATIC = params.get('skipCinematic') === '1';
+const skippedEarly = FORCE_SKIP_CINEMATIC || window.__EARLY_SKIP_REQUESTED__;
+// Kick off the game module fetch immediately when skipping the opening story
+if (skippedEarly) preloadGameModules(false);
+const earlyGameImport = skippedEarly ? import('./game.js') : null;
 
 const canvas = document.getElementById('game-canvas');
 const ctx = canvas.getContext('2d');
@@ -59,15 +87,28 @@ function stopStoryLoop() {
     rafId = null;
   }
   window.removeEventListener('resize', resizeCanvas);
+  window.removeEventListener('touchstart', unlockOnGesture);
   window.removeEventListener('pointerdown', unlockOnGesture);
   window.removeEventListener('keydown', unlockOnGesture);
+  document.removeEventListener('visibilitychange', onStoryVisibilityChange);
   window.__ON_EARLY_SKIP__ = null;
 }
 
-function loadFullGame(panel1Promise) {
+function onStoryVisibilityChange() {
+  if (document.hidden) {
+    sound.suspend();
+  } else {
+    lastTs = 0;
+    accumulator = 0;
+    sound.resume();
+  }
+}
+
+function loadFullGame(panel1Promise, lowPriority = false) {
   if (gameImportStarted) return;
   gameImportStarted = true;
-  import('./game.js')
+  preloadGameModules(lowPriority);
+  (earlyGameImport || import('./game.js'))
     .then((mod) => {
       stopStoryLoop();
       mod.bootGame({ cinematic, panel1Promise });
@@ -79,6 +120,11 @@ function loadFullGame(panel1Promise) {
 
 function storyFrame(ts) {
   if (handedOff) return;
+  if (document.hidden) {
+    lastTs = 0;
+    rafId = window.requestAnimationFrame(storyFrame);
+    return;
+  }
   if (!lastTs) lastTs = ts;
   const rawDt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
   lastTs = ts;
@@ -96,15 +142,16 @@ function storyFrame(ts) {
   rafId = window.requestAnimationFrame(storyFrame);
 }
 
-const skippedEarly = FORCE_SKIP_CINEMATIC || window.__EARLY_SKIP_REQUESTED__;
 if (skippedEarly) {
   cinematic.skip();
   loadFullGame(Promise.resolve());
 } else {
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
+  window.addEventListener('touchstart', unlockOnGesture, { passive: true });
   window.addEventListener('pointerdown', unlockOnGesture, { passive: true });
   window.addEventListener('keydown', unlockOnGesture, { passive: true });
+  document.addEventListener('visibilitychange', onStoryVisibilityChange);
   cinematic.reset();
   cinematic.render(ctx, viewW, viewH);
   rafId = window.requestAnimationFrame(storyFrame);
@@ -116,7 +163,7 @@ if (skippedEarly) {
         syncStoryUi();
         cinematic.render(ctx, viewW, viewH);
       }
-      loadFullGame(panel1Promise);
+      loadFullGame(panel1Promise, true);
     },
     (err) => {
       console.error('Opening story failed to load:', err);
