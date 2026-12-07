@@ -548,10 +548,11 @@ export class GameRenderer {
       warmed = await this._warmSpriteBitmap(img, imgScale);
       if (token === this._orientationWarmToken && isPortrait === this._isPortrait()) break;
     }
-    if (warmed || !img._isSpriteHandle) {
+    const usable = warmed || this._scaledSpriteCache.get(img)?.surface || null;
+    if (usable || !img._isSpriteHandle) {
       this.spriteImgs.set(mapKey, img);
     }
-    return warmed;
+    return usable;
   }
 
   _rewarmSpritesForOrientation(isPortrait) {
