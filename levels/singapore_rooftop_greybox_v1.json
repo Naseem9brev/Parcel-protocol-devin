@@ -272,7 +272,7 @@
     {
       "id": "A7_ac_unit_1",
       "type": "ac_unit",
-      "x": 5900,
+      "x": 6000,
       "y": 606,
       "w": 60,
       "h": 44,
@@ -285,7 +285,7 @@
     {
       "id": "A7_solar_array_1",
       "type": "solar_array",
-      "x": 6200,
+      "x": 6500,
       "y": 616,
       "w": 90,
       "h": 34,
@@ -370,7 +370,7 @@
     {
       "id": "B0_planter_box_1",
       "type": "planter_box",
-      "x": 7300,
+      "x": 7050,
       "y": 604,
       "w": 64,
       "h": 46,
@@ -383,7 +383,7 @@
     {
       "id": "B0_parcel_stack_1",
       "type": "crate",
-      "x": 7600,
+      "x": 7450,
       "y": 608,
       "w": 56,
       "h": 42,
@@ -409,23 +409,10 @@
     {
       "id": "B1_mrt_signal_1",
       "type": "mrt_signal",
-      "x": 9000,
+      "x": 9300,
       "y": 590,
       "w": 56,
       "h": 60,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "B"
-      ]
-    },
-    {
-      "id": "B1_planter_box_1",
-      "type": "planter_box",
-      "x": 9350,
-      "y": 602,
-      "w": 72,
-      "h": 48,
       "tags": [
         "solid",
         "vault_obstacle",
@@ -1098,7 +1085,7 @@
     {
       "id": "P10",
       "type": "commit",
-      "x": 7000,
+      "x": 6950,
       "y": 510,
       "value": 100,
       "tags": [
@@ -1109,7 +1096,7 @@
     {
       "id": "P11",
       "type": "commit",
-      "x": 7600,
+      "x": 7650,
       "y": 505,
       "value": 100,
       "tags": [
@@ -1131,7 +1118,7 @@
     {
       "id": "P13",
       "type": "commit",
-      "x": 9200,
+      "x": 9450,
       "y": 505,
       "value": 100,
       "tags": [
