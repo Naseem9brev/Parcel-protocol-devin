@@ -381,19 +381,6 @@
       ]
     },
     {
-      "id": "B0_parcel_stack_1",
-      "type": "crate",
-      "x": 7380,
-      "y": 608,
-      "w": 56,
-      "h": 42,
-      "tags": [
-        "solid",
-        "vault_obstacle",
-        "B"
-      ]
-    },
-    {
       "id": "B0_solar_array_1",
       "type": "solar_array",
       "x": 7810,
@@ -435,7 +422,7 @@
     {
       "id": "B3_planter_box_1",
       "type": "planter_box",
-      "x": 12080,
+      "x": 11950,
       "y": 589,
       "w": 72,
       "h": 46,

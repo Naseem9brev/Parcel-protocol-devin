@@ -94,6 +94,11 @@ assert.ok(dc.platforms.some((p) => p.type === 'marble_column'));
 
 const sg = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels/singapore_rooftop_greybox_v1.json'), 'utf8'));
 assert.ok(sg.moving_platforms.some((m) => m.type === 'mrt_train_roof'));
+assert.equal(sg.platforms.find((p) => p.id === 'B0_parcel_stack_1'), undefined, 'Singapore clean-run pass must remove B0_parcel_stack_1');
+assert.equal(sg.platforms.find((p) => p.id === 'B3_planter_box_1')?.x, 11950, 'Singapore clean-run pass must move B3_planter_box_1 to x=11950');
+const sgBindings = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels/singapore_rooftop_art_bindings_v1.json'), 'utf8'));
+assert.equal(sgBindings.bindings.find((b) => b.entity === 'B0_parcel_stack_1'), undefined, 'Singapore bindings must remove B0_parcel_stack_1');
+assert.equal(sgBindings.bindings.find((b) => b.entity === 'B3_planter_box_1')?.anchor?.x, 11986, 'Singapore bindings must anchor B3_planter_box_1 at x=11986');
 
 const tokyo = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels/tokyo_rooftop_greybox_v1.json'), 'utf8'));
 assert.ok(tokyo.signature_mechanics.neon_signs.length >= 2);

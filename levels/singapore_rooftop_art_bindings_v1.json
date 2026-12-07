@@ -7,7 +7,7 @@
     "render_hint": "existing engine props stay at 0.7 scale; Singapore-specific silhouettes are 1.0x parallax/world decor until Dooku supplies final frames",
     "authority": "level JSON geometry and collision win everywhere; art collision hints are visual guidance only",
     "counts": {
-      "bindings": 298,
+      "bindings": 297,
       "reconciliation_notes": 19
     }
   },
@@ -3115,26 +3115,6 @@
       "note": "collision hint only; level platform rect and vault tags remain authoritative"
     },
     {
-      "entity": "B0_parcel_stack_1",
-      "sprite": "crate_stack",
-      "alt_sprites": [],
-      "anchor": {
-        "x": 7380,
-        "y": 650,
-        "align": "bottom_left"
-      },
-      "scale": 0.7,
-      "flip": false,
-      "layer": "world",
-      "collision": [
-        2.0,
-        4.0,
-        52,
-        38
-      ],
-      "note": "collision hint only; level platform rect and vault tags remain authoritative"
-    },
-    {
       "entity": "B0_solar_array_1",
       "sprite": "solar_panel_array",
       "alt_sprites": [],
@@ -3199,7 +3179,7 @@
       "sprite": "planter_box",
       "alt_sprites": [],
       "anchor": {
-        "x": 12116.0,
+        "x": 11986.0,
         "y": 635,
         "align": "bottom_center"
       },
